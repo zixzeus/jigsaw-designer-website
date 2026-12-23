@@ -22,3 +22,7 @@
 
 /og-jigsawdesigner-v1.jpg
   Cache-Control: public,max-age=31536000,immutable
+
+/ahrefs_55cb8b3f62d97ae2ddee522baeb9720aa0cd3b26b28e0168cd8ebb21d7a67283
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public,max-age=3600
