@@ -1,0 +1,33 @@
+# JigsawDesigner
+
+> Native Apple jigsaw puzzle design and SVG cutline editor for Mac, iPad, and iPhone (v1.6.0). Draw or import an SVG puzzle outline, create reusable Bezier slot templates, generate editable puzzle cutlines with the native C++ engine, refine points and layers, and export SVG for downstream craft or laser-cutting workflows.
+
+## Key Facts
+- **Platforms**: macOS (Mac), iPadOS (iPad), iOS (iPhone) — native Apple app on the App Store (`https://apps.apple.com/app/id6753726925`).
+- **Current Version**: 1.6.0
+- **Export Format**: SVG (current and only export format).
+- **Free Tier & Pricing**: Includes 5 free puzzle generations. Unlimited puzzle generation and SVG export require an active JigsawDesigner Premium subscription managed via Apple App Store (regional pricing displayed on the App Store).
+- **Operator**: Guangzhou Axing E - Commerce Co., Ltd. (support: support@jigsawdesigner.com).
+
+## Primary Pages (English)
+- [Homepage](https://jigsawdesigner.com/en): Product overview, custom outlines, custom interlock templates, Apple device workspaces, and artwork gallery.
+- [Jigsaw Puzzle Generator](https://jigsawdesigner.com/en/jigsaw-puzzle-generator): Boundary-to-SVG puzzle cutline generation workflow and parameters.
+- [Jigsaw Dieline Generator](https://jigsawdesigner.com/en/jigsaw-dieline-generator): Editable vector dieline structure, tabs/blanks anatomy, and SVG handoff.
+- [Laser-Cut Jigsaw Puzzle SVG Workflow](https://jigsawdesigner.com/en/laser-cut-jigsaw-puzzle-svg): Preflight checklist and downstream laser software validation guide.
+- [Custom Jigsaw Puzzle Template](https://jigsawdesigner.com/en/custom-jigsaw-puzzle-template): Built-in and custom open-path Bezier slot templates with SVG import/export.
+- [SVG Puzzle Editor](https://jigsawdesigner.com/en/svg-puzzle-editor): Drawing tools, Point Edit, Layers, transforms, and `.jigsawproject` workflow.
+- [How to Make a Laser-Cut Jigsaw Puzzle](https://jigsawdesigner.com/en/how-to-make-a-laser-cut-jigsaw-puzzle): Step-by-step design-to-SVG guide.
+- [Free Puzzle SVG Templates](https://jigsawdesigner.com/en/free-puzzle-svg-templates): Downloadable starter geometric puzzle SVG cutlines (12, 24, 48, 100 pieces, circle, heart) plus authentic JigsawDesigner 1.6.0 exported examples and slot profiles.
+- [Showcase](https://jigsawdesigner.com/en/showcase): Real JigsawDesigner 1.6.0 screenshots and exported SVG examples.
+- [Learn Hub](https://jigsawdesigner.com/en/learn): Structured learning path across design, generation, and export.
+- [Help Center](https://jigsawdesigner.com/en/help): Complete tool reference, interface guide, templates, keyboard shortcuts, and troubleshooting.
+- [Pricing](https://jigsawdesigner.com/en/pricing): Free vs. Premium comparison and Apple App Store subscription details.
+
+## Primary Pages (繁體中文 / 简体中文)
+- [首頁 (繁體中文)](https://jigsawdesigner.com/zh-Hant)
+- [免費拼圖 SVG 範本下載 (繁體中文)](https://jigsawdesigner.com/zh-Hant/free-puzzle-svg-templates)
+- [拼圖刀模產生器 (繁體中文)](https://jigsawdesigner.com/zh-Hant/jigsaw-dieline-generator)
+- [拼圖產生器 (繁體中文)](https://jigsawdesigner.com/zh-Hant/jigsaw-puzzle-generator)
+- [首页 (简体中文)](https://jigsawdesigner.com/zh-Hans)
+- [免费拼图 SVG 模板下载 (简体中文)](https://jigsawdesigner.com/zh-Hans/free-puzzle-svg-templates)
+- [拼图刀模生成器 (简体中文)](https://jigsawdesigner.com/zh-Hans/jigsaw-dieline-generator)

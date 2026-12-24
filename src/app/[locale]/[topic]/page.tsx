@@ -5,6 +5,7 @@ import {setRequestLocale} from "next-intl/server";
 import ArticlePage from "@/components/ArticlePage";
 import CutlineDiagram from "@/components/CutlineDiagram";
 import {HOME_PAGES} from "@/content/home-pages";
+import {applyTierOneMarketingDepth} from "@/content/marketing-depth";
 import {
   getMarketingPage,
   isMarketingSlug,
@@ -33,12 +34,16 @@ function resolveTopic(locale: string, topic: string) {
     notFound();
   }
 
-  const content = isTierOneLocale(locale)
+  const baseContent = isTierOneLocale(locale)
     ? getMarketingPage(topic, locale)
     : hasGeneratedLocaleContent(locale)
       ? getGeneratedSiteTranslation(locale).content.marketing[topic]
       : null;
-  if (!content) notFound();
+  if (!baseContent) notFound();
+
+  const content = isTierOneLocale(locale)
+    ? applyTierOneMarketingDepth(topic, locale, baseContent)
+    : baseContent;
 
   return {content, pathname, locale};
 }

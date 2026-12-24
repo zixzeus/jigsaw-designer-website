@@ -15,6 +15,7 @@ export type AppStoreClickLocation =
   | "changelog"
   | "showcase"
   | "learn"
+  | "templates"
   | "home-final";
 
 export type AppStoreCTAProps = {

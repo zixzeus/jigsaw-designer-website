@@ -221,8 +221,8 @@ const pages: Record<MarketingSlug, Record<TierOneLocale, ArticleContent>> = {
       slug: "jigsaw-puzzle-generator",
       eyebrow: "Apple 原生拼圖設計",
       title: "適用於 Mac、iPad 與 iPhone 的拼圖產生器",
-      seoTitle: "Mac、iPad 與 iPhone 拼圖產生器｜JigsawDesigner",
-      seoDescription: "從 SVG 邊界產生可編輯的拼圖切割線，設定片數與卡槽參數，在 Apple 裝置上繼續編輯並匯出 SVG。",
+      seoTitle: "拼圖產生器（Mac、iPad、iPhone）— 自訂 SVG 切割線",
+      seoDescription: "從 SVG 邊界產生可編輯的拼圖切割線，設定片數與卡槽參數，免費體驗 5 次生成並在 Apple 裝置上細修匯出 SVG。",
       intro: "JigsawDesigner 能把繪製或匯入的向量邊界轉換成可編輯的拼圖幾何。選擇卡槽範本、設定參數、執行原生 C++ 引擎，再於同一專案中繼續編輯 SVG。",
       leadImage: {src: "/generation-ready-v1-6.webp", alt: "JigsawDesigner 中已準備好的封閉拼圖邊界、所選卡槽範本與產生參數", caption: "產生前檢查邊界、卡槽範本與專案資訊中的參數。"},
       highlights: ["繪製邊界或匯入 SVG", "選擇內建或自訂卡槽範本", "設定網格、目標片數與卡槽距離", "編輯產生結果後匯出 SVG"],
@@ -272,7 +272,7 @@ const pages: Record<MarketingSlug, Record<TierOneLocale, ArticleContent>> = {
       related: [related["zh-Hans"].generator, related["zh-Hans"].laser, related["zh-Hans"].helpEditing],
     }),
     "zh-Hant": article("zh-Hant", {
-      slug: "jigsaw-dieline-generator", eyebrow: "可編輯向量切割線", title: "具備 SVG 編輯功能的拼圖刀模產生器", seoTitle: "拼圖刀模產生器與 SVG 切割線編輯器", seoDescription: "依向量邊界產生拼圖刀模、自訂卡槽輪廓、編輯路徑與圖層，並將 SVG 交給下一步工作流程。", intro: "把拼圖結構建立為可編輯的向量切割線。JigsawDesigner 結合演算法產生、繪圖、節點編輯、圖層、變形、自訂卡槽範本與 SVG 匯出。", leadImage: {src: "/generated-result-editable-v1-6.webp", alt: "JigsawDesigner 中以可編輯群組選取的拼圖切割線", caption: "產生的切割線在匯出 SVG 前仍可選取與編輯。"}, highlights: ["演算法驅動的內部切割線", "可編輯的向量群組與路徑", "自訂連接輪廓", "匯出 SVG 供下游使用"],
+      slug: "jigsaw-dieline-generator", eyebrow: "可編輯向量切割線", title: "具備 SVG 編輯功能的拼圖刀模產生器", seoTitle: "拼圖刀模產生器 — 自訂外框與可編輯 SVG 切割線", seoDescription: "免費試用 5 次的拼圖刀模產生器。匯入或繪製向量外框、套用自訂卡槽範本，在 Mac、iPad 與 iPhone 上生成並細修可編輯 SVG 切割線。", intro: "把拼圖結構建立為可編輯的向量切割線。JigsawDesigner 結合演算法產生、繪圖、節點編輯、圖層、變形、自訂卡槽範本與 SVG 匯出。", leadImage: {src: "/generated-result-editable-v1-6.webp", alt: "JigsawDesigner 中以可編輯群組選取的拼圖切割線", caption: "產生的切割線在匯出 SVG 前仍可選取與編輯。"}, highlights: ["演算法驅動的內部切割線", "可編輯的向量群組與路徑", "自訂連接輪廓", "匯出 SVG 供下游使用"],
       sections: [
         {id: "what-is-generated", title: "拼圖刀模包含什麼", paragraphs: ["拼圖切割圖由封閉的拼圖外輪廓與分片切割線組成。凸榫與匹配的凹口沿拼圖片共享邊界形成互鎖；它們是切割線上的幾何特徵，不是獨立的輸出層。", "Whimsy 是一整片具有可辨識具象輪廓的特殊拼圖片，並不是內部路徑的統稱。JigsawDesigner 目前不會自動產生 Whimsy；請有意識地設計或匯入相應幾何，並檢查它與周圍切割線的銜接。", "JigsawDesigner 依邊界、凹槽路徑、網格、目標片數與距離設定建立 SVG 幾何。結果仍位於文件樹中，可在匯出前選取、群組、變形與檢查。"]},
         {id: "refine-vector-geometry", title: "繼續調整向量幾何", paragraphs: ["使用選取工具操作整體元素，使用節點編輯調整錨點。圖層面板顯示巢狀群組，鎖定與隱藏有助於隔離複雜設計。"], bullets: ["在畫布上縮放與旋轉選取範圍", "縮放時鎖定比例", "編輯 Bezier 錨點與控制把手", "透過還原/重做群組或解散群組"]},
@@ -338,7 +338,7 @@ const pages: Record<MarketingSlug, Record<TierOneLocale, ArticleContent>> = {
       related: [related["zh-Hans"].generator, related["zh-Hans"].dieline, related["zh-Hans"].helpTemplates],
     }),
     "zh-Hant": article("zh-Hant", {
-      slug: "custom-jigsaw-puzzle-template", eyebrow: "可重複使用的連接輪廓", title: "建立自訂拼圖卡槽範本", seoTitle: "自訂拼圖範本 SVG｜卡槽輪廓編輯", seoDescription: "在 JigsawDesigner 中建立、編輯、匯入、匯出並重複使用開放路徑卡槽範本。", intro: "卡槽範本向拼圖產生器提供連接輪廓。可從三個內建輪廓開始，也可建立符合自己設計語言的開放向量路徑。", leadImage: {src: "/template_editor-v1-6.webp", alt: "JigsawDesigner 範本編輯器中的自訂開放卡槽路徑", caption: "儲存為範本前，先繪製並調整開放連接輪廓。"}, highlights: ["三個內建起始範本", "以 Bezier 建立自訂路徑", "匯入與匯出範本 SVG", "自訂範本持久儲存"],
+      slug: "custom-jigsaw-puzzle-template", eyebrow: "可重複使用的連接輪廓", title: "建立自訂拼圖卡槽範本", seoTitle: "自訂拼圖範本與卡槽 SVG — 建立可重複使用的連接形狀", seoDescription: "在 JigsawDesigner 中建立、編輯、匯入、匯出並重複使用開放路徑拼圖卡槽範本，自由設計專屬拼圖切割形狀。", intro: "卡槽範本向拼圖產生器提供連接輪廓。可從三個內建輪廓開始，也可建立符合自己設計語言的開放向量路徑。", leadImage: {src: "/template_editor-v1-6.webp", alt: "JigsawDesigner 範本編輯器中的自訂開放卡槽路徑", caption: "儲存為範本前，先繪製並調整開放連接輪廓。"}, highlights: ["三個內建起始範本", "以 Bezier 建立自訂路徑", "匯入與匯出範本 SVG", "自訂範本持久儲存"],
       sections: [
         {id: "built-in-templates", title: "從內建連接輪廓開始", paragraphs: ["JigsawDesigner 內建標準凸形、標準凹形與直線範本。產生前在範本面板選擇，即可改變交給引擎的連接輪廓。"], image: {src: "/templates_panel-v1-6.webp", alt: "JigsawDesigner 範本面板"}},
         {id: "draw-custom-template", title: "繪製或匯入自訂開放路徑", paragraphs: ["開啟範本編輯器、命名範本，並用 Bezier 錨點與控制把手繪製輪廓。可編輯節點、清除路徑，或匯入現有 SVG 路徑。"], bullets: ["保持連接輪廓為開放路徑", "使用清楚、簡潔的輪廓", "檢查錨點與曲線連續性", "匯出範本 SVG 作為可攜式備份"], image: {src: "/template_editor-v1-6.webp", alt: "範本編輯器中的自訂卡槽路徑"}},

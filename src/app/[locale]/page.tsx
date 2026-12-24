@@ -14,6 +14,9 @@ import {getMediaDimensions} from "@/config/media";
 import {getAppStoreUrl, PRODUCT_FACTS} from "@/config/product";
 import {isRouteAvailable, isSiteLocale, SITE_LOCALES} from "@/config/seo";
 import {getHomeDesignCopy, HOME_FEATURE_MEDIA as media} from "@/content/home-design";
+import {getLocalizedMarketingTopics} from "@/content/localized-marketing";
+import {getTemplatesPage} from "@/content/templates-page";
+import {isTierOneLocale} from "@/content/types";
 import {Link} from "@/i18n/navigation";
 import {absoluteUrl, createPageMetadata, localizedAbsoluteUrl} from "@/lib/seo";
 
@@ -31,6 +34,10 @@ export default async function Home({params}: {params: HomeParams}) {
   if (!isSiteLocale(locale) || !isRouteAvailable("/", locale)) notFound();
   setRequestLocale(locale);
   const c = getHomeDesignCopy(locale);
+  const marketingTopics = getLocalizedMarketingTopics(locale);
+  const templatesHub = isTierOneLocale(locale) && isRouteAvailable("/free-puzzle-svg-templates", locale)
+    ? getTemplatesPage(locale)
+    : null;
   const canonical = localizedAbsoluteUrl(locale, "/");
   const organizationId = `${PRODUCT_FACTS.websiteOrigin}/#organization`;
   const websiteId = `${PRODUCT_FACTS.websiteOrigin}/#website`;
@@ -124,6 +131,56 @@ export default async function Home({params}: {params: HomeParams}) {
         <section className="home-section home-showcase">
           <div className="site-shell"><div className="section-heading-row"><h2 className="display-title section-title">{c.showcaseTitle}</h2><Link href="/showcase" className="text-link">{c.showcaseLink}<span aria-hidden="true">→</span></Link></div><ArtworkGallery titles={[c.dragon, c.fruit, c.sprite]} closeLabel={c.close} detailLabel={c.editLink} /></div>
         </section>
+
+        {marketingTopics.length > 0 ? (
+          <section className="home-section home-tinted-section">
+            <div className="site-shell">
+              <div className="section-heading-row">
+                <div>
+                  <p className="section-eyebrow">{c.editLabel}</p>
+                  <h2 className="display-title section-title">{c.editTitle}</h2>
+                </div>
+                <Link href="/learn" className="text-link">{c.editLink}<span aria-hidden="true">→</span></Link>
+              </div>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {marketingTopics.map((topic) => (
+                  <Link
+                    key={topic.slug}
+                    href={topic.href}
+                    className="group flex flex-col justify-between rounded-2xl border border-border bg-background p-6 transition-colors hover:border-primary/50"
+                  >
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary-dark dark:text-primary-light">{topic.eyebrow}</p>
+                      <h3 className="mt-2 text-lg font-semibold tracking-tight">{topic.title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{topic.description}</p>
+                    </div>
+                    <span className="mt-4 inline-flex text-sm font-medium text-primary-dark transition-transform group-hover:translate-x-1 dark:text-primary-light" aria-hidden="true">→</span>
+                  </Link>
+                ))}
+              </div>
+              {templatesHub ? (
+                <Link
+                  href="/free-puzzle-svg-templates"
+                  className="group mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-primary/30 bg-background p-6 transition-colors hover:border-primary sm:flex-row sm:items-center"
+                >
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary-dark dark:text-primary-light">
+                      {templatesHub.homeCardEyebrow}
+                    </p>
+                    <h3 className="mt-1 text-lg font-semibold tracking-tight">{templatesHub.homeCardTitle}</h3>
+                    <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
+                      {templatesHub.homeCardDescription}
+                    </p>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary-dark transition-transform group-hover:translate-x-1 dark:text-primary-light">
+                    {templatesHub.navLabel}
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
 
         <section className="home-download"><div className="site-shell"><h2 className="display-title section-title">{c.finalTitle}</h2><p>{c.finalBody}</p><div className="home-actions"><AppStoreCTA location="home-final" pageId="home" label={c.download} /><Link href="/pricing" className="button-secondary">{c.pricing}</Link><Link href="/help" className="text-link">{c.help}<span aria-hidden="true">→</span></Link></div></div></section>
       </main>

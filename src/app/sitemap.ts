@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       return route.locales.map((locale) => ({
         url: localizedAbsoluteUrl(locale, route.pathname),
+        lastModified: route.lastModified,
         changeFrequency: route.changeFrequency,
         priority: route.priority,
         alternates: {languages},
