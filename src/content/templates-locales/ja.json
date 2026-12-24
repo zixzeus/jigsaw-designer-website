@@ -1,0 +1,243 @@
+{
+  "navLabel": "無料SVGテンプレート",
+  "homeCardEyebrow": "ダウンロード可能なベクター素材",
+  "homeCardTitle": "無料ジグソーパズルSVGテンプレート",
+  "homeCardDescription": "12・24・48・100ピースの単線カット白紙パズルSVG、円形・ハート型の外形線、さらにJigsawDesigner 1.6.0で実際に書き出したカットラインやスロット形状を無料ダウンロードできます。",
+  "seoTitle": "無料ジグソーパズルSVGテンプレート（12〜100ピース・型紙）",
+  "seoDescription": "編集可能な無料ジグソーパズルテンプレートSVG（12・24・48・100ピース、円形、ハート型）と、JigsawDesigner 1.6.0のレーザー加工向けカットライン・スロット形状をダウンロード。",
+  "eyebrow": "無料SVGテンプレートライブラリ",
+  "title": "無料で使える編集可能なジグソーパズルSVGテンプレート",
+  "intro": "重複線のない単線カットの幾何学パズル型紙SVG、閉じたスターター外形線、JigsawDesigner 1.6.0の実際のSVG書き出し例をダウンロードできます。任意のベクター編集ソフトでパスを確認したり、Mac・iPad・iPhone版JigsawDesignerに外形やスロット形状を読み込んで独自のピース数を生成したりできます。",
+  "starterHeading": "白紙の幾何学パズルSVGテンプレート＆外形データ",
+  "starterIntro": "長方形・円形の各ファイルは、外周（#111827）と共有の単線Bezier内部カットライン（#1A66CC）を分けて構成しているため、隣接する境界線を二重ではなく1回ずつカットできます。ハート型ファイルは、好きなピース密度で分割できるクリーンな閉じた外形線を提供します。",
+  "exportedHeading": "JigsawDesigner 1.6.0の書き出しカットライン＆スロット形状",
+  "exportedIntro": "不規則なシルエットに対してJigsawDesigner 1.6.0で実際に書き出したSVGカットラインと、Template Editorへそのまま読み込めるオープンパスのスロット形状SVGを2種類公開しています。",
+  "guideHeading": "SVGテンプレートのカスタマイズと加工前チェック方法",
+  "guideIntro": "試作、サイズ検証、またはお使いのレーザー加工・カッティング手順の確認用ベースデータとしてご活用ください。",
+  "faqHeading": "よくある質問",
+  "relatedHeading": "JigsawDesignerのワークフローをさらに探る",
+  "labels": {
+    "home": "ホーム",
+    "pageName": "無料SVGテンプレート",
+    "breadcrumbs": "パンくずリスト",
+    "downloadSvg": "SVGをダウンロード",
+    "pieces": "レイアウト",
+    "dimensions": "基準サイズ",
+    "structure": "SVG構造",
+    "source": "提供元",
+    "usageNoteTitle": "ベクターデータに関するご注意",
+    "usageNoteBody": "すべてのテンプレートは、機種固有の出力・速度・カーフ設定を含まない編集可能なSVGベクター形状として提供しています。本番素材をカットする前に、必ずお使いのカット制御ソフトで単位・縮尺・線の扱いを確認し、端材で小さなテストカットを行ってください。",
+    "ctaTitle": "独自のピース数・外形・かみ合わせ形状を設計したいですか？",
+    "ctaDescription": "Mac・iPad・iPhoneのJigsawDesigner 1.6.0で任意の閉じたSVG外形を開き、独自のオープンパスBezierスロット形状を描いて各アンカーポイントまで仕上げられます。5回まで無料生成でき、Premiumで無制限の生成とSVG書き出しを利用できます。",
+    "ctaLabel": "App StoreでJigsawDesignerをダウンロード",
+    "ctaAria": "App StoreでJigsawDesignerをダウンロード"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "12ピース白紙パズルSVG（4×3）",
+      "summary": "大きめのかみ合わせピース構成。幼児向け木製ボード、厚手の合板試作、カーフ調整の素早いテストに適しています。",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "角丸の外周と青い単線内部タブを備えた12ピース4×3白紙ジグソーパズルSVGカットラインテンプレート",
+      "sourceLabel": "単線カット対応スターターSVG",
+      "piecesLabel": "12ピース（4×3グリッド）",
+      "dimensionsLabel": "200 × 150 mm 有効エリア",
+      "structureLabel": "outer-boundary + internal-cutlines グループ"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "24ピース白紙パズルSVG（6×4）",
+      "summary": "写真貼り付けパズル、ギフトボックス仕切り、教材用プリント、アクリルトレイ配置に使いやすいバランスの良いサイズです。",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "単線共有のBezierかみ合わせ線で構成された24ピース6×4白紙ジグソーパズルSVGテンプレート",
+      "sourceLabel": "単線カット対応スターターSVG",
+      "piecesLabel": "24ピース（6×4グリッド）",
+      "dimensionsLabel": "240 × 160 mm 有効エリア",
+      "structureLabel": "outer-boundary + internal-cutlines グループ"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "48ピース白紙パズルSVG（8×6）",
+      "summary": "A4クラス対応レーザー加工機のベッドに収まりやすい中密度の抜き型グリッド。厚紙や薄いシナ合板・バスウッド制作に向いています。",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "交互に配置されたかみ合わせタブを持つ48ピース8×6白紙ジグソーパズルSVGカットラインテンプレート",
+      "sourceLabel": "単線カット対応スターターSVG",
+      "piecesLabel": "48ピース（8×6グリッド）",
+      "dimensionsLabel": "320 × 240 mm 有効エリア",
+      "structureLabel": "outer-boundary + internal-cutlines グループ"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "100ピース白紙パズルSVG（10×10）",
+      "summary": "30 × 30 mmのコンパクトなマス目で構成された正方形100ピース型紙。細かなカーフ公差や高密度イラストの位置合わせ検証に役立ちます。",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "100ピース10×10正方形の白紙ジグソーパズルSVGカットラインテンプレート",
+      "sourceLabel": "単線カット対応スターターSVG",
+      "piecesLabel": "100ピース（10×10グリッド）",
+      "dimensionsLabel": "300 × 300 mm 有効エリア",
+      "structureLabel": "outer-boundary + internal-cutlines グループ"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "円形パズルSVGテンプレート（9ピース）",
+      "summary": "閉じた円形外周に対し、内部のBezierカットラインが円周上で正確に収まるようトリミングされたデータです。",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "丸い外周の内側に9ピースのかみ合わせを収めた円形ジグソーパズルSVGテンプレート",
+      "sourceLabel": "単線カット対応スターターSVG",
+      "piecesLabel": "円形内9ピース構成",
+      "dimensionsLabel": "外径 192 mm",
+      "structureLabel": "円形outer-boundary + クリップ済みカットライン"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "ハート型パズル外形線SVG",
+      "summary": "滑らかな3次Bezier曲線で閉じたハート型シルエット。JigsawDesignerへ読み込んで任意のピース数へ分割できます。",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "オリジナルジグソーパズル生成に使える閉じたハート型外形線のSVGベクターパス",
+      "sourceLabel": "閉じた外形スターターSVG",
+      "piecesLabel": "外形線のみ（読み込んで生成）",
+      "dimensionsLabel": "176 × 166 mm ハート外形",
+      "structureLabel": "単一の閉じた3次Bezierパス"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "ドラゴン型パズルカットラインSVG",
+      "summary": "複雑な非長方形のドラゴンシルエットから、JigsawDesigner 1.6.0で実際に生成・書き出したSVGカットライン例です。",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "不規則な輪郭に沿ってかみ合わせパスを生成したJigsawDesigner 1.6.0書き出しのドラゴン型パズルSVG",
+      "sourceLabel": "JigsawDesigner 1.6.0 書き出しSVG",
+      "piecesLabel": "複雑な異形シルエットのカットライン",
+      "dimensionsLabel": "257 × 276 SVG単位",
+      "structureLabel": "編集可能なGenerated Jigsawグループ"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "フルーツ外形パズルカットラインSVG",
+      "summary": "ネイティブC++エンジンで生成されたボタニカルシルエットの抜き型データ。Layersパネルに戻った後も編集可能なベクターパスのまま保持されます。",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "JigsawDesigner 1.6.0から書き出したフルーツ型ジグソーパズルSVGカットライン",
+      "sourceLabel": "JigsawDesigner 1.6.0 書き出しSVG",
+      "piecesLabel": "カスタム形状パズルカットライン",
+      "dimensionsLabel": "425 × 425 SVG単位",
+      "structureLabel": "編集可能なGenerated Jigsawグループ"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "リーフ型オープンパス・スロット形状SVG",
+      "summary": "JigsawDesignerから書き出した非対称で有機的なスロット曲線。Template Editorに読み込むと内部ピースの接続スタイルを演出できます。",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "JigsawDesigner 1.6.0のリーフ風オープンパスBezierパズルスロットテンプレートSVG",
+      "sourceLabel": "JigsawDesigner 1.6.0 スロット形状SVG",
+      "piecesLabel": "オープンパス・スロットテンプレート",
+      "dimensionsLabel": "159 × 224 SVG単位",
+      "structureLabel": "単一オープンBezier接続パス"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "ラウンドノブ型オープンパス・スロット形状SVG",
+      "summary": "JigsawDesignerのTemplatesパネルで再利用しやすい、バランスの取れた丸みのあるタブ形状です。",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "JigsawDesigner 1.6.0の丸型ノブオープンパスBezierパズルスロットテンプレートSVG",
+      "sourceLabel": "JigsawDesigner 1.6.0 スロット形状SVG",
+      "piecesLabel": "オープンパス・スロットテンプレート",
+      "dimensionsLabel": "159 × 224 SVG単位",
+      "structureLabel": "単一オープンBezier接続パス"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. 単線共有SVGパスが重要な理由",
+      "body": "一般的なイラストデータでは、各パズルピースが独立した閉じた多角形として書き出されることが多く、隣接する辺に同じ線が2本重なります。このままレーザー加工機やカッティングプロッターへ送ると同じ継ぎ目を2回切断し、カーフが広がったり細い首部分が焦げたりします。",
+      "bullets": [
+        "本ページの長方形・円形スターターSVGは、内部の継ぎ目を #internal-cutlines 内の連続した共有単線パスとして保持しています。",
+        "外周は #outer-boundary に分離されているため、お使いのカットソフトで「内部カットを先、外周カットを最後」に設定しやすくなっています。"
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. 外形やスロット形状をJigsawDesignerへ読み込む",
+      "body": "ピース密度を変更したい場合や、動物・ロゴなどのオリジナルシルエット、独自のかみ合わせデザインを作りたい場合は、任意の閉じたSVG外形やオープンスロット曲線をJigsawDesigner 1.6.0に読み込んでください。",
+      "bullets": [
+        "heart-puzzle-outline-v1.svg（または自作の閉じたSVG）をキャンバスに読み込み、グリッドサイズ、目標ピース数、最小／最大スロット距離を調整します。",
+        "Template Editorに slot-leaf-v1.svg や slot-round-v1.svg を読み込み、オープンBezierの制御ハンドルがかみ合わせ形状へどう反映されるか確認できます。",
+        "生成後にPoint Editへ切り替えれば、アンカー移動や外周付近の窮屈な角の緩和を行い、再利用可能な .jigsawproject ファイルとして保存できます。"
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. 加工前の単位・縮尺・カーフ確認（プリフライト）",
+      "body": "ベクターソフトやレーザー制御ソフトによって、単位指定のないSVG座標を96 DPI・72 DPI・1単位＝1 mmのいずれで解釈するかが異なります。本番シートを切る前に実寸を必ず確認してください。",
+      "bullets": [
+        "カットソフトでSVGを開いたら直ちにバウンディングボックスの幅と高さを確認し、ピクセルDPI換算になっている場合は目的のミリ寸法へ拡大縮小します。",
+        "合板・MDF・アクリル・厚紙など実際の厚みと同じ端材で2×2ピース程度の試し切りを行い、はめ心地とタブ首部の強度を確認します。"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "これらの白紙ジグソーパズルSVGテンプレートは無料でダウンロードできますか？",
+      "answer": "はい。6種類の幾何学スターターSVGと4種類のJigsawDesigner 1.6.0書き出しサンプルは、アカウント登録なしでこのページからすべて無料ダウンロードできます。"
+    },
+    {
+      "question": "SVGテンプレートを拡大・縮小しても曲線の滑らかさは保たれますか？",
+      "answer": "はい。すべてのテンプレートはラスター画像ではなく3次Bezierベクターパスで構成されているため、拡大・縮小しても滑らかな曲線を維持できます。薄手や割れやすい素材向けに縮小する場合は、タブの首幅が細くなりすぎないか確認してください。"
+    },
+    {
+      "question": "ピース数やかみ合わせのタブ形状を変更するにはどうすればよいですか？",
+      "answer": "Mac・iPad・iPhone版JigsawDesignerにハート型外形や長方形、あるいは任意の閉じたSVGシルエットを読み込みます。内蔵または自作のオープンパス・スロットテンプレートを選んで目標ピース数とスロット距離を設定すると、新しい編集可能なSVGカットライングループを生成できます。"
+    },
+    {
+      "question": "テンプレートはどのファイル形式で配布されていますか？",
+      "answer": "このページのテンプレートはすべてSVG形式で提供しており、JigsawDesignerのネイティブSVG読み込み・書き出しワークフローとそのまま連携します。"
+    },
+    {
+      "question": "レーザー出力・加工速度・カーフ設定はテンプレートに含まれていますか？",
+      "answer": "いいえ。SVGテンプレートにはクリーンなベクターカットライン形状のみが含まれます。加工順序、カーフ補正、速度、出力、素材の安全確認は、お使いのレーザー・カット制御ソフト側で設定してください。"
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "カスタムスロットテンプレート",
+      "description": "Template EditorでオープンパスのBezier接続形状を描画・読み込み・再利用する方法。"
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "ジグソーパズル抜き型ジェネレーター",
+      "description": "外形境界、共有カットライン、凸凹タブ構造、ベクター仕上げの考え方を解説。"
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "レーザー加工パズルSVGワークフロー",
+      "description": "SVGデータをレーザー制御ソフトへ渡す前のプリフライトチェックリスト。"
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "レーザーカットパズル制作ステップガイド",
+      "description": "外形の準備から生成、Point Editでの微調整、加工前検証まで順を追って解説。"
+    }
+  ]
+}

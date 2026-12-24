@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Generator slagalica i SVG linija za rezanje",
+    "seoDescription": "Generirajte SVG linije rezanja za slagalice (puzzle) iz bilo kojeg zatvorenog obrisa na Macu, iPadu i iPhoneu. Prilagodite broj dijelova, profile spojeva i čvorove.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Priprema čistih zatvorenih obrisa za pouzdano generiranje",
+        "paragraphs": [
+          "Kvaliteta svake generirane mreže linija rezanja počinje od zatvorene vanjske konture. Dok su osnovne pravokutne slagalice jednostavne, vlastite siluete — poput životinja, logotipa, biljnih motiva ili blagdanskih ukrasa — otkrivaju granične geometrijske slučajeve kad se krivulje naglo sužavaju ili sijeku same sebe. Pažljiva priprema obrisa prije pokretanja izvornog C++ pogona sprječava nastanak uskih krhotina i nezgrapnih rubnih dijelova.",
+          "U aplikaciji JigsawDesigner 1.6.0 najprije otvorite uvezeni SVG u ploči Slojevi (Layers) i provjerite čini li željeni vanjski rub jednu neprekinutu zatvorenu putanju, a ne više nepovezanih odsječaka. Ako izvorni crtež potječe iz skice ili automatske vektorizacije, upotrijebite Uređivanje čvorova (Point Edit) kako biste uklonili zgusnute skupine mikročvorova duž glatkih lukova i potvrdili da su uski dijelovi širi od ciljane širine pojedinog dijela slagalice."
+        ],
+        "bullets": [
+          "Održavajte ciljanu vanjsku siluetu kao jednu zatvorenu vektorsku putanju bez petlji koje se same sijeku.",
+          "Pojednostavite pregusto raspoređene skupine sidrišta kako bi sjecišta uz rub ostala glatka i predvidljiva.",
+          "Usporedite uske dijelove (poput ušiju, repova ili tankih stabljika) s parametrom Grid Size kako bi dijelovi nakon rezanja ostali čvrsti.",
+          "Zaključajte ili sakrijte ukrasnu grafiku i referentne slojeve prije pokretanja generiranja."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Preuzmite besplatne početne obrise i prazne SVG predloške za slagalicu"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Pročitajte potpuni pregled parametara generiranja"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Usklađivanje broja dijelova, veličine mreže i udaljenosti spojeva",
+        "paragraphs": [
+          "Umjesto da generator slagalica koriste kao crnu kutiju s jednim klikom, iskusni dizajneri naprave dva ili tri brza prolaza s parametrima kako bi uravnotežili vizualni ritam i konstrukcijsku čvrstoću. Target Piece Count postavlja ukupni cilj gustoće, dok Grid Size određuje prostorno mjerilo podjele po kojem se nepravilni obrisi dijele na susjedne dijelove.",
+          "Parametri Minimum i Maximum Slot Distance određuju koliko blizu kutu ili susjednom spoju može ležati jezičac ili utor. Na debljim podlogama poput šperploče od 4 mm do 6 mm ili lijevanog akrila povećanje vrijednosti Minimum Slot Distance drži spojeve dovoljno daleko od oštrih spojišta kako tanki jezičci ne bi pukli pri slaganju. Za laganu ljepenku ili ukrasne slagalice s finom grafikom uži raspon omogućuje češće spajanje duž kraćih unutarnjih rubova.",
+          "Budući da JigsawDesigner svaki prolaz generiranja vraća kao strukturiranu grupu u Slojevima (Layers) koju možete uređivati, možete usporediti inačice jednu uz drugu, uključivati i isključivati vidljivost za procjenu ravnoteže rubova te spremiti najčišću verziju u paket .jigsawproject prije konačnog izvoza SVG-a."
+        ],
+        "bullets": [
+          "Započnite s manjim ciljanim brojem dijelova kako biste provjerili raspodjelu unutar siluete prije povećanja gustoće.",
+          "Povećajte Minimum Slot Distance pri smanjivanju formata nacrta ili pri dizajniranju za deblje drvo i akril.",
+          "Prilagođene predloške spojeva otvorene putanje najprije isprobajte uz nešto nižu gustoću kako bi organski oblici jezičaca imali dovoljno prostora.",
+          "Sačuvajte jedan netaknuti sloj vanjskog obrisa u datoteci .jigsawproject kako biste brzo mogli generirati drugačije veličine."
+        ],
+        "note": "Trebate gotovu početnu geometriju odmah? Preuzmite prazni SVG predložak za slagalicu od 12, 24, 48 ili 100 dijelova ili zatvoreni obris srca iz naše biblioteke Besplatnih SVG predložaka i isprobajte različite parametre u JigsawDesigneru."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Može li JigsawDesigner generirati slagalice unutar prilagođenih nepravokutnih oblika?",
+        "answer": "Da. Nacrtajte zatvorenu prilagođenu konturu alatima Bezier, Olovka (Pencil), Krug ili Mnogokut ili uvezite postojeću zatvorenu SVG siluetu. Izvorni pogon izrađuje unutarnje linije rezanja unutar te granice i vraća ih kao grupu koju možete uređivati."
+      },
+      {
+        "question": "Po čemu se izvorni Apple generator slagalica razlikuje od generatora u pregledniku?",
+        "answer": "Generatori u pregledniku obično daju zaključanu mrežu za preuzimanje uz minimalne mogućnosti naknadnog uređivanja. JigsawDesigner spaja izvorni C++ pogon za generiranje s punim vektorskim uređivačem na Macu, iPadu i iPhoneu — uz prilagođene otvorene Bezier profile spojeva, upravljanje Slojevima (Layers), doradu čvorova alatom Point Edit i lokalne arhive .jigsawproject."
+      },
+      {
+        "question": "Mogu li prilagoditi samo jedan nezgodan dio nakon generiranja linija rezanja?",
+        "answer": "Da. Proširite generiranu grupu u ploči Slojevi (Layers), odaberite željenu putanju i prebacite se na Uređivanje čvorova (Point Edit) kako biste pomaknuli pojedina sidrišta ili podesili Bezier ručice prije izvoza SVG-a."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Generator štance za slagalicu — prilagođene SVG linije",
+    "seoDescription": "Dizajnirajte prilagođene štance i šablone za slagalice s uređivim SVG linijama rezanja, Bezier profilima spojeva, Slojevima i alatom Point Edit na Macu, iPadu i iPhoneu.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Zajedničke linije s jednostrukim rezom nasuprot zatvorenim mnogokutima po dijelu",
+        "paragraphs": [
+          "U tisku ambalaže i izradi drvenih slagalica geometrija štance određuje koliko čisto rezna glava ili čelični nož odvaja susjedne dijelove. Čista štanca s jednostrukim rezom prikazuje svaki unutarnji spoj kao jednu zajedničku vektorsku putanju umjesto slaganja dvaju zatvorenih obrisa dijelova rub uz rub.",
+          "Kada dva preklopljena ruba leže na istim koordinatama, laserska zraka prolazi preko svakog zajedničkog spoja dvaput — udvostručuje toplinsko nagorijevanje, širi fizički rez (kerf) i slabi čvrstoću gotovog spoja. Čak i na rezačima s nožem dvostruki prolazi kidaju vlakna kartona duž uskih vratova jezičaca. Pregled generiranog SVG-a u Slojevima (Layers) i povećanje od 400%–1600% u JigsawDesigneru pomažu potvrditi da su unutarnje linije rezanja čiste prije predaje u rezanje."
+        ],
+        "bullets": [
+          "Odvojite vanjski obris od unutarnjih linija rezanja kako bi stroj najprije izrezao unutarnje spojeve, a tek na kraju oslobodio vanjski rub.",
+          "Izbjegavajte preklopljene udvostručene crte koje uzrokuju dvostruko paljenje ili trganje papira.",
+          "Pregledajte tijesna spojišta duž zakrivljenih vanjskih rubova alatom Point Edit prije izvoza SVG-a.",
+          "Držite pasere za poravnanje i slojeve za tisak strogo odvojene od putanja rezanja pri pripremi kombiniranih print-and-cut projekata."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Pregledajte i preuzmite primjere SVG štanci s jednostrukim rezom"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Pogledajte postupak provjere SVG-a za lasersko rezanje"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Oblikovanje izdržljivih vratova spojeva i čistih rubnih kutova",
+        "paragraphs": [
+          "Svaka štanca za slagalicu uravnotežuje čvrstoću držanja dijelova i otpornost na pucanje. Najuža točka na vratu jezičca određuje koliko dobro dio podnosi višekratno slaganje i rastavljanje u kartonu, ljepenci, šperploči od lipe ili akrilu. Ako je vrat preuzak za debljinu materijala, dijelovi pucaju pri vađenju iz kutije; ako je zaobljenje glave jezičca preplitko, složeni dijelovi klize jedan od drugoga pri podizanju.",
+          "Uz Uređivač predložaka (Template Editor) i način rada Point Edit nakon generiranja u JigsawDesigneru kontrolirate i cjelokupni profil i lokalnu geometriju. Možete izraditi blaži predložak spoja šireg vrata za debelo tvrdo drvo ili dječje slagalice te izraženiji klasični profil za tanku šperploču ili kaširani karton, a zatim fino podesiti pojedina sidrišta ondje gdje unutarnja linija susreće nepravilni vanjski rub."
+        ],
+        "bullets": [
+          "Uskladite širinu vrata s debljinom podloge: deblji materijali zahtijevaju šire vratove i blaže unutarnje polumjere.",
+          "Provjerite oštre kutove na kojima unutarnja linija rezanja siječe zakrivljenu vanjsku siluetu — pomaknite završno sidrište bliže okomici kako biste izbjegli krhke šiljke.",
+          "Izvezite višekratno upotrebljive SVG predloške spojeva uz svoj projekt kako bi cijela linija proizvoda imala ujednačen osjećaj spajanja."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kako poravnati grafiku za tisak sa SVG datotekom štance za slagalicu?",
+        "answer": "Držite izvezeni SVG štance na posebnom neispisivom sloju rezanja u svom programu za prijelom ili RIP, poravnajte njegov granični okvir s područjem napusta (bleed) za tisak te prije izrade probnog otiska provjerite fizičke dimenzije u milimetrima ili inčima."
+      },
+      {
+        "question": "Koja je razlika između štance za slagalicu i figurativnog dijela Whimsy?",
+        "answer": "Štanca (dieline) predstavlja cijeli vektorski uzorak rezanja koji obuhvaća vanjsku granicu i sve unutarnje linije razdvajanja dijelova. Whimsy je poseban figurativni dio prepoznatljive siluete uklopljen unutar slagalice. JigsawDesigner ne generira dijelove Whimsy automatski; možete svjesno uvesti ili nacrtati vlastite konture te provjeriti kako se spajaju s okolnim linijama rezanja."
+      },
+      {
+        "question": "Mogu li ponovno upotrijebiti jedan prilagođeni stil štance na više veličina slagalica?",
+        "answer": "Da. Spremite svoj profil spoja otvorene putanje u ploču Predlošci (Templates) ili ga izvezite kao zaseban SVG predloška, pa ga primijenite na nove obrise različitih dimenzija i broja dijelova."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Lasersko rezanje puzzle SVG — postupak i provjera",
+    "seoDescription": "Pripremite čiste SVG linije rezanja slagalica u JigsawDesigneru, pa provjerite jedinice, mjerilo, redoslijed rezanja, kerf i probne rezove u LightBurnu, xToolu ili Glowforgeu.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Provjera SVG jedinica, boja linija i redoslijeda rezanja pri uvozu",
+        "paragraphs": [
+          "Jedno od najčešćih iznenađenja pri prijenosu SVG datoteke slagalice iz aplikacije za dizajn u softver za upravljanje laserom jest neočekivano mjerilo. SVG koordinate mogu se tumačiti kao 96 DPI, 72 DPI ili izravno u milimetrima, ovisno o postavkama uvoza ciljnog programa. Odmah nakon uvoza uvijek provjerite širinu i visinu graničnog okvira u milimetrima ili inčima te zaključajte omjer stranica ako je potrebna promjena veličine.",
+          "Jednako je važan redoslijed rezanja. Ako laser najprije izreže vanjski rub slagalice, cijela ploča može lagano propasti na saćastu rešetku ili se pomaknuti pod mlazom zraka (air assist) prije dovršetka unutarnjih linija, čime se narušava poravnanje ostalih dijelova. Odvajanje vanjske konture od unutarnjih linija omogućuje laserskom softveru da unutarnje spojeve dodijeli ranijem sloju rezanja, a vanjski rub završnom prolazu."
+        ],
+        "bullets": [
+          "Odmah nakon uvoza SVG-a provjerite točne fizičke dimenzije u svom softveru za rezanje.",
+          "Postavite da se unutarnje linije razdvajanja dijelova režu prije vanjskog oboda.",
+          "Provjerite broj čvorova i uklonite skrivene referentne oblike ili slojeve grafike koji se ne režu prije pokretanja posla.",
+          "Isključite nenamjerno graviranje ispune (fill) na slojevima za rezanje kako bi se svaka putanja tumačila isključivo kao linijski rez."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Isprobajte laser uz naše besplatne početne SVG predloške s jednostrukim rezom"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Slijedite potpuni vodič u 6 koraka za laserski rezanu slagalicu"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Prvo napravite mali probni rez za kalibraciju kerfa i materijala",
+        "paragraphs": [
+          "Svaki laserski optički sustav uklanja konačnu širinu materijala poznatu kao širina reza (kerf) — obično oko 0,08 mm do 0,25 mm, ovisno o fokusnoj leći, valnoj duljini diode ili CO2 lasera, puhanju zraka i gustoći podloge. Budući da zajedničke linije s jednostrukim rezom istodobno uklanjaju kerf s obaju susjednih rubova, dijelovi izrezani bez probe mogu ispasti labaviji na mekom drvu ili pretijesni ako agresivne kompenzacije kerfa izobliče male jezičce.",
+          "Prije rezanja cijele ploče od 48 ili 100 dijelova izrežite ili generirajte mali uzorak od 4 do 9 dijelova na potpuno istom materijalu, ljepljivoj podlozi ili maskiranoj šperploči koju namjeravate upotrijebiti. Provjerite čistoću rubova, razinu nagorijevanja, čvrstoću vratova spojeva i osjećaj spajanja pod pravim svjetlom, pa zabilježite potvrđeni profil stroja u softveru za rezanje dok izvornu datoteku .jigsawproject čuvate uredno verzioniranu u JigsawDesigneru."
+        ],
+        "bullets": [
+          "Testirajte na istoj debljini materijala, zaštitnoj traci i ljepljenju tiska — svaki sloj mijenja fokus i ponašanje pri rezanju.",
+          "Pregledajte stražnju stranu šperploče ili MDF-a radi tragova refleksije i potvrdite da dijelovi ispadaju čisto bez ručnog pritiskanja.",
+          "Prilagodite gustoću dijelova ili proširite vratove spojeva u JigsawDesigneru ako uski jezičci nagorijevaju ili slabe u gustom drvu."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Zašto se unutarnje linije slagalice na laserskom rezaču moraju rezati prije vanjskog ruba?",
+        "answer": "Rezanjem vanjskog ruba na samom kraju ploča slagalice ostaje učvršćena u okolnom materijalu dok se režu svi unutarnji spojevi, što sprječava pomicanje ili naginjanje zbog mlaza zraka ili spuštanja na rešetku."
+      },
+      {
+        "question": "Zašto se moj SVG u laserskom softveru uvezao u drukčijoj fizičkoj veličini?",
+        "answer": "Različiti vektorski i laserski programi zadano tumače SVG datoteke pri 96 DPI, 72 DPI ili 1 jedinica = 1 mm. Odmah provjerite dimenzije uvezenog graničnog okvira i proporcionalno ga skalirajte na željenu konačnu širinu i visinu."
+      },
+      {
+        "question": "Mogu li pripremiti i geometriju slagalice i prilagođeni oblik spoja na iPadu prije prelaska na računalo povezano s laserom?",
+        "answer": "Da. JigsawDesigner radi izvorno na Macu, iPadu i iPhoneu. Linije rezanja možete dizajnirati i doraditi na iPadu ili iPhoneu, izvesti SVG te ga prenijeti na radnu stanicu spojenu s laserskim rezačem."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Prilagođeni predložak za slagalicu i SVG profili spojeva",
+    "seoDescription": "Izradite, uvezite i ponovno koristite prilagođene otvorene Bezier predloške spojeva u JigsawDesigneru ili preuzmite besplatne početne SVG predloške za Mac, iPad i iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Građa dobro oblikovanog predloška spoja otvorene putanje",
+        "paragraphs": [
+          "Za razliku od zatvorenog vanjskog obrisa slagalice, predložak spoja u JigsawDesigneru otvorena je vektorska krivulja koja određuje kako jedan rub prelazi iz početne u završnu točku s prepoznatljivim oblikom spoja u sredini. Održavanje te krivulje otvorenom i jednodijelnom omogućuje izvornom pogonu da profil glatko skalira, usmjerava i smješta duž unutarnjih spojeva.",
+          "Dobri prilagođeni predlošci dijele tri strukturne navike: uravnotežene ulazne i izlazne tangente kako bi se spoj nadovezao čisto bez oštrih lomova, promišljenu širinu vrata dovoljnu da izdrži rezanje u odabranom materijalu te umjeren broj čvorova — najčešće četiri do osam precizno postavljenih Bezier sidrišta umjesto desetaka suvišnih točaka. Manje, čišće ručice daju glađe lukove i na kratkim i na dugim rubovima dijelova."
+        ],
+        "bullets": [
+          "Započnite i završite otvorenu krivulju čisto duž predvidljive osnovne crte kako bi prijelazi ostali neprekinuti.",
+          "Koristite simetriju ručica promišljeno — simetrične krivulje za klasičnu ravnotežu ili kontroliranu asimetriju za organske motive lista i vala.",
+          "Izbjegavajte iznimno uske petlje ili poteze koji se sijeku unutar krivulje spoja jer pri rezanju mogu presjeći dio.",
+          "Isprobajte svaki novi prilagođeni profil i pri malom i pri velikom broju dijelova kako biste vidjeli kako se skalira na kratkim rubnim stranicama."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Preuzmite SVG profile «List» i «Zaobljeni gumb» za proučavanje"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Otvorite potpuni vodič za Uređivač predložaka"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Izgradnja višekratno upotrebljive studijske biblioteke na Macu, iPadu i iPhoneu",
+        "paragraphs": [
+          "Ako dizajnirate slagalice za brend, obrazovnu seriju ili obrtničku radionicu, vaš prilagođeni oblik spoja postaje prepoznatljiv vizualni potpis. Umjesto ponovnog crtanja krivulja za svaku narudžbu, izradite mali skup provjerenih predložaka spojeva — primjerice čvrsti profil širokog vrata za debele drvene ploče, klasični uravnoteženi gumb za svakodnevne stolne setove te izražajnu biljnu ili geometrijsku krivulju za kolekcionarska izdanja.",
+          "Budući da Uređivač predložaka (Template Editor) u JigsawDesigneru podržava i uvoz i izvoz SVG-a, svaki prilagođeni profil spoja možete spremiti kao laganu samostalnu SVG datoteku, prenijeti isti predložak između Maca i iPada ili ga arhivirati uz klijentske pakete .jigsawproject za buduća ponovna izdanja."
+        ],
+        "bullets": [
+          "Jasno imenujte svaki prilagođeni predložak prema stilu i vrsti materijala (primjerice Siroki-Vrat-Drvo ili Organski-List).",
+          "Izvezite prilagođene SVG datoteke spojeva u mapu projekta kako bi svaka narudžba sačuvala i obris i točnu krivulju spoja.",
+          "Preuzmite naše SVG profile «List» i «Zaobljeni gumb» sa stranice Besplatni SVG predlošci kako biste vidjeli radnu geometriju otvorene putanje."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Zašto prilagođeni predložak spoja mora biti otvorena putanja, a ne zatvoreni oblik?",
+        "answer": "Pogon zamjenjuje odsječke duž zajedničkih rubova dijelova krivuljom predloška od početne do završne točke. Zatvorena petlja nema jasan raspon od početka do kraja, dok se otvorena Bezier putanja čisto preslikava na unutarnje linije rezanja."
+      },
+      {
+        "question": "Mogu li dijeliti prilagođene predloške spojeva između Maca, iPada i iPhonea?",
+        "answer": "Da. Izvezite profil spoja kao SVG datoteku iz Uređivača predložaka (Template Editor) i uvezite ga na svoje ostale Apple uređaje kad god želite istu krivulju spoja."
+      },
+      {
+        "question": "Gdje mogu preuzeti primjere SVG profila spojeva za pregled?",
+        "answer": "Posjetite stranicu Besplatni SVG predlošci gdje možete preuzeti oba profila otvorene putanje — «List» i «Zaobljeni gumb» — izvezena iz JigsawDesignera 1.6.0, uz prazne početne predloške od 12–100 dijelova."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "SVG uređivač slagalica i vektorski alat za Apple",
+    "seoDescription": "Crtajte, uvozite i uređujte SVG linije rezanja slagalica uz Bezier alate, Point Edit, Slojeve, zum 1%–3200% i spremanje u .jigsawproject izvorno na Macu, iPadu i iPhoneu.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Precizno uređivanje čvorova, slojeva i transformacija do zuma od 3200%",
+        "paragraphs": [
+          "Rad na linijama rezanja slagalica oslanja se na podmilimetarske detalje: sitni razmak na zatvaranju konture, blago suženi vrat jezičca pokraj uha ili peraje ili suvišna ukrasna putanja ostavljena unutar grupe za rezanje. Vektorsko platno u JigsawDesigneru glatko se zumira od pregleda od 1% sve do detaljnog prikaza od 3200%, tako da točnu neprekinutost čvorova provjeravate bez nagađanja.",
+          "Budući da Odabir (Select) i Uređivanje čvorova (Point Edit) rade izravno i na generiranoj grupi slagalice i na uvezenoj grafici, ne morate se vraćati u zasebni stolni program za ilustraciju samo da biste pomaknuli nekoliko sidrišta, zaključali pozadinski sloj ili zarotirali nacrt prema usmjerenju ploče. Brojčani prikazi širine, visine, položaja i rotacije u Inspektoru (Inspector) dopunjuju ručice na platnu na Macu, iPadu i iPhoneu."
+        ],
+        "bullets": [
+          "Koristite Odabir (Select) za poravnavanje cijelih objekata, skaliranje sa zaključanim omjerom, grupiranje i rotaciju na platnu.",
+          "Prebacite se na Uređivanje čvorova (Point Edit) za doradu pojedinačnih Bezier sidrišta i usmjernih ručica na obrisima ili generiranim linijama rezanja.",
+          "Zaključajte referentne grafike i mijenjajte vidljivost grupa u Slojevima (Layers) kako biste putanje rezanja pregledali potpuno izolirano.",
+          "Oslonite se na cjelovitu povijest poništavanja/ponavljanja (undo/redo) pri isprobavanju višestrukih odabira ili spajanja kontura."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Preuzmite primjere SVG datoteka za otvaranje i uređivanje u JigsawDesigneru"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Pročitajte pregled alata za vektorsko uređivanje"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Upravljanje paketima .jigsawproject i ugrađenim SVG resursima",
+        "paragraphs": [
+          "Radni projekti spremaju se kao samostalni paketi .jigsawproject koji čuvaju metapodatke dokumenta, vektorsku SVG geometriju koju možete uređivati i ugrađene resurse. Uredno čuvanje izvornih projekata uz izvezene SVG datoteke jasno razdvaja glavne dokumente za uređivanje od završnih datoteka poslanih u softver za tisak ili rezanje.",
+          "Verzija 1.6.0 dodatno ojačava očuvanje ugrađenih slika, gradijenata, uzoraka i putanja izrezivanja (clipping paths) pri ponovnom otvaranju i spremanju dokumenata. Kada unosite grafiku iz vanjskih programa za ilustraciju, ugradite rasterske slike izravno unutar SVG-a umjesto povezivanja vanjskih HTTP adresa kako bi se datoteka predvidljivo otvarala izvan mreže na Macu, iPadu ili iPhoneu."
+        ],
+        "bullets": [
+          "Čuvajte glavnu arhivu .jigsawproject za svaki dizajn slagalice kako izmjene nikad ne bi započinjale iz spljoštenih izvoza.",
+          "Prije uvoza ugradite lokalne slike u SVG datoteke umjesto povezivanja udaljenih HTTP resursa.",
+          "Koristite tipkovne prečace na Macu i iPadu s vanjskom tipkovnicom za brže mijenjanje alata, zumiranje i grupiranje."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Mogu li uređivati postojeći SVG predložak za slagalicu preuzet s weba?",
+        "answer": "Da. Uvezite SVG u JigsawDesigner, pregledajte njegove grupe u ploči Slojevi (Layers), po potrebi razgrupirajte ili izdvojite putanje, doradite čvorove alatom Point Edit i izvezite ažurirani SVG."
+      },
+      {
+        "question": "Što je pohranjeno unutar datoteke .jigsawproject?",
+        "answer": "Paket .jigsawproject zajedno čuva metapodatke dokumenta, uređivu hijerarhiju SVG slojeva i ugrađene lokalne resurse kako biste projekte mogli ponovno otvarati i dorađivati u budućim sesijama."
+      },
+      {
+        "question": "Podržava li uređivač Apple Pencil ili rad dodirom na iPadu i iPhoneu?",
+        "answer": "Da. Izvorno Apple sučelje prilagođava se Macu, iPadu i iPhoneu pa možete slobodoručno crtati konture alatom Olovka (Pencil), prilagođavati Bezier ručice i pregledavati Slojeve na mobilnom uređaju ili računalu."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Kako izraditi laserski rezanu slagalicu — SVG vodič",
+    "seoDescription": "Vodič korak po korak za izradu vlastitih laserski rezanih puzzli u SVG-u: zatvoreni obris, predlošci spojeva, Point Edit, probe kerfa i revizije projekta.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Ocijenite probni rez i doradite projekt u .jigsawproject",
+        "paragraphs": [
+          "Pregledajte dijelove iz malog probnog reza pri normalnom rukovanju. Lagano podignite dva spojena dijela za jedan kut kako biste provjerili drži li spoj čvrsto, te nježno savijte najuži vrat jezičca da potvrdite da se ne kala duž godova drva i ne odvaja zalijepljenu grafiku. Ako se dijelovi doimaju prekrhko ili imaju nezgrapan oblik uz zakrivljene kutove ruba, vratite se u spremljeni dokument .jigsawproject umjesto da pokušavate rizične izmjene u spljoštenoj datoteci za rezanje.",
+          "U JigsawDesigneru možete pomaknuti pojedina Bezier sidrišta alatom Point Edit ili isključiti vidljivost prve generirane grupe, povećati Minimum Slot Distance, odabrati čvršći otvoreni profil spoja i generirati novi prolaz linija rezanja u istoj datoteci. Uredno verzioniranje glavnih projekata štedi sate svaki put kad promijenite dobavljača drva ili debljinu ploče."
+        ],
+        "bullets": [
+          "Provjerite čvrstoću spoja i paralelno i okomito na smjer vlakana šperploče.",
+          "Zabilježite u radioničkim bilješkama potvrđenu brzinu, snagu, broj prolaza i debljinu materijala za rezač.",
+          "Spremite najbolji predložak spoja izvezen kao SVG kako bi buduće slagalice zadržale istu provjerenu čvrstoću spoja."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Preuzmite besplatne početne predloške i profile spojeva za vježbu"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Naučite kako dizajnirati čvršće prilagođene profile spojeva"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Izradite više razina težine iz jednog glavnog obrisa",
+        "paragraphs": [
+          "Kada vanjsku siluetu i prilagođeni predložak spoja potvrdite na stvarnom materijalu, iz potpuno istog zatvorenog glavnog obrisa možete izgraditi cijelu ljestvicu težine — primjerice početno izdanje od 24 dijela, obiteljsko izdanje od 48 dijelova i zahtjevno izdanje od 100 dijelova. Držeći sloj siluete zaključanim u glavnoj datoteci .jigsawproject, možete udvostručiti projekt, promijeniti Target Piece Count i Grid Size, provjeriti minimalnu širinu vrata u novom mjerilu i izvesti čiste SVG linije rezanja za svaku inačicu."
+        ],
+        "bullets": [
+          "Udvostručite glavni .jigsawproject za svaku razinu broja dijelova kako bi svako izdanje ostalo neovisno dostupno za uređivanje.",
+          "Pri svakom povećanju broja dijelova ponovno provjerite uske vrhove konture kako ne bi nastali sićušni rubni komadići.",
+          "Izvezite jasno imenovane SVG datoteke koje sadrže naziv siluete, završne dimenzije i broj dijelova."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "S koliko je dijelova najbolje započeti prvu laserski rezanu slagalicu?",
+        "answer": "Započnite s 12 do 24 dijela na praktičnoj ploči od 150–240 mm. Veći dijelovi znatno olakšavaju procjenu prianjanja kerfa, nagorijevanja, uklanjanja zaštitne trake i izdržljivosti vratova prije prelaska na 48 ili 100+ dijelova."
+      },
+      {
+        "question": "Trebam li zasebnu stolnu vektorsku aplikaciju za doradu generiranih linija rezanja?",
+        "answer": "Ne. JigsawDesigner vraća generiranu slagalicu kao SVG grupu koju možete uređivati uz ugrađene Slojeve (Layers), Odabir (Select), Uređivanje čvorova (Point Edit) i brojčane transformacije na Macu, iPadu i iPhoneu."
+      },
+      {
+        "question": "Gdje mogu preuzeti prazne SVG slagalice spremne za testiranje prije crtanja vlastitog obrisa?",
+        "answer": "Posjetite našu stranicu Besplatni SVG predlošci i preuzmite prazne SVG datoteke s jednostrukim rezom od 12, 24, 48 i 100 dijelova te početne obrise kruga i srca."
+      }
+    ]
+  }
+}

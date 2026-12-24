@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Pusselgenerator & Programvara för SVG-skärlinjer",
+    "seoDescription": "Generera redigerbara pussel-SVG-skärlinjer från valfri sluten kontur på Mac, iPad & iPhone. Justera bitantal, fogmallar och punkter före export.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Förbered rena slutna konturer för pålitlig generering",
+        "paragraphs": [
+          "Kvaliteten på varje genererad skärlinje börjar med den slutna ytterkonturen. Medan enkla rektangulära pussel är raka rör blottar egna siluetter — som djur, logotyper, botaniska former eller säsongsprydnader — geometriska gränsfall om kurvor nyper ihop tvärt eller korsar sig själva. Genom att förbereda konturen medvetet innan du kör den inbyggda C++-motorn undviker du flisor och svaga kantfragment.",
+          "I JigsawDesigner 1.6.0 öppnar du först den importerade SVG-filen i panelen Lager och kontrollerar att ytterkanten är en enda sammanhängande sluten bana i stället för flera fristående linjesegment. Om underlaget kommer från en skiss eller automatisk vektorisering använder du Punktredigering för att ta bort täta kluster av mikropunkter längs mjuka bågar och säkerställa att smala utskott är bredare än den tänkta bitbredden."
+        ],
+        "bullets": [
+          "Behåll den tänkta yttersiluetten som en sluten vektorbana utan självkorsande öglor.",
+          "Förenkla onödigt täta kluster av ankarpunkter så att kantskärningarna blir mjuka och förutsägbara.",
+          "Kontrollera smala delar (som öron, svansar eller tunna stjälkar) mot Genereringsrutnätet så att bitarna håller när de skärs ut.",
+          "Isolera dekorativ grafik eller referenslager genom att låsa eller dölja dem innan du kör genereringen."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ladda ner gratis startkonturer och tomma pussel-SVG:er"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Läs hela referensen för genereringsparametrar"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Balansera antal bitar, rutnätsstorlek och fogavstånd",
+        "paragraphs": [
+          "I stället för att behandla en pusselgenerator som en svart låda med ett enda klick arbetar erfarna pusseldesigners i två eller tre snabba parameteromgångar för att balansera visuell rytm mot hållfasthet. Önskat antal bitar sätter det övergripande täthetsmålet, medan Genereringsrutnät styr den underliggande rumsindelningen som avgör hur oregelbundna former delas upp i angränsande bitar.",
+          "Minsta och största fogavstånd bestämmer hur nära ett hörn eller en grannfog en tapp eller ett urtag får ligga. På tjockare skivor som 4 mm till 6 mm plywood eller gjuten akryl håller ett större minsta fogavstånd fogarna på bekvämt avstånd från skarpa knutpunkter så att tunna tappar inte bryts vid montering. För tunnare papp eller mindre utställningspussel ger ett tätare intervall tätare sammanlänkning längs korta inre skarvar.",
+          "Eftersom JigsawDesigner returnerar varje genereringsomgång som en strukturerad redigerbar grupp i Lager kan du jämföra varianter sida vid sida, slå av och på synligheten för att bedöma kantbalansen och spara den bästa versionen i ditt .jigsawproject-paket innan du exporterar slutlig SVG."
+        ],
+        "bullets": [
+          "Börja med ett lägre önskat antal bitar för att kontrollera hur indelningen följer siluetten innan du skruvar upp bittätheten.",
+          "Öka minsta fogavstånd när du skalar ner en layout eller konstruerar för tjockare trä- och akrylskivor.",
+          "Kombinera egna öppna fogmallar med något lägre täthet först så att organiska tappar får utrymme.",
+          "Behåll ett orört konturlager i din .jigsawproject-fil så att du snabbt kan generera alternativa storlekar."
+        ],
+        "note": "Behöver du startgeometri direkt? Hämta en tom pusselmall i SVG med 12, 24, 48 eller 100 bitar eller en sluten hjärtkontur i vårt bibliotek med gratis SVG-mallar och testa parameterkombinationer i JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kan JigsawDesigner generera pussel inuti icke-rektangulära egna former?",
+        "answer": "Ja. Rita en egen sluten kontur med Bezier, Penna (Pencil), Cirkel eller Polygon, eller importera en befintlig sluten SVG-siluett. Den inbyggda motorn skapar inre skärlinjer innanför den gränsen och returnerar dem som en redigerbar grupp."
+      },
+      {
+        "question": "Hur skiljer sig en inbyggd Apple-pusselgenerator från webbaserade generatorer?",
+        "answer": "Webbläsargeneratorer ger oftast ett låst rutnät med begränsad efterredigering. JigsawDesigner kombinerar en inbyggd C++-motor med en fullfjädrad vektorredigerare på Mac, iPad och iPhone — med öppna Bezier-fogprofiler, Lager-hantering, Punktredigering och lokala .jigsawproject-arkiv."
+      },
+      {
+        "question": "Kan jag justera en enskild krånglig bit efter att skärlinjerna har genererats?",
+        "answer": "Ja. Expandera den genererade gruppen i panelen Lager, markera den aktuella banan och växla till Punktredigering för att flytta enskilda ankarpunkter eller justera Bezier-handtag innan du exporterar SVG."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Stansmall & Pusselmall Generator — Egna SVG-linjer",
+    "seoDescription": "Skapa pusselstanslinjer med redigerbara SVG-skärlinjer, återanvändbara Bezier-fogprofiler, Lager och Punktredigering på Mac, iPad och iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Delade enkelsnittslinjer jämfört med slutna polygoner per bit",
+        "paragraphs": [
+          "Vid tryckproduktion och tillverkning av träpussel avgör stanslinjens geometri hur rent ett skärhuvud eller stansverktyg skiljer angränsande bitar åt. En ren enkelsnittsmodell lagrar varje inre skarv som en enda delad vektorbana i stället för att lägga två slutna bitkonturer kant i kant.",
+          "När två överlappande kanter ligger på exakt samma koordinater passerar laserstrålen varje delad skarv två gånger — vilket fördubblar brännmärkena, breddar skärspalten och gör passformen slapp. Även på skärplottrar med kniv river dubbla passager upp pappfibrer längs snäva foghalsar. Genom att granska den genererade SVG-filen i Lager och zooma till 400%–1600% i JigsawDesigner säkerställer du att inre skärlinjer är rena före vidare bearbetning."
+        ],
+        "bullets": [
+          "Separera ytterkonturen från inre skärlinjer så att maskinen kan skära inre skarvar innan ytterkanten frigörs.",
+          "Undvik överlappande linjedubletter som orsakar dubbel inbränning eller trasiga kartongkanter.",
+          "Granska trånga skarvar längs böjda ytterkanter med Punktredigering innan du exporterar SVG.",
+          "Håll tryckmotiv och passmärken strikt åtskilda från skärbanor i kombinerade tryck-och-skär-projekt."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Granska och ladda ner exempel på enkelsnitts-SVG:er"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Gå igenom förberedelseflödet för laserskuret pussel i SVG"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Konstruera hållbara foghalsar och rena ytterhörn",
+        "paragraphs": [
+          "Varje sammanlänkande skärlinje balanserar greppkänsla mot brottstyrka. Det smalaste partiet över en tapps hals avgör hur väl biten tål upprepad läggning och isärtagning i kartong, papp, lindplywood eller akryl. Om halsen är för smal i förhållande till materialtjockleken går bitar av vid urtagning; om knoppen är för grund glider lagda partier isär när de lyfts.",
+          "Med JigsawDesigners Mallredigerare och Punktredigering styr du både den övergripande fogprofilen och lokala detaljer. Du kan skapa en mjukare fogmall med bred hals för tjockt trä eller barnpussel och en tydligare klassisk tapp för tunn plywood eller laminerad kartong, och sedan finjustera enskilda ankare där en inre skärlinje möter en oregelbunden ytterkontur."
+        ],
+        "bullets": [
+          "Anpassa halsbredden efter materialtjockleken: tjockare skivor kräver bredare halsar och mjukare innerradier.",
+          "Kontrollera spetsiga vinklar där en inre linje träffar en böjd siluett — justera ändankaret närmare vinkelrätt för att undvika ömtåliga spetsar.",
+          "Exportera återanvändbara fogmallar i SVG tillsammans med projektet så att hela din produktserie får en enhetlig känsla."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hur bör tryckoriginal passas in mot en stanslinje i SVG?",
+        "answer": "Lägg den exporterade stanslinjen i SVG på ett separat icke-tryckande skärlager i ditt layout- eller RIP-program, rikta ytterramen mot utfallsområdet och bekräfta fysiska mått i millimeter eller tum innan du gör ett provtryck."
+      },
+      {
+        "question": "Vad är skillnaden mellan en pusselstanslinje och en Whimsy-bit?",
+        "answer": "En stanslinje är hela vektorskärmönstret med både ytterkontur och alla inre skiljelinjer mellan bitarna. En Whimsy är en enskild figurbit med igenkännbar siluett inbäddad i pusslet. JigsawDesigner genererar inte Whimsy-bitar automatiskt, men du kan medvetet rita eller importera egna konturer och kontrollera hur de möter omgivande skärlinjer."
+      },
+      {
+        "question": "Kan jag återanvända en egen fogstil i flera olika pusselstorlekar?",
+        "answer": "Ja. Spara din öppna fogprofil i panelen Mallar (eller exportera den som en fristående mall-SVG) och tillämpa den på nya konturer med andra mått och bitantal."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Laserskuret Pussel SVG — Arbetsflöde & Kontroll",
+    "seoDescription": "Förbered rena pussel-SVG-skärlinjer i JigsawDesigner och verifiera enheter, skala, skärordning, kerf och provsnitt för LightBurn, xTool eller Glowforge.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Kontrollera SVG-enheter, linjefärger och skärordning vid import",
+        "paragraphs": [
+          "En av de vanligaste överraskningarna när en pussel-SVG flyttas från ritprogram till laserprogramvara är oväntad skalning. SVG-koordinater kan tolkas som 96 DPI, 72 DPI eller direkta millimeter beroende på det mottagande programmets importinställningar. Kontrollera alltid ytterramens bredd och höjd i millimeter eller tum direkt vid import och lås proportionerna om du behöver skala om.",
+          "Lika avgörande är skärordningen. Om lasern skär ytterkanten på ett laserskuret pussel först kan hela skivan sjunka något på bikakebädden eller förskjutas av luftassistansen innan de inre skarvarna är färdigskurna, vilket förstör passningen i resten av pusslet. Genom att hålla ytterkontur och inre skärlinjer åtskilda kan din laserprogramvara lägga inre skarvar i ett tidigare skärlager och ytterkanten som sista pass."
+        ],
+        "bullets": [
+          "Kontrollera exakta fysiska mått i din skärprogramvara direkt efter SVG-import.",
+          "Tilldela inre skiljelinjer så att de skärs före ytterkonturen.",
+          "Granska punktantalet och ta bort dolda referensformer eller icke-skärande lager innan körning.",
+          "Stäng av oavsiktlig fyllnadsgravyr på skärlager så att varje bana körs strikt som linjesnitt."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Testa din laserskärare med våra gratis start-SVG:er med enkelsnitt"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Följ hela 6-stegsguiden för laserskuret pussel"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Kör ett litet provsnitt för skärspalt och material först",
+        "paragraphs": [
+          "Varje laseroptik tar bort en liten materialbredd som kallas skärspalt eller kerf — vanligtvis omkring 0.08 mm till 0.25 mm beroende på fokuseringslins, diod- kontra CO2-våglängd, luftassistans och materialtäthet. Eftersom delade enkelsnittslinjer tar bort material längs båda mötande kanter samtidigt kan pussel som skärs utan provsnitt bli oväntat lösa i mjukt trä eller för trånga om kraftig kerf-kompensation förvränger små tappar.",
+          "Innan du skär en hel skiva med 48 eller 100 bitar bör du beskära eller generera en kompakt testbit på 4 till 9 bitar i exakt samma skivmaterial, limskikt eller maskerade plywood som du tänker använda. Kontrollera snittkvalitet, sotbildning, foghalsarnas hållfasthet och hur bitarna känns att lägga i riktigt ljus. Spara sedan den bekräftade maskinprofilen i laserprogrammet och håll .jigsawproject-originalfilen versionshanterad i JigsawDesigner."
+        ],
+        "bullets": [
+          "Testa med exakt samma materialtjocklek, maskeringstejp och limmat tryckark — varje lager påverkar fokus och snitt.",
+          "Inspektera baksidan av plywood eller MDF efter brännmärken från bädden och se att bitarna släpper rent utan våld.",
+          "Justera bittätheten eller bredda foghalsarna i JigsawDesigner om smala tappar sotas eller försvagas i tätt trä."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Varför ska inre skärlinjer köras före ytterkanten i en laserskärare?",
+        "answer": "När ytterkanten skärs sist hålls pusselskivan stabilt förankrad i kringliggande material medan alla inre skarvar skärs, vilket förhindrar förskjutning eller tippning från luftassistans och skärbädd."
+      },
+      {
+        "question": "Varför importerades min SVG i fel fysisk storlek i laserprogrammet?",
+        "answer": "Olika vektor- och skärprogram använder 96 DPI, 72 DPI eller 1 enhet = 1 mm som standard vid läsning av SVG-filer. Kontrollera den importerade ytterramens mått direkt och skala proportionerligt till din tänkta bredd och höjd."
+      },
+      {
+        "question": "Kan jag förbereda både pusselgeometri och egen fogform på en iPad innan jag flyttar filen till laserdatorn?",
+        "answer": "Ja. JigsawDesigner körs inbyggt på Mac, iPad och iPhone. Du kan designa och finjustera skärlinjerna på iPad eller iPhone, exportera SVG-filen och föra över den till arbetsstationen som är ansluten till din laserskärare."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Egen Pusselmall & Öppna SVG-fogprofiler",
+    "seoDescription": "Skapa, importera och återanvänd egna öppna Bezier-fogmallar i JigsawDesigner eller ladda ner gratis pusselmallar i SVG för Mac, iPad och iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Uppbyggnaden av en välfungerande öppen fogmall",
+        "paragraphs": [
+          "Till skillnad från en sluten ytterkontur är en fogmall i JigsawDesigner en öppen vektorkurva som beskriver hur en kant går från startpunkt till slutpunkt med en tydlig låsande form i mitten. När kurvan hålls öppen i ett enda segment kan den inbyggda motorn skala, vrida och passa in profilen jämnt längs alla inre skarvar.",
+          "Välfungerande egna mallar delar tre konstruktiva vanor: balanserade in- och utgångstangenter så att skarven ansluter utan skarpa knyckar, tillräcklig halsbredd för att klara skärning i ditt tänkta material samt återhållsamt antal ankarpunkter — vanligtvis fyra till åtta välplacerade Bezier-punkter i stället för dussintals oregelbundna noder. Färre och renare handtag ger jämnare bågar på både korta och långa bitkanter."
+        ],
+        "bullets": [
+          "Låt den öppna kurvan börja och sluta rent längs en tydlig baslinje så att övergångarna förblir jämna.",
+          "Använd handtagssymmetri medvetet — symmetriskt för klassisk balans eller kontrollerad asymmetri för organiska blad- och vågformer.",
+          "Undvik knivskarpa öglor eller självkorsande linjer inuti fogkurvan som kan skära av bitar vid produktion.",
+          "Testa varje ny egen profil vid både lågt och högt antal bitar för att se hur den skalar längs korta kantsegment."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ladda ner Blad- och Rundad fogprofil i SVG för att studera"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Öppna hela guiden för Mallredigeraren"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Bygg ett återanvändbart mallbibliotek för Mac, iPad och iPhone",
+        "paragraphs": [
+          "Om du designar pussel för ett varumärke, undervisningsmaterial eller en hantverksbutik blir din egen fogform ett igenkännbart visuellt signum. I stället för att rita om kurvor för varje uppdrag kan du bygga upp en mindre uppsättning beprövade fogmallar — till exempel en tålig profil med bred hals för tjocka träpussel, en klassisk rundad tapp för vardagspussel och en uttrycksfull botanisk eller geometrisk kurva för samlarutgåvor.",
+          "Eftersom Mallredigeraren i JigsawDesigner stöder både SVG-import och SVG-export kan du säkerhetskopiera varje egen fogprofil som en fristående, lätt SVG-fil, dela exakt samma mall mellan Mac och iPad eller arkivera den bredvid kundens .jigsawproject-paket inför framtida nytryck."
+        ],
+        "bullets": [
+          "Namnge varje egen mall tydligt efter stil och materialklass (till exempel BredHals-Tra eller Organiskt-Blad).",
+          "Exportera egna fog-SVG:er till projektmappen så att varje uppdrag bevarar både konturen och den exakta fogkurvan.",
+          "Ladda ner våra Blad- och Rundade fog-SVG:er från sidan Gratis SVG-mallar för att se fungerande öppen geometri i praktiken."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Varför måste en egen fogmall vara en öppen bana i stället för en sluten form?",
+        "answer": "Motorn ersätter segment längs delade bitkanter med mallkurvan från startpunkt till slutpunkt. En sluten ögla saknar tydlig start-till-slut-sträcka för en skarv, medan en öppen Bezier-bana passar rent in längs inre skärlinjer."
+      },
+      {
+        "question": "Kan jag dela mina egna fogmallar mellan Mac, iPad och iPhone?",
+        "answer": "Ja. Exportera fogprofilen som en SVG-fil från Mallredigeraren och importera den på dina andra Apple-enheter när du vill använda exakt samma fogkurva."
+      },
+      {
+        "question": "Var kan jag ladda ner exempel på fogprofiler i SVG att granska?",
+        "answer": "Besök sidan Gratis SVG-mallar för att ladda ner både den bladformade och den rundade öppna fogprofilen exporterade från JigsawDesigner 1.6.0, tillsammans med tomma startmallar för 12–100 bitar."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "SVG-pusselredigerare & Vektorverktyg för Apple",
+    "seoDescription": "Rita, importera och redigera pussel-SVG-skärlinjer med Bezier-verktyg, Punktredigering, Lager, 1%–3200% zoom och .jigsawproject på Mac, iPad & iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Precisionsredigering av punkter, lager och transformering upp till 3200% zoom",
+        "paragraphs": [
+          "Arbete med pusselskärlinjer handlar om detaljer på bråkdelar av en millimeter: en liten glipa där en kontur sluts, en något för smal foghals vid ett öra eller en fena, eller en överbliven dekorbana inne i en skärgrupp. JigsawDesigners vektorrityta zoomar mjukt från 1% översikt upp till 3200% detaljgranskning så att du kan kontrollera exakt ankaranslutning utan gissningar.",
+          "Eftersom Markering och Punktredigering fungerar direkt på både den genererade pusselgruppen och importerad grafik behöver du inte studsa tillbaka till ett separat illustrationsprogram för att justera några ankarpunkter, låsa ett bakgrundslager eller rotera layouten efter din råskiva. Numeriska fält för bredd, höjd, position och rotation i Granskaren kompletterar direkta handtag på ritytan på Mac, iPad och iPhone."
+        ],
+        "bullets": [
+          "Använd Markering för justering av hela objekt, proportionell skalning, gruppering och rotation på ritytan.",
+          "Växla till Punktredigering för att finjustera enskilda Bezier-ankarpunkter och riktningshandtag på konturer eller genererade skärlinjer.",
+          "Lås referensbilder och växla synlighet för grupper i Lager för att inspektera skärbanor helt isolerat.",
+          "Förlita dig på full ångra/gör om-historik när du provar flervalsredigering eller sammanfogning av konturer."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ladda ner exempel-SVG:er att öppna och redigera i JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Läs verktygsreferensen för vektorredigering"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Hantera .jigsawproject-paket och inbäddade SVG-resurser",
+        "paragraphs": [
+          "Pågående projekt sparas som fristående .jigsawproject-paket som innehåller dokumentmetadata, redigerbar SVG-geometri och inbäddade resurser. Att hålla originalprojekt ordnade vid sidan av exporterade SVG-filer ger en ren uppdelning mellan redigerbara masterfiler och färdiga underlag för tryck- eller skärprogram.",
+          "Version 1.6.0 stärker bevarandet av inbäddade bilder, övertoningar, mönster och urklippsbanor när dokument öppnas och sparas på nytt. När du tar in illustrationer från externa ritprogram bör du bädda in rasterbilder direkt i SVG-filen i stället för att länka externa HTTP-adresser, så att filen öppnas förutsägbart offline på Mac, iPad och iPhone."
+        ],
+        "bullets": [
+          "Spara ett master-.jigsawproject för varje pusseldesign så att revideringar aldrig behöver utgå från platta exporter.",
+          "Bädda in lokala bilder i SVG-filen före import i stället för att referera till fjärrlänkar via HTTP.",
+          "Använd kortkommandon på Mac och på iPad med externt tangentbord för snabbare verktygsbyte, zoomning och gruppering."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kan jag redigera en befintlig pusselmall i SVG som jag laddat ner från webben?",
+        "answer": "Ja. Importera SVG-filen i JigsawDesigner, inspektera dess grupper i panelen Lager, dela upp eller isolera banor efter behov, finjustera ankarpunkter med Punktredigering och exportera en uppdaterad SVG."
+      },
+      {
+        "question": "Vad lagras inuti en .jigsawproject-fil?",
+        "answer": "Ett .jigsawproject-paket samlar din dokumentmetadata, redigerbar SVG-lagerstruktur och inbäddade lokala resurser så att du kan öppna och revidera projekt över flera arbetspass."
+      },
+      {
+        "question": "Stöder redigeraren Apple Pencil eller pekstyrning på iPad och iPhone?",
+        "answer": "Ja. Det inbyggda Apple-gränssnittet anpassar sig till Mac, iPad och iPhone så att du kan rita frihandskonturer med Penna (Pencil) eller Apple Pencil, justera Bezier-handtag och inspektera Lager både mobilt och vid skrivbordet."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Så Gör Du Ett Laserskuret Pussel — SVG-guide",
+    "seoDescription": "Steg-för-steg-guide för laserskuret pussel i SVG: sluten kontur, egna fogmallar, Punktredigering, kerf-test och projektversioner.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Utvärdera ditt provsnitt och finjustera i .jigsawproject",
+        "paragraphs": [
+          "Granska bitarna från ditt lilla spillmaterialtest vid vanlig hantering. Lyft försiktigt två sammanfogade bitar i ett hörn för att känna om fogarna håller ihop stadigt, och böj lätt vid den smalaste foghalsen för att kontrollera att den inte spricker längs träfibrerna eller lossnar från monterat tryck. Känns bitarna för ömtåliga eller uppstår knepiga former nära böjda ytterhörn, gå tillbaka till din sparade .jigsawproject-fil i stället för att försöka lappa en färdig skärfil.",
+          "I JigsawDesigner kan du antingen flytta enskilda Bezier-ankarpunkter i Punktredigering eller dölja den första genererade gruppen, öka minsta fogavstånd, byta till en stadigare öppen fogprofil och generera en reviderad uppsättning skärlinjer i samma fil. Tydlig versionshantering av masterprojekt sparar timmar varje gång du byter träleverantör eller skivtjocklek."
+        ],
+        "bullets": [
+          "Kontrollera fogpassningen både längs med och tvärs över plywoodens fiberriktning.",
+          "Dokumentera verifierad skärhastighet, effekt, antal passager och materialtjocklek i dina verkstadsanteckningar.",
+          "Spara din bäst fungerande fogmall exporterad som SVG så att kommande pussel får samma beprövade passform."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ladda ner gratis startmallar och fogprofiler att öva med"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Lär dig konstruera stadigare egna fogprofiler"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Skapa flera svårighetsgrader från en enda masterkontur",
+        "paragraphs": [
+          "När din ytterkontur och din egna fogmall är bekräftade på skarpt material kan du bygga en hel stege av svårighetsgrader — till exempel en nybörjarutgåva på 24 bitar, en familjeutgåva på 48 bitar och en utmaningsutgåva på 100 bitar — från exakt samma slutna masterkontur. Genom att hålla siluettlagret låst i din master-.jigsawproject duplicerar du projektet, justerar Önskat antal bitar och Genereringsrutnät, kontrollerar minsta halsbredd i den nya skalan och exporterar rena SVG-skärlinjer för varje variant."
+        ],
+        "bullets": [
+          "Duplicera master-.jigsawproject för varje bitantal så att varje utgåva förblir separat redigerbar.",
+          "Kontrollera smala konturspetsar på nytt när du ökar bitantalet så att inga pyttefragment bildas längs kanten.",
+          "Exportera tydligt namngivna SVG-filer med siluettnamn, färdiga mått och antal bitar."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hur många bitar bör jag börja med till mitt första laserskurna pussel?",
+        "answer": "Börja med 12 till 24 bitar på en lätthanterlig skiva runt 150–240 mm. Större bitar gör det betydligt enklare att utvärdera kerf-passning, sotning, borttagning av maskering och halsstyrka innan du går upp till 48 eller 100+ bitar."
+      },
+      {
+        "question": "Behöver jag ett separat vektorprogram på datorn för att justera genererade pusselskärlinjer?",
+        "answer": "Nej. JigsawDesigner returnerar det genererade pusslet som en redigerbar SVG-grupp med Lager, Markering, Punktredigering och numeriska transformeringar inbyggda på Mac, iPad och iPhone."
+      },
+      {
+        "question": "Var kan jag hämta färdiga tomma pussel-SVG:er att testa innan jag ritar en egen kontur?",
+        "answer": "Gå till vår sida Gratis SVG-mallar för att ladda ner tomma enkelsnitts-SVG:er med 12, 24, 48 och 100 bitar samt runda och hjärtformade startkonturer."
+      }
+    ]
+  }
+}

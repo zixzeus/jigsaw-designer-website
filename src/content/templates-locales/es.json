@@ -1,0 +1,243 @@
+{
+  "navLabel": "Plantillas SVG gratis",
+  "homeCardEyebrow": "Recursos vectoriales descargables",
+  "homeCardTitle": "Plantillas de Puzzle SVG Gratis",
+  "homeCardDescription": "Descarga plantillas de rompecabezas SVG de corte único en blanco de 12, 24, 48 y 100 piezas, contornos de círculo y corazón, más ejemplos reales y perfiles de encaje exportados desde JigsawDesigner 1.6.0.",
+  "seoTitle": "Plantillas de Puzzle SVG Gratis (12–100 Piezas)",
+  "seoDescription": "Descarga plantillas de rompecabezas y puzzles SVG gratis (12, 24, 48, 100 piezas, círculo y corazón) y cortes reales de JigsawDesigner 1.6.0.",
+  "eyebrow": "Biblioteca de plantillas SVG gratis",
+  "title": "Plantillas de Rompecabezas y Puzzles SVG Gratis y Editables",
+  "intro": "Descarga plantillas geométricas de puzzle con corte único limpio, contornos cerrados iniciales y exportaciones SVG reales de JigsawDesigner 1.6.0. Inspecciona los trazados en cualquier editor vectorial o importa un contorno y un perfil de encaje en JigsawDesigner en Mac, iPad o iPhone para generar la cantidad de piezas que necesites.",
+  "starterHeading": "Plantillas geométricas de puzzle SVG en blanco y contornos",
+  "starterIntro": "Cada archivo rectangular y circular separa el borde exterior (#111827) de las líneas internas compartidas de corte único con curvas Bezier (#1A66CC), de modo que cada arista adyacente se corta una sola vez en lugar de dos. El archivo de corazón ofrece un contorno cerrado limpio listo para rellenar con cualquier densidad de piezas.",
+  "exportedHeading": "Líneas de corte y perfiles de encaje exportados desde JigsawDesigner 1.6.0",
+  "exportedIntro": "Explora líneas de corte SVG reales exportadas desde JigsawDesigner 1.6.0 sobre contornos irregulares, junto con dos perfiles de encaje SVG de trazado abierto que puedes importar directamente al editor de plantillas.",
+  "guideHeading": "Cómo personalizar y preparar estas plantillas SVG",
+  "guideIntro": "Usa estos archivos como geometría de partida para prototipos, ajuste de dimensiones o pruebas de tu flujo de corte.",
+  "faqHeading": "Preguntas frecuentes",
+  "relatedHeading": "Continúa con los flujos de trabajo de JigsawDesigner",
+  "labels": {
+    "home": "Inicio",
+    "pageName": "Plantillas SVG gratis",
+    "breadcrumbs": "Ruta de navegación",
+    "downloadSvg": "Descargar SVG",
+    "pieces": "Distribución",
+    "dimensions": "Tamaño nominal",
+    "structure": "Estructura SVG",
+    "source": "Origen",
+    "usageNoteTitle": "Nota sobre geometría vectorial",
+    "usageNoteBody": "Todas las plantillas se ofrecen como geometría vectorial SVG editable sin ajustes específicos de potencia, velocidad ni ancho de corte (kerf) de máquina. Verifica siempre las unidades, la escala y la interpretación de trazos, y realiza una pequeña prueba en material de descarte en tu software de corte antes de cortar la lámina definitiva.",
+    "ctaTitle": "¿Necesitas un número de piezas, contorno o forma de encaje a medida?",
+    "ctaDescription": "Abre cualquier contorno SVG cerrado en JigsawDesigner 1.6.0 en Mac, iPad o iPhone, dibuja tu propio perfil de encaje Bezier abierto y afina cada nodo. Incluye 5 generaciones gratis; Premium desbloquea generación ilimitada y exportación SVG.",
+    "ctaLabel": "Descargar JigsawDesigner en el App Store",
+    "ctaAria": "Descargar JigsawDesigner en el App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Plantilla de Puzzle SVG en blanco de 12 piezas (4×3)",
+      "summary": "Piezas grandes con encaje adecuado para tableros infantiles, prototipos en contrachapado grueso y pruebas rápidas de calibración de kerf.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Plantilla de puzzle SVG en blanco de 12 piezas 4 por 3 con borde exterior redondeado y encajes internos azules de corte único",
+      "sourceLabel": "Plantilla SVG inicial de corte único",
+      "piecesLabel": "12 piezas (cuadrícula 4×3)",
+      "dimensionsLabel": "Área activa de 200 × 150 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Plantilla de Puzzle SVG en blanco de 24 piezas (6×4)",
+      "summary": "Tamaño equilibrado de sobremesa para montaje fotográfico, interiores de cajas de regalo, material de aula y bandejas acrílicas.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Plantilla de puzzle SVG en blanco de 24 piezas 6 por 4 con líneas Bezier de encaje en corte único",
+      "sourceLabel": "Plantilla SVG inicial de corte único",
+      "piecesLabel": "24 piezas (cuadrícula 6×4)",
+      "dimensionsLabel": "Área activa de 240 × 160 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Plantilla de Puzzle SVG en blanco de 48 piezas (8×6)",
+      "summary": "Cuadrícula de líneas de corte de densidad media dimensionada para camas láser formato A4 y proyectos en cartulina o madera de tilo fina.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Plantilla de puzzle SVG en blanco de 48 piezas 8 por 6 con pestañas de encaje alternas",
+      "sourceLabel": "Plantilla SVG inicial de corte único",
+      "piecesLabel": "48 piezas (cuadrícula 8×6)",
+      "dimensionsLabel": "Área activa de 320 × 240 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Plantilla de Puzzle SVG en blanco de 100 piezas (10×10)",
+      "summary": "Cuadrícula cuadrada de 100 piezas con celdas compactas de 30 × 30 mm para comprobar tolerancias de kerf finas y registro de ilustraciones densas.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Plantilla cuadrada de rompecabezas SVG en blanco de 100 piezas 10 por 10",
+      "sourceLabel": "Plantilla SVG inicial de corte único",
+      "piecesLabel": "100 piezas (cuadrícula 10×10)",
+      "dimensionsLabel": "Área activa de 300 × 300 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Plantilla de Puzzle Circular SVG (9 piezas)",
+      "summary": "Contorno exterior circular cerrado con líneas de corte internas Bezier recortadas con limpieza hasta la circunferencia.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Plantilla de puzzle circular SVG con 9 piezas encajables dentro de un borde exterior redondo",
+      "sourceLabel": "Plantilla SVG inicial de corte único",
+      "piecesLabel": "9 piezas dentro del círculo",
+      "dimensionsLabel": "192 mm de diámetro exterior",
+      "structureLabel": "Círculo outer-boundary + líneas recortadas"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Contorno Exterior SVG de Puzzle Corazón",
+      "summary": "Contorno cerrado limpio de corazón en curvas Bezier cúbicas, listo para importar en JigsawDesigner y subdividir en cualquier cantidad de piezas.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Contorno exterior cerrado en trazado vectorial SVG con forma de corazón para generar puzzles personalizados",
+      "sourceLabel": "SVG inicial de contorno cerrado",
+      "piecesLabel": "Contorno exterior (importar para generar)",
+      "dimensionsLabel": "Contorno de corazón de 176 × 166 mm",
+      "structureLabel": "Un único trazado Bezier cúbico cerrado"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Líneas de corte SVG de Puzzle con forma de Dragón",
+      "summary": "Salida SVG real generada dentro de JigsawDesigner 1.6.0 a partir de una silueta compleja no rectangular de dragón.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Puzzle con forma de dragón en SVG exportado desde JigsawDesigner 1.6.0 mostrando trazados de encaje en un contorno irregular",
+      "sourceLabel": "SVG exportado de JigsawDesigner 1.6.0",
+      "piecesLabel": "Líneas de corte en silueta irregular",
+      "dimensionsLabel": "257 × 276 unidades SVG",
+      "structureLabel": "Grupo editable Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Líneas de corte SVG de Puzzle con contorno de Frutas",
+      "summary": "Silueta botánica con forma propia generada por el motor nativo en C++ con trazados vectoriales editables devueltos en Capas.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Líneas de corte SVG de puzzle con forma de frutas exportadas desde JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG exportado de JigsawDesigner 1.6.0",
+      "piecesLabel": "Líneas de corte de puzzle con forma propia",
+      "dimensionsLabel": "425 × 425 unidades SVG",
+      "structureLabel": "Grupo editable Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Perfil de encaje SVG de trazado abierto Hoja",
+      "summary": "Curva de encaje orgánica asimétrica exportada desde JigsawDesigner. Impórtala en el editor de plantillas para dar estilo a los bordes internos.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Plantilla de encaje de puzzle SVG con trazado Bezier abierto estilo hoja de JigsawDesigner 1.6.0",
+      "sourceLabel": "Perfil de encaje SVG de JigsawDesigner 1.6.0",
+      "piecesLabel": "Plantilla de encaje de trazado abierto",
+      "dimensionsLabel": "159 × 224 unidades SVG",
+      "structureLabel": "Un único trazado Bezier de conexión abierto"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Perfil de encaje SVG de trazado abierto Redondeado",
+      "summary": "Perfil curvo equilibrado para reutilizar un estilo de unión limpio dentro del panel Plantillas de JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Plantilla de encaje de puzzle SVG con trazado Bezier abierto estilo redondeado de JigsawDesigner 1.6.0",
+      "sourceLabel": "Perfil de encaje SVG de JigsawDesigner 1.6.0",
+      "piecesLabel": "Plantilla de encaje de trazado abierto",
+      "dimensionsLabel": "159 × 224 unidades SVG",
+      "structureLabel": "Un único trazado Bezier de conexión abierto"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Por qué importan los trazados SVG compartidos de corte único",
+      "body": "Muchos gráficos genéricos exportan cada pieza del rompecabezas como un polígono cerrado independiente, superponiendo dos líneas idénticas sobre cada borde compartido. Al enviarlo a una cortadora láser o de cuchilla de arrastre, las líneas duplicadas cortan la misma junta dos veces, ensanchando el kerf y quemando los cuellos estrechos.",
+      "bullets": [
+        "Los SVG iniciales rectangulares y circulares de esta página almacenan las uniones internas como trazados continuos compartidos dentro de #internal-cutlines.",
+        "El perímetro exterior queda aislado en #outer-boundary para que puedas asignar primero los cortes internos y dejar el corte exterior para el final en tu software de corte."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importa contornos o perfiles de encaje en JigsawDesigner",
+      "body": "Cuando necesites otra densidad de piezas, una silueta personalizada como un animal o un logotipo, o tu propio perfil de pestaña, importa cualquier contorno SVG cerrado o curva de encaje abierta en JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importa heart-puzzle-outline-v1.svg (o tu propio SVG cerrado) al lienzo y configura Grid Size, el número de piezas objetivo y Min/Max Slot Distance.",
+        "Importa slot-leaf-v1.svg o slot-round-v1.svg en el editor de plantillas para examinar cómo los manejadores Bezier abiertos moldean los encajes generados.",
+        "Cambia a Point Edit tras la generación para mover nodos, suavizar esquinas cerradas junto al perímetro y guardar un archivo .jigsawproject reutilizable."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Comprueba unidades, escala y kerf antes de cortar",
+      "body": "Distintos programas vectoriales y de corte interpretan coordenadas SVG sin unidades a 96 DPI, 72 DPI o 1 unidad = 1 mm. Confirma las dimensiones físicas antes de cortar una plancha completa.",
+      "bullets": [
+        "Revisa el ancho y alto del cuadro delimitador justo al abrir el SVG en tu software de corte y reescala si tu herramienta aplica DPI de píxel por defecto.",
+        "Corta una sección de prueba de 2×2 en material de descarte para validar el ajuste de las piezas y la resistencia del cuello en tu grosor exacto de contrachapado, MDF, acrílico o cartón prensado."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Son gratis estas plantillas de puzzle SVG en blanco?",
+      "answer": "Sí. Puedes descargar los seis archivos SVG geométricos iniciales y los cuatro ejemplos exportados desde JigsawDesigner 1.6.0 directamente en esta página sin crear cuenta."
+    },
+    {
+      "question": "¿Puedo cambiar el tamaño de las plantillas SVG sin perder suavidad en las curvas?",
+      "answer": "Sí. Cada plantilla utiliza trazados vectoriales Bezier cúbicos en lugar de píxeles rasterizados, por lo que al escalar se conservan curvas suaves. Comprueba siempre el ancho mínimo del cuello de la pestaña al reducir el tamaño para materiales finos o frágiles."
+    },
+    {
+      "question": "¿Cómo cambio el número de piezas o la forma de las pestañas?",
+      "answer": "Importa el contorno de corazón, un rectángulo o cualquier contorno SVG cerrado en JigsawDesigner en Mac, iPad o iPhone. Elige una plantilla de encaje de trazado abierto integrada o personalizada, ajusta la cantidad de piezas objetivo y la distancia de encaje, y genera un nuevo grupo de líneas de corte SVG editable."
+    },
+    {
+      "question": "¿En qué formato de archivo se ofrecen las plantillas?",
+      "answer": "Todas las plantillas de esta página se ofrecen en formato SVG, alineado con el flujo nativo de importación y exportación SVG de JigsawDesigner."
+    },
+    {
+      "question": "¿Incluyen estas plantillas parámetros de velocidad, potencia o kerf láser?",
+      "answer": "No. Las plantillas SVG proporcionan únicamente geometría vectorial limpia de líneas de corte. Configura el orden de corte, la compensación de kerf, la velocidad, la potencia y las comprobaciones de seguridad del material en tu software de corte."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Plantillas de encaje personalizadas",
+      "description": "Dibuja, importa y reutiliza perfiles de conexión Bezier de trazado abierto en el editor de plantillas."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Generador de troqueles de puzzle",
+      "description": "Comprende contornos exteriores, líneas de corte compartidas, salientes, huecos y refinamiento vectorial."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Flujo SVG para puzzle de corte láser",
+      "description": "Sigue la lista de verificación previa antes de enviar la geometría SVG a tu software de corte."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Guía paso a paso de puzzle láser",
+      "description": "Recorre la preparación del contorno, la generación, la edición de nodos y la validación final."
+    }
+  ]
+}

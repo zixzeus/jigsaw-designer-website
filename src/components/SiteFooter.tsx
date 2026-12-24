@@ -6,7 +6,6 @@ import {isRouteAvailable, isSiteLocale} from "@/config/seo";
 import {getHomeDesignCopy} from "@/content/home-design";
 import {getLocalizedMarketingTopics} from "@/content/localized-marketing";
 import {getTemplatesPage} from "@/content/templates-page";
-import {isTierOneLocale} from "@/content/types";
 import {Link} from "@/i18n/navigation";
 
 export default function SiteFooter() {
@@ -17,7 +16,7 @@ export default function SiteFooter() {
   const siteLocale = isSiteLocale(locale) ? locale : "en";
   const c = getHomeDesignCopy(siteLocale);
   const topics = getLocalizedMarketingTopics(siteLocale);
-  const templatesNavLabel = isTierOneLocale(siteLocale) && isRouteAvailable("/free-puzzle-svg-templates", siteLocale)
+  const templatesNavLabel = isRouteAvailable("/free-puzzle-svg-templates", siteLocale)
     ? getTemplatesPage(siteLocale).navLabel
     : null;
   return (

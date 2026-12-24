@@ -1,0 +1,243 @@
+{
+  "navLabel": "Ilmaiset SVG-mallit",
+  "homeCardEyebrow": "Ladattavat vektoritiedostot",
+  "homeCardTitle": "Ilmaiset palapelimallit SVG-muodossa",
+  "homeCardDescription": "Lataa tyhjiä 12, 24, 48 ja 100 palan yksileikkaus-palapelimalleja SVG-muodossa, ympyrä- ja sydänääriviivoja sekä aitoja JigsawDesigner 1.6.0 -vientiesimerkkejä ja liitosprofiileja.",
+  "seoTitle": "Ilmainen Palapelimalli SVG (12–100 Palaa)",
+  "seoDescription": "Lataa ilmaisia muokattavia palapelimalleja SVG-muodossa (12, 24, 48, 100 palaa, ympyrä, sydän) sekä JigsawDesigner 1.6.0 -leikkausviivoja ja avoimia liitosprofiileja.",
+  "eyebrow": "Ilmainen SVG-mallikirjasto",
+  "title": "Ilmaiset muokattavat palapelimallit SVG-muodossa",
+  "intro": "Lataa selkeitä geometrisia yksileikkaus-palapelimalleja, suljettuja aloitusääriviivoja sekä aitoja JigsawDesigner 1.6.0 SVG-vientejä. Tarkastele polkuja missä tahansa vektorieditorissa tai tuo ääriviiva ja liitosprofiili JigsawDesigneriin Macilla, iPadilla tai iPhonella oman palamäärän luomiseksi.",
+  "starterHeading": "Tyhjät geometriset palapelimallit SVG-muodossa ja ääriviivat",
+  "starterIntro": "Jokainen suorakulmainen ja pyöreä tiedosto erottaa ulkoreunan (#111827) jaetuista sisäisistä yksileikkaus-Bezier-liitosviivoista (#1A66CC), jotta vierekkäiset reunat leikataan kerran kahden sijaan. Sydäntiedosto tarjoaa siistin suljetun ulkorajan valmiina mille tahansa palatiheydelle.",
+  "exportedHeading": "JigsawDesigner 1.6.0:lla viedyt leikkausviivat ja liitosprofiilit",
+  "exportedIntro": "Tutustu aitoihin JigsawDesigner 1.6.0:lla epäsäännöllisiin muotoihin luotuihin SVG-leikkausviivoihin sekä kahteen avoimen polun SVG-liitosprofiiliin, jotka voit tuoda suoraan Mallieditoriin.",
+  "guideHeading": "Näin muokkaat ja valmistelet nämä SVG-palapelimallit",
+  "guideIntro": "Käytä tiedostoja lähtögeometriana prototyyppeihin, kokomitoitukseen tai oman leikkausprosessisi testaamiseen.",
+  "faqHeading": "Usein kysytyt kysymykset",
+  "relatedHeading": "Jatka JigsawDesignerin työnkuluilla",
+  "labels": {
+    "home": "Etusivu",
+    "pageName": "Ilmaiset SVG-mallit",
+    "breadcrumbs": "Murupolku",
+    "downloadSvg": "Lataa SVG",
+    "pieces": "Asettelu",
+    "dimensions": "Nimelliskoko",
+    "structure": "SVG-rakenne",
+    "source": "Lähde",
+    "usageNoteTitle": "Huomautus vektorigrafiikasta",
+    "usageNoteBody": "Kaikki mallit toimitetaan muokattavana SVG-vektorigrafiikkana ilman laitekohtaisia teho-, nopeus- tai leikkausrakoasetuksia (kerf). Tarkista aina yksiköt, mittakaava ja viivatulkinta ja tee pieni koeleikkaus hukkapalaan leikkausohjelmistossasi ennen varsinaisen materiaalin työstämistä.",
+    "ctaTitle": "Tarvitsetko oman palamäärän, ääriviivan tai liitosmuodon?",
+    "ctaDescription": "Avaa mikä tahansa suljettu SVG-ääriviiva JigsawDesigner 1.6.0:ssa Macilla, iPadilla tai iPhonella, piirrä oma avoin Bezier-liitosprofiili ja hienosäädä jokainen piste. Sisältää 5 ilmaista generointia; Premium avaa rajattoman generoinnin ja SVG-viennin.",
+    "ctaLabel": "Lataa JigsawDesigner App Storesta",
+    "ctaAria": "Lataa JigsawDesigner App Storesta"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Tyhjä 12 palan palapelimalli SVG (4×3)",
+      "summary": "Suuret toisiinsa lukittuvat palat, jotka sopivat taaperopalapeleihin, paksumpiin vaneriprototyyppeihin ja nopeisiin leikkausraon kalibrointitesteihin.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "12 palan 4 kertaa 3 tyhjä palapelin SVG-leikkausviivamalli pyöristetyllä ulkoreunalla ja sinisillä sisäisillä yksileikkausliitoksilla",
+      "sourceLabel": "Yksileikkaus-aloitusmalli (SVG)",
+      "piecesLabel": "12 palaa (4×3-ruudukko)",
+      "dimensionsLabel": "200 × 150 mm aktiivinen alue",
+      "structureLabel": "ryhmät outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Tyhjä 24 palan palapelimalli SVG (6×4)",
+      "summary": "Tasapainoinen pöytäkoko valokuvapalapeleihin, lahjarasioiden sisäosiin, opetusmateriaaleihin ja akryylialustoille.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "24 palan 6 kertaa 4 tyhjä palapelin SVG-leikkausviivamalli yksileikkaus-Bezier-liitoksilla",
+      "sourceLabel": "Yksileikkaus-aloitusmalli (SVG)",
+      "piecesLabel": "24 palaa (6×4-ruudukko)",
+      "dimensionsLabel": "240 × 160 mm aktiivinen alue",
+      "structureLabel": "ryhmät outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Tyhjä 48 palan palapelimalli SVG (8×6)",
+      "summary": "Keskitiheä leikkausviivaruudukko A4-kokoluokan laserpöydille sekä kartonki- tai ohutvaneritöihin.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "48 palan 8 kertaa 6 tyhjä palapelin SVG-leikkausviivamalli vuorottelevilla liitoksilla",
+      "sourceLabel": "Yksileikkaus-aloitusmalli (SVG)",
+      "piecesLabel": "48 palaa (8×6-ruudukko)",
+      "dimensionsLabel": "320 × 240 mm aktiivinen alue",
+      "structureLabel": "ryhmät outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Tyhjä 100 palan palapelimalli SVG (10×10)",
+      "summary": "Neliönmuotoinen 100 palan ruudukko kompakteilla 30 × 30 mm ruuduilla hienon leikkausrakotoleranssin ja tiheän painokohdistuksen testaamiseen.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Neliömäinen 100 palan 10 kertaa 10 tyhjä palapelin SVG-leikkausviivamalli",
+      "sourceLabel": "Yksileikkaus-aloitusmalli (SVG)",
+      "piecesLabel": "100 palaa (10×10-ruudukko)",
+      "dimensionsLabel": "300 × 300 mm aktiivinen alue",
+      "structureLabel": "ryhmät outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Pyöreä palapelimalli SVG (9 palaa)",
+      "summary": "Suljettu pyöreä ulkoraja, jonka sisäiset Bezier-leikkausviivat päättyvät siististi kehään.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Pyöreä palapelin SVG-malli, jossa on 9 toisiinsa liittyvää palaa ympyränmuotoisen ulkoreunan sisällä",
+      "sourceLabel": "Yksileikkaus-aloitusmalli (SVG)",
+      "piecesLabel": "9 palaa ympyrän sisällä",
+      "dimensionsLabel": "192 mm ulkohalkaisija",
+      "structureLabel": "ympyrä outer-boundary + rajatut leikkausviivat"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Sydämenmuotoinen palapelin ulkoraja SVG",
+      "summary": "Siisti suljettu kuutiollinen Bezier-sydänääriviiva, valmis tuotavaksi JigsawDesigneriin ja jaettavaksi haluttuun palamäärään.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Siisti suljettu sydämenmuotoinen SVG-vektoripolku oman palapelin luontiin",
+      "sourceLabel": "Suljettu ulkoraja-aloitus-SVG",
+      "piecesLabel": "Ulkoraja (tuo luomista varten)",
+      "dimensionsLabel": "176 × 166 mm sydänääriviiva",
+      "structureLabel": "Yksi suljettu kuutiollinen Bezier-polku"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Lohikäärmepalapelin leikkausviivat SVG",
+      "summary": "Aito JigsawDesigner 1.6.0:lla monimutkaisesta, ei-suorakulmaisesta lohikäärmesiluetista luotu SVG-vienti.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "JigsawDesigner 1.6.0:sta viety lohikäärmeenmuotoisen palapelin SVG, jossa näkyy lukittuvia polkuja epäsäännöllisellä ääriviivalla",
+      "sourceLabel": "JigsawDesigner 1.6.0:lla viety SVG",
+      "piecesLabel": "Epäsäännöllisen siluetin leikkausviivat",
+      "dimensionsLabel": "257 × 276 SVG-yksikköä",
+      "structureLabel": "Muokattava ryhmä Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Hedelmäääriviivan palapelin leikkausviivat SVG",
+      "summary": "Natiivin C++-moottorin luoma kasviaiheinen siluetti, jonka muokattavat vektoripolut palaavat Tasot-paneeliin.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "JigsawDesigner 1.6.0:sta viedyt hedelmänmuotoisen palapelin SVG-leikkausviivat",
+      "sourceLabel": "JigsawDesigner 1.6.0:lla viety SVG",
+      "piecesLabel": "Muotopalapelin leikkausviivat",
+      "dimensionsLabel": "425 × 425 SVG-yksikköä",
+      "structureLabel": "Muokattava ryhmä Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Lehdenmuotoinen avoin liitosprofiili SVG",
+      "summary": "JigsawDesignerista viety epäsymmetrinen, orgaaninen liitoskäyrä. Tuo Mallieditoriin sisäsaumojen tyylittelyä varten.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Lehdenmuotoinen avoimen polun Bezier-liitosmalli SVG JigsawDesigner 1.6.0:sta",
+      "sourceLabel": "JigsawDesigner 1.6.0 -liitosprofiili SVG",
+      "piecesLabel": "Avoimen polun liitosmalli",
+      "dimensionsLabel": "159 × 224 SVG-yksikköä",
+      "structureLabel": "Yksi avoin Bezier-liitospolku"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Pyöristetty avoin liitosprofiili SVG",
+      "summary": "Tasapainoinen kaareva tappiprofiili uudelleenkäytettäviin liitostyyleihin JigsawDesignerin Mallit-paneelissa.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Pyöristetty avoimen polun Bezier-liitosmalli SVG JigsawDesigner 1.6.0:sta",
+      "sourceLabel": "JigsawDesigner 1.6.0 -liitosprofiili SVG",
+      "piecesLabel": "Avoimen polun liitosmalli",
+      "dimensionsLabel": "159 × 224 SVG-yksikköä",
+      "structureLabel": "Yksi avoin Bezier-liitospolku"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Miksi jaetut yksileikkaus-SVG-polut ovat tärkeitä",
+      "body": "Monet yleismallit vievät jokaisen palapelin palan erillisenä suljettuna monikulmiona, jolloin jokaiselle yhteiselle reunalle syntyy kaksi päällekkäistä viivaa. Laserleikkurilla tai leikkuripiirturilla tuplaviivat leikkaavat saman sauman kahdesti, leventävät leikkausrakoa ja polttavat kapeita liitoskauloja.",
+      "bullets": [
+        "Tämän sivun suorakulmaiset ja pyöreät aloitus-SVG-tiedostot tallentavat sisäsaumat yhtenäisinä jaettuina polkuina ryhmään #internal-cutlines.",
+        "Ulkokehä on erotettu ryhmään #outer-boundary, jotta voit leikata sisäsaumat ensin ja ulkoreunan viimeisenä omassa leikkausohjelmassasi."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Tuo ääriviivoja tai liitosprofiileja JigsawDesigneriin",
+      "body": "Kun tarvitset eri palamäärän, oman siluetin kuten eläimen tai logon tai tunnistettavan oman liitosprofiilin, tuo mikä tahansa suljettu SVG-ääriviiva tai avoin liitoskäyrä JigsawDesigner 1.6.0:aan.",
+      "bullets": [
+        "Tuo heart-puzzle-outline-v1.svg (tai oma suljettu SVG-tiedostosi) piirtoalueelle ja säädä Luonnin ruudukko, Tavoiteltu palamäärä sekä liitosten minimi- ja maksimietäisyys.",
+        "Tuo slot-leaf-v1.svg tai slot-round-v1.svg Mallieditoriin nähdäksesi, miten avoimet Bezier-kahvat muovaavat luotuja liitoksia.",
+        "Siirry generoinnin jälkeen Pisteiden muokkaus -tilaan siirtääksesi ankkuripisteitä, pehmentääksesi tiukkoja reunakulmia ja tallentaaksesi uudelleenkäytettävän .jigsawproject-tiedoston."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Tarkista yksiköt, mittakaava ja leikkausrako ennen leikkausta",
+      "body": "Eri vektori- ja leikkausohjelmat tulkitsevat yksiköttömiä SVG-koordinaatteja 96 DPI:n, 72 DPI:n tai 1 yksikkö = 1 mm -oletuksella. Varmista fyysiset mitat ennen koko levyn leikkaamista.",
+      "bullets": [
+        "Tarkista rajauslaatikon leveys ja korkeus heti avattuasi SVG-tiedoston leikkausohjelmassa ja skaalaa tarvittaessa, jos ohjelma käyttää oletuksena pikseli-DPI:tä.",
+        "Leikkaa 2×2-testipala hukkamateriaalista varmistaaksesi palojen sopivuuden ja kaulalujuuden juuri käyttämällesi vanerille, MDF:lle, akryylille tai pahville."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Ovatko nämä tyhjät palapelimallit SVG-muodossa ilmaisia ladata?",
+      "answer": "Kyllä. Voit ladata kaikki kuusi geometrista aloitus-SVG-tiedostoa ja neljä JigsawDesigner 1.6.0 -esimerkkivientiä suoraan tältä sivulta ilman tiliä."
+    },
+    {
+      "question": "Voinko muuttaa SVG-mallien kokoa ilman, että käyrien tarkkuus kärsii?",
+      "answer": "Kyllä. Jokainen malli käyttää kuutiollisia Bezier-vektoripolkuja bittikarttapikselien sijaan, joten skaalaus säilyttää tasaiset käyrät. Tarkista pienennettäessä aina liitoksen kapein kaulaleveys ohuille tai hauraille materiaaleille."
+    },
+    {
+      "question": "Miten voin muuttaa palamäärää tai liitosten muotoa?",
+      "answer": "Tuo sydänääriviiva, suorakulmio tai mikä tahansa suljettu SVG-muoto JigsawDesigneriin Macilla, iPadilla tai iPhonella. Valitse valmis tai oma avoin liitosmalli, aseta tavoiteltu palamäärä ja liitosetäisyys ja generoi uusi muokattava SVG-leikkausviivaryhmä."
+    },
+    {
+      "question": "Missä tiedostomuodossa mallit toimitetaan?",
+      "answer": "Kaikki tämän sivun mallit toimitetaan SVG-muodossa, joka vastaa JigsawDesignerin natiivia SVG-tuonti- ja vientityönkulkua."
+    },
+    {
+      "question": "Sisältävätkö mallit laserin nopeus-, teho- tai kerf-asetuksia?",
+      "answer": "Eivät. SVG-mallit sisältävät vain siistin vektorileikkausgeometrian. Määritä leikkausjärjestys, kerf-korjaus, nopeus, teho ja turvallisuustarkistukset omassa leikkausohjelmistossasi."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Omat liitosmallit",
+      "description": "Piirrä, tuo ja käytä uudelleen avoimia Bezier-liitosprofiileja Mallieditorissa."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Palapelin kaava- ja leikkausviivageneraattori",
+      "description": "Opettele ulkorajojen, jaettujen leikkausviivojen, tappien, lovien ja vektoriviimeistelyn perusteet."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Laserleikattu palapeli SVG -työnkulku",
+      "description": "Käy läpi tarkistuslista ennen SVG-geometrian viemistä laserleikkausohjelmistoon."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Laserleikatun palapelin vaiheittainen opas",
+      "description": "Etene ulkorajan valmistelusta generointiin, pisteiden muokkaukseen ja lopputarkistukseen."
+    }
+  ]
+}

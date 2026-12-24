@@ -1,0 +1,243 @@
+{
+  "navLabel": "Ingyenes SVG sablonok",
+  "homeCardEyebrow": "Letölthető vektoros fájlok",
+  "homeCardTitle": "Ingyenes puzzle sablon SVG fájlok",
+  "homeCardDescription": "Tölts le üres, 12, 24, 48 és 100 darabos egymenetes vágású puzzle SVG sablonokat, kör és szív körvonalakat, valamint valódi JigsawDesigner 1.6.0 exportokat és illesztési profilokat.",
+  "seoTitle": "Ingyenes puzzle sablon SVG fájlok (12–100 db)",
+  "seoDescription": "Tölts le ingyenes, szerkeszthető puzzle sablon SVG fájlokat (12, 24, 48, 100 db, kör, szív), vágási vonalakat és nyitott profilokat a JigsawDesigner 1.6.0-ból.",
+  "eyebrow": "Ingyenes SVG sablontár",
+  "title": "Ingyenes, szerkeszthető puzzle sablon SVG fájlok",
+  "intro": "Tölts le tiszta, egymenetes geometriai kirakó sablonokat, zárt kiinduló körvonalakat és valódi JigsawDesigner 1.6.0 SVG-exportokat. Ellenőrizd az útvonalakat bármely vektorszerkesztőben, vagy importálj egy körvonalat és illesztési profilt a JigsawDesignerbe Macen, iPaden vagy iPhone-on egyedi darabszám generálásához.",
+  "starterHeading": "Üres geometriai puzzle SVG sablonok és körvonalak",
+  "starterIntro": "Minden téglalap és kör alakú fájl elkülöníti a külső körvonalat (#111827) a közös, egymenetes belső Bezier illesztési vonalaktól (#1A66CC), így a szomszédos éleket a gép egyszer vágja át kétszer helyett. A szív fájl tiszta zárt határolóvonalat ad, amely bármilyen darabsűrűséggel kitölthető.",
+  "exportedHeading": "JigsawDesigner 1.6.0 exportált vágási vonalak és illesztési profilok",
+  "exportedIntro": "Fedezd fel a JigsawDesigner 1.6.0 alkalmazásból szabálytalan körvonalakra exportált valódi SVG vágási vonalakat, valamint két nyitott útvonalú illesztési profil SVG-t, amelyeket közvetlenül importálhatsz a Sablonszerkesztőbe (Template Editor).",
+  "guideHeading": "Hogyan szabd testre és készítsd elő ezeket az SVG sablonokat",
+  "guideIntro": "Használd ezeket a fájlokat kiinduló geometriának prototípusokhoz, méretezéshez vagy saját lézervágási munkafolyamatod teszteléséhez.",
+  "faqHeading": "Gyakran ismételt kérdések",
+  "relatedHeading": "Folytasd a JigsawDesigner munkafolyamatokkal",
+  "labels": {
+    "home": "Kezdőlap",
+    "pageName": "Ingyenes SVG sablonok",
+    "breadcrumbs": "Útvonal",
+    "downloadSvg": "SVG letöltése",
+    "pieces": "Elrendezés",
+    "dimensions": "Névleges méret",
+    "structure": "SVG-szerkezet",
+    "source": "Forrás",
+    "usageNoteTitle": "Megjegyzés a vektoros geometriához",
+    "usageNoteBody": "Minden sablon szerkeszthető SVG vektoros geometriaként érhető el, gépspecifikus teljesítmény-, sebesség- vagy vágásrés-beállítások (kerf) nélkül. A végleges anyag vágása előtt mindig ellenőrizd a mértékegységeket, a méretarányt és a vonalértelmezést, majd futtass egy kis próbavágást hulladék anyagon a vágószoftveredben.",
+    "ctaTitle": "Egyedi darabszámra, saját körvonalra vagy egyéni illesztési formára van szükséged?",
+    "ctaDescription": "Nyiss meg bármilyen zárt SVG körvonalat a JigsawDesigner 1.6.0 alkalmazásban Macen, iPaden vagy iPhone-on, rajzold meg saját nyitott Bezier illesztési profilodat, és finomíts minden csomópontot. 5 ingyenes generálást tartalmaz; a Premium korlátlan generálást és SVG-exportot nyit meg.",
+    "ctaLabel": "JigsawDesigner letöltése az App Store-ból",
+    "ctaAria": "JigsawDesigner letöltése az App Store-ból"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "12 darabos üres puzzle SVG sablon (4×3)",
+      "summary": "Nagyméretű, stabilan kapcsolódó darabok kisgyermekeknek szánt táblákhoz, vastag rétegelt lemez prototípusokhoz és gyors vágásrés-kalibráláshoz.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "12 darabos, 4×3-as üres puzzle SVG vágási sablon lekerekített külső kerettel és egymenetes kék belső illesztésekkel",
+      "sourceLabel": "Kiinduló egymenetes SVG sablon",
+      "piecesLabel": "12 darab (4×3 rács)",
+      "dimensionsLabel": "200 × 150 mm aktív terület",
+      "structureLabel": "outer-boundary + internal-cutlines csoportok"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "24 darabos üres puzzle SVG sablon (6×4)",
+      "summary": "Kiegyensúlyozott asztali méret fotós kirakókhoz, ajándékdoboz-betétekhez, tanórai segédanyagokhoz és akriltálca-elrendezésekhez.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "24 darabos, 6×4-es üres puzzle SVG vágási sablon egymenetes Bezier illesztési vonalakkal",
+      "sourceLabel": "Kiinduló egymenetes SVG sablon",
+      "piecesLabel": "24 darab (6×4 rács)",
+      "dimensionsLabel": "240 × 160 mm aktív terület",
+      "structureLabel": "outer-boundary + internal-cutlines csoportok"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "48 darabos üres puzzle SVG sablon (8×6)",
+      "summary": "Közepes sűrűségű vágásivonal-rács A4-es osztályú lézerágyakhoz, kartonhoz vagy vékony hársfa rétegelt lemez projektekhez méretezve.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "48 darabos, 8×6-os üres puzzle SVG vágási sablon váltakozó illesztési fülekkel",
+      "sourceLabel": "Kiinduló egymenetes SVG sablon",
+      "piecesLabel": "48 darab (8×6 rács)",
+      "dimensionsLabel": "320 × 240 mm aktív terület",
+      "structureLabel": "outer-boundary + internal-cutlines csoportok"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "100 darabos üres puzzle SVG sablon (10×10)",
+      "summary": "Négyzetes, 100 darabos rács kompakt 30 × 30 mm-es mezőkkel finom vágásrés-tűrés és részletgazdag grafikai illesztés teszteléséhez.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "100 darabos, 10×10-es négyzetes üres puzzle SVG vágási sablon",
+      "sourceLabel": "Kiinduló egymenetes SVG sablon",
+      "piecesLabel": "100 darab (10×10 rács)",
+      "dimensionsLabel": "300 × 300 mm aktív terület",
+      "structureLabel": "outer-boundary + internal-cutlines csoportok"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Kör alakú puzzle SVG sablon (9 darab)",
+      "summary": "Zárt kör alakú külső körvonal, amelyhez a belső Bezier vágási vonalak tisztán illeszkednek a kerület mentén.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Kör alakú puzzle SVG sablon 9 egymásba kapcsolódó darabbal kerek külső körvonalon belül",
+      "sourceLabel": "Kiinduló egymenetes SVG sablon",
+      "piecesLabel": "9 darab körben",
+      "dimensionsLabel": "192 mm külső átmérő",
+      "structureLabel": "outer-boundary kör + vágott belső vonalak"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Szív alakú puzzle külső körvonal SVG",
+      "summary": "Tiszta, zárt harmadfokú Bezier szív körvonal, amely készen áll a JigsawDesignerbe való importálásra és tetszőleges darabszámra osztásra.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Tiszta zárt szív alakú külső körvonal SVG vektoros útvonal egyedi puzzle generáláshoz",
+      "sourceLabel": "Kiinduló zárt körvonal SVG",
+      "piecesLabel": "Külső körvonal (importáld generáláshoz)",
+      "dimensionsLabel": "176 × 166 mm szív körvonal",
+      "structureLabel": "Egyetlen zárt harmadfokú Bezier útvonal"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Sárkány alakú puzzle vágási vonalak SVG",
+      "summary": "Valódi SVG kimenet, amelyet a JigsawDesigner 1.6.0 generált egy összetett, nem téglalap alakú sárkány sziluettből.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "JigsawDesigner 1.6.0 alkalmazásból exportált sárkány alakú puzzle SVG szabálytalan körvonal mentén futó illesztésekkel",
+      "sourceLabel": "JigsawDesigner 1.6.0 exportált SVG",
+      "piecesLabel": "Szabálytalan sziluett vágási vonalai",
+      "dimensionsLabel": "257 × 276 SVG-egység",
+      "structureLabel": "Szerkeszthető Generated Jigsaw csoport"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Gyümölcs körvonalú puzzle vágási vonalak SVG",
+      "summary": "A natív C++ motor által generált botanikai sziluett, amely szerkeszthető vektoros útvonalakként kerül vissza a Rétegek (Layers) panelre.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "JigsawDesigner 1.6.0 alkalmazásból exportált gyümölcs alakú puzzle SVG vágási vonalak",
+      "sourceLabel": "JigsawDesigner 1.6.0 exportált SVG",
+      "piecesLabel": "Egyedi formájú kirakó vágási vonalai",
+      "dimensionsLabel": "425 × 425 SVG-egység",
+      "structureLabel": "Szerkeszthető Generated Jigsaw csoport"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Levél alakú nyitott útvonalú illesztési profil SVG",
+      "summary": "A JigsawDesignerből exportált aszimmetrikus, organikus illesztési görbe. Importáld a Sablonszerkesztőbe (Template Editor) a belső élek stílusozásához.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Levél stílusú nyitott Bezier puzzle illesztési sablon SVG a JigsawDesigner 1.6.0 verzióból",
+      "sourceLabel": "JigsawDesigner 1.6.0 illesztési profil SVG",
+      "piecesLabel": "Nyitott útvonalú illesztési sablon",
+      "dimensionsLabel": "159 × 224 SVG-egység",
+      "structureLabel": "Egyetlen nyitott Bezier csatlakozási útvonal"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Lekerekített fülű nyitott útvonalú illesztési profil SVG",
+      "summary": "Kiegyensúlyozott, ívelt fülprofil újrahasznosítható csatlakozási stílushoz a JigsawDesigner Sablonok (Templates) paneljén.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Lekerekített fülű nyitott Bezier puzzle illesztési sablon SVG a JigsawDesigner 1.6.0 verzióból",
+      "sourceLabel": "JigsawDesigner 1.6.0 illesztési profil SVG",
+      "piecesLabel": "Nyitott útvonalú illesztési sablon",
+      "dimensionsLabel": "159 × 224 SVG-egység",
+      "structureLabel": "Egyetlen nyitott Bezier csatlakozási útvonal"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Miért fontosak a közös, egymenetes SVG útvonalak",
+      "body": "Sok általános rajz minden kirakódarabot különálló zárt sokszögként exportál, így minden közös él mentén két azonos vonal fekszik egymáson. Lézervágóra vagy vágóplotterre küldve a duplikált vonalak kétszer vágják végig ugyanazt az illesztést, kiszélesítve a vágásrést (kerf) és megperzselve a vékony fülnyakakat.",
+      "bullets": [
+        "Az itt található téglalap és kör alakú kiinduló SVG-k a belső illesztéseket folyamatos közös útvonalakként tárolják az #internal-cutlines csoportban.",
+        "A külső kerület külön, az #outer-boundary csoportban szerepel, így a vágószoftverben először a belső vágásokat, majd utolsóként a külső körbevágást futtathatod."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importálj körvonalakat vagy illesztési profilokat a JigsawDesignerbe",
+      "body": "Ha más darabsűrűségre, egyedi sziluettre (például állatfigurára vagy logóra) vagy saját jellegzetes illesztési profilra van szükséged, importálj bármilyen zárt SVG körvonalat vagy nyitott illesztési görbét a JigsawDesigner 1.6.0 alkalmazásba.",
+      "bullets": [
+        "Importáld a heart-puzzle-outline-v1.svg fájlt (vagy saját zárt SVG körvonaladat) a vászonra, majd állítsd be a Grid Size, a Target Piece Count és a Min/Max Slot Distance értékeket.",
+        "Importáld a slot-leaf-v1.svg vagy a slot-round-v1.svg fájlt a Sablonszerkesztőbe (Template Editor), és nézd meg, hogyan alakítják a nyitott Bezier vezérlőkarok a generált illesztéseket.",
+        "Generálás után válts Pontszerkesztés (Point Edit) módra a csomópontok finomhangolásához, a perem menti éles sarkok lágyításához és a újrahasznosítható .jigsawproject fájl mentéséhez."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Ellenőrizd a mértékegységeket, a méretarányt és a vágásrést vágás előtt",
+      "body": "A különböző vektoros és lézervágó programok a mértékegység nélküli SVG koordinátákat eltérően — 96 DPI, 72 DPI vagy 1 egység = 1 mm szerint — értelmezik. Teljes tábla vágása előtt mindig ellenőrizd a fizikai méreteket.",
+      "bullets": [
+        "Az SVG vágószoftverben való megnyitása után azonnal nézd meg a befoglaló téglalap szélességét és magasságát, és méretezd át, ha a program alapértelmezett pixel-DPI-t használ.",
+        "Vágj ki egy 2×2-es próbarészletet hulladék anyagból, hogy ellenőrizd a darabok illeszkedését és a nyak szilárdságát a pontos rétegelt lemez, MDF, akril vagy lemezkarton vastagságodnál."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Ingyenesen letölthetők ezek az üres puzzle sablon SVG fájlok?",
+      "answer": "Igen. Mind a hat kiinduló geometriai SVG fájlt és a négy JigsawDesigner 1.6.0 mintaexportot közvetlenül, regisztráció nélkül letöltheted erről az oldalról."
+    },
+    {
+      "question": "Átméretezhetem az SVG sablonokat a görbék simaságának elvesztése nélkül?",
+      "answer": "Igen. Minden sablon raszterpixelek helyett harmadfokú Bezier vektoros útvonalakat használ, így az átméretezés megőrzi a sima íveket. Kicsinyítés után mindig ellenőrizd a fülnyak minimális szélességét vékony vagy törékeny anyagoknál."
+    },
+    {
+      "question": "Hogyan módosíthatom a darabszámot vagy az illesztések alakját?",
+      "answer": "Importáld a szív körvonalat, egy téglalapot vagy bármilyen zárt SVG körvonalat a JigsawDesignerbe Macen, iPaden vagy iPhone-on. Válassz beépített vagy saját nyitott útvonalú illesztési sablont, állítsd be a kívánt darabszámot és illesztési távolságot, majd generálj új szerkeszthető SVG vágásivonal-csoportot."
+    },
+    {
+      "question": "Milyen fájlformátumban érhetők el a sablonok?",
+      "answer": "Az oldalon található minden sablon SVG formátumú, összhangban a JigsawDesigner natív SVG-import és -export munkafolyamatával."
+    },
+    {
+      "question": "Tartalmaznak ezek a sablonok lézersebesség-, teljesítmény- vagy kerf-beállításokat?",
+      "answer": "Nem. Az SVG sablonok kizárólag tiszta vektoros vágási geometriát biztosítanak. A vágási sorrendet, a kerf-kompenzációt, a sebességet, a teljesítményt és az anyagbiztonsági ellenőrzéseket a saját vágószoftveredben állítsd be."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Egyedi illesztési sablonok",
+      "description": "Rajzolj, importálj és használj újra nyitott Bezier csatlakozási profilokat a Sablonszerkesztőben."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Puzzle stancrajz generátor",
+      "description": "Ismerd meg a külső körvonalakat, közös vágási vonalakat, füleket, bemetszéseket és vektoros finomítást."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Lézervágott puzzle SVG munkafolyamat",
+      "description": "Kövesd az előzetes ellenőrzőlistát, mielőtt az SVG geometriát a lézervágó szoftverbe küldöd."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Lépésről lépésre útmutató lézervágott puzzle készítéséhez",
+      "description": "Járj végig a körvonal előkészítésén, generáláson, pontszerkesztésen és vágás előtti ellenőrzésen."
+    }
+  ]
+}

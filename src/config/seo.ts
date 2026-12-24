@@ -124,7 +124,7 @@ export const SEO_ROUTES = [
   {pathname: "/privacy", kind: "base", locales: SITE_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "yearly", priority: 0.3, lastModified: "2026-10-30"},
   {pathname: "/showcase", kind: "hub", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.8, lastModified: "2026-09-11"},
   {pathname: "/learn", kind: "hub", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.8, lastModified: "2026-09-11"},
-  {pathname: "/free-puzzle-svg-templates", kind: "hub", locales: PRIMARY_SEO_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-24"},
+  {pathname: "/free-puzzle-svg-templates", kind: "hub", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-24"},
   {pathname: "/pricing", kind: "marketing", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.8, lastModified: "2026-10-30"},
   {pathname: "/jigsaw-puzzle-generator", kind: "marketing", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-24"},
   {pathname: "/jigsaw-dieline-generator", kind: "marketing", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-24"},

@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Gerador de Quebra-Cabeça e Linhas de Corte SVG",
+    "seoDescription": "Gere linhas de corte SVG editáveis para quebra-cabeças a partir de qualquer contorno fechado no Mac, iPad e iPhone. Ajuste peças, encaixes e nós.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Como preparar contornos fechados limpos para uma geração confiável",
+        "paragraphs": [
+          "A qualidade de qualquer linha de corte gerada começa no contorno externo fechado. Embora quebra-cabeças retangulares básicos sejam diretos, silhuetas personalizadas — como animais, logotipos, formas botânicas ou enfeites sazonais — expõem casos geométricos extremos quando curvas ficam apertadas demais ou se cruzam. Preparar o contorno com cuidado antes de rodar o motor nativo em C++ evita lascas minúsculas e fragmentos frágeis na borda.",
+          "No JigsawDesigner 1.6.0, abra primeiro o SVG importado no painel Camadas e confira se a borda externa pretendida é um único caminho fechado contínuo, e não vários segmentos desconectados. Se a arte veio de um esboço ou vetorização automática, use Point Edit para remover aglomerados de micronós em curvas suaves e confirme que partes estreitas sejam mais largas que a largura planejada das peças."
+        ],
+        "bullets": [
+          "Mantenha a silhueta externa desejada como um único caminho vetorial fechado sem laços que se autointersectem.",
+          "Simplifique conjuntos muito densos de nós para que as interseções nas bordas fiquem suaves e previsíveis.",
+          "Compare trechos estreitos (como orelhas, caudas ou hastes finas) com seu Grid Size para que as peças permaneçam firmes ao cortar.",
+          "Isole artes decorativas ou camadas de referência travando ou ocultando esses elementos antes de gerar o quebra-cabeça."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe contornos iniciais e moldes de quebra-cabeça SVG grátis"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Leia a referência completa de parâmetros de geração"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Equilibre contagem de peças, tamanho da grade e distância dos encaixes",
+        "paragraphs": [
+          "Em vez de tratar o gerador de quebra-cabeça como uma caixa-preta de um clique, criadores experientes fazem duas ou três rodadas rápidas de parâmetros para equilibrar ritmo visual e resistência estrutural. A contagem de peças desejada define a densidade geral, enquanto Grid Size determina a escala de subdivisão espacial que orienta como contornos irregulares se dividem em peças vizinhas.",
+          "As distâncias mínima e máxima de encaixe (Min/Max Slot Distance) controlam o quão perto uma aba ou reentrância pode ficar de um canto ou de outro encaixe adjacente. Em substratos mais grossos, como compensado de 4 mm a 6 mm ou acrílico fundido, aumentar a distância mínima mantém os encaixes bem afastados de junções agudas para evitar que pescoços finos quebrem na montagem. Em papelão leve ou peças de exposição com arte detalhada, uma faixa mais justa permite encaixes mais frequentes em bordas internas curtas.",
+          "Como o JigsawDesigner devolve cada geração como um grupo estruturado e editável em Camadas, você pode comparar tentativas lado a lado, alternar a visibilidade para avaliar o equilíbrio das bordas e salvar a versão mais limpa no pacote .jigsawproject antes de exportar o SVG final."
+        ],
+        "bullets": [
+          "Comece com uma contagem de peças mais baixa para validar a distribuição na silhueta antes de elevar a densidade.",
+          "Amplie Min Slot Distance ao reduzir o tamanho de um layout ou ao projetar para madeira ou acrílico mais espessos.",
+          "Combine modelos de encaixe abertos personalizados com densidade um pouco menor inicialmente para dar respiro às abas orgânicas.",
+          "Guarde uma camada intacta do contorno original no arquivo .jigsawproject para gerar outros tamanhos em poucos instantes."
+        ],
+        "note": "Precisa de geometria pronta agora? Baixe um molde de quebra-cabeça SVG em branco de 12, 24, 48 ou 100 peças ou o contorno fechado de coração na nossa biblioteca de moldes SVG grátis e teste variações de parâmetros no JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "O JigsawDesigner consegue gerar quebra-cabeças dentro de formas personalizadas não retangulares?",
+        "answer": "Sim. Desenhe um contorno fechado sob medida usando Bezier, Pencil, Círculo ou Polígono, ou importe uma silhueta SVG fechada. O motor nativo constrói as linhas de corte internas dentro desse limite e as devolve como um grupo editável."
+      },
+      {
+        "question": "Qual é a diferença entre um gerador nativo para Apple e geradores apenas no navegador?",
+        "answer": "Geradores de navegador costumam entregar uma grade fechada com pouca margem para ajustes posteriores. O JigsawDesigner reúne geração nativa em C++ e editor vetorial completo no Mac, iPad e iPhone — com perfis de encaixe Bezier abertos, gestão em Camadas, refinamento de nós no Point Edit e arquivos locais .jigsawproject."
+      },
+      {
+        "question": "Posso ajustar uma única peça incômoda depois de gerar as linhas de corte?",
+        "answer": "Sim. Expanda o grupo gerado no painel Camadas, selecione o caminho específico e alterne para Point Edit para mover nós individuais ou ajustar alças Bezier antes de exportar o SVG."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Gerador de Faca de Corte para Quebra-Cabeça SVG",
+    "seoDescription": "Crie facas de corte de quebra-cabeça com linhas SVG editáveis, perfis de encaixe Bezier reutilizáveis, Camadas e Point Edit no Mac, iPad e iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Facas de corte compartilhadas de corte único versus polígonos fechados por peça",
+        "paragraphs": [
+          "Na produção de quebra-cabeças de madeira e embalagens impressas, a geometria da faca de corte determina com que limpeza o laser ou a lâmina separa peças vizinhas. Uma faca limpa de corte único representa cada junção interna como um único caminho vetorial compartilhado, em vez de empilhar dois contornos fechados de peça borda contra borda.",
+          "Quando duas arestas sobrepostas ocupam exatamente as mesmas coordenadas, o feixe laser passa duas vezes por cada junção compartilhada — dobrando a carbonização térmica, alargando o kerf físico e deixando o encaixe final frouxo. Mesmo em plotters de lâmina de arrasto, passadas duplas rasgam as fibras do papel cartão nos pescoços estreitos. Conferir o SVG gerado em Camadas e aproximar o zoom entre 400% e 1600% no JigsawDesigner ajuda a garantir caminhos internos limpos antes de levar à produção."
+        ],
+        "bullets": [
+          "Separe a borda externa das linhas internas para que a cortadora execute as junções internas antes de soltar o perímetro.",
+          "Evite traços duplicados sobrepostos que provocam queima em passada dupla ou rasgo no papel.",
+          "Inspecione encontros apertados ao longo de bordas curvas com Point Edit antes de exportar o SVG.",
+          "Mantenha marcas de registro de impressão e camadas de arte estritamente separadas dos caminhos de corte em projetos combinados."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Inspecione e baixe exemplos de facas de corte SVG de corte único"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Revise o checklist SVG para corte a laser"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Projetando pescoços de encaixe resistentes e cantos de borda limpos",
+        "paragraphs": [
+          "Toda faca de corte com encaixe equilibra firmeza tátil e resistência à quebra. O ponto mais estreito do pescoço de uma aba define quanto a peça aguenta montagens e desmontagens repetidas em papelão cinza, madeira leve ou acrílico. Se o pescoço ficar fino demais para a espessura do material, as peças quebram ao destacar; se a cabeça for rasa demais, blocos montados se soltam ao levantar.",
+          "Com o editor de modelos do JigsawDesigner e o modo Point Edit após a geração, você controla tanto o perfil global quanto os ajustes locais. Dá para criar um modelo de encaixe de pescoço largo para madeira grossa ou quebra-cabeças infantis e um perfil clássico mais marcado para compensado fino ou papelão laminado, refinando depois nós pontuais onde uma linha interna encontra uma silhueta curva."
+        ],
+        "bullets": [
+          "Ajuste a largura do pescoço à espessura do substrato: materiais mais grossos pedem pescoços mais largos e raios internos suaves.",
+          "Verifique ângulos agudos onde uma linha interna cruza uma silhueta curva e ajuste o nó final mais perto da perpendicular para evitar pontas frágeis.",
+          "Exporte modelos de encaixe SVG reutilizáveis junto ao projeto para manter a mesma sensação de encaixe em toda a sua linha."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Como alinhar uma arte impressa com a faca de corte SVG do quebra-cabeça?",
+        "answer": "Coloque a faca SVG exportada em uma camada de corte não imprimível no seu software de diagramação ou RIP, alinhe a caixa delimitadora à área de sangria da impressão e confira as dimensões físicas em milímetros ou polegadas antes de produzir uma prova."
+      },
+      {
+        "question": "Qual é a diferença entre uma faca de corte de quebra-cabeça e uma peça Whimsy?",
+        "answer": "A faca de corte é o padrão vetorial completo que cobre o contorno externo e todas as linhas internas de separação. Uma peça Whimsy é uma peça figurativa com silhueta reconhecível inserida dentro do quebra-cabeça. O JigsawDesigner não gera peças Whimsy automaticamente; você pode importar ou desenhar contornos sob medida de forma intencional e inspecionar como encontram os cortes vizinhos."
+      },
+      {
+        "question": "Posso reutilizar um mesmo estilo de faca de corte em vários tamanhos de quebra-cabeça?",
+        "answer": "Sim. Salve seu perfil de encaixe em caminho aberto no painel Modelos (ou exporte como arquivo SVG separado) e aplique-o a novos contornos com diferentes dimensões e contagens de peças."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Quebra-Cabeça Corte a Laser SVG: Fluxo e Checklist",
+    "seoDescription": "Prepare arquivos SVG de corte a laser no JigsawDesigner e valide unidades, escala, ordem de corte, kerf e testes no LightBurn, xTool ou Glowforge.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Conferindo unidades SVG, cores de traço e ordem de corte na importação",
+        "paragraphs": [
+          "Uma das surpresas mais comuns ao levar um arquivo SVG de quebra-cabeça do app de design para o software da máquina laser é a mudança inesperada de escala. As coordenadas SVG podem ser interpretadas em 96 DPI, 72 DPI ou milímetros diretos conforme as preferências do programa receptor. Sempre confira a largura e a altura da caixa delimitadora em milímetros ou polegadas logo após importar e trave a proporção se precisar redimensionar.",
+          "Igualmente decisiva é a sequência de corte. Se o laser cortar primeiro a borda externa do quebra-cabeça, a chapa inteira pode ceder ligeiramente na mesa colmeia ou deslocar com o sopro de ar antes de terminar as junções internas, comprometendo o alinhamento do restante das peças. Separar o contorno externo das linhas internas permite atribuir os cortes internos a uma camada inicial e o perímetro externo à passada final."
+        ],
+        "bullets": [
+          "Confira as dimensões físicas exatas no seu software de corte imediatamente após importar o SVG.",
+          "Configure as linhas internas de separação das peças para rodar antes do contorno externo.",
+          "Revise a contagem de nós e remova formas de referência ocultas ou camadas gráficas que não devem ser cortadas antes de iniciar o trabalho.",
+          "Desative preenchimentos de gravação acidentais nas camadas de corte para que cada caminho seja lido estritamente como linha de corte."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Teste sua máquina com nossos moldes SVG grátis de corte único"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Siga o guia completo em 6 etapas para quebra-cabeça a laser"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Faça primeiro um pequeno teste de calibração de kerf e material",
+        "paragraphs": [
+          "Toda óptica laser remove uma largura finita de material conhecida como kerf — geralmente entre 0,08 mm e 0,25 mm dependendo da lente focal, diodo versus CO2, assistência de ar e densidade do substrato. Como as junções compartilhadas de corte único removem o kerf nos dois lados em contato ao mesmo tempo, cortar sem testar pode deixar peças folgadas demais em madeira macia ou apertadas em excesso se uma compensação agressiva deformar abas pequenas.",
+          "Antes de cortar uma placa completa de 48 ou 100 peças, recorte ou gere uma amostra compacta de 4 a 9 peças exatamente na mesma chapa, adesivo ou compensado mascarado que vai utilizar. Verifique limpeza das bordas, nível de carbonização, resistência dos pescoços e encaixe sob boa iluminação, registre o perfil de máquina validado no software laser e mantenha o arquivo fonte .jigsawproject bem versionado no JigsawDesigner."
+        ],
+        "bullets": [
+          "Teste na mesma espessura de material, fita de mascaramento e adesivo de montagem — cada camada muda foco e corte.",
+          "Inspecione o verso do compensado ou MDF em busca de marcas de retorno e confirme que as peças se soltam sem força manual.",
+          "Reduza a densidade de peças ou alargue os pescoços no JigsawDesigner se abas finas queimarem ou enfraquecerem em madeira densa."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Por que as linhas internas do quebra-cabeça devem ser cortadas antes da borda externa no laser?",
+        "answer": "Cortar a borda externa por último mantém o quebra-cabeça preso à chapa ao redor enquanto todas as junções internas são executadas, evitando deslocamento ou inclinação causados pelo sopro de ar ou queda na grade."
+      },
+      {
+        "question": "Por que meu SVG abriu com outro tamanho físico no software de corte a laser?",
+        "answer": "Cada programa vetorial ou de corte adota por padrão 96 DPI, 72 DPI ou 1 unidade = 1 mm ao ler arquivos SVG. Confira imediatamente as medidas da caixa delimitadora e redimensione proporcionalmente para a largura e altura finais desejadas."
+      },
+      {
+        "question": "Posso preparar a geometria do quebra-cabeça e o formato das abas no iPad antes de passar ao computador do laser?",
+        "answer": "Sim. O JigsawDesigner roda nativamente no Mac, iPad e iPhone. Você pode criar e refinar as linhas de corte no iPad ou iPhone, exportar o SVG e transferi-lo para o computador conectado à sua cortadora laser."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Molde de Quebra-Cabeça Personalizado e Encaixes SVG",
+    "seoDescription": "Crie, importe e reutilize modelos de encaixe Bezier abertos no JigsawDesigner ou baixe moldes de quebra-cabeça SVG grátis para Mac, iPad e iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Anatomia de um modelo de encaixe em caminho aberto bem construído",
+        "paragraphs": [
+          "Diferente do contorno externo fechado de um quebra-cabeça, um modelo de encaixe no JigsawDesigner é uma curva vetorial aberta que define como uma borda vai do ponto inicial ao ponto final com um formato de travamento reconhecível no centro. Manter essa curva aberta em um único segmento permite que o motor nativo escale, oriente e encaixe o perfil com suavidade nas junções internas.",
+          "Bons modelos personalizados compartilham três cuidados estruturais: tangentes de entrada e saída equilibradas para que a junção continue sem quebras bruscas, folga de pescoço planejada com largura suficiente para resistir ao corte no seu material e número controlado de nós — normalmente de quatro a oito nós Bezier bem posicionados em vez de dezenas de pontos ruidosos. Menos alças e traçado limpo geram arcos mais suaves tanto em bordas curtas quanto longas."
+        ],
+        "bullets": [
+          "Comece e termine a curva aberta de forma limpa sobre uma linha de base previsível para manter transições contínuas.",
+          "Escolha a simetria das alças de propósito: curvas simétricas para equilíbrio clássico ou assimetria controlada para estilos de folha e onda.",
+          "Evite laços ultrafinos ou traços que se cruzam dentro da curva de encaixe, pois podem seccionar peças no corte.",
+          "Teste cada novo perfil em contagens baixas e altas de peças para observar como ele se adapta às bordas curtas junto ao contorno."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe os perfis SVG Folha e Arredondado para analisar"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Abra o guia completo do editor de modelos"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Montando uma biblioteca reutilizável no Mac, iPad e iPhone",
+        "paragraphs": [
+          "Se você cria quebra-cabeças para uma marca, linha pedagógica ou ateliê artesanal, o formato do seu encaixe se torna uma assinatura visual imediata. Em vez de redesenhar curvas a cada encomenda, monte um conjunto enxuto de modelos de encaixe testados — por exemplo, um perfil robusto de pescoço largo para tabuleiros de madeira grossa, uma forma clássica equilibrada para kits do dia a dia e uma curva botânica ou geométrica marcante para edições especiais.",
+          "Como o editor de modelos do JigsawDesigner aceita importação e exportação SVG, você pode fazer backup de cada perfil personalizado como um arquivo SVG leve independente, levar exatamente o mesmo modelo entre Mac e iPad ou arquivá-lo junto aos pacotes .jigsawproject de clientes para futuras reposições."
+        ],
+        "bullets": [
+          "Nomeie cada modelo personalizado com clareza indicando estilo e categoria de material (como Pescoco-Largo-Madeira ou Folha-Organica).",
+          "Exporte os SVGs de encaixe para a pasta de cada projeto para preservar juntos o contorno e a curva exata de conexão.",
+          "Baixe os perfis SVG Folha e Arredondado na página Moldes SVG grátis para ver geometria aberta funcionando na prática."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Por que um modelo de encaixe personalizado precisa ser um caminho aberto e não uma forma fechada?",
+        "answer": "O motor substitui trechos das bordas compartilhadas entre peças pela curva do modelo do ponto inicial ao ponto final. Um laço fechado não define um vão início-fim claro, enquanto um caminho Bezier aberto se ajusta com limpeza às linhas de corte internas."
+      },
+      {
+        "question": "Posso compartilhar meus modelos de encaixe personalizados entre Mac, iPad e iPhone?",
+        "answer": "Sim. Exporte o perfil de encaixe como arquivo SVG no editor de modelos e importe-o nos seus outros dispositivos Apple sempre que quiser usar exatamente a mesma curva de conexão."
+      },
+      {
+        "question": "Onde posso baixar arquivos SVG de perfis de encaixe de exemplo para examinar?",
+        "answer": "Visite a página Moldes SVG grátis para baixar os perfis abertos Folha e Arredondado exportados do JigsawDesigner 1.6.0, além de moldes em branco de 12 a 100 peças."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "Editor de Quebra-Cabeça SVG e Vetor para Apple",
+    "seoDescription": "Desenhe, importe e edite linhas SVG de quebra-cabeça com Bezier, Point Edit, Camadas, zoom 1%–3200% e arquivos .jigsawproject no Mac, iPad e iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Edição precisa de nós, camadas e transformações até 3200% de zoom",
+        "paragraphs": [
+          "O trabalho em linhas de corte de quebra-cabeças depende de detalhes submilimétricos: uma folga minúscula no fechamento de um contorno, um pescoço apertado perto de uma orelha ou nadadeira, ou um traço decorativo perdido dentro de um grupo de corte. A tela vetorial do JigsawDesigner escala com fluidez da visão geral em 1% até inspeção detalhada em 3200% para confirmar a continuidade exata dos nós sem suposições.",
+          "Como Select e Point Edit atuam direto tanto no grupo do quebra-cabeça gerado quanto em artes importadas, você não precisa voltar a uma suíte de ilustração no desktop só para mover alguns nós, travar uma camada de fundo ou girar o layout para aproveitar a chapa. Leituras numéricas de largura, altura, posição e rotação no Inspetor complementam o controle tátil direto no Mac, iPad e iPhone."
+        ],
+        "bullets": [
+          "Use Select para alinhar objetos inteiros, escalar com proporção travada, agrupar e girar o layout na tela.",
+          "Alterne para Point Edit para refinar nós Bezier individuais e alças direcionais em contornos ou linhas geradas.",
+          "Trave artes de referência e controle a visibilidade de grupos em Camadas para conferir os caminhos de corte de forma isolada.",
+          "Conte com histórico completo de desfazer e refazer ao testar ajustes em seleções múltiplas ou junções de contorno."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe arquivos SVG de exemplo para abrir e editar no JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Consulte a referência de ferramentas de edição vetorial"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Gerenciando pacotes .jigsawproject e recursos SVG incorporados",
+        "paragraphs": [
+          "Projetos em andamento são salvos como pacotes .jigsawproject autocontidos que guardam metadados do documento, geometria SVG editável e recursos incorporados. Organizar projetos fonte ao lado dos SVGs exportados mantém uma separação clara entre arquivos mestres editáveis e entregáveis prontos para impressão ou corte.",
+          "A versão 1.6.0 reforça a preservação de imagens incorporadas, gradientes, padrões e máscaras de recorte ao reabrir e salvar documentos novamente. Ao trazer artes de outros programas de ilustração, incorpore imagens bitmap diretamente no SVG em vez de referenciar URLs HTTP externas para que o arquivo abra de forma previsível offline no Mac, iPad ou iPhone."
+        ],
+        "bullets": [
+          "Guarde um pacote mestre .jigsawproject para cada modelo de quebra-cabeça para que revisões nunca comecem de exportações achatadas.",
+          "Incorpore imagens locais dentro do arquivo SVG antes de importar, em vez de vincular recursos HTTP remotos.",
+          "Use atalhos de teclado no Mac e no iPad com teclado externo para acelerar troca de ferramentas, zoom e agrupamento."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Posso editar um molde de quebra-cabeça SVG baixado da internet?",
+        "answer": "Sim. Importe o SVG no JigsawDesigner, inspecione seus grupos no painel Camadas, desagrupe ou isole os caminhos necessários, refine os nós com Point Edit e exporte um SVG atualizado."
+      },
+      {
+        "question": "O que é salvo dentro de um arquivo .jigsawproject?",
+        "answer": "Um pacote .jigsawproject guarda juntos os metadados do documento, a hierarquia editável de camadas SVG e os recursos locais incorporados para reabrir e revisar projetos entre sessões."
+      },
+      {
+        "question": "O editor tem suporte a Apple Pencil e toque no iPad e no iPhone?",
+        "answer": "Sim. A interface nativa para Apple se adapta a Mac, iPad e iPhone, permitindo desenhar contornos à mão livre com Pencil, ajustar alças Bezier e inspecionar Camadas no celular, tablet ou desktop."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Como Fazer Quebra-Cabeça Corte a Laser SVG: Guia",
+    "seoDescription": "Guia passo a passo para criar quebra-cabeça corte a laser em SVG: contorno fechado, modelos de encaixe, ajustes em Point Edit, teste de kerf e revisões.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Avalie o teste de corte e itere no .jigsawproject",
+        "paragraphs": [
+          "Inspecione as peças do seu pequeno teste em retalho com manuseio normal. Levante com cuidado duas peças encaixadas por um canto para ver se o travamento se mantém firme e flexione o pescoço mais estreito para confirmar que não racha no sentido da fibra da madeira nem descola o papel aplicado. Se alguma peça ficar frágil ou mal distribuída perto de curvas da borda, volte ao documento .jigsawproject salvo em vez de tentar remendos frágeis em um arquivo já achatado na máquina.",
+          "No JigsawDesigner, você pode mover nós Bezier pontuais em Point Edit ou ocultar o primeiro grupo gerado, aumentar Min Slot Distance, trocar para um perfil de encaixe aberto mais resistente e gerar uma nova rodada no mesmo arquivo. Versionar projetos mestres limpos economiza horas sempre que você muda de fornecedor de madeira ou de espessura de chapa."
+        ],
+        "bullets": [
+          "Verifique a firmeza do encaixe tanto a favor quanto contra a direção das fibras do compensado.",
+          "Anote velocidade, potência, número de passadas e espessura validados no seu caderno de oficina.",
+          "Mantenha seu perfil de encaixe vencedor exportado em SVG para que os próximos quebra-cabeças reproduzam exatamente o ajuste testado."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe moldes iniciais e perfis de encaixe grátis para praticar"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Aprenda a projetar perfis de encaixe personalizados mais resistentes"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Produza várias edições de dificuldade a partir de um único contorno mestre",
+        "paragraphs": [
+          "Depois de validar sua silhueta externa e seu modelo de encaixe no material real, você pode criar toda uma escada de dificuldades — como uma edição inicial de 24 peças, uma edição familiar de 48 peças e um desafio de 100 peças — usando exatamente o mesmo contorno mestre fechado. Manter a camada de silhueta travada no .jigsawproject mestre permite duplicar o projeto, ajustar contagem de peças desejada e Grid Size, verificar a largura mínima dos pescoços na nova escala e exportar linhas SVG limpas para cada versão."
+        ],
+        "bullets": [
+          "Duplique o .jigsawproject mestre para cada faixa de peças para manter todas as edições editáveis separadamente.",
+          "Revise novamente pontas estreitas do contorno sempre que aumentar o número de peças para evitar fragmentos diminutos na borda.",
+          "Exporte arquivos SVG com nomes claros incluindo nome da silhueta, dimensões finais e quantidade de peças."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Com quantas peças devo começar meu primeiro quebra-cabeça corte a laser?",
+        "answer": "Comece com 12 a 24 peças em uma placa prática de 150–240 mm. Peças maiores facilitam avaliar o encaixe do kerf, carbonização, limpeza da fita de mascaramento e resistência dos pescoços antes de avançar para 48 ou mais de 100 peças."
+      },
+      {
+        "question": "Preciso de outro aplicativo vetorial no computador para ajustar as linhas de corte geradas?",
+        "answer": "Não. O JigsawDesigner devolve o quebra-cabeça gerado como um grupo SVG editável com Camadas, Select, Point Edit e transformações numéricas integrados no Mac, iPad e iPhone."
+      },
+      {
+        "question": "Onde encontro arquivos SVG de quebra-cabeças em branco prontos para testar antes de desenhar meu próprio contorno?",
+        "answer": "Acesse nossa página Moldes SVG grátis para baixar quebra-cabeças em branco de corte único de 12, 24, 48 e 100 peças, além de contornos iniciais de círculo e coração."
+      }
+    ]
+  }
+}

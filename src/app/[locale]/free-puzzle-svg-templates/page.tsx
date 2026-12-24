@@ -9,9 +9,8 @@ import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {getMediaDimensions} from "@/config/media";
-import {isRouteAvailable, isSiteLocale, PRIMARY_SEO_LOCALES} from "@/config/seo";
+import {FULL_CONTENT_LOCALES, isRouteAvailable, isSiteLocale} from "@/config/seo";
 import {getTemplatesPage, type PuzzleTemplateItem} from "@/content/templates-page";
-import {isTierOneLocale} from "@/content/types";
 import {Link} from "@/i18n/navigation";
 import {
   absoluteUrl,
@@ -25,14 +24,13 @@ const pathname = "/free-puzzle-svg-templates";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PRIMARY_SEO_LOCALES.map((locale) => ({locale}));
+  return FULL_CONTENT_LOCALES.map((locale) => ({locale}));
 }
 
 function resolvePage(locale: string) {
   if (
     !isSiteLocale(locale) ||
-    !isRouteAvailable(pathname, locale) ||
-    !isTierOneLocale(locale)
+    !isRouteAvailable(pathname, locale)
   ) {
     notFound();
   }

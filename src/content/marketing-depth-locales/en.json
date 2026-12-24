@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Jigsaw Puzzle Generator & SVG Cutline Software",
+    "seoDescription": "Generate editable jigsaw puzzle SVG cutlines from any closed outline on Mac, iPad & iPhone. Tune piece count, slot templates & refine points before export.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Preparing clean closed outlines for reliable generation",
+        "paragraphs": [
+          "The quality of any generated jigsaw cutline starts with the closed outer contour. While basic rectangular puzzles are straightforward, custom silhouettes—such as animals, logos, botanical shapes, or holiday ornaments—expose geometric edge cases when curves pinch tightly or self-intersect. Preparing the outline deliberately before running the native C++ engine prevents sliver pieces and awkward edge fragments.",
+          "In JigsawDesigner 1.6.0, open the imported SVG in the Layers panel first and inspect whether the intended outer border is a single continuous closed path rather than multiple disconnected line segments. If your source artwork comes from a sketch or trace tool, use Point Edit to remove clustered micro-nodes along smooth bends and confirm that narrow appendages are wider than your target piece width."
+        ],
+        "bullets": [
+          "Keep the target outer silhouette as one closed vector path without self-intersecting loops.",
+          "Simplify overly dense anchor clusters so edge intersections remain smooth and predictable.",
+          "Check narrow features (such as ears, tails, or thin stems) against your Grid Size so pieces stay sturdy when cut.",
+          "Isolate decorative artwork or reference layers by locking or hiding them before running generation."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download free starter outlines & blank puzzle SVGs"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Read the full generation parameter reference"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Balancing piece count, grid size, and slot distance",
+        "paragraphs": [
+          "Rather than treating puzzle generation as a single-click black box, experienced puzzle designers iterate through two or three fast parameter passes to balance visual rhythm against structural strength. Target Piece Count sets the overall density goal, while Grid Size determines the underlying spatial subdivision scale that guides how irregular boundaries partition into neighboring pieces.",
+          "Minimum and Maximum Slot Distance determine how close a tab or blank can sit to a corner or adjacent interlock. On thicker substrates such as 4 mm to 6 mm plywood or cast acrylic, increasing Minimum Slot Distance keeps interlocks comfortably away from sharp junctions so thin tabs do not snap during assembly. For lightweight chipboard or display pieces with fine artwork, a tighter range allows more frequent interlocking along short interior seams.",
+          "Because JigsawDesigner returns each generation pass as a structured editable group in Layers, you can compare passes side by side, toggle visibility to evaluate edge balance, and save the cleanest version inside your .jigsawproject package before exporting the final SVG."
+        ],
+        "bullets": [
+          "Start with a coarse target piece count to verify silhouette fit before dialing up higher piece density.",
+          "Widen Minimum Slot Distance when scaling down a layout or designing for thicker wood and acrylic stock.",
+          "Pair custom open-path slot templates with slightly lower density first so organic tabs have room to breathe.",
+          "Keep one untouched boundary layer in your .jigsawproject file so regenerating alternate sizes takes moments."
+        ],
+        "note": "Need immediate starting geometry? Grab a 12, 24, 48, or 100-piece blank SVG or closed heart outline from our Free SVG Templates library and test parameter variations inside JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Can JigsawDesigner generate puzzles inside non-rectangular custom shapes?",
+        "answer": "Yes. Draw a closed custom contour using Bezier, Pencil, Circle, or Polygon tools, or import an existing closed SVG silhouette. The native engine builds internal cutlines inside that boundary and returns them as an editable group."
+      },
+      {
+        "question": "How is a native Apple puzzle generator different from browser-only generators?",
+        "answer": "Browser generators typically output a locked grid download with minimal post-generation editing. JigsawDesigner combines native C++ generation with a full vector editor on Mac, iPad, and iPhone—allowing custom open Bezier slot profiles, Layers management, Point Edit node refinement, and local .jigsawproject archives."
+      },
+      {
+        "question": "Can I adjust a single awkward piece after generating the cutlines?",
+        "answer": "Yes. Expand the generated group in the Layers panel, select the specific path, and switch to Point Edit to move individual anchors or adjust Bezier handles before exporting SVG."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Jigsaw Dieline Generator — Custom SVG Cutlines",
+    "seoDescription": "Design custom jigsaw puzzle dielines with editable SVG cutlines, reusable Bezier slot profiles, Layers & Point Edit on Mac, iPad, and iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Single-cut shared dielines versus per-piece closed polygons",
+        "paragraphs": [
+          "In print packaging and wooden puzzle production, dieline geometry determines how cleanly a cutting head or steel rule separates neighboring pieces. A clean single-cut dieline represents each interior seam as one shared vector path rather than stacking two closed piece outlines edge to edge.",
+          "When two overlapping edges occupy the exact same coordinates, laser beams traverse every shared seam twice—doubling thermal char, widening the physical kerf gap, and loosening the finished interlock fit. Even on drag-knife plotters, double passes tear cardstock fibers along tight tab necks. Inspecting the generated SVG in Layers and zooming to 400%–1600% in JigsawDesigner helps confirm that internal cutlines remain clean before downstream handoff."
+        ],
+        "bullets": [
+          "Separate the outer boundary from interior cutlines so your cutter can run interior seams before releasing the outer perimeter.",
+          "Avoid overlapping stroke duplicates that cause double-pass burning or paper tearing.",
+          "Inspect tight junctions along curved outer borders with Point Edit before exporting SVG.",
+          "Keep artwork registration marks or print layers strictly separate from cutting paths when preparing combined print-and-cut layouts."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Inspect & download sample single-cut dieline SVGs"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Review the laser-cutting SVG preflight workflow"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Engineering durable tab necks and clean perimeter corners",
+        "paragraphs": [
+          "Every interlocking dieline balances tactile holding strength against tear resistance. The narrowest point across a tab's neck governs how well a piece survives repeated assembly and disassembly in cardboard, chipboard, basswood, or acrylic. If a tab neck is too pinched relative to material thickness, pieces snap during unboxing; if the bulb flare is too shallow, assembled sections slide apart when lifted.",
+          "With JigsawDesigner's Template Editor and post-generation Point Edit mode, you control both the macro profile and local geometry. You can create a gentler wide-neck slot template for thick hardwood or children's puzzles, and a crisper classic bulb profile for fine-kerf thin plywood or laminated board, then fine-tune individual anchors where an internal cutline meets an irregular silhouette edge."
+        ],
+        "bullets": [
+          "Match neck width to substrate thickness: thicker materials need wider necks and smoother inner radii.",
+          "Check acute angles where an interior cutline intersects a curved outer silhouette—adjust the end anchor closer to perpendicular to avoid fragile sharp tips.",
+          "Export reusable slot template SVGs alongside your project so your entire product line shares consistent interlock feel."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "How should print artwork be aligned with a jigsaw dieline SVG?",
+        "answer": "Keep the exported dieline SVG on a dedicated non-printing cut layer in your layout or RIP software, align its bounding box to your print bleed area, and verify physical dimensions in millimeters or inches before producing a proof."
+      },
+      {
+        "question": "What is the difference between a jigsaw dieline and a Whimsy piece?",
+        "answer": "A dieline is the complete vector cut pattern covering the outer boundary and internal piece-separation seams. A Whimsy is a specific figural piece with a recognizable silhouette embedded inside a puzzle. JigsawDesigner does not generate Whimsy pieces automatically; you can import or draw custom contours deliberately and inspect how they meet surrounding cutlines."
+      },
+      {
+        "question": "Can I reuse one custom dieline style across multiple puzzle sizes?",
+        "answer": "Yes. Save your open-path slot profile in the Templates panel (or export it as a standalone template SVG), then apply it to new boundaries of different dimensions and piece counts."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Laser-Cut Jigsaw Puzzle SVG Workflow & Preflight",
+    "seoDescription": "Prepare clean jigsaw puzzle SVG cutlines in JigsawDesigner, then verify units, scale, cut order, kerf & scrap tests in LightBurn, xTool, or Glowforge workflows.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Checking SVG units, stroke colors, and cut order on import",
+        "paragraphs": [
+          "One of the most frequent surprises when moving a puzzle SVG from a design app to laser-control software is unexpected scaling. SVG coordinates can be interpreted at 96 DPI, 72 DPI, or direct millimeter units depending on the receiving program's import preferences. Always inspect the bounding-box width and height in millimeters or inches immediately after import and lock aspect ratio if rescaling is needed.",
+          "Equally important is cut sequence. If the laser cuts the outer puzzle border first, the entire sheet can drop slightly onto the honeycomb bed or shift under air assist before internal seams finish, ruining registration across the remaining pieces. Separating the outer contour from interior cutlines lets your downstream laser tool assign internal seams to an earlier cut layer and the outer border to the final pass."
+        ],
+        "bullets": [
+          "Verify exact physical dimensions in your cutting software immediately upon SVG import.",
+          "Assign internal piece-separation cutlines to run before the outer perimeter contour.",
+          "Inspect node count and remove any hidden reference shapes or non-cutting artwork layers prior to running the job.",
+          "Disable unintentional fill engraving on cut layers so every path is interpreted strictly as a line cut."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Test your cutter with our free single-cut starter SVGs"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Follow the complete 6-step laser puzzle guide"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Running a small kerf and material calibration test first",
+        "paragraphs": [
+          "Every laser optics setup removes a finite width of material known as kerf—commonly around 0.08 mm to 0.25 mm depending on focal lens, diode versus CO2 wavelength, air assist, and substrate density. Because shared single-cut puzzle seams remove kerf along both mating edges simultaneously, pieces cut without testing can end up looser than expected on soft wood or excessively tight if aggressive kerf offsets distort small tabs.",
+          "Before cutting a full 48-piece or 100-piece board, crop or generate a compact 4-to-9 piece swatch on the exact same sheet stock, adhesive backing, or masked plywood you plan to use. Verify edge cleanliness, charring level, tab neck durability, and tactile assembly feel under real lighting, then record the validated machine profile in your cutter software while keeping the source .jigsawproject file cleanly versioned in JigsawDesigner."
+        ],
+        "bullets": [
+          "Test on identical material thickness, masking tape, and adhesive print mounting—each changes focus and cut behavior.",
+          "Inspect the backside of plywood or MDF for blowback marks and confirm pieces drop cleanly without manual force.",
+          "Adjust piece density or widen slot necks in JigsawDesigner if narrow tabs char or weaken on dense wood."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Why should internal puzzle cutlines run before the outer border on a laser cutter?",
+        "answer": "Cutting the outer boundary last keeps the puzzle sheet anchored to the surrounding stock while every internal seam is cut, preventing shifting or tilt caused by air assist or bed drop."
+      },
+      {
+        "question": "Why did my SVG import at a different physical size in my laser software?",
+        "answer": "Different vector and cutter programs default to 96 DPI, 72 DPI, or 1 unit = 1 mm when reading SVG files. Check the imported bounding-box dimensions right away and rescale proportionally to your intended finished width and height."
+      },
+      {
+        "question": "Can I prepare both the puzzle geometry and custom tab shape on an iPad before moving to my laser computer?",
+        "answer": "Yes. JigsawDesigner runs natively on Mac, iPad, and iPhone. You can design and refine the cutlines on iPad or iPhone, export the SVG, and transfer it to the workstation connected to your laser cutter."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Custom Jigsaw Puzzle Template & SVG Slot Profiles",
+    "seoDescription": "Build, import & reuse custom open-path Bezier jigsaw slot templates in JigsawDesigner, or download free starter puzzle SVG templates for Mac, iPad & iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Anatomy of a well-behaved open-path slot template",
+        "paragraphs": [
+          "Unlike a closed puzzle outer border, a slot template in JigsawDesigner is an open vector curve that defines how one edge transitions from start endpoint to finish endpoint with a recognizable interlocking feature in the middle. Keeping that curve open and single-segment lets the native engine scale, orient, and seat the profile smoothly along interior seams.",
+          "Great custom templates share three structural habits: balanced entry and exit tangents so the seam joins cleanly without sharp kinks, deliberate neck clearance wide enough to survive cutting in your target material, and restrained anchor count—typically four to eight well-placed Bezier anchors rather than dozens of noisy points. Fewer, cleaner handles produce smoother arcs across both short and long piece edges."
+        ],
+        "bullets": [
+          "Start and end the open curve cleanly along a predictable baseline so transitions stay continuous.",
+          "Keep handle symmetry intentional—use symmetric curves for classic balance or controlled asymmetry for organic leaf and wave styles.",
+          "Avoid razor-thin loops or self-crossing strokes inside the slot curve that could sever pieces during cutting.",
+          "Test each new custom profile at both low and high piece counts to see how it scales on short border edges."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download Leaf & Rounded slot profile SVGs to study"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Open the complete Template Editor guide"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Building a reusable studio library across Mac, iPad, and iPhone",
+        "paragraphs": [
+          "If you design puzzles for a brand, classroom series, or craft shop, your custom interlock shape becomes a recognizable visual signature. Rather than redrawing curves for every commission, build a small set of tested slot templates—for example, a wide-neck durable profile for thick wooden boards, a classic balanced bulb for everyday tabletop sets, and an expressive botanical or geometric curve for collector editions.",
+          "Because JigsawDesigner's Template Editor supports both SVG import and SVG export, you can back up every custom connection profile as a lightweight standalone SVG file, share the exact template between your Mac and iPad, or archive it next to client .jigsawproject packages for future reprints."
+        ],
+        "bullets": [
+          "Name each custom template clearly by intended style and material class (for example, Wide-Neck-Wood or Organic-Leaf).",
+          "Export custom slot SVGs into your project folder so every commission preserves both its boundary and its exact slot curve.",
+          "Download our Leaf and Rounded Knob slot SVGs from the Free SVG Templates hub to see working open-path geometry in action."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Why must a custom slot template be an open path instead of a closed shape?",
+        "answer": "The engine replaces segments along shared piece edges with the template curve from start point to end point. A closed loop has no clear start-to-end seam span, whereas an open Bezier path maps cleanly onto interior cutlines."
+      },
+      {
+        "question": "Can I share my custom slot templates between Mac, iPad, and iPhone?",
+        "answer": "Yes. Export the slot profile as an SVG file from the Template Editor and import it on your other Apple devices whenever you want the exact same connection curve."
+      },
+      {
+        "question": "Where can I download sample slot profile SVGs to inspect?",
+        "answer": "Visit the Free SVG Templates page to download both the Leaf and Rounded Knob open-path slot SVGs exported from JigsawDesigner 1.6.0, along with blank 12–100 piece starter templates."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "SVG Puzzle Editor & Vector Drawing Tool for Apple",
+    "seoDescription": "Draw, import & edit SVG puzzle cutlines with Bezier tools, Point Edit, Layers, 1%–3200% zoom, and .jigsawproject saves natively on Mac, iPad & iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Precision node, layer, and transform editing up to 3200% zoom",
+        "paragraphs": [
+          "Puzzle cutline work lives in sub-millimeter details: a tiny gap at a contour closure, a slightly pinched tab neck near an ear or fin, or an extra decorative path sitting inside a cutting group. JigsawDesigner's vector canvas scales smoothly from 1% overview down to 3200% close-up inspection so you can verify exact anchor continuity without guessing.",
+          "Because Select and Point Edit work directly on the generated puzzle group as well as imported artwork, you do not have to round-trip back to a desktop illustration suite just to nudge a few anchors, lock a background layer, or rotate a layout to fit your stock orientation. Numeric width, height, position, and rotation readouts in the Inspector complement tactile on-canvas handles on Mac, iPad, and iPhone."
+        ],
+        "bullets": [
+          "Use Select for whole-object alignment, aspect-locked scaling, grouping, and canvas rotation.",
+          "Switch to Point Edit to refine individual Bezier anchors and directional control handles on boundaries or generated cutlines.",
+          "Lock reference graphics and toggle group visibility in Layers to inspect cut paths in complete isolation.",
+          "Rely on full undo/redo history while experimenting with multi-selection edits or contour joins."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download sample SVGs to open and edit in JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Read the Vector Editing tool reference"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Managing .jigsawproject packages and embedded SVG assets",
+        "paragraphs": [
+          "Working projects are saved as self-contained .jigsawproject packages holding document metadata, editable SVG geometry, and embedded assets. Keeping source projects organized alongside exported SVGs gives you a clean separation between master editable files and finalized deliverables sent to downstream printing or cutting software.",
+          "Version 1.6.0 strengthens preservation of embedded images, gradients, patterns, and clipping paths when reopening and re-saving documents. When bringing in artwork from external illustration tools, embed bitmap artwork directly inside the SVG rather than referencing external HTTP URLs so your file opens predictably offline on Mac, iPad, or iPhone."
+        ],
+        "bullets": [
+          "Store a master .jigsawproject archive for every puzzle design so revisions never start from flattened exports.",
+          "Embed local imagery inside SVG files before import rather than linking remote HTTP assets.",
+          "Use keyboard shortcuts on Mac and iPad with external keyboards to speed up tool switching, zooming, and grouping."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Can I edit an existing SVG puzzle template downloaded from the web?",
+        "answer": "Yes. Import the SVG into JigsawDesigner, inspect its groups in the Layers panel, ungroup or isolate paths as needed, refine anchors with Point Edit, and export an updated SVG."
+      },
+      {
+        "question": "What is stored inside a .jigsawproject file?",
+        "answer": "A .jigsawproject package keeps your document metadata, editable SVG layer hierarchy, and embedded local assets together so you can reopen and revise projects across sessions."
+      },
+      {
+        "question": "Does the editor support Apple Pencil or touch on iPad and iPhone?",
+        "answer": "Yes. The native Apple interface adapts to Mac, iPad, and iPhone form factors so you can draw freehand contours with Pencil, adjust Bezier handles, and inspect Layers on mobile or desktop."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "How to Make a Laser-Cut Jigsaw Puzzle SVG Guide",
+    "seoDescription": "Step-by-step guide to creating a laser-cut jigsaw puzzle SVG: closed outline setup, custom slot templates, Point Edit cleanup, kerf tests & project revisions.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Evaluate your test cut and iterate in .jigsawproject",
+        "paragraphs": [
+          "Inspect the pieces from your small scrap test under normal handling. Gently lift two joined pieces by one corner to check whether the interlock holds cleanly, and flex the narrowest tab neck to confirm it does not split along the wood grain or delaminate mounted artwork. If pieces feel overly fragile or awkwardly shaped near curved perimeter corners, return to your saved .jigsawproject document rather than attempting fragile edits on a flattened cutter file.",
+          "In JigsawDesigner, you can either nudge individual Bezier anchors in Point Edit or toggle off the first generated group, widen Minimum Slot Distance, swap to a sturdier open-path slot profile, and generate a revised cutline pass in the same file. Versioning clean master projects saves hours whenever you switch wood suppliers or change sheet thickness."
+        ],
+        "bullets": [
+          "Check interlock tightness both along and across the plywood grain direction.",
+          "Document the validated cutter speed, power, pass count, and material thickness in your workshop notes.",
+          "Keep your winning slot template exported as an SVG so future puzzles match the exact tested fit."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download free starter templates & slot profiles to practice"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Learn how to design sturdier custom slot profiles"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Produce multiple difficulty editions from one master outline",
+        "paragraphs": [
+          "Once your outer silhouette and custom slot template are validated on real stock, you can build an entire difficulty ladder—such as a 24-piece beginner edition, a 48-piece family edition, and a 100-piece challenge edition—from the exact same closed master outline. Keeping the silhouette layer locked in your master .jigsawproject lets you duplicate the project, adjust Target Piece Count and Grid Size, inspect minimum neck width at the new scale, and export clean SVG cutlines for each SKU."
+        ],
+        "bullets": [
+          "Duplicate the master .jigsawproject for each piece-count tier so every edition remains independently editable.",
+          "Re-check narrow contour tips whenever increasing piece count so tiny edge fragments do not form.",
+          "Export clearly named SVG files that include silhouette name, finished dimensions, and piece count."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "How many pieces should I start with for my first laser-cut jigsaw puzzle?",
+        "answer": "Start with 12 to 24 pieces on a manageable 150–240 mm board. Larger pieces make it much easier to evaluate kerf fit, charring, masking cleanup, and tab neck durability before moving up to 48 or 100+ pieces."
+      },
+      {
+        "question": "Do I need a separate desktop vector app to tweak generated puzzle cutlines?",
+        "answer": "No. JigsawDesigner returns the generated puzzle as an editable SVG group with Layers, Select, Point Edit, and numeric transforms built in across Mac, iPad, and iPhone."
+      },
+      {
+        "question": "Where can I grab ready-to-test blank puzzle SVGs before drawing my own outline?",
+        "answer": "Head to our Free SVG Templates hub to download blank 12, 24, 48, and 100-piece single-cut SVGs plus circular and heart starter outlines."
+      }
+    ]
+  }
+}

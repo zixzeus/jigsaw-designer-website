@@ -1,0 +1,243 @@
+{
+  "navLabel": "תבניות SVG בחינם",
+  "homeCardEyebrow": "קובצי וקטור להורדה",
+  "homeCardTitle": "תבניות פאזל SVG בחינם",
+  "homeCardDescription": "הורידו תבניות פאזל SVG ריקות בחיתוך יחיד של 12, 24, 48 ו-100 חלקים, קווי מתאר עגול ולב, וכן דוגמאות ופרופילי חיבור שיוצאו בפועל מ-JigsawDesigner 1.6.0.",
+  "seoTitle": "תבניות פאזל SVG בחינם להורדה (12–100 חלקים)",
+  "seoDescription": "הורידו תבנית פאזל SVG חינמית וניתנת לעריכה (12, 24, 48, 100 חלקים, עיגול, לב) לצד קווי חיתוך ופרופילי חיבור פתוחים שיוצאו מ-JigsawDesigner 1.6.0.",
+  "eyebrow": "ספריית תבניות SVG חינמית",
+  "title": "תבניות פאזל SVG בחינם הניתנות לעריכה",
+  "intro": "הורידו תבניות פאזל גאומטריות נקיות בחיתוך יחיד, קווי מתאר סגורים להתחלה וקובצי SVG אמיתיים שיוצאו מ-JigsawDesigner 1.6.0. בדקו את המסלולים בכל עורך וקטורי או ייבאו קו מתאר ופרופיל חיבור ל-JigsawDesigner ב-Mac, ב-iPad או ב-iPhone כדי להפיק מספר חלקים מותאם אישית.",
+  "starterHeading": "תבניות פאזל SVG גאומטריות ריקות וקווי מתאר",
+  "starterIntro": "כל קובץ מלבני או עגול מפריד בין המסגרת החיצונית (#111827) לבין קווי החיבור הפנימיים המשותפים בחיתוך יחיד המבוססים על עקומות Bezier (#1A66CC), כך שצלעות סמוכות נחתכות פעם אחת במקום פעמיים. קובץ הלב מספק גבול סגור ונקי שמוכן לחלוקה לכל צפיפות חלקים.",
+  "exportedHeading": "קווי חיתוך ופרופילי חיבור שיוצאו מ-JigsawDesigner 1.6.0",
+  "exportedIntro": "בחנו קווי חיתוך SVG אמיתיים שיוצאו מ-JigsawDesigner 1.6.0 על גבי צורות לא מלבניות, לצד שני קובצי SVG של פרופילי חיבור בעלי מסלול פתוח שאפשר לייבא ישירות לעורך התבניות (Template Editor).",
+  "guideHeading": "איך להתאים ולהכין את תבניות הפאזל SVG הללו",
+  "guideIntro": "השתמשו בקבצים אלה כגאומטריית פתיחה לאבות-טיפוס, לקביעת מידות פריסה או לבדיקת תהליך החיתוך שלכם.",
+  "faqHeading": "שאלות נפוצות",
+  "relatedHeading": "המשיכו לתהליכי עבודה ב-JigsawDesigner",
+  "labels": {
+    "home": "דף הבית",
+    "pageName": "תבניות SVG בחינם",
+    "breadcrumbs": "פירורי לחם",
+    "downloadSvg": "הורדת SVG",
+    "pieces": "פריסה",
+    "dimensions": "מידה נומינלית",
+    "structure": "מבנה SVG",
+    "source": "מקור",
+    "usageNoteTitle": "הערה על גאומטריה וקטורית",
+    "usageNoteBody": "כל התבניות מסופקות כגאומטריית SVG וקטורית ניתנת לעריכה ללא הגדרות עוצמה, מהירות או רוחב חיתוך (kerf) של מכונה ספציפית. תמיד בדקו יחידות מידה, קנה מידה ופרשנות קווים ובצעו חיתוך ניסיון קטן על שארית חומר בתוכנת החיתוך שלכם לפני עבודה על לוח שלם.",
+    "ctaTitle": "צריכים מספר חלקים מותאם, קו מתאר ייחודי או צורת חיבור משלכם?",
+    "ctaDescription": "פתחו כל גבול SVG סגור ב-JigsawDesigner 1.6.0 ב-Mac, ב-iPad או ב-iPhone, ציירו פרופיל חיבור פתוח בעקומת Bezier ולטשו כל צומת. כוללת 5 יצירות בחינם; מנוי Premium פותח יצירה ללא הגבלה וייצוא SVG.",
+    "ctaLabel": "הורידו את JigsawDesigner ב-App Store",
+    "ctaAria": "הורידו את JigsawDesigner ב-App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "תבנית פאזל SVG ריקה של 12 חלקים (4×3)",
+      "summary": "חלקים גדולים ומשתלבים שמתאימים ללוחות פעוטות, לאבות-טיפוס בדיקט עבה ולבדיקות כיול מהירות לרוחב החיתוך (kerf).",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "תבנית קווי חיתוך SVG ריקה של פאזל 12 חלקים בפריסת 4 על 3 עם מסגרת חיצונית מעוגלת ולשוניות פנימיות כחולות בחיתוך יחיד",
+      "sourceLabel": "תבנית SVG בסיסית בחיתוך יחיד",
+      "piecesLabel": "12 חלקים (רשת 4×3)",
+      "dimensionsLabel": "אזור פעיל 200 × 150 מ״מ",
+      "structureLabel": "קבוצות outer-boundary ו-internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "תבנית פאזל SVG ריקה של 24 חלקים (6×4)",
+      "summary": "גודל מאוזן למשחקי שולחן, הדבקת תמונות, תוספות למארזי מתנה, פעילויות כיתה ופריסות למגשי אקריליק.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "תבנית קווי חיתוך SVG ריקה של פאזל 24 חלקים בפריסת 6 על 4 עם קווי Bezier משתלבים בחיתוך יחיד",
+      "sourceLabel": "תבנית SVG בסיסית בחיתוך יחיד",
+      "piecesLabel": "24 חלקים (רשת 6×4)",
+      "dimensionsLabel": "אזור פעיל 240 × 160 מ״מ",
+      "structureLabel": "קבוצות outer-boundary ו-internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "תבנית פאזל SVG ריקה של 48 חלקים (8×6)",
+      "summary": "רשת חיתוך בצפיפות בינונית המותאמת למשטחי לייזר בגודל A4 ולעבודות בבריסטול עבה או בעץ טיליה דק.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "תבנית קווי חיתוך SVG ריקה של פאזל 48 חלקים בפריסת 8 על 6 עם לשוניות חיבור מתחלפות",
+      "sourceLabel": "תבנית SVG בסיסית בחיתוך יחיד",
+      "piecesLabel": "48 חלקים (רשת 8×6)",
+      "dimensionsLabel": "אזור פעיל 320 × 240 מ״מ",
+      "structureLabel": "קבוצות outer-boundary ו-internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "תבנית פאזל SVG ריקה של 100 חלקים (10×10)",
+      "summary": "רשת ריבועית של 100 חלקים עם תאים קומפקטיים בגודל 30 × 30 מ״מ לבדיקת סבילות kerf עדינה והתאמת גרפיקה צפופה.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "תבנית קווי חיתוך SVG ריקה וריבועית של פאזל 100 חלקים בפריסת 10 על 10",
+      "sourceLabel": "תבנית SVG בסיסית בחיתוך יחיד",
+      "piecesLabel": "100 חלקים (רשת 10×10)",
+      "dimensionsLabel": "אזור פעיל 300 × 300 מ״מ",
+      "structureLabel": "קבוצות outer-boundary ו-internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "תבנית פאזל עגול SVG (9 חלקים)",
+      "summary": "גבול חיצוני עגול סגור עם קווי חיתוך פנימיים בעקומות Bezier החתוכים בצורה נקייה בדיוק עד ההיקף.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "תבנית פאזל SVG עגולה עם 9 חלקים משתלבים בתוך גבול חיצוני עגול",
+      "sourceLabel": "תבנית SVG בסיסית בחיתוך יחיד",
+      "piecesLabel": "9 חלקים בתוך עיגול",
+      "dimensionsLabel": "קוטר חיצוני 192 מ״מ",
+      "structureLabel": "עיגול outer-boundary + קווי חיתוך חתוכים להיקף"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "קו מתאר חיצוני לפאזל בצורת לב SVG",
+      "summary": "קו מתאר סגור ונקי בצורת לב המבוסס על עקומת Bezier מעוקבת, מוכן לייבוא ל-JigsawDesigner ולחלוקה לכל מספר חלקים מבוקש.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "מסלול SVG וקטורי סגור ונקי של קו מתאר לב ליצירת פאזל מותאם אישית",
+      "sourceLabel": "קובץ SVG של גבול סגור להתחלה",
+      "piecesLabel": "קו מתאר חיצוני (ייבאו כדי ליצור)",
+      "dimensionsLabel": "קו מתאר לב 176 × 166 מ״מ",
+      "structureLabel": "מסלול Bezier מעוקב סגור יחיד"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "קווי חיתוך SVG לפאזל בצורת דרקון",
+      "summary": "פלט SVG אמיתי שנוצר ב-JigsawDesigner 1.6.0 מתוך צללית דרקון מורכבת ולא מלבנית.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "קובץ פאזל SVG בצורת דרקון שיוצא מ-JigsawDesigner 1.6.0 ומציג מסלולי חיבור לאורך קו מתאר לא סדיר",
+      "sourceLabel": "SVG שיוצא מ-JigsawDesigner 1.6.0",
+      "piecesLabel": "קווי חיתוך לצללית לא סדירה",
+      "dimensionsLabel": "257 × 276 יחידות SVG",
+      "structureLabel": "קבוצת Generated Jigsaw ניתנת לעריכה"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "קווי חיתוך SVG לפאזל בצורת פרי",
+      "summary": "צללית בוטנית מעוצבת שנוצרה במנוע ה-C++ המקורי עם מסלולים וקטוריים הניתנים לעריכה המוחזרים אל חלונית השכבות.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "קווי חיתוך SVG לפאזל בצורת פרי שיוצאו מ-JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG שיוצא מ-JigsawDesigner 1.6.0",
+      "piecesLabel": "קווי חיתוך לפאזל בצורה מותאמת",
+      "dimensionsLabel": "425 × 425 יחידות SVG",
+      "structureLabel": "קבוצת Generated Jigsaw ניתנת לעריכה"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "פרופיל חיבור פתוח בצורת עלה SVG",
+      "summary": "עקומת חיבור אורגנית א-סימטרית שיוצאה מ-JigsawDesigner. ייבאו אותה לעורך התבניות כדי לעצב צלעות פנימיות.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "תבנית פרופיל חיבור פתוח בעקומת Bezier בסגנון עלה מתוך JigsawDesigner 1.6.0",
+      "sourceLabel": "פרופיל חיבור SVG מ-JigsawDesigner 1.6.0",
+      "piecesLabel": "תבנית חיבור בעלת מסלול פתוח",
+      "dimensionsLabel": "159 × 224 יחידות SVG",
+      "structureLabel": "מסלול חיבור Bezier פתוח יחיד"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "פרופיל חיבור פתוח עם ראש מעוגל SVG",
+      "summary": "פרופיל לשונית מעוגל ומאוזן לשימוש חוזר בעיצוב חיבורים בתוך חלונית התבניות של JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "תבנית פרופיל חיבור פתוח בעקומת Bezier עם ראש מעוגל מתוך JigsawDesigner 1.6.0",
+      "sourceLabel": "פרופיל חיבור SVG מ-JigsawDesigner 1.6.0",
+      "piecesLabel": "תבנית חיבור בעלת מסלול פתוח",
+      "dimensionsLabel": "159 × 224 יחידות SVG",
+      "structureLabel": "מסלול חיבור Bezier פתוח יחיד"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. למה מסלולי SVG משותפים בחיתוך יחיד חשובים כל כך",
+      "body": "קבצים גרפיים כלליים רבים מייצאים כל חלק פאזל כמצולע סגור נפרד, וכך מניחים שני קווים זהים זה על גבי זה לאורך כל צלע משותפת. בשליחה לחותך לייזר או לסכין גרירה, קווים כפולים חותכים את אותו תפר פעמיים, מרחיבים את ה-kerf וחורכים צווארי חיבור דקים.",
+      "bullets": [
+        "תבניות ה-SVG המלבניות והעגולות כאן שומרות את התפרים הפנימיים כמסלולים משותפים ורציפים בתוך #internal-cutlines.",
+        "ההיקף החיצוני מבודד בתוך #outer-boundary כדי שתוכלו להגדיר בתוכנת החיתוך ביצוע של החיתוכים הפנימיים תחילה ואת החיתוך החיצוני בסוף."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. ייבאו קווי מתאר או פרופילי חיבור ל-JigsawDesigner",
+      "body": "כשאתם צריכים צפיפות חלקים שונה, צללית מותאמת כמו בעל חיים או לוגו, או פרופיל לשונית ייחודי משלכם, ייבאו כל קו מתאר SVG סגור או עקומת חיבור פתוחה אל JigsawDesigner 1.6.0.",
+      "bullets": [
+        "ייבאו את heart-puzzle-outline-v1.svg (או כל קובץ SVG סגור משלכם) למשטח הציור, והגדירו את Grid Size, מספר החלקים הרצוי (Target Piece Count) וטווח המרחקים Min/Max Slot Distance.",
+        "ייבאו את slot-leaf-v1.svg או את slot-round-v1.svg בתוך עורך התבניות כדי לראות כיצד ידיות Bezier פתוחות מעצבות את החיבורים שנוצרים.",
+        "עברו ל-Point Edit (עריכת צמתים) לאחר היצירה כדי להזיז נקודות עיגון, לרכך פינות צפופות סמוך להיקף ולשמור קובץ .jigsawproject לשימוש חוזר."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. בדקו יחידות, קנה מידה ו-kerf לפני החיתוך",
+      "body": "תוכנות וקטור וחיתוך שונות מפרשות קואורדינטות SVG ללא יחידות לפי 96 DPI, לפי 72 DPI או לפי יחס של 1 יחידה = 1 מ״מ. ודאו את המידות הפיזיות לפני שמתחילים לחתוך לוח מלא.",
+      "bullets": [
+        "בדקו את רוחב וגובה המסגרת התוחמת מיד לאחר פתיחת ה-SVG בתוכנת החיתוך, ושנו קנה מידה אם התוכנה מתייחסת אליו כברירת מחדל בפיקסלים לפי DPI.",
+        "חתכו מקטע ניסיון של 2×2 על שארית חומר כדי לוודא התאמה בין החלקים וחוזק צווארים בעובי המדויק של הדיקט, ה-MDF, האקריליק או הקרטון הדחוס שלכם."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "האם תבניות הפאזל SVG הריקות האלה חינמיות להורדה?",
+      "answer": "כן. אפשר להוריד את כל שש תבניות ה-SVG הגאומטריות הבסיסיות ואת ארבע דוגמאות הייצוא מ-JigsawDesigner 1.6.0 ישירות מהעמוד הזה, ללא צורך בפתיחת חשבון."
+    },
+    {
+      "question": "האם אפשר לשנות את גודל תבניות ה-SVG בלי לפגוע בחלקות העקומות?",
+      "answer": "כן. כל תבנית בנויה ממסלולי Bezier מעוקבים וקטוריים ולא מפיקסלים, כך ששינוי קנה המידה שומר על עקומות חלקות. הקפידו לבדוק את הרוחב המינימלי של צוואר הלשונית אחרי הקטנה עבור חומרים דקים או שבירים."
+    },
+    {
+      "question": "איך משנים את מספר החלקים או את צורת החיבור?",
+      "answer": "ייבאו את קו המתאר של הלב, מלבן או כל קו מתאר SVG סגור לתוך JigsawDesigner ב-Mac, ב-iPad או ב-iPhone. בחרו תבנית חיבור מובנית או מותאמת בעלת מסלול פתוח, קבעו את מספר החלקים הרצוי ואת מרחק החיבורים, והפיקו קבוצת קווי חיתוך SVG חדשה הניתנת לעריכה."
+    },
+    {
+      "question": "באיזה פורמט קובץ מסופקות התבניות?",
+      "answer": "כל התבניות בעמוד זה מסופקות בפורמט SVG, בהתאמה מלאה לתהליך הייבוא והייצוא הטבעי של SVG ב-JigsawDesigner."
+    },
+    {
+      "question": "האם התבניות כוללות הגדרות מהירות לייזר, עוצמה או kerf?",
+      "answer": "לא. תבניות ה-SVG מספקות גאומטריית קווי חיתוך וקטורית נקייה בלבד. את סדר החיתוך, קיזוז ה-kerf, המהירות, העוצמה ובדיקות בטיחות החומר יש להגדיר בתוכנת החיתוך שברשותכם."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "תבניות חיבור בהתאמה אישית",
+      "description": "ציירו, ייבאו והשתמשו שוב בפרופילי חיבור פתוחים בעקומות Bezier בעורך התבניות."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "מחולל פריסות חיתוך לפאזל (Dieline)",
+      "description": "הבינו גבולות חיצוניים, קווי חיתוך משותפים, לשוניות, שקעים וליטוש וקטורי."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "תהליך עבודה לפאזל SVG בחיתוך לייזר",
+      "description": "עברו על רשימת הבדיקות לפני שליחת גאומטריית SVG לתוכנת החיתוך."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "מדריך שלב-אחר-שלב לפאזל בחיתוך לייזר",
+      "description": "מדריך מעשי להגדרת גבול חיצוני, יצירה, עריכת צמתים ואימות לפני ייצור."
+    }
+  ]
+}

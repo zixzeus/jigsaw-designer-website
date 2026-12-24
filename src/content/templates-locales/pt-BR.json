@@ -1,0 +1,243 @@
+{
+  "navLabel": "Moldes SVG grátis",
+  "homeCardEyebrow": "Arquivos vetoriais para download",
+  "homeCardTitle": "Moldes de Quebra-Cabeça SVG Grátis",
+  "homeCardDescription": "Baixe moldes de quebra-cabeça SVG em branco com corte único de 12, 24, 48 e 100 peças, contornos de círculo e coração, além de exemplos reais e perfis de encaixe exportados do JigsawDesigner 1.6.0.",
+  "seoTitle": "Moldes de Quebra-Cabeça SVG Grátis (12–100 Peças)",
+  "seoDescription": "Baixe moldes de quebra-cabeça SVG editáveis grátis (12, 24, 48, 100 peças, círculo e coração) além de linhas de corte reais do JigsawDesigner 1.6.0.",
+  "eyebrow": "Biblioteca de moldes SVG grátis",
+  "title": "Moldes de Quebra-Cabeça SVG Grátis e Editáveis",
+  "intro": "Baixe moldes geométricos limpos de quebra-cabeça com corte único, contornos fechados iniciais e exportações SVG reais do JigsawDesigner 1.6.0. Inspecione os caminhos em qualquer editor vetorial ou importe um contorno e um perfil de encaixe no JigsawDesigner no Mac, iPad ou iPhone para gerar a quantidade de peças desejada.",
+  "starterHeading": "Moldes geométricos de quebra-cabeça SVG em branco e contornos",
+  "starterIntro": "Cada arquivo retangular e circular separa a borda externa (#111827) das linhas internas compartilhadas de corte único em curvas Bezier (#1A66CC), para que bordas adjacentes sejam cortadas uma única vez em vez de duas. O arquivo de coração traz um contorno fechado limpo pronto para receber qualquer densidade de peças.",
+  "exportedHeading": "Linhas de corte e perfis de encaixe exportados do JigsawDesigner 1.6.0",
+  "exportedIntro": "Explore linhas de corte SVG reais exportadas pelo JigsawDesigner 1.6.0 em silhuetas irregulares, junto com dois perfis de encaixe SVG em caminho aberto que você pode importar direto no editor de modelos.",
+  "guideHeading": "Como personalizar e preparar estes moldes SVG",
+  "guideIntro": "Use estes arquivos como geometria inicial para prototipagem, dimensionamento de layout ou testes no seu fluxo de corte.",
+  "faqHeading": "Perguntas frequentes",
+  "relatedHeading": "Continue nos fluxos de trabalho do JigsawDesigner",
+  "labels": {
+    "home": "Início",
+    "pageName": "Moldes SVG grátis",
+    "breadcrumbs": "Trilha de navegação",
+    "downloadSvg": "Baixar SVG",
+    "pieces": "Layout",
+    "dimensions": "Tamanho nominal",
+    "structure": "Estrutura SVG",
+    "source": "Origem",
+    "usageNoteTitle": "Nota sobre geometria vetorial",
+    "usageNoteBody": "Todos os moldes são fornecidos como geometria vetorial SVG editável, sem configurações de potência, velocidade ou kerf específicas de máquina. Sempre confira unidades, escala e interpretação de traços, e faça um pequeno teste em retalho no seu software de corte antes de cortar a chapa final.",
+    "ctaTitle": "Precisa de uma contagem de peças, contorno ou formato de encaixe sob medida?",
+    "ctaDescription": "Abra qualquer contorno SVG fechado no JigsawDesigner 1.6.0 no Mac, iPad ou iPhone, desenhe seu próprio perfil de encaixe Bezier aberto e refine cada nó. Inclui 5 gerações grátis; o Premium libera geração ilimitada e exportação SVG.",
+    "ctaLabel": "Baixar JigsawDesigner na App Store",
+    "ctaAria": "Baixar JigsawDesigner na App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Molde de Quebra-Cabeça SVG em branco de 12 peças (4×3)",
+      "summary": "Peças grandes com encaixe firme indicadas para tabuleiros infantis, protótipos em compensado mais espesso e testes rápidos de calibração de kerf.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Molde de quebra-cabeça SVG em branco de 12 peças 4 por 3 com borda externa arredondada e encaixes internos azuis de corte único",
+      "sourceLabel": "Molde SVG inicial de corte único",
+      "piecesLabel": "12 peças (grade 4×3)",
+      "dimensionsLabel": "Área ativa de 200 × 150 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Molde de Quebra-Cabeça SVG em branco de 24 peças (6×4)",
+      "summary": "Tamanho de mesa equilibrado para montagens fotográficas, berços de caixas de presente, atividades escolares e bandejas em acrílico.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Molde de quebra-cabeça SVG em branco de 24 peças 6 por 4 com linhas de encaixe Bezier de corte único",
+      "sourceLabel": "Molde SVG inicial de corte único",
+      "piecesLabel": "24 peças (grade 6×4)",
+      "dimensionsLabel": "Área ativa de 240 × 160 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Molde de Quebra-Cabeça SVG em branco de 48 peças (8×6)",
+      "summary": "Grade de corte de densidade média dimensionada para mesas laser de porte A4 e projetos em papel cartão ou madeira leve fina.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Molde de quebra-cabeça SVG em branco de 48 peças 8 por 6 com abas de encaixe alternadas",
+      "sourceLabel": "Molde SVG inicial de corte único",
+      "piecesLabel": "48 peças (grade 8×6)",
+      "dimensionsLabel": "Área ativa de 320 × 240 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Molde de Quebra-Cabeça SVG em branco de 100 peças (10×10)",
+      "summary": "Grade quadrada de 100 peças com células compactas de 30 × 30 mm para validar tolerâncias finas de kerf e registro de artes detalhadas.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Molde quadrado de quebra-cabeça SVG em branco de 100 peças 10 por 10",
+      "sourceLabel": "Molde SVG inicial de corte único",
+      "piecesLabel": "100 peças (grade 10×10)",
+      "dimensionsLabel": "Área ativa de 300 × 300 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Molde de Quebra-Cabeça Circular SVG (9 peças)",
+      "summary": "Contorno externo circular fechado com linhas de corte internas Bezier aparadas com limpeza na circunferência.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Molde de quebra-cabeça circular SVG com 9 peças encaixáveis dentro de uma borda externa redonda",
+      "sourceLabel": "Molde SVG inicial de corte único",
+      "piecesLabel": "9 peças no círculo",
+      "dimensionsLabel": "192 mm de diâmetro externo",
+      "structureLabel": "Círculo outer-boundary + linhas aparadas"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Contorno Externo SVG de Quebra-Cabeça Coração",
+      "summary": "Contorno fechado limpo de coração em curva Bezier cúbica, pronto para importar no JigsawDesigner e subdividir na contagem de peças desejada.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Caminho vetorial SVG de contorno externo fechado em formato de coração para gerar quebra-cabeças personalizados",
+      "sourceLabel": "SVG inicial de contorno fechado",
+      "piecesLabel": "Contorno externo (importe para gerar)",
+      "dimensionsLabel": "Contorno de coração de 176 × 166 mm",
+      "structureLabel": "Caminho único Bezier cúbico fechado"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Linhas de corte SVG de Quebra-Cabeça Dragão",
+      "summary": "Saída SVG real gerada no JigsawDesigner 1.6.0 a partir de uma silhueta não retangular complexa de dragão.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Quebra-cabeça em formato de dragão em SVG exportado do JigsawDesigner 1.6.0 com caminhos de encaixe ao longo de um contorno irregular",
+      "sourceLabel": "SVG exportado do JigsawDesigner 1.6.0",
+      "piecesLabel": "Linhas de corte em silhueta irregular",
+      "dimensionsLabel": "257 × 276 unidades SVG",
+      "structureLabel": "Grupo editável Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Linhas de corte SVG de Quebra-Cabeça Frutas",
+      "summary": "Silhueta botânica gerada pelo motor nativo em C++ com caminhos vetoriais editáveis retornados no painel Camadas.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Linhas de corte SVG de quebra-cabeça em formato de frutas exportadas do JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG exportado do JigsawDesigner 1.6.0",
+      "piecesLabel": "Linhas de corte de quebra-cabeça moldado",
+      "dimensionsLabel": "425 × 425 unidades SVG",
+      "structureLabel": "Grupo editável Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Perfil de encaixe SVG em caminho aberto Folha",
+      "summary": "Curva de encaixe orgânica assimétrica exportada do JigsawDesigner. Importe no editor de modelos para estilizar as bordas internas.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Modelo de encaixe SVG em caminho Bezier aberto estilo folha do JigsawDesigner 1.6.0",
+      "sourceLabel": "Perfil de encaixe SVG do JigsawDesigner 1.6.0",
+      "piecesLabel": "Modelo de encaixe em caminho aberto",
+      "dimensionsLabel": "159 × 224 unidades SVG",
+      "structureLabel": "Caminho único Bezier de conexão aberto"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Perfil de encaixe SVG em caminho aberto Arredondado",
+      "summary": "Perfil curvo equilibrado para reaproveitar um estilo de conexão limpo no painel Modelos do JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Modelo de encaixe SVG em caminho Bezier aberto arredondado do JigsawDesigner 1.6.0",
+      "sourceLabel": "Perfil de encaixe SVG do JigsawDesigner 1.6.0",
+      "piecesLabel": "Modelo de encaixe em caminho aberto",
+      "dimensionsLabel": "159 × 224 unidades SVG",
+      "structureLabel": "Caminho único Bezier de conexão aberto"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Por que caminhos SVG compartilhados de corte único fazem diferença",
+      "body": "Muitos arquivos genéricos exportam cada peça do quebra-cabeça como um polígono fechado independente, colocando duas linhas idênticas exatamente uma sobre a outra em cada borda compartilhada. Ao enviar para corte a laser ou plotter de recorte, linhas duplicadas cortam a mesma junção duas vezes, alargando o kerf e queimando pescoços finos.",
+      "bullets": [
+        "Os SVGs iniciais retangulares e circulares desta página guardam as junções internas como caminhos contínuos compartilhados dentro de #internal-cutlines.",
+        "O perímetro externo fica isolado em #outer-boundary para que você configure os cortes internos primeiro e o recorte externo por último no seu software de corte."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importe contornos ou perfis de encaixe no JigsawDesigner",
+      "body": "Quando precisar de outra densidade de peças, de uma silhueta personalizada como um animal ou logotipo, ou do seu próprio perfil de aba, importe qualquer contorno SVG fechado ou curva de encaixe aberta no JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importe heart-puzzle-outline-v1.svg (ou seu próprio SVG fechado) na tela e configure Grid Size, a contagem de peças desejada e Min/Max Slot Distance.",
+        "Importe slot-leaf-v1.svg ou slot-round-v1.svg no editor de modelos para ver como as alças Bezier abertas moldam os encaixes gerados.",
+        "Alterne para Point Edit após a geração para mover nós, suavizar cantos fechados junto ao perímetro e salvar um arquivo .jigsawproject reutilizável."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Confira unidades, escala e kerf antes de cortar",
+      "body": "Diferentes programas vetoriais e de corte interpretam coordenadas SVG sem unidade em 96 DPI, 72 DPI ou 1 unidade = 1 mm. Confirme as dimensões físicas antes de cortar uma chapa inteira.",
+      "bullets": [
+        "Verifique a largura e a altura da caixa delimitadora assim que abrir o SVG no seu software de corte e redimensione se a ferramenta usar DPI de pixel por padrão.",
+        "Corte uma amostra 2×2 em retalho para conferir o encaixe das peças e a resistência dos pescoços na espessura exata de compensado, MDF, acrílico ou papelão cinza."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Estes moldes de quebra-cabeça SVG em branco são gratuitos?",
+      "answer": "Sim. Você pode baixar todos os seis arquivos SVG geométricos iniciais e os quatro exemplos exportados do JigsawDesigner 1.6.0 diretamente nesta página sem criar conta."
+    },
+    {
+      "question": "Posso redimensionar os moldes SVG sem perder a suavidade das curvas?",
+      "answer": "Sim. Cada molde usa caminhos vetoriais Bezier cúbicos em vez de pixels rasterizados, preservando curvas suaves ao escalar. Sempre verifique a largura mínima do pescoço da aba ao reduzir o tamanho para materiais finos ou frágeis."
+    },
+    {
+      "question": "Como mudo a quantidade de peças ou o formato dos encaixes?",
+      "answer": "Importe o contorno de coração, um retângulo ou qualquer contorno SVG fechado no JigsawDesigner no Mac, iPad ou iPhone. Escolha um modelo de encaixe em caminho aberto integrado ou personalizado, defina a quantidade de peças e a distância dos encaixes e gere um novo grupo de linhas de corte SVG editável."
+    },
+    {
+      "question": "Em qual formato de arquivo os moldes são fornecidos?",
+      "answer": "Todos os moldes desta página são fornecidos em formato SVG, compatível com o fluxo nativo de importação e exportação SVG do JigsawDesigner."
+    },
+    {
+      "question": "Estes moldes incluem ajustes de velocidade, potência ou kerf do laser?",
+      "answer": "Não. Os moldes SVG fornecem apenas geometria vetorial limpa das linhas de corte. Defina a ordem de corte, compensação de kerf, velocidade, potência e verificações de segurança do material no seu software de corte."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Modelos de encaixe personalizados",
+      "description": "Desenhe, importe e reutilize perfis de conexão Bezier em caminho aberto no editor de modelos."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Gerador de faca de corte para quebra-cabeça",
+      "description": "Entenda contornos externos, cortes compartilhados, abas, reentrâncias e refinamento vetorial."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Fluxo SVG de quebra-cabeça corte a laser",
+      "description": "Siga o checklist pré-corte antes de enviar a geometria SVG para seu software de corte a laser."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Guia passo a passo de quebra-cabeça a laser",
+      "description": "Acompanhe preparo do contorno, geração, edição de nós e validação em retalho."
+    }
+  ]
+}

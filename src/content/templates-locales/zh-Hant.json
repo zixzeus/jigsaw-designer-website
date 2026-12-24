@@ -1,0 +1,243 @@
+{
+  "navLabel": "免費 SVG 範本庫",
+  "homeCardEyebrow": "免費向量範本資源",
+  "homeCardTitle": "免費拼圖 SVG 範本下載",
+  "homeCardDescription": "免費下載 12、24、48、100 片單線切割空白拼圖 SVG、圓形與心形輪廓，以及 JigsawDesigner 1.6.0 真實匯出範例與卡槽輪廓。",
+  "seoTitle": "免費拼圖 SVG 範本下載（12–100 片與異形輪廓）",
+  "seoDescription": "免費下載可編輯空白拼圖 SVG 範本（12、24、48、100 片、圓形、心形外框）及 JigsawDesigner 1.6.0 真實匯出的切割線與卡槽路徑。",
+  "eyebrow": "免費 SVG 範本庫",
+  "title": "免費可編輯拼圖 SVG 範本下載",
+  "intro": "免費取得結構清晰的單線切割空白拼圖範本、封閉異形起始外框，以及來自 JigsawDesigner 1.6.0 的真實匯出 SVG。你可以直接在向量軟體中檢查路徑，或匯入到 Mac、iPad、iPhone 版 JigsawDesigner 中重新產生任意片數與卡槽風格。",
+  "starterHeading": "空白幾何拼圖 SVG 範本與封閉外框",
+  "starterIntro": "矩形與圓形範本將外邊界（#111827）與內部共享單線 Bezier 切割路徑（#1A66CC）分群組整理，避免相鄰拼片重複切割；心形範本提供乾淨的封閉外框，便於直接匯入產生自訂片數。",
+  "exportedHeading": "JigsawDesigner 1.6.0 真實匯出範例與卡槽輪廓",
+  "exportedIntro": "檢視 JigsawDesigner 1.6.0 在不規則輪廓上真實產生的切割線 SVG，並下載兩個可直接匯入範本編輯器的開放路徑卡槽輪廓。",
+  "guideHeading": "如何自訂並預檢這些拼圖 SVG 範本",
+  "guideIntro": "將這些檔案作為打樣、尺寸校核或熟悉向量拼圖刀模結構的起點。",
+  "faqHeading": "常見問題",
+  "relatedHeading": "繼續探索 JigsawDesigner 工作流程",
+  "labels": {
+    "home": "首頁",
+    "pageName": "免費 SVG 範本庫",
+    "breadcrumbs": "麵包屑導覽",
+    "downloadSvg": "下載 SVG",
+    "pieces": "結構規格",
+    "dimensions": "參考尺寸",
+    "structure": "圖層結構",
+    "source": "來源",
+    "usageNoteTitle": "向量幾何使用說明",
+    "usageNoteBody": "本頁所有範本僅提供可編輯的 SVG 向量切割線幾何，不包含特定機器的功率、速度或切縫參數。正式切割材料前，請務必在下游切割軟體中核對單位、實際尺寸、描邊規則，並先用餘料做小樣測試。",
+    "ctaTitle": "需要自訂片數、異形外框或專屬卡槽形狀？",
+    "ctaDescription": "在 Mac、iPad 或 iPhone 上使用 JigsawDesigner 1.6.0 匯入任意封閉 SVG 外框，繪製或匯入開放式 Bezier 卡槽範本，並在產生後繼續做節點微調。內建 5 次免費產生，Premium 解鎖無限產生與 SVG 匯出。",
+    "ctaLabel": "前往 App Store 下載 JigsawDesigner",
+    "ctaAria": "前往 App Store 下載 JigsawDesigner"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "12 片空白拼圖 SVG（4×3）",
+      "summary": "大尺寸互鎖拼片，適合兒童木板拼圖原型、厚合板試切與快速切縫鬆緊測試。",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "12 片 4×3 空白拼圖 SVG 切割線範本，包含圓角外框與藍色單線內部卡槽",
+      "sourceLabel": "單線切割起始 SVG 範本",
+      "piecesLabel": "12 片（4×3 網格）",
+      "dimensionsLabel": "200 × 150 mm 有效區",
+      "structureLabel": "outer-boundary 與 internal-cutlines 群組"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "24 片空白拼圖 SVG（6×4）",
+      "summary": "適合照片裝裱、禮盒內襯、課堂教具與壓克力桌面拼圖的均衡片數。",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "24 片 6×4 空白拼圖 SVG 切割線範本，採用單線共享 Bezier 互鎖路徑",
+      "sourceLabel": "單線切割起始 SVG 範本",
+      "piecesLabel": "24 片（6×4 網格）",
+      "dimensionsLabel": "240 × 160 mm 有效區",
+      "structureLabel": "outer-boundary 與 internal-cutlines 群組"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "48 片空白拼圖 SVG（8×6）",
+      "summary": "適配 A4 級桌面切割幅面的中等密度刀模，適合卡紙與薄椴木合板。",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "48 片 8×6 空白拼圖 SVG 切割線範本，包含交替方向互鎖卡扣",
+      "sourceLabel": "單線切割起始 SVG 範本",
+      "piecesLabel": "48 片（8×6 網格）",
+      "dimensionsLabel": "320 × 240 mm 有效區",
+      "structureLabel": "outer-boundary 與 internal-cutlines 群組"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "100 片空白拼圖 SVG（10×10）",
+      "summary": "30 × 30 mm 緊湊方格，用於測試精細切縫容差與高密度圖文對位。",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "100 片 10×10 正方形空白拼圖 SVG 切割線範本",
+      "sourceLabel": "單線切割起始 SVG 範本",
+      "piecesLabel": "100 片（10×10 網格）",
+      "dimensionsLabel": "300 × 300 mm 有效區",
+      "structureLabel": "outer-boundary 與 internal-cutlines 群組"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "圓形拼圖 SVG 範本（9 片）",
+      "summary": "封閉圓形外邊界搭配精確裁剪至圓周的內部 Bezier 互鎖切割線。",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "圓形 9 片拼圖 SVG 範本，內部切割線準確終止於圓周外框",
+      "sourceLabel": "單線切割起始 SVG 範本",
+      "piecesLabel": "圓形內 9 片結構",
+      "dimensionsLabel": "192 mm 外圓直徑",
+      "structureLabel": "圓形外框 + 圓周裁剪內部切割線"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "心形拼圖封閉外框 SVG",
+      "summary": "對稱平滑的三次 Bezier 心形封閉輪廓，可直接匯入 JigsawDesigner 產生任意目標片數。",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "乾淨的封閉心形外邊界 SVG 向量路徑，用於產生自訂心形拼圖",
+      "sourceLabel": "封閉邊界起始 SVG",
+      "piecesLabel": "外框輪廓（匯入後產生）",
+      "dimensionsLabel": "176 × 166 mm 心形輪廓",
+      "structureLabel": "單一封閉三次 Bezier 路徑"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "龍形不規則輪廓拼圖 SVG",
+      "summary": "由 JigsawDesigner 1.6.0 根據複雜龍形剪影真實產生的拼圖切割線匯出檔案。",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "JigsawDesigner 1.6.0 匯出的龍形異形輪廓拼圖 SVG 切割線範例",
+      "sourceLabel": "JigsawDesigner 1.6.0 匯出 SVG",
+      "piecesLabel": "複雜異形剪影切割線",
+      "dimensionsLabel": "257 × 276 SVG 單位",
+      "structureLabel": "可編輯 Generated Jigsaw 群組"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "水果輪廓拼圖 SVG",
+      "summary": "原生 C++ 引擎在不規則輪廓內產生的切割路徑，回到圖層面板後仍可繼續節點編輯。",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "JigsawDesigner 1.6.0 匯出的水果造型拼圖 SVG 切割線範例",
+      "sourceLabel": "JigsawDesigner 1.6.0 匯出 SVG",
+      "piecesLabel": "客製造型拼圖切割線",
+      "dimensionsLabel": "425 × 425 SVG 單位",
+      "structureLabel": "可編輯 Generated Jigsaw 群組"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "葉片風格開放路徑卡槽 SVG",
+      "summary": "從 JigsawDesigner 匯出的非對稱有機卡槽曲線，可匯入範本編輯器客製內部連接風格。",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "JigsawDesigner 1.6.0 匯出的葉片風格開放路徑 Bezier 卡槽範本 SVG",
+      "sourceLabel": "JigsawDesigner 1.6.0 卡槽輪廓 SVG",
+      "piecesLabel": "開放路徑卡槽範本",
+      "dimensionsLabel": "159 × 224 SVG 單位",
+      "structureLabel": "單一開放 Bezier 連接路徑"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "圓潤凸榫開放路徑卡槽 SVG",
+      "summary": "均衡順滑的圓頭卡槽輪廓，可直接匯入 JigsawDesigner 範本面板重複使用。",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "JigsawDesigner 1.6.0 匯出的圓潤凸榫開放路徑 Bezier 卡槽範本 SVG",
+      "sourceLabel": "JigsawDesigner 1.6.0 卡槽輪廓 SVG",
+      "piecesLabel": "開放路徑卡槽範本",
+      "dimensionsLabel": "159 × 224 SVG 單位",
+      "structureLabel": "單一開放 Bezier 連接路徑"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. 為什麼單線共享路徑對切割至關重要",
+      "body": "許多一般圖形會將每一片拼圖匯出為獨立的封閉多邊形，導致相鄰接縫處存在兩條完全重疊的線條。雷射或割字刀會在同一位置重複走刀兩次，造成切縫偏寬、邊緣燒焦或細頸斷裂。",
+      "bullets": [
+        "本頁矩形與圓形起始範本皆將內部切割線整理為連續單線路徑（#internal-cutlines）。",
+        "外框獨立放在 #outer-boundary 群組中，方便在下游切割軟體裡先切內部再切外輪廓。"
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. 將外框或卡槽匯入 JigsawDesigner 進行客製",
+      "body": "當你需要調整片數密度、使用動物或徽標等自訂異形邊界，或打造專屬卡槽風格時，可直接把 SVG 匯入 JigsawDesigner 1.6.0。",
+      "bullets": [
+        "將 heart-puzzle-outline-v1.svg 或自己的封閉 SVG 匯入畫布，調整網格大小、目標片數與最小/最大卡槽距離後產生。",
+        "在範本編輯器中匯入 slot-leaf-v1.svg 或 slot-round-v1.svg，觀察開放式 Bezier 控制把手如何影響連接形態。",
+        "產生後切換至節點編輯微調邊緣過窄的角落，並儲存為 .jigsawproject 專案套件方便後續改版。"
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. 下游切割前的單位、尺寸與試切預檢",
+      "body": "不同向量與雷射軟體對無單位 SVG 的預設換算不同（96 DPI、72 DPI 或 1 單位 = 1 mm），正式加工前務必先做尺寸校核。",
+      "bullets": [
+        "匯入下游切割軟體後第一時間核對整體寬高，若軟體按像素 DPI 解讀請依目標毫米尺寸等比縮放。",
+        "先在同材質餘料上截取 2×2 局部測試卡扣鬆緊與頸部強度，再切整張板材。"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "這些空白拼圖 SVG 範本可以免費下載嗎？",
+      "answer": "可以。本頁 6 個幾何起始範本和 4 個 JigsawDesigner 1.6.0 匯出範例皆可直接免費下載，無需註冊帳號。"
+    },
+    {
+      "question": "縮放這些 SVG 範本會影響曲線平滑度嗎？",
+      "answer": "不會。所有範本均由三次 Bezier 向量路徑構成，任意縮放都不會出現像素鋸齒；縮小尺寸時請注意檢查薄板材下的卡扣頸部寬度。"
+    },
+    {
+      "question": "如果想改片數或更換卡槽形狀怎麼辦？",
+      "answer": "在 Mac、iPad 或 iPhone 版 JigsawDesigner 中匯入心形外框或任意封閉 SVG 邊界，選擇內建或自訂開放路徑卡槽範本，設定目標片數與卡槽距離即可重新產生可編輯的 SVG 切割線群組。"
+    },
+    {
+      "question": "範本提供哪些檔案格式？",
+      "answer": "本頁全部範本皆提供 SVG 格式，與 JigsawDesigner 的原生 SVG 匯入匯出工作流程保持一致。"
+    },
+    {
+      "question": "這些範本包含雷射功率、速度或切縫參數嗎？",
+      "answer": "不包含。SVG 範本僅提供乾淨的向量切割線幾何；走刀順序、切縫補償、速度、功率及設備安全檢查需在下游切割軟體中依實際材料設定。"
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "自訂卡槽範本",
+      "description": "在範本編輯器中繪製、匯入並重複使用開放路徑 Bezier 連接輪廓。"
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "拼圖刀模產生器",
+      "description": "深入瞭解外輪廓、共享切割線、凸榫凹口結構與向量細修流程。"
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "雷射切割拼圖 SVG 工作流程",
+      "description": "將匯出的 SVG 交給下游雷射切割軟體前的完整預檢清單。"
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "雷射切割拼圖分步指南",
+      "description": "從準備封閉邊界到產生、節點編輯與下游驗證的完整步驟。"
+    }
+  ]
+}

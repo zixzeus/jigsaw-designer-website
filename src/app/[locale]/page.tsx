@@ -16,7 +16,6 @@ import {isRouteAvailable, isSiteLocale, SITE_LOCALES} from "@/config/seo";
 import {getHomeDesignCopy, HOME_FEATURE_MEDIA as media} from "@/content/home-design";
 import {getLocalizedMarketingTopics} from "@/content/localized-marketing";
 import {getTemplatesPage} from "@/content/templates-page";
-import {isTierOneLocale} from "@/content/types";
 import {Link} from "@/i18n/navigation";
 import {absoluteUrl, createPageMetadata, localizedAbsoluteUrl} from "@/lib/seo";
 
@@ -35,7 +34,7 @@ export default async function Home({params}: {params: HomeParams}) {
   setRequestLocale(locale);
   const c = getHomeDesignCopy(locale);
   const marketingTopics = getLocalizedMarketingTopics(locale);
-  const templatesHub = isTierOneLocale(locale) && isRouteAvailable("/free-puzzle-svg-templates", locale)
+  const templatesHub = isRouteAvailable("/free-puzzle-svg-templates", locale)
     ? getTemplatesPage(locale)
     : null;
   const canonical = localizedAbsoluteUrl(locale, "/");

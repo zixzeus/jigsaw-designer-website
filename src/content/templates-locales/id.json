@@ -1,0 +1,243 @@
+{
+  "navLabel": "Template SVG Gratis",
+  "homeCardEyebrow": "Aset vektor siap unduh",
+  "homeCardTitle": "Template Puzzle SVG Gratis",
+  "homeCardDescription": "Unduh template puzzle SVG kosong sekali potong berisi 12, 24, 48, dan 100 keping, kontur lingkaran dan hati, serta contoh garis potong dan profil sambungan asli hasil ekspor JigsawDesigner 1.6.0.",
+  "seoTitle": "Template Puzzle SVG Gratis (12–100 Keping & Pola Potong)",
+  "seoDescription": "Unduh template puzzle SVG gratis yang dapat diedit (12, 24, 48, 100 keping, lingkaran, hati) beserta file laser cutting puzzle dan profil slot terbuka dari JigsawDesigner 1.6.0.",
+  "eyebrow": "Pustaka Template SVG Gratis",
+  "title": "Template Puzzle SVG Gratis yang Dapat Diedit",
+  "intro": "Unduh pola puzzle geometris sekali potong yang bersih, kontur tertutup pemula, serta contoh ekspor SVG asli dari JigsawDesigner 1.6.0. Periksa jalur vektornya di editor vektor apa pun, atau impor kontur dan profil sambungan ke JigsawDesigner di Mac, iPad, atau iPhone untuk menghasilkan jumlah keping sesuai kebutuhan.",
+  "starterHeading": "Template Puzzle SVG Geometris Kosong & Kontur Awal",
+  "starterIntro": "Setiap file persegi panjang dan lingkaran memisahkan batas luar (#111827) dari garis potong sambungan Bezier internal sekali potong yang digunakan bersama (#1A66CC) agar tepi yang bersebelahan dipotong satu kali, bukan dua kali. File hati menyediakan kontur tertutup bersih yang siap diisi dengan kepadatan keping berapa pun.",
+  "exportedHeading": "Garis Potong & Profil Slot Hasil Ekspor JigsawDesigner 1.6.0",
+  "exportedIntro": "Jelajahi garis potong SVG asli yang diekspor dari JigsawDesigner 1.6.0 pada kontur tak beraturan, bersama dua file SVG profil sambungan jalur terbuka yang bisa langsung diimpor ke Template Editor.",
+  "guideHeading": "Cara Menyesuaikan dan Menyiapkan Template SVG Ini",
+  "guideIntro": "Gunakan file ini sebagai geometri awal untuk pembuatan prototipe, pemeriksaan ukuran tata letak, atau pengujian alur potong laser Anda sendiri.",
+  "faqHeading": "Pertanyaan yang sering diajukan",
+  "relatedHeading": "Lanjutkan dengan alur kerja JigsawDesigner",
+  "labels": {
+    "home": "Beranda",
+    "pageName": "Template SVG Gratis",
+    "breadcrumbs": "Jejak navigasi",
+    "downloadSvg": "Unduh SVG",
+    "pieces": "Tata letak",
+    "dimensions": "Ukuran nominal",
+    "structure": "Struktur SVG",
+    "source": "Sumber",
+    "usageNoteTitle": "Catatan geometri vektor",
+    "usageNoteBody": "Semua template disediakan sebagai geometri vektor SVG yang dapat diedit tanpa pengaturan daya, kecepatan, atau kerf khusus mesin. Selalu periksa satuan, skala, interpretasi garis, dan lakukan uji potong kecil pada bahan sisa di perangkat lunak pemotong Anda sebelum memotong lembaran utama.",
+    "ctaTitle": "Butuh jumlah keping, kontur, atau bentuk sambungan khusus?",
+    "ctaDescription": "Buka kontur SVG tertutup apa pun di JigsawDesigner 1.6.0 pada Mac, iPad, atau iPhone, gambar profil slot Bezier jalur terbuka buatanmu sendiri, lalu perhalus setiap titik simpul. Tersedia 5 kali pembuatan gratis; Premium membuka pembuatan tanpa batas dan ekspor SVG.",
+    "ctaLabel": "Unduh JigsawDesigner di App Store",
+    "ctaAria": "Unduh JigsawDesigner di App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Template Puzzle Kosong 12 Keping SVG (4×3)",
+      "summary": "Keping saling mengunci berukuran besar yang cocok untuk papan puzzle kayu balita, prototipe tripleks tebal, dan uji kalibrasi kerf cepat.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Template garis potong puzzle SVG kosong 12 keping 4×3 dengan batas luar membulat dan tab internal biru sekali potong",
+      "sourceLabel": "Template SVG awal sekali potong",
+      "piecesLabel": "12 keping (kisi 4×3)",
+      "dimensionsLabel": "Area aktif 200 × 150 mm",
+      "structureLabel": "Grup outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Template Puzzle Kosong 24 Keping SVG (6×4)",
+      "summary": "Ukuran meja yang seimbang untuk puzzle foto tempel, sisipan kotak hadiah, materi kelas, dan tata letak baki akrilik.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Template garis potong puzzle SVG kosong 24 keping 6×4 dengan garis sambungan Bezier sekali potong",
+      "sourceLabel": "Template SVG awal sekali potong",
+      "piecesLabel": "24 keping (kisi 6×4)",
+      "dimensionsLabel": "Area aktif 240 × 160 mm",
+      "structureLabel": "Grup outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Template Puzzle Kosong 48 Keping SVG (8×6)",
+      "summary": "Kisi pola potong berkepadatan sedang yang disesuaikan untuk area laser kelas A4 serta proyek karton tebal atau kayu basswood tipis.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Template garis potong puzzle SVG kosong 48 keping 8×6 dengan tab saling mengunci berselang-seling",
+      "sourceLabel": "Template SVG awal sekali potong",
+      "piecesLabel": "48 keping (kisi 8×6)",
+      "dimensionsLabel": "Area aktif 320 × 240 mm",
+      "structureLabel": "Grup outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Template Puzzle Kosong 100 Keping SVG (10×10)",
+      "summary": "Kisi persegi 100 keping dengan sel ringkas 30 × 30 mm untuk menguji toleransi kerf halus dan ketepatan registrasi cetak padat.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Template garis potong puzzle SVG kosong persegi 100 keping 10×10",
+      "sourceLabel": "Template SVG awal sekali potong",
+      "piecesLabel": "100 keping (kisi 10×10)",
+      "dimensionsLabel": "Area aktif 300 × 300 mm",
+      "structureLabel": "Grup outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Template Puzzle Lingkaran SVG (9 Keping)",
+      "summary": "Kontur luar lingkaran tertutup dengan garis potong Bezier internal yang dipangkas rapi tepat di keliling.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Template puzzle SVG berbentuk lingkaran dengan 9 keping saling mengunci di dalam batas bulat",
+      "sourceLabel": "Template SVG awal sekali potong",
+      "piecesLabel": "9 keping dalam lingkaran",
+      "dimensionsLabel": "Diameter luar 192 mm",
+      "structureLabel": "outer-boundary lingkaran + garis potong terklip"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Kontur Luar Puzzle Hati SVG",
+      "summary": "Kontur hati Bezier kubik tertutup yang bersih, siap diimpor ke JigsawDesigner untuk dibagi menjadi jumlah keping target berapa pun.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Jalur vektor SVG kontur luar hati tertutup yang bersih untuk pembuatan pola puzzle kustom",
+      "sourceLabel": "SVG kontur tertutup awal",
+      "piecesLabel": "Kontur luar (impor untuk membuat)",
+      "dimensionsLabel": "Kontur hati 176 × 166 mm",
+      "structureLabel": "Satu jalur Bezier kubik tertutup"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Garis Potong Puzzle Bentuk Naga SVG",
+      "summary": "Hasil ekspor SVG asli yang dibuat di dalam JigsawDesigner 1.6.0 dari siluet naga non-persegi panjang yang kompleks.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "SVG puzzle berbentuk naga hasil ekspor JigsawDesigner 1.6.0 dengan jalur sambungan mengikuti kontur tak beraturan",
+      "sourceLabel": "SVG ekspor JigsawDesigner 1.6.0",
+      "piecesLabel": "Garis potong siluet tak beraturan",
+      "dimensionsLabel": "257 × 276 satuan SVG",
+      "structureLabel": "Grup Generated Jigsaw yang dapat diedit"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Garis Potong Puzzle Kontur Buah SVG",
+      "summary": "Siluet botani yang dihasilkan mesin C++ native dengan jalur vektor yang tetap bisa diedit di panel Layers.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Garis potong SVG puzzle berbentuk buah hasil ekspor JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG ekspor JigsawDesigner 1.6.0",
+      "piecesLabel": "Garis potong puzzle bentuk kustom",
+      "dimensionsLabel": "425 × 425 satuan SVG",
+      "structureLabel": "Grup Generated Jigsaw yang dapat diedit"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Profil Slot Jalur Terbuka Bentuk Daun SVG",
+      "summary": "Kurva sambungan organik asimetris yang diekspor dari JigsawDesigner. Impor ke Template Editor untuk memberi gaya unik pada tepi internal.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Template slot puzzle Bezier jalur terbuka bergaya daun berformat SVG dari JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG profil slot JigsawDesigner 1.6.0",
+      "piecesLabel": "Template slot jalur terbuka",
+      "dimensionsLabel": "159 × 224 satuan SVG",
+      "structureLabel": "Satu jalur sambungan Bezier terbuka"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Profil Slot Jalur Terbuka Kenop Bulat SVG",
+      "summary": "Profil tab melengkung seimbang untuk gaya sambungan yang dapat dipakai ulang di panel Templates JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Template slot puzzle Bezier jalur terbuka kenop bulat berformat SVG dari JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG profil slot JigsawDesigner 1.6.0",
+      "piecesLabel": "Template slot jalur terbuka",
+      "dimensionsLabel": "159 × 224 satuan SVG",
+      "structureLabel": "Satu jalur sambungan Bezier terbuka"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Mengapa jalur SVG sekali potong bersama sangat penting",
+      "body": "Banyak file grafis umum mengekspor tiap keping puzzle sebagai poligon tertutup terpisah sehingga dua garis identik saling menumpuk di setiap tepi bersama. Saat dikirim ke mesin potong laser atau pisau potong plotter, garis ganda akan memotong sambungan yang sama dua kali, memperlebar celah kerf, dan menghanguskan leher tab yang tipis.",
+      "bullets": [
+        "Template SVG awal persegi panjang dan lingkaran di halaman ini menyimpan sambungan internal sebagai jalur bersama yang kontinu di dalam #internal-cutlines.",
+        "Batas luar dipisahkan di dalam #outer-boundary agar Anda dapat mengatur pemotongan internal terlebih dahulu lalu potongan tepi luar di akhir pada perangkat lunak pemotong."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Impor kontur atau profil slot ke JigsawDesigner",
+      "body": "Saat membutuhkan kepadatan keping berbeda, siluet khusus seperti hewan atau logo, maupun profil tab khas buatan sendiri, impor kontur SVG tertutup atau kurva slot terbuka ke JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Impor heart-puzzle-outline-v1.svg (atau SVG tertutup milik Anda) ke kanvas, lalu atur Ukuran Kisi, Target Jumlah Keping, dan Jarak Slot Minimum/Maksimum.",
+        "Impor slot-leaf-v1.svg atau slot-round-v1.svg di dalam Template Editor untuk mengamati bagaimana pegangan Bezier terbuka membentuk sambungan yang dihasilkan.",
+        "Beralihlah ke Point Edit setelah pembuatan untuk menggeser titik jangkar, melonggarkan sudut sempit di dekat batas luar, lalu simpan sebagai file .jigsawproject yang bisa dipakai ulang."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Periksa satuan, skala, dan kerf sebelum memotong",
+      "body": "Program vektor dan perangkat lunak mesin potong menafsirkan koordinat SVG tanpa satuan secara berbeda, antara 96 DPI, 72 DPI, atau 1 satuan = 1 mm. Pastikan dimensi fisiknya sebelum memotong seluruh lembar bahan.",
+      "bullets": [
+        "Segera periksa lebar dan tinggi kotak pembatas setelah membuka SVG di perangkat lunak pemotong, lalu ubah skala jika alat memakai standar DPI piksel.",
+        "Potong bagian uji 2×2 pada bahan sisa untuk mengecek kerapatan sambungan dan kekuatan leher tab pada ketebalan tripleks, MDF, akrilik, atau karton yang Anda gunakan."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Apakah template puzzle SVG kosong ini gratis untuk diunduh?",
+      "answer": "Ya. Anda dapat mengunduh keenam file SVG geometris awal dan empat contoh hasil ekspor JigsawDesigner 1.6.0 langsung dari halaman ini tanpa membuat akun."
+    },
+    {
+      "question": "Bisakah ukuran template SVG diubah tanpa mengurangi kehalusan kurva?",
+      "answer": "Bisa. Setiap template memakai jalur vektor Bezier kubik, bukan piksel raster, sehingga perubahan skala tetap mempertahankan kurva yang halus. Selalu periksa lebar minimum leher tab setelah diperkecil untuk bahan yang tipis atau getas."
+    },
+    {
+      "question": "Bagaimana cara mengubah jumlah keping atau bentuk tab sambungan?",
+      "answer": "Impor kontur hati, persegi panjang, atau kontur SVG tertutup lainnya ke JigsawDesigner di Mac, iPad, atau iPhone. Pilih template slot jalur terbuka bawaan atau kustom, tentukan target jumlah keping serta jarak slot, lalu buat grup garis potong SVG baru yang dapat diedit."
+    },
+    {
+      "question": "Dalam format file apa template ini disediakan?",
+      "answer": "Setiap template di halaman ini disediakan dalam format SVG, selaras langsung dengan alur kerja impor dan ekspor SVG native di JigsawDesigner."
+    },
+    {
+      "question": "Apakah template ini menyertakan pengaturan kecepatan, daya laser, atau kerf?",
+      "answer": "Tidak. Template SVG hanya menyediakan geometri garis potong vektor yang bersih. Atur urutan potong, kompensasi kerf, kecepatan, daya, dan pemeriksaan keamanan bahan di perangkat lunak mesin potong Anda."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Template Slot Kustom",
+      "description": "Gambar, impor, dan gunakan ulang profil sambungan Bezier jalur terbuka di Template Editor."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Pembuat Pola Potong Puzzle",
+      "description": "Pahami batas luar, garis potong bersama, tab, lekukan, serta perapian vektor."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Alur Kerja Puzzle Potong Laser SVG",
+      "description": "Ikuti daftar pemeriksaan sebelum mengirim geometri SVG ke perangkat lunak potong laser."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Panduan Langkah demi Langkah Puzzle Laser",
+      "description": "Pelajari tahapan penyiapan kontur, pembuatan pola, Point Edit, dan validasi potong."
+    }
+  ]
+}

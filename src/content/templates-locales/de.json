@@ -1,0 +1,243 @@
+{
+  "navLabel": "Kostenlose SVG-Vorlagen",
+  "homeCardEyebrow": "Vektor-Vorlagen zum Download",
+  "homeCardTitle": "Kostenlose Puzzle-Vorlagen als SVG",
+  "homeCardDescription": "Lade kostenlose Blanko-Puzzle-SVGs mit Einzelschnitt für 12, 24, 48 und 100 Teile, Kreis- und Herz-Umrisse sowie echte Exporte und Verzahnungsprofile aus JigsawDesigner 1.6.0 herunter.",
+  "seoTitle": "Kostenlose Puzzle-Vorlagen als SVG (12–100 Teile)",
+  "seoDescription": "Lade kostenlose, bearbeitbare Puzzle-Vorlagen als SVG (12, 24, 48, 100 Teile, Kreis, Herz) sowie echte Schnittlinien aus JigsawDesigner 1.6.0.",
+  "eyebrow": "Kostenlose SVG-Vorlagenbibliothek",
+  "title": "Kostenlose bearbeitbare Puzzle-Vorlagen als SVG",
+  "intro": "Lade saubere geometrische Puzzle-Vorlagen mit Einzelschnitt, geschlossene Basis-Umrisse und echte SVG-Exporte aus JigsawDesigner 1.6.0 herunter. Prüfe die Pfade in jedem Vektorprogramm oder importiere einen Umriss samt Verzahnungsvorlage in JigsawDesigner auf Mac, iPad oder iPhone für eigene Teilezahlen.",
+  "starterHeading": "Geometrische Blanko-Puzzle-SVGs und geschlossene Umrisse",
+  "starterIntro": "Jede rechteckige und kreisförmige Vorlage trennt die Außenkontur (#111827) von den gemeinsam genutzten Einzelschnitt-Bezier-Linien im Inneren (#1A66CC), damit angrenzende Kanten genau einmal statt doppelt geschnitten werden. Die Herz-Datei liefert einen sauberen geschlossenen Umriss für beliebige Teilezahlen.",
+  "exportedHeading": "Schnittlinien und Verzahnungsprofile aus JigsawDesigner 1.6.0",
+  "exportedIntro": "Entdecke echte SVG-Schnittlinien, die mit JigsawDesigner 1.6.0 auf unregelmäßigen Silhouetten erzeugt wurden, plus zwei offene Verzahnungsprofile als SVG zum direkten Import in den Vorlageneditor.",
+  "guideHeading": "So passt du diese Puzzle-SVG-Vorlagen an und bereitest sie vor",
+  "guideIntro": "Nutze diese Dateien als Startgeometrie für Prototypen, Größenprüfungen oder erste Tests in deinem Schneide-Workflow.",
+  "faqHeading": "Häufig gestellte Fragen",
+  "relatedHeading": "Weiter mit JigsawDesigner-Workflows",
+  "labels": {
+    "home": "Startseite",
+    "pageName": "Kostenlose SVG-Vorlagen",
+    "breadcrumbs": "Brotkrümelnavigation",
+    "downloadSvg": "SVG herunterladen",
+    "pieces": "Aufbau",
+    "dimensions": "Nennmaß",
+    "structure": "SVG-Struktur",
+    "source": "Quelle",
+    "usageNoteTitle": "Hinweis zur Vektorgeometrie",
+    "usageNoteBody": "Alle Vorlagen enthalten ausschließlich bearbeitbare SVG-Vektorgeometrie ohne maschinenspezifische Leistungs-, Geschwindigkeits- oder Schnittspaltwerte (Kerf). Prüfe Einheiten, Maßstab und Konturinterpretation stets in deiner Schneidesoftware und führe vor dem Materialzuschnitt einen kleinen Probelauf auf Restmaterial durch.",
+    "ctaTitle": "Du brauchst eigene Teilezahlen, Silhouetten oder Verzahnungen?",
+    "ctaDescription": "Öffne beliebige geschlossene SVG-Umrisse in JigsawDesigner 1.6.0 auf Mac, iPad oder iPhone, zeichne dein eigenes offenes Bezier-Verzahnungsprofil und verfeinere jeden Ankerpunkt. Enthält 5 kostenlose Generierungen; Premium schaltet unbegrenzte Generierung und SVG-Export frei.",
+    "ctaLabel": "JigsawDesigner im App Store laden",
+    "ctaAria": "JigsawDesigner im App Store laden"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "12-Teile Blanko-Puzzle SVG (4×3)",
+      "summary": "Große, griffige Puzzleteile für Kinder-Holzbretter, dickere Sperrholz-Prototypen und schnelle Schnittspalt-Kalibrierungstests.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "12-teilige 4 mal 3 Blanko-Puzzle-Vorlage als SVG mit abgerundeter Außenkontur und blauen Einzelschnitt-Verzahnungen",
+      "sourceLabel": "Einzelschnitt-Startvorlage (SVG)",
+      "piecesLabel": "12 Teile (4×3-Raster)",
+      "dimensionsLabel": "200 × 150 mm Nutzfläche",
+      "structureLabel": "Gruppen outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "24-Teile Blanko-Puzzle SVG (6×4)",
+      "summary": "Ausgewogenes Tischformat für Fotodrucke, Geschenkbox-Einlagen, Unterrichtsmaterialien und Acryl-Tabletts.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "24-teilige 6 mal 4 Blanko-Puzzle-Vorlage als SVG mit ineinandergreifenden Einzelschnitt-Bezier-Linien",
+      "sourceLabel": "Einzelschnitt-Startvorlage (SVG)",
+      "piecesLabel": "24 Teile (6×4-Raster)",
+      "dimensionsLabel": "240 × 160 mm Nutzfläche",
+      "structureLabel": "Gruppen outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "48-Teile Blanko-Puzzle SVG (8×6)",
+      "summary": "Schnittlinienraster mittlerer Dichte im Format für A4-Laserflächen sowie Projekte aus Karton oder dünnem Lindenholz.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "48-teilige 8 mal 6 Blanko-Puzzle-Vorlage als SVG mit wechselnden Verzahnungen",
+      "sourceLabel": "Einzelschnitt-Startvorlage (SVG)",
+      "piecesLabel": "48 Teile (8×6-Raster)",
+      "dimensionsLabel": "320 × 240 mm Nutzfläche",
+      "structureLabel": "Gruppen outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "100-Teile Blanko-Puzzle SVG (10×10)",
+      "summary": "Quadratisches 100-Teile-Raster mit kompakten 30 × 30 mm Zellen zum Testen feiner Kerf-Toleranzen und präziser Druckausrichtung.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Quadratische 100-teilige 10 mal 10 Blanko-Puzzle-Vorlage als SVG",
+      "sourceLabel": "Einzelschnitt-Startvorlage (SVG)",
+      "piecesLabel": "100 Teile (10×10-Raster)",
+      "dimensionsLabel": "300 × 300 mm Nutzfläche",
+      "structureLabel": "Gruppen outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Rundes Puzzle als SVG-Vorlage (9 Teile)",
+      "summary": "Geschlossener runder Außenumriss mit internen Bezier-Schnittlinien, sauber an den Kreisumfang angepasst.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Runde Puzzle-SVG-Vorlage mit 9 ineinandergreifenden Teilen innerhalb einer kreisförmigen Außenkontur",
+      "sourceLabel": "Einzelschnitt-Startvorlage (SVG)",
+      "piecesLabel": "9 Teile im Kreis",
+      "dimensionsLabel": "192 mm Außendurchmesser",
+      "structureLabel": "outer-boundary-Kreis + beschnittene Schnittlinien"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Herz-Puzzle Außenkontur als SVG",
+      "summary": "Saubere geschlossene kubische Bezier-Herzkontur zum Import in JigsawDesigner und zur Unterteilung in beliebige Teilezahlen.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Geschlossener Herz-Außenumriss als SVG-Vektorpfad für eigene Puzzle-Generierung",
+      "sourceLabel": "Geschlossene SVG-Startkontur",
+      "piecesLabel": "Außenkontur (zum Generieren importieren)",
+      "dimensionsLabel": "176 × 166 mm Herzkontur",
+      "structureLabel": "Ein geschlossener kubischer Bezier-Pfad"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Drachen-Puzzle Schnittlinien als SVG",
+      "summary": "Echter SVG-Export aus JigsawDesigner 1.6.0, erzeugt auf einer komplexen nicht-rechteckigen Drachen-Silhouette.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Drachenförmiges Puzzle als SVG aus JigsawDesigner 1.6.0 mit verzahnten Pfaden entlang einer unregelmäßigen Kontur",
+      "sourceLabel": "SVG-Export aus JigsawDesigner 1.6.0",
+      "piecesLabel": "Schnittlinien in freier Silhouette",
+      "dimensionsLabel": "257 × 276 SVG-Einheiten",
+      "structureLabel": "Bearbeitbare Gruppe Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Obst-Kontur Puzzle Schnittlinien als SVG",
+      "summary": "Botanische Freiform-Silhouette aus der nativen C++-Engine mit bearbeitbaren Vektorpfaden in den Ebenen.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Obstförmige Puzzle-Schnittlinien als SVG exportiert aus JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG-Export aus JigsawDesigner 1.6.0",
+      "piecesLabel": "Schnittlinien für Sonderform-Puzzle",
+      "dimensionsLabel": "425 × 425 SVG-Einheiten",
+      "structureLabel": "Bearbeitbare Gruppe Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Blatt-Verzahnungsprofil als offener SVG-Pfad",
+      "summary": "Asymmetrische organische Verzahnungskurve aus JigsawDesigner. Importiere sie in den Vorlageneditor für eigene Innenkanten.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Offenes Bezier-Verzahnungsprofil im Blatt-Stil als SVG aus JigsawDesigner 1.6.0",
+      "sourceLabel": "Verzahnungsprofil-SVG aus JigsawDesigner 1.6.0",
+      "piecesLabel": "Offene Verbindungsvorlage",
+      "dimensionsLabel": "159 × 224 SVG-Einheiten",
+      "structureLabel": "Ein offener Bezier-Verbindungspfad"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Abgerundetes Verzahnungsprofil als offener SVG-Pfad",
+      "summary": "Ausgewogene runde Nasenform als wiederverwendbare Verbindungsvorlage im Vorlagen-Bereich von JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Abgerundetes offenes Bezier-Verzahnungsprofil als SVG aus JigsawDesigner 1.6.0",
+      "sourceLabel": "Verzahnungsprofil-SVG aus JigsawDesigner 1.6.0",
+      "piecesLabel": "Offene Verbindungsvorlage",
+      "dimensionsLabel": "159 × 224 SVG-Einheiten",
+      "structureLabel": "Ein offener Bezier-Verbindungspfad"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Warum geteilte Einzelschnitt-SVG-Pfade entscheidend sind",
+      "body": "Viele einfache Vorlagen exportieren jedes Puzzleteil als eigenes geschlossenes Polygon und legen damit an jeder gemeinsamen Kante zwei identische Linien übereinander. Beim Laserschneiden oder Schneidplotten werden doppelte Linien zweimal abgefahren, was den Schnittspalt verbreitert und schmale Stege ankohlt.",
+      "bullets": [
+        "Die rechteckigen und runden Start-SVGs auf dieser Seite speichern alle inneren Trennlinien als durchgehende gemeinsame Pfade in #internal-cutlines.",
+        "Die Außenkontur liegt separat in #outer-boundary, sodass deine Schneidesoftware zuerst innen schneidet und den Außenumriss erst im letzten Schritt löst."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Umrisse oder Verzahnungsprofile in JigsawDesigner importieren",
+      "body": "Wenn du eine andere Teilezahl, eine eigene Silhouette wie ein Tier oder Logo oder ein individuelles Nasenprofil brauchst, importiere einfach eine geschlossene SVG-Kontur oder eine offene Verzahnungskurve in JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importiere heart-puzzle-outline-v1.svg (oder dein eigenes geschlossenes SVG) auf die Zeichenfläche und stelle Grid Size, gewünschte Teilezahl sowie Min/Max Slot Distance ein.",
+        "Importiere slot-leaf-v1.svg oder slot-round-v1.svg im Vorlageneditor, um zu sehen, wie offene Bezier-Griffe die erzeugten Verbindungen formen.",
+        "Wechsle nach der Generierung zu Point Edit, verschiebe Ankerpunkte, entschärfe enge Randwinkel und speichere eine wiederverwendbare .jigsawproject-Datei."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Einheiten, Maßstab und Kerf vor dem Schnitt prüfen",
+      "body": "Verschiedene Vektor- und Laserprogramme interpretieren einheitenlose SVG-Koordinaten mit 96 DPI, 72 DPI oder 1 Einheit = 1 mm. Prüfe deshalb vor dem Vollschnitt immer die realen Maße.",
+      "bullets": [
+        "Kontrolliere Breite und Höhe des Begrenzungsrahmens direkt nach dem Öffnen der SVG-Datei in deiner Schneidesoftware und skaliere bei Bedarf proportional nach.",
+        "Schneide zuerst ein 2×2-Teststück aus Restmaterial, um Passung und Stegfestigkeit für deine genaue Stärke von Sperrholz, MDF, Acryl oder Graupappe zu prüfen."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Sind diese Blanko-Puzzle-Vorlagen als SVG kostenlos?",
+      "answer": "Ja. Alle sechs geometrischen Start-SVGs und die vier Beispiel-Exporte aus JigsawDesigner 1.6.0 lassen sich direkt auf dieser Seite ohne Konto herunterladen."
+    },
+    {
+      "question": "Kann ich die SVG-Vorlagen skalieren, ohne dass Kurven eckig werden?",
+      "answer": "Ja. Jede Vorlage besteht aus kubischen Bezier-Vektorpfaden statt Pixelgrafiken, sodass Kurven beim Skalieren glatt bleiben. Prüfe beim Verkleinern jedoch stets die minimale Halsbreite der Nasen für dünne oder spröde Materialien."
+    },
+    {
+      "question": "Wie ändere ich Teilezahl oder Verzahnungsform?",
+      "answer": "Importiere die Herz-Kontur, ein Rechteck oder einen beliebigen geschlossenen SVG-Umriss in JigsawDesigner auf Mac, iPad oder iPhone. Wähle eine integrierte oder eigene offene Verbindungsvorlage, lege Teilezahl und Verbindungsabstand fest und erzeuge eine neue bearbeitbare SVG-Schnittgruppe."
+    },
+    {
+      "question": "In welchem Dateiformat werden die Vorlagen bereitgestellt?",
+      "answer": "Alle Vorlagen auf dieser Seite stehen im SVG-Format bereit – passend zum nativen SVG-Import- und Export-Workflow von JigsawDesigner."
+    },
+    {
+      "question": "Enthalten die Vorlagen Laser-Parameter wie Leistung, Geschwindigkeit oder Kerf?",
+      "answer": "Nein. Die SVG-Vorlagen liefern ausschließlich saubere Vektor-Schnittlinien. Schnittreihenfolge, Kerf-Versatz, Leistung, Geschwindigkeit und Materialsicherheit legst du in deiner Schneidesoftware fest."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Eigene Verzahnungsvorlagen",
+      "description": "Zeichne, importiere und nutze offene Bezier-Verbindungsprofile im Vorlageneditor immer wieder."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Puzzle-Stanzform-Generator",
+      "description": "Verstehe Außenkonturen, geteilte Schnittlinien, Nasen, Aussparungen und Vektor-Feinschliff."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Laserschnitt-Puzzle-SVG-Workflow",
+      "description": "Nutze die Checkliste vor dem Übertragen deiner SVG-Schnittlinien in die Lasersoftware."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Schritt-für-Schritt-Anleitung für Laser-Puzzles",
+      "description": "Von der Umriss-Vorbereitung über Generierung und Punktbearbeitung bis zum Testschnitt."
+    }
+  ]
+}

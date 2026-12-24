@@ -1,0 +1,243 @@
+{
+  "navLabel": "Plantilles SVG gratuïtes",
+  "homeCardEyebrow": "Recursos vectorials descarregables",
+  "homeCardTitle": "Plantilles SVG gratuïtes de trencaclosques",
+  "homeCardDescription": "Descarrega plantilles SVG en blanc de tall únic de 12, 24, 48 i 100 peces, contorns de cercle i cor, i exemples reals i perfils d’encaix exportats amb JigsawDesigner 1.6.0.",
+  "seoTitle": "Plantilla Trencaclosques SVG Gratuïta (12–100 Peces)",
+  "seoDescription": "Descarrega gratuïtament plantilles de trencaclosques SVG editables (12, 24, 48, 100 peces, cercle, cor) i línies de tall i perfils d’encaix oberts de JigsawDesigner 1.6.0.",
+  "eyebrow": "Biblioteca de plantilles SVG gratuïtes",
+  "title": "Plantilles de trencaclosques SVG editables i gratuïtes",
+  "intro": "Descarrega plantilles geomètriques netes de tall únic, contorns tancats d’inici i exportacions SVG reals de JigsawDesigner 1.6.0. Inspecciona els traçats en qualsevol editor vectorial o importa un contorn i un perfil d’encaix a JigsawDesigner al Mac, l’iPad o l’iPhone per generar el nombre de peces que necessitis.",
+  "starterHeading": "Plantilles SVG geomètriques en blanc i contorns",
+  "starterIntro": "Cada fitxer rectangular i circular separa el contorn exterior (#111827) de les línies internes compartides de tall únic Bezier (#1A66CC) perquè les vores adjacents es tallin una sola vegada en lloc de dues. El fitxer de cor ofereix un contorn tancat net a punt per omplir-lo amb qualsevol densitat de peces.",
+  "exportedHeading": "Línies de tall i perfils d’encaix exportats de JigsawDesigner 1.6.0",
+  "exportedIntro": "Explora línies de tall SVG reals exportades des de JigsawDesigner 1.6.0 sobre siluetes irregulars, juntament amb dos perfils d’encaix de traçat obert en SVG que pots importar directament a l’Editor de plantilles.",
+  "guideHeading": "Com personalitzar i preparar aquestes plantilles SVG de trencaclosques",
+  "guideIntro": "Fes servir aquests fitxers com a geometria de partida per a prototips, dimensionat de format o proves del teu propi flux de tall.",
+  "faqHeading": "Preguntes freqüents",
+  "relatedHeading": "Continua amb els fluxos de treball de JigsawDesigner",
+  "labels": {
+    "home": "Inici",
+    "pageName": "Plantilles SVG gratuïtes",
+    "breadcrumbs": "Fil d’Ariadna",
+    "downloadSvg": "Descarrega SVG",
+    "pieces": "Distribució",
+    "dimensions": "Mida nominal",
+    "structure": "Estructura SVG",
+    "source": "Origen",
+    "usageNoteTitle": "Nota sobre la geometria vectorial",
+    "usageNoteBody": "Totes les plantilles s’ofereixen com a geometria vectorial SVG editable sense paràmetres específics de potència, velocitat ni ample de tall (kerf) de cap màquina. Comprova sempre les unitats, l’escala i la interpretació del traç, i fes una petita prova en material sobrant al teu programari de tall abans de tallar el material definitiu.",
+    "ctaTitle": "Necessites un nombre de peces, contorn o forma d’encaix a mida?",
+    "ctaDescription": "Obre qualsevol contorn SVG tancat a JigsawDesigner 1.6.0 al Mac, l’iPad o l’iPhone, dibuixa el teu propi perfil d’encaix Bezier obert i ajusta cada node. Inclou 5 generacions gratuïtes; Premium desbloqueja generació il·limitada i exportació SVG.",
+    "ctaLabel": "Descarrega JigsawDesigner a l’App Store",
+    "ctaAria": "Descarrega JigsawDesigner a l’App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Plantilla trencaclosques SVG en blanc — 12 peces (4×3)",
+      "summary": "Peces grans amb encaix ferm indicades per a trencaclosques infantils, prototips en contraxapat gruixut i proves ràpides de calibratge de kerf.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Plantilla SVG en blanc de trencaclosques de 12 peces en quadrícula 4 per 3 amb vora exterior arrodonida i encaixos blaus de tall únic",
+      "sourceLabel": "Plantilla SVG inicial de tall únic",
+      "piecesLabel": "12 peces (quadrícula 4×3)",
+      "dimensionsLabel": "200 × 150 mm d’àrea activa",
+      "structureLabel": "grups outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Plantilla trencaclosques SVG en blanc — 24 peces (6×4)",
+      "summary": "Format de sobretaula equilibrat per a trencaclosques amb foto, interiors de caixes regal, material educatiu i safates d’acrílic.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Plantilla SVG en blanc de trencaclosques de 24 peces en quadrícula 6 per 4 amb línies Bezier d’encaix de tall únic",
+      "sourceLabel": "Plantilla SVG inicial de tall únic",
+      "piecesLabel": "24 peces (quadrícula 6×4)",
+      "dimensionsLabel": "240 × 160 mm d’àrea activa",
+      "structureLabel": "grups outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Plantilla trencaclosques SVG en blanc — 48 peces (8×6)",
+      "summary": "Quadrícula de línies de tall de densitat mitjana pensada per a taules làser de mida A4 i projectes en cartolina o fusta fina de til·ler.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Plantilla SVG en blanc de trencaclosques de 48 peces en quadrícula 8 per 6 amb encaixos alterns",
+      "sourceLabel": "Plantilla SVG inicial de tall únic",
+      "piecesLabel": "48 peces (quadrícula 8×6)",
+      "dimensionsLabel": "320 × 240 mm d’àrea activa",
+      "structureLabel": "grups outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Plantilla trencaclosques SVG en blanc — 100 peces (10×10)",
+      "summary": "Quadrícula quadrada de 100 peces amb cel·les compactes de 30 × 30 mm per provar toleràncies fines de kerf i registre precís d’impressió.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Plantilla SVG quadrada en blanc de trencaclosques de 100 peces en quadrícula 10 per 10",
+      "sourceLabel": "Plantilla SVG inicial de tall únic",
+      "piecesLabel": "100 peces (quadrícula 10×10)",
+      "dimensionsLabel": "300 × 300 mm d’àrea activa",
+      "structureLabel": "grups outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Plantilla trencaclosques circular SVG (9 peces)",
+      "summary": "Contorn exterior circular tancat amb línies internes Bezier retallades amb precisió fins a la circumferència.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Plantilla SVG de trencaclosques circular amb 9 peces encaixades dins d’un contorn rodó",
+      "sourceLabel": "Plantilla SVG inicial de tall únic",
+      "piecesLabel": "9 peces dins del cercle",
+      "dimensionsLabel": "192 mm de diàmetre exterior",
+      "structureLabel": "cercle outer-boundary + línies retallades"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Contorn exterior de cor per a trencaclosques SVG",
+      "summary": "Contorn de cor tancat en corba Bezier cúbica llest per importar-lo a JigsawDesigner i subdividir-lo en el nombre de peces desitjat.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Traçat vectorial SVG de contorn exterior tancat en forma de cor per generar trencaclosques personalitzats",
+      "sourceLabel": "SVG inicial de contorn tancat",
+      "piecesLabel": "Contorn exterior (importa per generar)",
+      "dimensionsLabel": "176 × 166 mm de contorn de cor",
+      "structureLabel": "Un únic traçat Bezier cúbic tancat"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Línies de tall de trencaclosques de drac SVG",
+      "summary": "Sortida SVG real generada dins de JigsawDesigner 1.6.0 a partir d’una silueta complexa de drac no rectangular.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Trencaclosques en forma de drac en SVG exportat des de JigsawDesigner 1.6.0 amb traçats encaixats al llarg d’un contorn irregular",
+      "sourceLabel": "SVG exportat amb JigsawDesigner 1.6.0",
+      "piecesLabel": "Línies de tall en silueta irregular",
+      "dimensionsLabel": "257 × 276 unitats SVG",
+      "structureLabel": "Grup editable Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Línies de tall de trencaclosques de fruita SVG",
+      "summary": "Silueta botànica generada pel motor natiu en C++ amb traçats vectorials editables retornats al panell Capes.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Línies de tall SVG de trencaclosques en forma de fruita exportades des de JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG exportat amb JigsawDesigner 1.6.0",
+      "piecesLabel": "Línies de tall de silueta personalitzada",
+      "dimensionsLabel": "425 × 425 unitats SVG",
+      "structureLabel": "Grup editable Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Perfil d’encaix obert en forma de fulla SVG",
+      "summary": "Corba d’encaix orgànica i asimètrica exportada de JigsawDesigner. Importa-la a l’Editor de plantilles per estilitzar les unions internes.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Plantilla d’encaix Bezier de traçat obert amb forma de fulla en SVG de JigsawDesigner 1.6.0",
+      "sourceLabel": "Perfil d’encaix SVG de JigsawDesigner 1.6.0",
+      "piecesLabel": "Plantilla d’encaix de traçat obert",
+      "dimensionsLabel": "159 × 224 unitats SVG",
+      "structureLabel": "Un únic traçat obert d’encaix Bezier"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Perfil d’encaix obert arrodonit SVG",
+      "summary": "Perfil corbat equilibrat per reutilitzar estils d’encaix dins del panell Plantilles de JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Plantilla d’encaix Bezier de traçat obert arrodonit en SVG de JigsawDesigner 1.6.0",
+      "sourceLabel": "Perfil d’encaix SVG de JigsawDesigner 1.6.0",
+      "piecesLabel": "Plantilla d’encaix de traçat obert",
+      "dimensionsLabel": "159 × 224 unitats SVG",
+      "structureLabel": "Un únic traçat obert d’encaix Bezier"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Per què són importants els traçats SVG compartits de tall únic",
+      "body": "Molts gràfics genèrics exporten cada peça com un polígon tancat independent, col·locant dues línies idèntiques superposades al llarg de cada vora compartida. Quan s’envien a una talladora làser o un plòter de ganiveta, les línies duplicades tallen dues vegades la mateixa junta, eixamplen el kerf i cremen els colls estrets.",
+      "bullets": [
+        "Els SVG inicials rectangulars i circulars d’aquí desen les juntes internes com a traçats compartits continus dins de #internal-cutlines.",
+        "El perímetre exterior queda aïllat a #outer-boundary perquè puguis executar primer els talls interns i deixar la vora exterior per al final al teu programari de tall."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importa contorns o perfils d’encaix a JigsawDesigner",
+      "body": "Quan necessitis una altra densitat de peces, una silueta pròpia com un animal o un logotip, o el teu propi perfil d’encaix distintiu, importa qualsevol contorn SVG tancat o corba d’encaix oberta a JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importa heart-puzzle-outline-v1.svg (o el teu propi SVG tancat) al llenç i ajusta la Quadrícula de generació, el Nombre de peces desitjat i l’Interval de distàncies mín./màx. dels encaixos.",
+        "Importa slot-leaf-v1.svg o slot-round-v1.svg dins de l’Editor de plantilles per observar com les nanses Bezier obertes modelen els encaixos generats.",
+        "Canvia a Edició de nodes després de generar per moure àncores, suavitzar cantonades ajustades prop del perímetre i desar un fitxer .jigsawproject reutilitzable."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Comprova unitats, escala i kerf abans de tallar",
+      "body": "Diferents programes vectorials i de tall interpreten les coordenades SVG sense unitats a 96 DPI, 72 DPI o com a 1 unitat = 1 mm. Confirma les dimensions físiques abans de tallar una planxa sencera.",
+      "bullets": [
+        "Revisa l’amplada i l’alçada del quadre delimitador just en obrir l’SVG al programari de tall i reescala si l’eina parteix de DPI en píxels.",
+        "Talla una mostra de prova de 2×2 peces en material sobrant per validar l’ajust i la resistència del coll en el teu gruix concret de contraxapat, MDF, acrílic o cartró."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Aquestes plantilles SVG en blanc de trencaclosques són gratuïtes?",
+      "answer": "Sí. Pots descarregar els sis fitxers SVG geomètrics d’inici i les quatre exportacions d’exemple de JigsawDesigner 1.6.0 directament des d’aquesta pàgina sense crear cap compte."
+    },
+    {
+      "question": "Puc canviar la mida de les plantilles SVG sense perdre suavitat en les corbes?",
+      "answer": "Sí. Cada plantilla utilitza traçats vectorials Bezier cúbics en lloc de píxels ràster, de manera que escalar manté corbes suaus. Quan redueixis la mida, comprova sempre l’amplada mínima del coll dels encaixos per a materials fins o fràgils."
+    },
+    {
+      "question": "Com puc canviar el nombre de peces o la forma dels encaixos?",
+      "answer": "Importa el contorn de cor, un rectangle o qualsevol contorn SVG tancat a JigsawDesigner al Mac, l’iPad o l’iPhone. Tria una plantilla d’encaix oberta integrada o pròpia, defineix el nombre de peces i la distància d’encaix i genera un nou grup editable de línies de tall SVG."
+    },
+    {
+      "question": "En quin format de fitxer s’ofereixen les plantilles?",
+      "answer": "Totes les plantilles d’aquesta pàgina s’ofereixen en format SVG, d’acord amb el flux natiu d’importació i exportació SVG de JigsawDesigner."
+    },
+    {
+      "question": "Aquestes plantilles inclouen paràmetres de velocitat, potència làser o kerf?",
+      "answer": "No. Les plantilles SVG ofereixen únicament geometria vectorial neta de línies de tall. Assigna l’ordre de tall, la compensació de kerf, la velocitat, la potència i les comprovacions de seguretat dins del teu programari de tall."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Plantilles d’encaix a mida",
+      "description": "Dibuixa, importa i reutilitza perfils d’encaix Bezier de traçat obert a l’Editor de plantilles."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Generador de troquels de trencaclosques",
+      "description": "Entén els contorns exteriors, les línies de tall compartides, els encaixos i l’ajust vectorial."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Flux de tall làser trencaclosques SVG",
+      "description": "Segueix la llista de verificació abans d’enviar la geometria SVG al programari de tall làser."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Guia pas a pas de trencaclosques amb làser",
+      "description": "Recorre la preparació del contorn, la generació, l’edició de nodes i la validació final."
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Generátor puzzle SVG — program pro návrh puzzle",
+    "seoDescription": "Generujte upravitelné řezné linie puzzle SVG z libovolného uzavřeného obrysu na Macu, iPadu a iPhonu. Nastavte počet dílků, šablony spojů a upravte uzly.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Příprava čistého uzavřeného obrysu pro spolehlivé generování",
+        "paragraphs": [
+          "Kvalita každé vygenerované řezné sítě puzzle začíná u uzavřeného vnějšího obrysu. Zatímco běžné obdélníkové puzzle je přímočaré, vlastní siluety — zvířata, loga, rostlinné tvary nebo sezónní ozdoby — odhalují geometrické hraniční případy v místech, kde se křivky ostře zužují nebo samy protínají. Pečlivá příprava obrysu před spuštěním nativního enginu v C++ zabrání vzniku tenkých úlomků a nevzhledných okrajových kousků.",
+          "V JigsawDesigner 1.6.0 otevřete importované SVG nejprve v panelu Vrstvy a ověřte, že zamýšlený vnější okraj tvoří jedna souvislá uzavřená cesta, nikoli několik rozpojených úseček. Pokud předloha pochází ze skici nebo automatické vektorizace, použijte Úpravu uzlů (Point Edit) k odstranění shluků nadbytečných mikrouzlů na hladkých obloucích a zkontrolujte, zda jsou úzké výběžky širší než cílová velikost dílku."
+        ],
+        "bullets": [
+          "Udržujte cílovou vnější siluetu jako jednu uzavřenou vektorovou cestu bez samoprotínajících se smyček.",
+          "Zjednodušte příliš husté shluky kotevních bodů, aby průsečíky hran zůstaly hladké a předvídatelné.",
+          "Porovnejte úzké detaily (uši, ocasy, tenké stonky) s hodnotou Grid Size, aby dílky zůstaly po vyříznutí pevné.",
+          "Před spuštěním generování zamkněte nebo skryjte dekorativní grafiku a referenční vrstvy."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Stáhnout výchozí obrysy a prázdné šablony puzzle SVG zdarma"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Přečíst kompletní přehled parametrů generování"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Vyvážení počtu dílků, velikosti mřížky a rozsahu spojů",
+        "paragraphs": [
+          "Zkušení tvůrci puzzle nepovažují generování za jednorázový krok, ale provedou dva až tři rychlé průchody parametry, aby vyvážili vizuální rytmus a konstrukční pevnost. Cílový počet dílků (Target Piece Count) nastavuje celkovou hustotu, zatímco Grid Size řídí základní prostorové členění, podle kterého se nepravidelný obrys dělí na sousední dílky.",
+          "Minimální a maximální vzdálenost spojů (Min/Max Slot Distance) určují, na jak dlouhých hranách se mohou umístit zámky a jak blízko k rohům smějí zasahovat. U silnějších materiálů, jako je 4–6 mm překližka nebo litý akryl, zvýšení minimální vzdálenosti udrží spoje v bezpečném odstupu od ostrých spojnic, aby tenké krčky při skládání nepraskaly. U lehké knižní lepenky nebo drobných výstavních motivů umožňuje užší rozsah častější propojování i na kratších vnitřních švech.",
+          "Protože JigsawDesigner vrací každý průchod generování jako samostatnou upravitelnou skupinu v panelu Vrstvy, můžete varianty porovnat vedle sebe, přepínat jejich viditelnost a uložit nejčistší verzi do balíčku .jigsawproject před exportem výsledného SVG."
+        ],
+        "bullets": [
+          "Začněte nižším cílovým počtem dílků a ověřte rozvržení siluety, než zvýšíte hustotu.",
+          "Při zmenšování formátu nebo návrhu pro silnější dřevo a akryl zvyšte Min Slot Distance.",
+          "U výrazných vlastních otevřených šablon spojů nejprve vyzkoušejte menší hustotu, aby organické výstupky měly dost místa.",
+          "Ponechte v souboru .jigsawproject jednu nedotčenou vrstvu obrysu — vygenerování dalších velikostí pak zabere okamžik."
+        ],
+        "note": "Potřebujete rychlou startovní geometrii? Stáhněte si prázdnou šablonu SVG pro 12, 24, 48 nebo 100 dílků či uzavřený obrys srdce z naší knihovny šablon SVG zdarma a vyzkoušejte různé parametry v JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Umí JigsawDesigner generovat puzzle uvnitř vlastních neobdélníkových tvarů?",
+        "answer": "Ano. Nakreslete uzavřený vlastní obrys nástroji Bezier, Pencil, Kružnice nebo Mnohoúhelník, případně importujte hotovou uzavřenou siluetu SVG. Nativní engine vytvoří vnitřní řezné linie uvnitř tohoto obrysu a vrátí je jako upravitelnou skupinu."
+      },
+      {
+        "question": "V čem se nativní generátor puzzle pro Apple liší od generátorů v prohlížeči?",
+        "answer": "Webové generátory obvykle nabídnou jen uzamčenou mřížku s minimální možností dodatečných úprav. JigsawDesigner spojuje nativní engine v C++ s plnohodnotným vektorovým editorem na Macu, iPadu a iPhonu — včetně vlastních otevřených profilů Bezier, panelu Vrstvy, Úpravy uzlů (Point Edit) a lokálních archivů .jigsawproject."
+      },
+      {
+        "question": "Mohu po vygenerování řezných linií upravit jediný problematický dílek?",
+        "answer": "Ano. Rozbalte vygenerovanou skupinu v panelu Vrstvy, vyberte konkrétní cestu a přepněte na Úpravu uzlů, kde můžete posunout jednotlivé body nebo upravit táhla Bezier před exportem SVG."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Výseková forma puzzle SVG — generátor řezných linií",
+    "seoDescription": "Navrhujte vlastní výsekové formy puzzle s upravitelnými řeznými liniemi SVG, profily Bezier, vrstvami a úpravou uzlů na Macu, iPadu a iPhonu.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Sdílené linie jednoduchého řezu oproti uzavřeným mnohoúhelníkům na dílek",
+        "paragraphs": [
+          "V obalovém tisku i výrobě dřevěných puzzle určuje geometrie výsekové formy, jak čistě laserová hlava nebo výsekový nůž oddělí sousední dílky. Čistá výseková forma s jednoduchým řezem reprezentuje každý vnitřní šev jedinou sdílenou vektorovou cestou místo dvou uzavřených obrysů dílků položených těsně na sebe.",
+          "Když se dvě hrany přesně překrývají na stejných souřadnicích, laser projede každý sdílený šev dvakrát — zdvojnásobí opálení, rozšíří fyzický prořez a uvolní lícování výsledného puzzle. I na plotrech s vlečným nožem dvojitý průchod trhá vlákna lepenky v úzkých krčcích. Kontrola vygenerovaného SVG ve vrstvách při přiblížení 400%–1600% v JigsawDesigner pomáhá ověřit čistotu vnitřních linií před předáním do výroby."
+        ],
+        "bullets": [
+          "Oddělte vnější obrys od vnitřních řezných linií, aby stroj mohl vyříznout vnitřní švy dříve než vnější obvod.",
+          "Vyhněte se překrývajícím se duplicitním tahům, které způsobují dvojité opalování nebo trhání papíru.",
+          "Zkontrolujte těsné spoje u zakřivených vnějších okrajů pomocí Úpravy uzlů před exportem SVG.",
+          "V kombinovaných zakázkách tisku a řezu udržujte tiskové značky a tiskové vrstvy odděleně od řezných cest."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Prohlédnout a stáhnout ukázkové výsekové formy SVG s jednoduchým řezem"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Projít postup předřezové kontroly SVG pro laser"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Návrh pevných krčků zámků a čistých okrajových napojení",
+        "paragraphs": [
+          "Každá výseková forma hledá rovnováhu mezi soudržností dílků a odolností proti odlomení. Nejužší místo krčku výstupku rozhoduje o tom, jak dobře dílek zvládne opakované skládání a rozebírání v kartonu, knižní lepence, lipové překližce nebo akrylu. Příliš úzký krček vzhledem k tloušťce materiálu praská při vybalování; příliš mělká hlavička způsobí, že složené části při zvednutí vyklouznou.",
+          "S Editorem šablon a Úpravou uzlů po generování v JigsawDesigner máte pod kontrolou jak celkový profil spoje, tak místní geometrii. Můžete vytvořit jemnější šablonu se širokým krčkem pro silné dřevo nebo dětské puzzle a výraznější klasický tvar pro tenkou překližku s úzkým prořezem, a poté doladit koncové uzly v místech napojení na tvarový obrys."
+        ],
+        "bullets": [
+          "Přizpůsobte šířku krčku tloušťce podkladu: silnější materiály vyžadují širší krčky a pozvolnější vnitřní poloměry.",
+          "Sledujte ostré úhly při setkání vnitřní linie se zaobleným vnějším obrysem — posun koncového uzlu blíže k pravému úhlu eliminuje křehké špičky.",
+          "Exportujte opakovaně použitelné šablony spojů SVG spolu s projektem, aby celá produktová řada držela jednotný pocit ze skládání."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Jak zarovnat tiskovou grafiku s výsekovou formou puzzle SVG?",
+        "answer": "Umístěte exportovanou výsekovou formu SVG na samostatnou netisknutelnou řeznou vrstvu v sázecím nebo RIP softwaru, zarovnejte její ohraničující rámeček na tiskovou spadávku a před zhotovením nátisku ověřte fyzické rozměry v milimetrech či palcích."
+      },
+      {
+        "question": "Jaký je rozdíl mezi výsekovou formou puzzle a figurálním dílkem (Whimsy)?",
+        "answer": "Výseková forma je kompletní vektorový řezný vzor pokrývající vnější obrys i všechny vnitřní dělicí linie. Whimsy je samostatný rozpoznatelný figurální dílek vložený doprostřed puzzle. JigsawDesigner dílky Whimsy automaticky negeneruje; vlastní obrysy můžete cíleně nakreslit či importovat a ručně ověřit jejich napojení na okolní linie."
+      },
+      {
+        "question": "Mohu jeden styl výsekové formy použít u různých velikostí puzzle?",
+        "answer": "Ano. Uložte otevřený profil spoje v panelu Šablony (nebo jej exportujte jako samostatné šablonové SVG) a aplikujte jej na nové obrysy různých rozměrů a počtů dílků."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Laserové řezání puzzle SVG — postup a předřezová kontrola",
+    "seoDescription": "Připravte čisté řezné linie puzzle SVG v JigsawDesigner a zkontrolujte jednotky, měřítko, pořadí řezu, prořez a zkušební řez v softwaru laseru.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Kontrola jednotek SVG, barev tahů a pořadí řezu po importu",
+        "paragraphs": [
+          "Jedním z nejčastějších překvapení při přenosu puzzle SVG z návrhové aplikace do ovládacího softwaru laseru je nečekaná změna měřítka. Souřadnice SVG mohou být čteny jako 96 DPI, 72 DPI nebo přímo v milimetrech podle nastavení importu cílového programu. Ihned po načtení ověřte šířku a výšku ohraničujícího rámečku v milimetrech či palcích a při případné změně rozměru zamkněte poměr stran.",
+          "Stejně důležité je pořadí řezání. Pokud laser vyřízne vnější okraj puzzle jako první, celý plát může lehce klesnout do voštinového roštu nebo se posunout proudem ofuku vzduchu dříve, než se dokončí vnitřní linie — což rozhodí přesnost zbývajících dílků. Oddělení vnějšího obrysu od vnitřních řezných linií umožní zařadit vnitřní švy do dřívější řezné vrstvy a obvod až do závěrečného průchodu."
+        ],
+        "bullets": [
+          "Ihned po importu SVG ověřte v řídicím softwaru přesné fyzické rozměry.",
+          "Nastavte vnitřní dělicí linie dílků před vyříznutím vnějšího obvodu.",
+          "Zkontrolujte počet uzlů a před spuštěním úlohy odstraňte skryté referenční tvary či neřezné grafické vrstvy.",
+          "Vypněte nechtěné gravírování výplní na řezných vrstvách, aby byla každá cesta zpracována čistě jako liniový řez."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Otestujte laser na výchozích šablonách SVG s jednoduchým řezem zdarma"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Postupujte podle kompletního 6krokového návodu na laserové puzzle"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Nejprve proveďte malý kalibrační test prořezu a materiálu",
+        "paragraphs": [
+          "Každá laserová optika odebere konečnou šířku materiálu označovanou jako prořez (kerf) — obvykle kolem 0,08 mm až 0,25 mm podle čočky, diodového nebo CO2 zdroje, ofuku vzduchu a hustoty desky. Protože sdílený jednoduchý řez odebírá prořez současně z obou protilehlých hran, může být puzzle bez testu v měkkém dřevě zbytečně volné, nebo naopak příliš těsné, pokud agresivní kompenzace zdeformuje malé výstupky.",
+          "Než spustíte kompletní desku se 48 nebo 100 dílky, vyřízněte malý vzorek 4 až 9 dílků na úplně stejném materiálu, se stejnou maskovací páskou nebo nalepeným tiskem. Zkontrolujte čistotu hran, míru opálení, pevnost krčků a pocit při skládání na denním světle, poté uložte ověřený profil stroje v řídicím softwaru a zdrojový soubor .jigsawproject si uchovejte čistě verzovaný v JigsawDesigner."
+        ],
+        "bullets": [
+          "Testujte na shodné tloušťce materiálu, maskovací pásce i lepidlu — každý prvek ovlivňuje zaostření a průřez.",
+          "Zkontrolujte rubovou stranu překližky nebo MDF kvůli stopám odrazu od roštu a ověřte, že dílky vypadávají bez násilného vylamování.",
+          "Snižte hustotu dílků nebo rozšiřte krčky spojů v JigsawDesigner, pokud se úzké výstupky na hustém dřevě opalují či slábnou."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Proč mají vnitřní řezné linie puzzle na laseru běžet dříve než vnější okraj?",
+        "answer": "Vyříznutí vnějšího obrysu až nakonec udrží desku puzzle ukotvenou v okolním materiálu po celou dobu řezání vnitřních švů, čímž brání posunu nebo naklonění vlivem ofuku či propadu do roštu."
+      },
+      {
+        "question": "Proč se můj soubor SVG načetl v laserovém programu v jiné fyzické velikosti?",
+        "answer": "Různé vektorové a laserové programy používají při načítání SVG výchozí rozlišení 96 DPI, 72 DPI nebo 1 jednotka = 1 mm. Po importu ihned ověřte rozměry ohraničujícího rámečku a proporcionálně nastavte cílovou šířku a výšku."
+      },
+      {
+        "question": "Mohu připravit geometrii puzzle i vlastní tvar spojů na iPadu před přenosem k počítači s laserem?",
+        "answer": "Ano. JigsawDesigner běží nativně na Macu, iPadu a iPhonu. Řezné linie navrhnete a doladíte na iPadu či iPhonu, exportujete SVG a přenesete jej do počítače připojeného k laserové řezačce."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Vlastní šablona puzzle a otevřené profily spojů SVG",
+    "seoDescription": "Vytvářejte, importujte a opakovaně používejte otevřené profily spojů Bezier v JigsawDesigner nebo si stáhněte prázdné šablony puzzle SVG pro Mac, iPad a iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Stavba spolehlivé otevřené šablony spoje",
+        "paragraphs": [
+          "Na rozdíl od uzavřeného vnějšího obrysu puzzle je šablona spoje v JigsawDesigner otevřená vektorová křivka, která určuje přechod hrany od počátečního bodu ke koncovému s charakteristickým zámkovým prvkem uprostřed. Zachování křivky jako otevřené a jednosegmentové umožňuje nativnímu enginu plynule profil škálovat, otáčet a usazovat podél vnitřních švů.",
+          "Kvalitní vlastní šablony sdílejí tři konstrukční zásady: vyvážené vstupní a výstupní tečny pro hladké napojení bez ostrých zlomů, promyšlenou šířku krčku dostatečnou pro cílový materiál a střídmý počet uzlů — obvykle čtyři až osm přesně umístěných bodů Bezier místo desítek zbytečných bodů. Méně čistých táhel vytváří hladší oblouky na krátkých i dlouhých hranách."
+        ],
+        "bullets": [
+          "Začínejte i ukončujte otevřenou křivku čistě na předvídatelné základní přímce, aby přechody zůstaly plynulé.",
+          "Veďte táhla záměrně — symetrické křivky pro klasickou rovnováhu nebo řízenou asymetrii pro organické tvary listu a vlny.",
+          "Vyhněte se úzkým smyčkám a samoprotínajícím se tahům uvnitř křivky spoje, které by při řezu dílek přeťaly.",
+          "Otestujte každý nový profil při malém i velkém počtu dílků, abyste viděli jeho chování na krátkých okrajových úsecích."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Stáhnout profily spojů List a Zaoblený zámek (SVG) ke studiu"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Otevřít kompletní příručku k Editoru šablon"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Budování vlastní knihovny šablon napříč Macem, iPadem a iPhonem",
+        "paragraphs": [
+          "Pokud navrhujete puzzle pro značku, výukovou řadu nebo řemeslnou dílnu, stává se vlastní tvar spoje rozpoznatelným podpisem. Místo kreslení křivek znovu pro každou zakázku si sestavte menší sadu ověřených šablon — například odolný profil se širokým krčkem pro silné dřevěné sady, klasický vyvážený zámek pro běžné stolní puzzle a výraznou botanickou či geometrickou křivku pro sběratelské edice.",
+          "Protože Editor šablon v JigsawDesigner podporuje import i export SVG, můžete každý vlastní profil spoje zálohovat jako lehký samostatný soubor SVG, sdílet jej mezi Macem a iPadem nebo jej archivovat u klientských balíčků .jigsawproject pro budoucí dotisky."
+        ],
+        "bullets": [
+          "Pojmenovávejte vlastní šablony srozumitelně podle stylu a typu materiálu (např. Siroky-Krcek-Drevo nebo Organicky-List).",
+          "Exportujte vlastní profily spojů SVG do složky projektu, aby každá zakázka uchovala obrys i přesnou křivku zámku.",
+          "Stáhněte si naše profily List a Zaoblený zámek ze stránky Šablony SVG zdarma a prohlédněte si funkční otevřenou geometrii v praxi."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Proč musí být vlastní šablona spoje otevřenou cestou a nikoli uzavřeným tvarem?",
+        "answer": "Engine nahrazuje úseky podél sdílených hran dílků křivkou šablony od počátečního bodu ke koncovému. Uzavřená smyčka nemá jednoznačný začátek a konec úseku, zatímco otevřená cesta Bezier se čistě mapuje na vnitřní řezné linie."
+      },
+      {
+        "question": "Mohu sdílet vlastní šablony spojů mezi Macem, iPadem a iPhonem?",
+        "answer": "Ano. Exportujte profil spoje jako soubor SVG z Editoru šablon a importujte jej na dalších zařízeních Apple, kdykoli chcete použít totožnou křivku spoje."
+      },
+      {
+        "question": "Kde si mohu stáhnout ukázkové profily spojů SVG k prohlédnutí?",
+        "answer": "Navštivte stránku Šablony SVG zdarma, kde si stáhnete otevřené profily List a Zaoblený zámek exportované z JigsawDesigner 1.6.0 spolu s prázdnými výchozími šablonami pro 12–100 dílků."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "Vektorový editor puzzle SVG pro Mac, iPad a iPhone",
+    "seoDescription": "Kreslete, importujte a upravujte řezné linie puzzle SVG pomocí Bezier, Úpravy uzlů, Vrstev, zoomu 1%–3200% a projektů .jigsawproject na zařízeních Apple.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Přesná úprava uzlů, vrstev a transformací při přiblížení až 3200 %",
+        "paragraphs": [
+          "Práce s řeznými liniemi puzzle se rozhoduje v desetinách milimetru: drobná mezera v uzavření obrysu, lehce zúžený krček výstupku u ucha nebo ploutve či přebytečná dekorativní cesta uvnitř řezné skupiny. Vektorové plátno JigsawDesigner plynule přibližuje od přehledu 1 % až do detailního zvětšení 3200 %, takže návaznost každého uzlu ověříte bez odhadování.",
+          "Protože nástroje Výběr (Select) a Úprava uzlů (Point Edit) pracují přímo nad vygenerovanou skupinou puzzle i importovanou grafikou, nemusíte přecházet zpět do samostatného desktopového grafického programu jen kvůli posunutí několika uzlů, zamknutí podkladové vrstvy nebo otočení rozvržení podle formátu desky. Číselné hodnoty šířky, výšky, polohy a otočení v Inspektoru doplňují přímé ovládání na Macu, iPadu i iPhonu."
+        ],
+        "bullets": [
+          "Používejte Výběr pro zarovnání celých objektů, proporcionální škálování, seskupování a otáčení návrhu.",
+          "Přepínejte na Úpravu uzlů pro doladění jednotlivých kotevních bodů Bezier a směrových táhel na obrysech i řezných liniích.",
+          "Zamykejte referenční grafiku a přepínejte viditelnost skupin v panelu Vrstvy pro izolovanou kontrolu řezných cest.",
+          "Využívejte kompletní historii kroků zpět a vpřed při experimentech s hromadnými úpravami nebo spojováním obrysů."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Stáhnout ukázkové soubory SVG k otevření a úpravě v JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Přečíst přehled nástrojů pro vektorové úpravy"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Správa balíčků .jigsawproject a vložených prostředků SVG",
+        "paragraphs": [
+          "Rozpracované projekty se ukládají jako soběstačné balíčky .jigsawproject uchovávající metadata dokumentu, upravitelnou vektorovou geometrii SVG a vložené soubory. Ukládání zdrojových projektů vedle exportovaných SVG přehledně odděluje hlavní upravitelný soubor od finálního výstupu pro tisk nebo řezání.",
+          "Verze 1.6.0 posiluje zachování vložených obrázků, přechodů, vzorů a ořezových cest při opětovném otevírání a ukládání dokumentů. Při přenosu grafiky z externích ilustračních programů vkládejte rastrové obrázky přímo do SVG namísto odkazování na externí HTTP adresy, aby se soubor spolehlivě otevřel offline na Macu, iPadu i iPhonu."
+        ],
+        "bullets": [
+          "Uchovávejte hlavní archiv .jigsawproject pro každý návrh puzzle, aby revize nemusely začínat ze sloučeného exportu.",
+          "Vkládejte lokální obrázky přímo do SVG před importem místo připojování vzdálených HTTP zdrojů.",
+          "Využívejte klávesové zkratky na Macu a na iPadu s externí klávesnicí pro rychlejší přepínání nástrojů, zoom a seskupování."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Mohu upravit hotovou šablonu puzzle SVG staženou z internetu?",
+        "answer": "Ano. Importujte SVG do JigsawDesigner, zkontrolujte skupiny v panelu Vrstvy, podle potřeby rozeskupujte nebo izolujte cesty, upravte uzly nástrojem Úprava uzlů a exportujte aktualizované SVG."
+      },
+      {
+        "question": "Co je uloženo uvnitř souboru .jigsawproject?",
+        "answer": "Balíček .jigsawproject uchovává pohromadě metadata dokumentu, upravitelnou hierarchii vrstev SVG a vložené lokální prostředky, takže se můžete k projektům vracet a dál je upravovat."
+      },
+      {
+        "question": "Podporuje editor Apple Pencil nebo dotykové ovládání na iPadu a iPhonu?",
+        "answer": "Ano. Nativní rozhraní Apple se přizpůsobuje obrazovkám Macu, iPadu a iPhonu, takže můžete kreslit volné obrysy nástrojem Pencil, upravovat táhla Bezier a pracovat s panelem Vrstvy na mobilu i na počítači."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Jak vyrobit laserem řezané puzzle SVG — návod",
+    "seoDescription": "Návod krok za krokem pro laserové řezání puzzle SVG: příprava obrysu, šablony spojů, Úprava uzlů, test prořezu a úpravy v .jigsawproject.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Vyhodnoťte zkušební řez a dolaďte projekt v .jigsawproject",
+        "paragraphs": [
+          "Zkontrolujte dílky z malého zkušebního řezu při běžné manipulaci v ruce. Opatrně zvedněte dva spojené dílky za jeden roh a ověřte, zda spoj pevně drží, a zlehka otestujte nejužší krček výstupku, jestli se neštěpí podél vláken dřeva ani neodlepuje nalepenou grafiku. Pokud dílky působí příliš křehce nebo mají nešikovný tvar u zaoblených rohů obrysu, vraťte se do uloženého dokumentu .jigsawproject místo riskantních zásahů ve sloučeném souboru pro stroj.",
+          "V JigsawDesigner můžete posunout jednotlivé uzly Bezier v Úpravě uzlů, nebo skrýt první vygenerovanou skupinu, zvýšit Min Slot Distance, zvolit robustnější otevřený profil spoje a vygenerovat opravený průchod řezných linií ve stejném dokumentu. Verzování čistých zdrojových projektů šetří hodiny práce při změně dodavatele překližky nebo tloušťky desky."
+        ],
+        "bullets": [
+          "Ověřte těsnost spoje ve směru vláken překližky i napříč vlákny.",
+          "Poznamenejte si ověřenou rychlost, výkon, počet průchodů a tloušťku materiálu do dílenských poznámek.",
+          "Uchovejte osvědčenou šablonu spoje exportovanou jako SVG, aby další puzzle držela stejné ověřené lícování."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Stáhnout výchozí šablony a profily spojů k procvičení zdarma"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Zjistit, jak navrhnout pevnější vlastní profily spojů"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Vytvořte více obtížností z jednoho hlavního obrysu",
+        "paragraphs": [
+          "Jakmile se vnější silueta a vlastní šablona spoje osvědčí na skutečném materiálu, snadno z téhož uzavřeného hlavního obrysu postavíte celou řadu obtížností — například 24dílkovou verzi pro začátečníky, 48dílkovou rodinnou edici a 100dílkovou výzvu. Zamknutá vrstva siluety v hlavním souboru .jigsawproject umožňuje projekt zduplikovat, upravit Target Piece Count a Grid Size, ověřit minimální šířku krčku v novém měřítku a exportovat čisté řezné linie SVG pro každou variantu."
+        ],
+        "bullets": [
+          "Zduplikujte hlavní .jigsawproject pro každou úroveň počtu dílků, aby všechny edice zůstaly samostatně upravitelné.",
+          "Při zvyšování počtu dílků znovu zkontrolujte úzké špičky obrysu, aby nevznikaly drobné okrajové úlomky.",
+          "Exportujte přehledně pojmenované soubory SVG obsahující název siluety, výsledné rozměry a počet dílků."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "S kolika dílky je nejlepší začít u prvního laserem řezaného puzzle?",
+        "answer": "Začněte s 12 až 24 dílky na dobře zvladatelné desce 150–240 mm. Větší dílky mnohem lépe ukážou lícování prořezu, míru opálení, čištění maskovací pásky i pevnost krčků před přechodem na 48 nebo 100+ dílků."
+      },
+      {
+        "question": "Potřebuji k doladění vygenerovaných řezných linií samostatný desktopový vektorový editor?",
+        "answer": "Ne. JigsawDesigner vrátí vygenerované puzzle jako upravitelnou skupinu SVG s panelem Vrstvy, nástrojem Výběr, Úpravou uzlů a číselnými transformacemi přímo na Macu, iPadu a iPhonu."
+      },
+      {
+        "question": "Kde získám prázdné šablony puzzle SVG na otestování, než si nakreslím vlastní obrys?",
+        "answer": "Navštivte naši knihovnu Šablon SVG zdarma, kde si stáhnete prázdná SVG pro 12, 24, 48 a 100 dílků s jednoduchým řezem i výchozí obrysy kruhu a srdce."
+      }
+    ]
+  }
+}

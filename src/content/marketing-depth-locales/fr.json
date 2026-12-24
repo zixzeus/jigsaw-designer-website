@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Générateur de Puzzle et Tracés de Découpe SVG",
+    "seoDescription": "Générez des tracés de découpe SVG modifiables depuis tout contour fermé sur Mac, iPad et iPhone. Réglez pièces, gabarits d’emboîtement et points.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Préparer des contours fermés propres pour une génération fiable",
+        "paragraphs": [
+          "La qualité de tout tracé de découpe généré dépend d’abord du contour extérieur fermé. Si les puzzles rectangulaires classiques restent simples, les silhouettes personnalisées — animaux, logos, formes végétales ou décorations saisonnières — révèlent vite des cas limites géométriques lorsque des courbes se pincent ou se croisent. Préparer soigneusement le contour avant de lancer le moteur natif C++ évite les éclats trop fins et les fragments de bord fragiles.",
+          "Dans JigsawDesigner 1.6.0, ouvrez d’abord le SVG importé dans le panneau Calques afin de vérifier que le bord extérieur forme bien un seul tracé fermé continu plutôt que plusieurs segments disjoints. Si votre dessin provient d’une vectorisation automatique ou d’un croquis, utilisez Point Edit pour supprimer les grappes de micro-points sur les courbes lisses et assurez-vous que les parties étroites dépassent la largeur visée d’une pièce."
+        ],
+        "bullets": [
+          "Conservez la silhouette extérieure cible sous forme d’un unique tracé vectoriel fermé sans boucles qui se croisent.",
+          "Allégez les accumulations excessives de points d’ancrage afin que les intersections en bordure restent régulières et prévisibles.",
+          "Comparez les zones fines (oreilles, queues ou tiges étroites) à votre Grid Size pour obtenir des pièces solides après découpe.",
+          "Isolez les illustrations décoratives ou calques de référence en les verrouillant ou les masquant avant la génération."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Télécharger des contours de départ et modèles de puzzle SVG gratuits"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Consulter la référence complète des paramètres de génération"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Équilibrer nombre de pièces, taille de grille et distance d’emboîtement",
+        "paragraphs": [
+          "Plutôt que de traiter la génération de puzzle comme une boîte noire en un clic, les créateurs expérimentés enchaînent deux ou trois passes rapides de réglages pour concilier rythme visuel et tenue mécanique. Le nombre de pièces cible fixe la densité globale, tandis que Grid Size régit l’échelle de subdivision spatiale qui guide le découpage des contours irréguliers en pièces voisines.",
+          "Les distances minimale et maximale d’emboîtement (Min/Max Slot Distance) déterminent à quelle proximité d’un angle ou d’un autre tenon un emboîtement peut se placer. Sur des supports épais comme du contreplaqué de 4 mm à 6 mm ou de l’acrylique coulé, augmenter la distance minimale éloigne les emboîtements des jonctions serrées pour éviter que les cous fins ne cassent au montage. Sur carton léger ou pièces d’exposition à visuel fin, une plage plus resserrée autorise des emboîtements plus fréquents le long des jonctions courtes.",
+          "Comme JigsawDesigner renvoie chaque passe sous forme de groupe structuré modifiable dans Calques, vous pouvez comparer plusieurs essais côte à côte, basculer leur visibilité pour juger l’équilibre des bords et conserver la version la plus nette dans votre paquet .jigsawproject avant d’exporter le SVG final."
+        ],
+        "bullets": [
+          "Commencez par un nombre de pièces cible modéré pour valider la répartition dans la silhouette avant d’augmenter la densité.",
+          "Élargissez Min Slot Distance lorsque vous réduisez l’échelle d’un projet ou travaillez du bois ou de l’acrylique plus épais.",
+          "Associez vos gabarits d’emboîtement ouverts personnalisés à une densité un peu plus douce au premier essai pour laisser respirer les courbes organiques.",
+          "Gardez un calque de contour intact dans votre fichier .jigsawproject afin de régénérer d’autres formats en quelques instants."
+        ],
+        "note": "Besoin d’une géométrie prête tout de suite ? Téléchargez un modèle de puzzle SVG vierge de 12, 24, 48 ou 100 pièces ou un contour cœur fermé dans notre bibliothèque de modèles SVG gratuits et testez vos réglages dans JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "JigsawDesigner peut-il générer des puzzles dans des formes personnalisées non rectangulaires ?",
+        "answer": "Oui. Dessinez un contour fermé sur mesure avec les outils Bezier, Pencil, Cercle ou Polygone, ou importez une silhouette SVG fermée. Le moteur natif trace les découpes internes dans cette limite et les retourne en groupe modifiable."
+      },
+      {
+        "question": "Qu’est-ce qui distingue un générateur natif Apple des générateurs uniquement en ligne ?",
+        "answer": "Les générateurs web livrent généralement une grille figée offrant peu de retouches après génération. JigsawDesigner combine génération native C++ et éditeur vectoriel complet sur Mac, iPad et iPhone, avec gabarits d’emboîtement Bezier ouverts, gestion des Calques, retouche de points via Point Edit et archives locales .jigsawproject."
+      },
+      {
+        "question": "Puis-je corriger une seule pièce délicate après la génération des tracés ?",
+        "answer": "Oui. Développez le groupe généré dans le panneau Calques, sélectionnez le tracé concerné et passez en Point Edit pour déplacer des points d’ancrage ou ajuster les poignées Bezier avant d’exporter en SVG."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Générateur de Tracé de Découpe Puzzle SVG",
+    "seoDescription": "Concevez des tracés de découpe de puzzle en SVG modifiable avec profils Bezier réutilisables, Calques et Point Edit sur Mac, iPad et iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Tracés partagés à coupe unique face aux polygones fermés par pièce",
+        "paragraphs": [
+          "En fabrication de puzzles en bois comme en découpe carton, la géométrie du tracé de découpe conditionne la propreté de séparation entre pièces voisines. Un tracé de découpe propre à coupe unique représente chaque jonction intérieure par un seul chemin vectoriel partagé au lieu de superposer deux contours fermés bord à bord.",
+          "Lorsque deux segments superposés occupent exactement les mêmes coordonnées, le faisceau laser parcourt deux fois chaque jonction commune : la carbonisation double, le trait de coupe s’élargit et le jeu d’emboîtement devient trop lâche. Même sur traceur à lame, un double passage déchire les fibres du carton dans les cous étroits. Examiner le SVG généré dans Calques et zoomer entre 400% et 1600% dans JigsawDesigner aide à vérifier la propreté des tracés avant le passage en machine."
+        ],
+        "bullets": [
+          "Séparez le bord extérieur des tracés internes afin que la machine découpe les jonctions intérieures avant de libérer le périmètre.",
+          "Évitez les doublons de contours superposés responsables de brûlures en double passage ou de déchirures du papier.",
+          "Contrôlez avec Point Edit les jonctions serrées le long des bords courbes avant d’exporter en SVG.",
+          "Gardez les repères d’impression et les calques graphiques strictement séparés des chemins de découpe pour les projets imprimés et découpés."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Examiner et télécharger des exemples de tracés SVG à coupe unique"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Parcourir la check-list SVG pour découpe laser"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Concevoir des cous de tenon durables et des angles de bord propres",
+        "paragraphs": [
+          "Tout tracé d’emboîtement arbitre entre maintien tactile et résistance mécanique. Le point le plus étroit du cou d’un tenon détermine la tenue d’une pièce face aux assemblages répétés dans du carton gris, du tilleul ou de l’acrylique. Un cou trop pincé par rapport à l’épaisseur du support cède au déballage ; une tête trop peu marquée laisse les blocs assemblés glisser dès qu’on les soulève.",
+          "Grâce à l’éditeur de modèles de JigsawDesigner et au mode Point Edit après génération, vous maîtrisez aussi bien le profil d’ensemble que les raccords locaux. Vous pouvez dessiner un modèle d’emboîtement à cou large pour le bois épais ou les puzzles enfants, et un profil classique plus net pour le contreplaqué fin ou le carton contrecollé, puis retoucher les points d’ancrage là où un tracé interne rejoint une silhouette courbe."
+        ],
+        "bullets": [
+          "Adaptez la largeur du cou à l’épaisseur du matériau : les supports épais demandent des cous plus larges et des rayons internes adoucis.",
+          "Repérez les angles aigus où une coupe interne croise un contour courbe et rapprochez le point terminal de la perpendiculaire pour éviter les pointes fragiles.",
+          "Exportez vos modèles d’emboîtement SVG réutilisables avec vos projets afin d’offrir une sensation d’assemblage homogène sur toute votre gamme."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Comment aligner un visuel imprimé avec un tracé de découpe puzzle en SVG ?",
+        "answer": "Placez le tracé SVG exporté sur un calque de découpe non imprimable dans votre logiciel de mise en page ou RIP, alignez son cadre englobant sur votre zone de fond perdu et contrôlez les cotes physiques en millimètres ou en pouces avant de tirer une épreuve."
+      },
+      {
+        "question": "Quelle est la différence entre un tracé de découpe de puzzle et une pièce Whimsy ?",
+        "answer": "Un tracé de découpe couvre l’ensemble du motif vectoriel : contour extérieur et séparations internes. Une pièce Whimsy est une pièce figurative à silhouette reconnaissable intégrée au puzzle. JigsawDesigner ne génère pas automatiquement de pièces Whimsy ; vous pouvez importer ou dessiner des contours dédiés et vérifier leur raccord avec les découpes voisines."
+      },
+      {
+        "question": "Puis-je réutiliser le même style d’emboîtement sur plusieurs formats de puzzles ?",
+        "answer": "Oui. Enregistrez votre profil d’emboîtement à tracé ouvert dans le panneau Modèles (ou exportez-le en fichier SVG autonome), puis appliquez-le à de nouveaux contours de dimensions et de nombres de pièces variés."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Fichier SVG Puzzle Découpe Laser : Contrôle & Flux",
+    "seoDescription": "Préparez vos tracés SVG de puzzle dans JigsawDesigner, puis contrôlez unités, échelle, ordre de coupe, kerf et tests sur LightBurn, xTool ou Glowforge.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Vérifier unités SVG, couleurs de trait et ordre de découpe à l’import",
+        "paragraphs": [
+          "L’une des surprises les plus fréquentes lors du transfert d’un puzzle SVG vers un logiciel de pilotage laser est un changement d’échelle inattendu. Selon les préférences d’importation du programme cible, les coordonnées SVG peuvent être lues en 96 DPI, 72 DPI ou directement en millimètres. Vérifiez immédiatement la largeur et la hauteur du cadre englobant en millimètres ou en pouces après l’import et verrouillez les proportions si un redimensionnement s’impose.",
+          "L’ordre de coupe compte tout autant. Si le laser découpe d’abord le pourtour extérieur du puzzle, toute la plaque peut descendre légèrement sur le nid d’abeilles ou bouger sous l’assistance d’air avant la fin des découpes internes, décalant les pièces restantes. Séparer la bordure extérieure des tracés internes permet d’attribuer les jonctions intérieures à une première couche de découpe et le contour final à la dernière passe."
+        ],
+        "bullets": [
+          "Contrôlez les dimensions physiques exactes dans votre logiciel de découpe dès l’importation du SVG.",
+          "Programmez les lignes internes de séparation des pièces avant le contour extérieur.",
+          "Vérifiez le nombre de nœuds et supprimez toute forme de référence masquée ou couche graphique non destinée à la coupe avant de lancer la machine.",
+          "Désactivez toute gravure de remplissage involontaire sur les calques de découpe pour que chaque tracé reste strictement une ligne de coupe."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Tester votre laser avec nos modèles SVG gratuits à coupe unique"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Suivre le guide complet du puzzle laser en 6 étapes"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Réaliser d’abord un petit essai de calibration du kerf et du matériau",
+        "paragraphs": [
+          "Chaque optique laser retire une largeur finie de matière appelée kerf — souvent entre 0,08 mm et 0,25 mm selon la lentille focale, la source diode ou CO2, l’assistance d’air et la densité du support. Comme une coupe interne partagée retire ce kerf simultanément sur les deux bords en contact, découper sans essai préalable peut donner un jeu trop lâche dans le bois tendre ou un serrage excessif si un décalage de kerf agressif déforme les petits tenons.",
+          "Avant de découper un plateau complet de 48 ou 100 pièces, isolez ou générez un échantillon compact de 4 à 9 pièces dans exactement la même plaque, colle de montage ou contreplaqué masqué que vous comptez utiliser. Vérifiez propreté des chants, niveau de brûlure, tenue des cous et ressenti d’assemblage sous une bonne lumière, consignez le profil machine validé dans votre logiciel laser et conservez votre source .jigsawproject bien versionnée dans JigsawDesigner."
+        ],
+        "bullets": [
+          "Testez avec la même épaisseur de matériau, le même ruban de masquage et le même adhésif d’impression : chaque élément modifie la focale et la coupe.",
+          "Inspectez le verso du contreplaqué ou du MDF pour repérer les retours de fumée et vérifier que les pièces se détachent sans forcer.",
+          "Réduisez la densité de pièces ou élargissez les cous dans JigsawDesigner si les tenons fins noircissent ou fragilisent un bois dense."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Pourquoi découper les tracés internes du puzzle avant le contour extérieur au laser ?",
+        "answer": "Découper le bord extérieur en dernier maintient le puzzle solidaire du panneau environnant pendant toute la découpe des jonctions internes, évitant tout décalage ou basculement dû à l’air soufflé ou à la grille."
+      },
+      {
+        "question": "Pourquoi mon SVG s’est-il importé à une autre taille physique dans mon logiciel laser ?",
+        "answer": "Selon les logiciels vectoriels et laser, la lecture SVG par défaut s’effectue à 96 DPI, 72 DPI ou 1 unité = 1 mm. Contrôlez tout de suite les dimensions du cadre englobant et redimensionnez proportionnellement au format fini souhaité."
+      },
+      {
+        "question": "Puis-je préparer la géométrie du puzzle et la forme des tenons sur iPad avant de passer sur l’ordinateur relié au laser ?",
+        "answer": "Oui. JigsawDesigner fonctionne nativement sur Mac, iPad et iPhone. Vous pouvez concevoir et affiner vos tracés sur iPad ou iPhone, exporter le SVG puis le transférer vers le poste connecté à votre découpeuse laser."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Modèle et Gabarit de Puzzle Personnalisé en SVG",
+    "seoDescription": "Créez, importez et réutilisez vos gabarits d’emboîtement Bezier ouverts dans JigsawDesigner ou téléchargez des modèles de puzzle SVG gratuits.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Anatomie d’un modèle d’emboîtement à tracé ouvert bien conçu",
+        "paragraphs": [
+          "Contrairement au contour extérieur fermé d’un puzzle, un gabarit d’emboîtement dans JigsawDesigner est une courbe vectorielle ouverte qui définit la transition d’un bord depuis son point de départ jusqu’à son point d’arrivée avec une forme d’accroche identifiable au centre. Garder cette courbe ouverte et d’un seul segment permet au moteur natif de mettre à l’échelle, orienter et ajuster le profil avec fluidité sur les jonctions intérieures.",
+          "Les bons modèles personnalisés partagent trois habitudes simples : des tangentes d’entrée et de sortie équilibrées pour éviter les cassures d’angle, un dégagement de cou réfléchi assez large pour résister à la découpe dans votre support, et un nombre maîtrisé de points d’ancrage — généralement quatre à huit points Bezier bien placés plutôt que des dizaines de nœuds superflus. Des poignées sobres donnent des courbes plus fluides sur les bords courts comme sur les longs."
+        ],
+        "bullets": [
+          "Démarrez et terminez proprement la courbe ouverte sur une ligne de base prévisible pour préserver la continuité des raccords.",
+          "Choisissez délibérément la symétrie des poignées : symétrique pour un rendu classique ou légèrement asymétrique pour un style feuille ou vague.",
+          "Évitez les boucles ultrafines ou les auto-intersections dans la courbe d’emboîtement qui risquent de sectionner les pièces à la coupe.",
+          "Testez chaque nouveau profil à faible et forte densité de pièces pour voir comment il se comporte sur les courts segments en bordure."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Télécharger les profils SVG Feuille et Arrondi pour les étudier"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Ouvrir le guide complet de l’éditeur de modèles"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Constituer une bibliothèque réutilisable sur Mac, iPad et iPhone",
+        "paragraphs": [
+          "Si vous concevez des puzzles pour une marque, une collection éducative ou un atelier créatif, votre forme d’emboîtement devient une signature visuelle immédiate. Plutôt que de redessiner des courbes pour chaque commande, assemblez quelques gabarits d’emboîtement éprouvés : par exemple un profil robuste à cou large pour le bois épais, une forme classique équilibrée pour les coffrets courants et une courbe végétale ou géométrique expressive pour les éditions spéciales.",
+          "L’éditeur de modèles de JigsawDesigner prenant en charge l’import comme l’export SVG, vous pouvez sauvegarder chaque profil personnalisé dans un léger fichier SVG autonome, partager exactement le même gabarit entre votre Mac et votre iPad ou l’archiver aux côtés des paquets .jigsawproject clients pour vos rééditions."
+        ],
+        "bullets": [
+          "Nommez clairement chaque modèle selon son style et sa famille de matériau (par exemple Cou-Large-Bois ou Feuille-Organique).",
+          "Exportez les SVG d’emboîtement dans le dossier du projet afin que chaque commande conserve à la fois son contour et sa courbe exacte.",
+          "Téléchargez nos profils SVG Feuille et Arrondi dans la bibliothèque de modèles SVG gratuits pour observer des tracés ouverts concrets."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Pourquoi un modèle d’emboîtement personnalisé doit-il être un tracé ouvert plutôt qu’une forme fermée ?",
+        "answer": "Le moteur remplace des segments des arêtes partagées entre pièces par la courbe du modèle du point initial au point final. Une boucle fermée n’a pas d’empan début-fin défini, alors qu’un tracé Bezier ouvert s’applique proprement sur les découpes internes."
+      },
+      {
+        "question": "Puis-je partager mes modèles d’emboîtement personnalisés entre Mac, iPad et iPhone ?",
+        "answer": "Oui. Exportez le profil d’emboîtement en fichier SVG depuis l’éditeur de modèles et importez-le sur vos autres appareils Apple dès que vous souhaitez retrouver exactement la même courbe."
+      },
+      {
+        "question": "Où télécharger des exemples de profils d’emboîtement SVG à inspecter ?",
+        "answer": "Rendez-vous sur la page Modèles SVG gratuits pour télécharger les profils ouverts Feuille et Arrondi exportés depuis JigsawDesigner 1.6.0, ainsi que les modèles vierges de 12 à 100 pièces."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "Éditeur de Puzzle SVG et Outil Vectoriel Apple",
+    "seoDescription": "Dessinez, importez et éditez des tracés SVG de puzzle avec Bezier, Point Edit, Calques, zoom 1%–3200% et fichiers .jigsawproject sur Mac, iPad et iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Édition précise des points, calques et transformations jusqu’à 3200% de zoom",
+        "paragraphs": [
+          "La précision d’un tracé de découpe se joue au dixième de millimètre : un minuscule écart à la fermeture d’un contour, un cou un peu trop étroit près d’une oreille ou d’une nageoire, ou un tracé décoratif resté dans un groupe de coupe. Le canevas vectoriel de JigsawDesigner passe en douceur d’une vue globale à 1% jusqu’à un contrôle rapproché à 3200% pour vérifier la continuité des points d’ancrage sans approximation.",
+          "Comme Select et Point Edit agissent directement sur le groupe de puzzle généré ainsi que sur les fichiers importés, inutile de faire des allers-retours vers une suite graphique de bureau juste pour déplacer quelques points, verrouiller un calque de fond ou pivoter une mise en page selon le sens de votre plaque. Les valeurs numériques de largeur, hauteur, position et rotation de l’inspecteur complètent la manipulation directe sur Mac, iPad et iPhone."
+        ],
+        "bullets": [
+          "Utilisez Select pour l’alignement global, le redimensionnement proportionnel, le groupement et la rotation sur le canevas.",
+          "Passez en Point Edit pour affiner chaque point d’ancrage Bezier et ses poignées directionnelles sur vos contours ou tracés générés.",
+          "Verrouillez les visuels de référence et basculez la visibilité dans Calques pour inspecter uniquement les chemins de découpe.",
+          "Appuyez-vous sur l’historique complet annuler/rétablir lors des retouches de sélections multiples ou des raccords de contours."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Télécharger des fichiers SVG exemples à ouvrir et retoucher dans JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Lire la référence des outils d’édition vectorielle"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Gérer les paquets .jigsawproject et les ressources SVG intégrées",
+        "paragraphs": [
+          "Les projets en cours s’enregistrent en paquets .jigsawproject autonomes regroupant métadonnées du document, géométrie SVG modifiable et ressources intégrées. Conserver vos projets sources à côté des SVG exportés sépare nettement vos fichiers maîtres éditables des livrables transmis à l’impression ou à la découpe.",
+          "La version 1.6.0 renforce la préservation des images intégrées, dégradés, motifs et masques de découpe lors de la réouverture et de la sauvegarde des documents. Lorsque vous importez un visuel depuis un outil d’illustration externe, incorporez les images bitmap directement dans le SVG plutôt que de pointer vers des URLs HTTP distantes afin que votre fichier s’ouvre de manière fiable hors ligne sur Mac, iPad ou iPhone."
+        ],
+        "bullets": [
+          "Archivez un paquet maître .jigsawproject pour chaque modèle de puzzle afin de ne jamais repartir d’un export figé.",
+          "Intégrez les images locales directement dans vos fichiers SVG avant import plutôt que de lier des ressources HTTP distantes.",
+          "Exploitez les raccourcis clavier sur Mac et sur iPad avec clavier externe pour accélérer le changement d’outil, le zoom et le groupement."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Puis-je modifier un modèle de puzzle SVG téléchargé sur le web ?",
+        "answer": "Oui. Importez le fichier SVG dans JigsawDesigner, explorez ses groupes dans le panneau Calques, dissociez ou isolez les tracés utiles, affinez les points avec Point Edit puis exportez un SVG mis à jour."
+      },
+      {
+        "question": "Que contient un fichier .jigsawproject ?",
+        "answer": "Un paquet .jigsawproject rassemble les métadonnées du document, l’arborescence de calques SVG modifiable et les ressources locales intégrées pour rouvrir et ajuster vos projets d’une session à l’autre."
+      },
+      {
+        "question": "L’éditeur prend-il en charge l’Apple Pencil et le tactile sur iPad et iPhone ?",
+        "answer": "Oui. L’interface native Apple s’adapte au Mac, à l’iPad et à l’iPhone pour tracer des contours à main levée avec Pencil, régler les poignées Bezier et gérer les Calques en mobilité comme au bureau."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Créer un Puzzle Découpe Laser SVG : Guide Complet",
+    "seoDescription": "Guide étape par étape pour créer un puzzle découpe laser en SVG : contour fermé, gabarits d’emboîtement, Point Edit, tests de kerf et variantes.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Évaluer la découpe d’essai et itérer dans .jigsawproject",
+        "paragraphs": [
+          "Examinez les pièces de votre découpe d’essai en manipulation réelle. Soulevez doucement deux pièces assemblées par un coin pour vérifier la tenue de l’emboîtement et testez la flexion du cou le plus étroit afin de confirmer qu’il ne fend pas dans le fil du bois et ne décolle pas le papier contrecollé. Si des pièces paraissent fragiles ou mal proportionnées près d’un bord courbe, revenez à votre document .jigsawproject plutôt que de bricoler un fichier machine déjà aplati.",
+          "Dans JigsawDesigner, vous pouvez soit déplacer quelques points d’ancrage Bezier en mode Point Edit, soit masquer le premier groupe généré, élargir Min Slot Distance, choisir un profil d’emboîtement ouvert plus robuste et lancer une passe révisée dans le même document. Versionner proprement vos projets maîtres fait gagner des heures lorsque vous changez d’essence de bois ou d’épaisseur de plaque."
+        ],
+        "bullets": [
+          "Vérifiez la tenue d’assemblage dans le sens du fil comme perpendiculairement au fil du contreplaqué.",
+          "Notez la vitesse, la puissance, le nombre de passes et l’épaisseur validés dans votre carnet d’atelier.",
+          "Conservez un export SVG de votre profil d’emboîtement validé pour reproduire exactement la même tenue sur vos futurs puzzles."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Télécharger nos modèles de départ et profils d’emboîtement gratuits pour pratiquer"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Apprendre à concevoir des profils d’emboîtement plus robustes"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Décliner plusieurs niveaux de difficulté depuis un seul contour maître",
+        "paragraphs": [
+          "Une fois votre silhouette extérieure et votre gabarit d’emboîtement validés sur matière réelle, vous pouvez construire toute une gamme de difficultés — par exemple une édition découverte de 24 pièces, une édition familiale de 48 pièces et une édition défi de 100 pièces — à partir exactement du même contour maître fermé. En gardant le calque de silhouette verrouillé dans votre .jigsawproject maître, il suffit de dupliquer le projet, d’ajuster le nombre de pièces cible et Grid Size, de vérifier la largeur minimale des cous à la nouvelle échelle puis d’exporter des tracés SVG propres pour chaque référence."
+        ],
+        "bullets": [
+          "Dupliquez le .jigsawproject maître pour chaque palier de pièces afin que chaque déclinaison reste modifiable séparément.",
+          "Recontrôlez les pointes étroites du contour à chaque hausse du nombre de pièces pour éviter de minuscules chutes en bordure.",
+          "Exportez des fichiers SVG nommés avec précision : nom de la silhouette, dimensions finies et nombre de pièces."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Par combien de pièces débuter pour un premier puzzle en découpe laser ?",
+        "answer": "Commencez avec 12 à 24 pièces sur un format maniable de 150–240 mm. Des pièces plus grandes facilitent le contrôle du kerf, de la carbonisation, du retrait du masquage et de la solidité des cous avant de passer à 48 ou plus de 100 pièces."
+      },
+      {
+        "question": "Faut-il un autre logiciel vectoriel de bureau pour retoucher les tracés de puzzle générés ?",
+        "answer": "Non. JigsawDesigner retourne le puzzle généré sous forme de groupe SVG modifiable avec Calques, Select, Point Edit et transformations numériques intégrés sur Mac, iPad et iPhone."
+      },
+      {
+        "question": "Où trouver des puzzles vierges en SVG prêts à tester avant de dessiner mon propre contour ?",
+        "answer": "Consultez notre page Modèles SVG gratuits pour télécharger des puzzles vierges à coupe unique de 12, 24, 48 et 100 pièces ainsi que des contours de départ en cercle et en cœur."
+      }
+    ]
+  }
+}

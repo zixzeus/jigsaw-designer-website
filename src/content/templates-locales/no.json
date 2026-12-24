@@ -1,0 +1,243 @@
+{
+  "navLabel": "Gratis SVG-maler",
+  "homeCardEyebrow": "Nedlastbare vektorfiler",
+  "homeCardTitle": "Gratis puslespill SVG-maler",
+  "homeCardDescription": "Last ned blanke puslespill maler i SVG med enkeltsnitt på 12, 24, 48 og 100 brikker, sirkel- og hjertekonturer samt ekte eksporter og skjøteprofiler fra JigsawDesigner 1.6.0.",
+  "seoTitle": "Gratis Puslespill Mal SVG (12–100 Brikker)",
+  "seoDescription": "Last ned gratis redigerbare puslespill maler i SVG (12, 24, 48, 100 brikker, sirkel, hjerte) samt skjærelinjer og åpne skjøteprofiler fra JigsawDesigner 1.6.0.",
+  "eyebrow": "Gratis bibliotek med SVG-maler",
+  "title": "Gratis redigerbare puslespill SVG-maler",
+  "intro": "Last ned rene geometriske puslespill maler med enkeltsnitt, lukkede startkonturer og ekte SVG-eksporter fra JigsawDesigner 1.6.0. Inspiser banene i en hvilken som helst vektorredigerer, eller importer en kontur og skjøteprofil til JigsawDesigner på Mac, iPad eller iPhone for å generere ditt eget antall brikker.",
+  "starterHeading": "Blanke geometriske puslespill SVG-maler og konturer",
+  "starterIntro": "Hver rektangulær og rund fil skiller ytterkanten (#111827) fra delte interne Bezier-skjærelinjer for enkeltsnitt (#1A66CC), slik at tilstøtende kanter skjæres én gang i stedet for to. Hjertefilen gir en ren lukket kontur klar til å fylles med ønsket brikketetthet.",
+  "exportedHeading": "Skjærelinjer og skjøteprofiler eksportert fra JigsawDesigner 1.6.0",
+  "exportedIntro": "Utforsk ekte SVG-skjærelinjer eksportert fra JigsawDesigner 1.6.0 på uregelmessige silhuetter, sammen med to åpne skjøteprofiler i SVG som du kan importere direkte i Malredigereren.",
+  "guideHeading": "Slik tilpasser og klargjør du disse puslespill SVG-malene",
+  "guideIntro": "Bruk disse filene som startgeometri til prototyper, størrelsesplanlegging eller testing av din egen skjæreprosess.",
+  "faqHeading": "Ofte stilte spørsmål",
+  "relatedHeading": "Fortsett med arbeidsflytene i JigsawDesigner",
+  "labels": {
+    "home": "Hjem",
+    "pageName": "Gratis SVG-maler",
+    "breadcrumbs": "Brødsmulesti",
+    "downloadSvg": "Last ned SVG",
+    "pieces": "Oppsett",
+    "dimensions": "Nominell størrelse",
+    "structure": "SVG-struktur",
+    "source": "Kilde",
+    "usageNoteTitle": "Merknad om vektorgeometri",
+    "usageNoteBody": "Alle maler leveres som redigerbar SVG-vektorgeometri uten maskinspesifikke innstillinger for effekt, hastighet eller skjærespalte (kerf). Kontroller alltid enheter, skala og strektolkning, og kjør et lite prøvesnitt på kapp i skjæreprogramvaren din før du skjærer i hovedmaterialet.",
+    "ctaTitle": "Trenger du eget antall brikker, egen kontur eller skjøteform?",
+    "ctaDescription": "Åpne en hvilken som helst lukket SVG-kontur i JigsawDesigner 1.6.0 på Mac, iPad eller iPhone, tegn din egen åpne Bezier-skjøteprofil og finjuster hvert punkt. Inkluderer 5 gratis genereringer; Premium låser opp ubegrenset generering og SVG-eksport.",
+    "ctaLabel": "Last ned JigsawDesigner fra App Store",
+    "ctaAria": "Last ned JigsawDesigner fra App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Blank puslespill mal SVG — 12 brikker (4×3)",
+      "summary": "Store sammenlåsende brikker som passer til småbarnspuslespill, prototyper i tykkere kryssfiner og raske kerf-kalibreringstester.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Blank puslespill SVG-skjærelinjemal med 12 brikker i 4 ganger 3 rutenett, avrundet ytterkant og blå indre enkeltsnittskjøter",
+      "sourceLabel": "Startmal i SVG (enkeltsnitt)",
+      "piecesLabel": "12 brikker (4×3-rutenett)",
+      "dimensionsLabel": "200 × 150 mm aktiv flate",
+      "structureLabel": "gruppene outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Blank puslespill mal SVG — 24 brikker (6×4)",
+      "summary": "Balansert bordstørrelse for fotopuslespill, innlegg i gaveesker, undervisningsmateriell og akrylrammer.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Blank puslespill SVG-skjærelinjemal med 24 brikker i 6 ganger 4 rutenett og enkeltsnitt Bezier-skjøter",
+      "sourceLabel": "Startmal i SVG (enkeltsnitt)",
+      "piecesLabel": "24 brikker (6×4-rutenett)",
+      "dimensionsLabel": "240 × 160 mm aktiv flate",
+      "structureLabel": "gruppene outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Blank puslespill mal SVG — 48 brikker (8×6)",
+      "summary": "Skjærelinjerutenett med middels tetthet skalert for laserbord i A4-klassen samt kartong eller tynn lindefiner.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Blank puslespill SVG-skjærelinjemal med 48 brikker i 8 ganger 6 rutenett og vekslende skjøter",
+      "sourceLabel": "Startmal i SVG (enkeltsnitt)",
+      "piecesLabel": "48 brikker (8×6-rutenett)",
+      "dimensionsLabel": "320 × 240 mm aktiv flate",
+      "structureLabel": "gruppene outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Blank puslespill mal SVG — 100 brikker (10×10)",
+      "summary": "Kvadratisk 100-brikkers rutenett med kompakte 30 × 30 mm felt for testing av fin kerf-toleranse og tett trykkpassning.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Kvadratisk blank puslespill SVG-skjærelinjemal med 100 brikker i 10 ganger 10 rutenett",
+      "sourceLabel": "Startmal i SVG (enkeltsnitt)",
+      "piecesLabel": "100 brikker (10×10-rutenett)",
+      "dimensionsLabel": "300 × 300 mm aktiv flate",
+      "structureLabel": "gruppene outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Rund puslespill mal SVG (9 brikker)",
+      "summary": "Lukket sirkulær ytterkontur med interne Bezier-skjærelinjer rent avsluttet mot omkretsen.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Rund puslespill SVG-mal med 9 sammenlåsende brikker inne i en sirkulær ytterkant",
+      "sourceLabel": "Startmal i SVG (enkeltsnitt)",
+      "piecesLabel": "9 brikker i sirkel",
+      "dimensionsLabel": "192 mm ytre diameter",
+      "structureLabel": "sirkel outer-boundary + beskårne skjærelinjer"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Hjerteformet ytterkontur til puslespill SVG",
+      "summary": "Ren lukket kubisk Bezier-hjertekontur klar til import i JigsawDesigner og oppdeling i ønsket antall brikker.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Ren lukket hjerteformet ytterkontur som SVG-vektorbane for generering av egne puslespill",
+      "sourceLabel": "Start-SVG med lukket kontur",
+      "piecesLabel": "Ytterkontur (importer for å generere)",
+      "dimensionsLabel": "176 × 166 mm hjertekontur",
+      "structureLabel": "Enkelt lukket kubisk Bezier-bane"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Drageformet puslespill — skjærelinjer SVG",
+      "summary": "Ekte SVG-eksport generert i JigsawDesigner 1.6.0 fra en kompleks, ikke-rektangulær dragesilhuett.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Drageformet puslespill i SVG eksportert fra JigsawDesigner 1.6.0 med sammenlåsende baner langs en uregelmessig kontur",
+      "sourceLabel": "SVG eksportert fra JigsawDesigner 1.6.0",
+      "piecesLabel": "Skjærelinjer i uregelmessig silhuett",
+      "dimensionsLabel": "257 × 276 SVG-enheter",
+      "structureLabel": "Redigerbar gruppe Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Fruktkontur puslespill — skjærelinjer SVG",
+      "summary": "Botanisk kontursilhuett generert av den innebygde C++-motoren med redigerbare vektorbaner tilbake i Lag.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Fruktformet puslespill med SVG-skjærelinjer eksportert fra JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG eksportert fra JigsawDesigner 1.6.0",
+      "piecesLabel": "Skjærelinjer for figurpuslespill",
+      "dimensionsLabel": "425 × 425 SVG-enheter",
+      "structureLabel": "Redigerbar gruppe Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Bladformet åpen skjøteprofil SVG",
+      "summary": "Egen asymmetrisk, organisk skjøtekurve eksportert fra JigsawDesigner. Importer i Malredigereren for å forme indre sammenføyninger.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Bladformet åpen Bezier-skjøtemal i SVG fra JigsawDesigner 1.6.0",
+      "sourceLabel": "Skjøteprofil i SVG fra JigsawDesigner 1.6.0",
+      "piecesLabel": "Skjøtemal med åpen bane",
+      "dimensionsLabel": "159 × 224 SVG-enheter",
+      "structureLabel": "Enkelt åpen Bezier-skjøtebane"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Avrundet åpen skjøteprofil SVG",
+      "summary": "Balansert buet tapp-profil for gjenbrukbare skjøtestiler i panelet Maler i JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Avrundet åpen Bezier-skjøtemal i SVG fra JigsawDesigner 1.6.0",
+      "sourceLabel": "Skjøteprofil i SVG fra JigsawDesigner 1.6.0",
+      "piecesLabel": "Skjøtemal med åpen bane",
+      "dimensionsLabel": "159 × 224 SVG-enheter",
+      "structureLabel": "Enkelt åpen Bezier-skjøtebane"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Hvorfor delte SVG-baner med enkeltsnitt er viktige",
+      "body": "Mange generiske filer eksporterer hver puslespillbrikke som en separat lukket polygon, noe som plasserer to identiske linjer rett oppå hverandre langs hver delte kant. På en laserskjærer eller skjæreplotter skjærer doble linjer samme skjøt to ganger, noe som utvider skjærespalten og svir tynne halser.",
+      "bullets": [
+        "De rektangulære og runde start-SVG-filene her lagrer indre skjøter som sammenhengende delte baner i #internal-cutlines.",
+        "Ytterkonturen ligger separat i #outer-boundary slik at du i skjæreprogramvaren kan kjøre indre snitt først og ytterkanten helt til slutt."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importer konturer eller skjøteprofiler til JigsawDesigner",
+      "body": "Når du trenger en annen brikketetthet, en egen silhuett som et dyr eller en logo, eller din egen karakteristiske skjøteprofil, importerer du en hvilken som helst lukket SVG-kontur eller åpen skjøtekurve i JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importer heart-puzzle-outline-v1.svg (eller din egen lukkede SVG) til lerretet, og still inn Genereringsrutenett, Ønsket antall brikker og min./maks. avstandsområde for sammenføyninger.",
+        "Importer slot-leaf-v1.svg eller slot-round-v1.svg i Malredigereren for å se hvordan åpne Bezier-håndtak former de genererte skjøtene.",
+        "Bytt til Punktredigering etter generering for å flytte ankerpunkter, myke opp trange hjørner langs kanten og lagre en gjenbrukbar .jigsawproject-fil."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Kontroller enheter, skala og kerf før skjæring",
+      "body": "Ulike vektor- og skjæreprogrammer tolker enhetsløse SVG-koordinater som 96 DPI, 72 DPI eller 1 enhet = 1 mm. Bekreft de fysiske målene før du skjærer en hel plate.",
+      "bullets": [
+        "Kontroller bredde og høyde på avgrensningsrammen straks du åpner SVG-filen i skjæreprogrammet, og skaler om dersom programmet bruker piksel-DPI som standard.",
+        "Skjær et 2×2-prøvesnitt i kapp for å verifisere brikkenes passform og halsstyrke for nettopp din tykkelse kryssfiner, MDF, akryl eller papp."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Er disse blanke puslespill SVG-malene gratis å laste ned?",
+      "answer": "Ja. Du kan laste ned alle seks geometriske start-SVG-filer og de fire eksempeleksportene fra JigsawDesigner 1.6.0 direkte fra denne siden uten å opprette konto."
+    },
+    {
+      "question": "Kan jeg endre størrelsen på SVG-malene uten at kurvene mister skarphet?",
+      "answer": "Ja. Hver mal bruker kubiske Bezier-vektorbaner fremfor rasterpiksler, slik at skalering bevarer jevne kurver. Kontroller alltid minste halsbredde på skjøtene når du skalerer ned for tynne eller sprø materialer."
+    },
+    {
+      "question": "Hvordan endrer jeg antall brikker eller formen på skjøtene?",
+      "answer": "Importer hjertekonturen, et rektangel eller en hvilken som helst lukket SVG-kontur i JigsawDesigner på Mac, iPad eller iPhone. Velg en innebygd eller egen åpen skjøtemal, angi ønsket antall brikker og skjøteavstand, og generer en ny redigerbar SVG-skjærelinjegruppe."
+    },
+    {
+      "question": "Hvilket filformat leveres malene i?",
+      "answer": "Alle maler på denne siden leveres i SVG-format, som samsvarer med den innebygde arbeidsflyten for SVG-import og -eksport i JigsawDesigner."
+    },
+    {
+      "question": "Inneholder malene innstillinger for laserhastighet, effekt eller skjærespalte?",
+      "answer": "Nei. SVG-malene gir utelukkende ren vektorgeometri for skjærelinjer. Sett opp skjærerekkefølge, kerf-kompensasjon, hastighet, effekt og sikkerhetskontroller i din egen skjæreprogramvare."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Egne skjøtemaler",
+      "description": "Tegn, importer og gjenbruk åpne Bezier-skjøteprofiler i Malredigereren."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Generator for puslespill-stanselinjer",
+      "description": "Forstå ytterkonturer, delte skjærelinjer, tapper, utsparinger og vektorfinjustering."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Laserskåret puslespill SVG-arbeidsflyt",
+      "description": "Følg kontrollisten før du sender SVG-geometri til laserskjæreprogramvare."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Steg-for-steg-guide til laserskåret puslespill",
+      "description": "Gå gjennom konturoppsett, generering, punktredigering og avsluttende kontroll."
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Puslespill Generator & Programvare for SVG-linjer",
+    "seoDescription": "Generer redigerbare puslespill SVG-skjærelinjer fra enhver lukket kontur på Mac, iPad & iPhone. Juster antall brikker, skjøtemaler og punkter før eksport.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Klargjøring av rene lukkede konturer for pålitelig generering",
+        "paragraphs": [
+          "Kvaliteten på enhver generert skjærelinje begynner med den lukkede ytterkonturen. Mens vanlige rektangulære puslespill er greie å jobbe med, avslører egne silhuetter — som dyr, logoer, botaniske motiver eller julepynt — geometriske utfordringer når kurver kniper skarpt sammen eller krysser seg selv. Ved å klargjøre konturen bevisst før du kjører den innebygde C++-motoren unngår du tynne fliser og skjøre kantfragmenter.",
+          "I JigsawDesigner 1.6.0 åpner du først den importerte SVG-filen i panelet Lag og sjekker at den ønskede ytterkanten er én sammenhengende lukket bane fremfor flere løse linjesegmenter. Kommer underlaget fra en skisse eller automatisk vektorisering, bruker du Punktredigering til å fjerne tette klynger av mikropunkter langs jevne buer og sikre at smale utstikkere er bredere enn ønsket brikkebredde."
+        ],
+        "bullets": [
+          "Hold yttersilhuetten som én lukket vektorbane uten selvkryssende løkker.",
+          "Forenkle unødvendig tette ankerklynger slik at kantskjæringer holder seg glatte og forutsigbare.",
+          "Kontroller smale detaljer (som ører, haler eller tynne stilker) mot Genereringsrutenettet slik at brikkene holder under skjæring.",
+          "Isoler dekorativ grafikk eller referanselag ved å låse eller skjule dem før generering."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Last ned gratis startkonturer og blanke puslespill-SVG-er"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Les hele referansen for genereringsparametere"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Balanse mellom antall brikker, rutenettstørrelse og skjøteavstand",
+        "paragraphs": [
+          "I stedet for å bruke en puslespill generator som en svart boks med ett klikk, går erfarne designere gjennom to eller tre raske parameterrunder for å balansere visuell rytme mot styrke. Ønsket antall brikker setter tetthetsmålet, mens Genereringsrutenett styrer den underliggende romlige inndelingen som bestemmer hvordan uregelmessige konturer deles opp i nabobrikker.",
+          "Minste og største avstand for sammenføyninger avgjør hvor nær et hjørne eller en naboskjøt en tapp eller utsparing kan ligge. På tykkere plater som 4 mm til 6 mm kryssfiner eller støpt akryl holder en større minimumsavstand skjøtene trygt unna skarpe knutepunkter slik at tynne tapper ikke brekker ved montering. For tynnere papp eller utstillingspuslespill med fine motiver gir et trangere intervall hyppigere låsing langs korte indre skjøter.",
+          "Fordi JigsawDesigner returnerer hver genereringsrunde som en strukturert redigerbar gruppe i Lag, kan du sammenligne varianter side om side, slå synlighet av og på for å vurdere kantbalansen og lagre den reneste utgaven i .jigsawproject-pakken før du eksporterer endelig SVG."
+        ],
+        "bullets": [
+          "Start med et lavere ønsket antall brikker for å sjekke tilpasningen til silhuetten før du skrur opp tettheten.",
+          "Øk minste skjøteavstand når du skalerer ned et oppsett eller designer for tykkere treverk og akryl.",
+          "Kombiner egne åpne skjøtemaler med litt lavere tetthet først, slik at organiske tapper får nok plass.",
+          "Bevar ett urørt konturlag i .jigsawproject-filen slik at det tar kort tid å generere alternative størrelser."
+        ],
+        "note": "Trenger du startgeometri med én gang? Hent en blank puslespill mal i SVG på 12, 24, 48 eller 100 brikker eller en lukket hjertekontur fra biblioteket vårt med gratis SVG-maler og test parametervariasjoner i JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kan JigsawDesigner generere puslespill inne i ikke-rektangulære egne former?",
+        "answer": "Ja. Tegn en lukket egen kontur med Bezier, Blyant (Pencil), Sirkel eller Polygon, eller importer en eksisterende lukket SVG-silhuett. Den innebygde motoren bygger indre skjærelinjer innenfor grensen og returnerer dem som en redigerbar gruppe."
+      },
+      {
+        "question": "Hvordan skiller en native Apple puslespill generator seg fra nettlesergeneratorer?",
+        "answer": "Nettlesergeneratorer gir som regel et låst rutenett med svært begrenset etterredigering. JigsawDesigner kombinerer innebygd C++-generering med en fullverdig vektorredigerer på Mac, iPad og iPhone — med egne åpne Bezier-skjøteprofiler, Lag-styring, Punktredigering og lokale .jigsawproject-arkiver."
+      },
+      {
+        "question": "Kan jeg justere én enkelt vanskelig brikke etter at skjærelinjene er generert?",
+        "answer": "Ja. Utvid den genererte gruppen i panelet Lag, velg den bestemte banen og bytt til Punktredigering for å flytte enkeltankre eller justere Bezier-håndtak før SVG-eksport."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Puslespill Stanselinje Generator — Egne SVG-linjer",
+    "seoDescription": "Design puslespill-stanselinjer med redigerbare SVG-skjærelinjer, gjenbrukbare Bezier-skjøteprofiler, Lag og Punktredigering på Mac, iPad og iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Delte enkeltsnitt-stanselinjer kontra lukkede polygoner per brikke",
+        "paragraphs": [
+          "I trykkemballasje og produksjon av trepuslespill avgjør stanselinjens geometri hvor rent et skjærehode eller stanseverktøy skiller nabobrikker. En ren enkeltsnitt-stanselinje representerer hver indre skjøt som én delt vektorbane i stedet for å legge to lukkede brikkekonturer kant mot kant.",
+          "Når to overlappende kanter deler nøyaktig samme koordinater, passerer laserstrålen hver delte skjøt to ganger — noe som dobler brennmerkene, utvider den fysiske skjærespalten og gir slakkere passform. Også på skjæreplottere med kniv fliser doble gjennomkjøringer opp kartongfibre langs smale skjøtehalser. Ved å inspisere den genererte SVG-filen i Lag og zoome til 400%–1600% i JigsawDesigner bekrefter du at indre skjærelinjer forblir rene før produksjon."
+        ],
+        "bullets": [
+          "Skill ytterkonturen fra indre skjærelinjer slik at skjæreren kan kjøre indre skjøter før ytterkanten frigjøres.",
+          "Unngå overlappende linjedubletter som gir dobbel brenning eller oppflisede kartongkanter.",
+          "Inspiser trange overganger langs buede ytterkanter med Punktredigering før SVG-eksport.",
+          "Hold trykkgrafikk og passmerker strengt atskilt fra skjærebaner i kombinerte trykk-og-skjær-oppsett."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Inspiser og last ned eksempler på enkeltsnitt-stanselinjer i SVG"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Gå gjennom sjekklisten for laserskåret puslespill i SVG"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Utforming av holdbare skjøtehalser og rene ytterhjørner",
+        "paragraphs": [
+          "Hver sammenlåsende stanselinje balanserer holdeevne mot rivestyrke. Det smaleste punktet over en tapps hals avgjør hvor godt brikken tåler gjentatt legging og demontering i kartong, papp, lindetre eller akryl. Er halsen for trang i forhold til materialtykkelsen, knekker brikker ved utpakking; er hodet for flatt, glir lagte partier fra hverandre når de løftes.",
+          "Med Malredigereren og Punktredigering i JigsawDesigner styrer du både den overordnede profilen og lokale detaljer. Du kan lage en mykere skjøtemal med bred hals til tykt hardtre eller barnepuslespill og en skarpere klassisk tapp til tynn kryssfiner eller laminert kartong, og deretter finjustere enkeltankre der en indre skjærelinje møter en uregelmessig ytterkontur."
+        ],
+        "bullets": [
+          "Tilpass halsbredden til materialtykkelsen: tykkere plater krever bredere halser og mykere indre radier.",
+          "Sjekk spisse vinkler der en indre skjærelinje treffer en buet silhuett — flytt endeankeret nærmere vinkelrett for å unngå skjøre spisser.",
+          "Eksporter gjenbrukbare skjøtemal-SVG-er sammen med prosjektet slik at hele produktserien får samme faste passform."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hvordan bør trykkgrafikk justeres mot en puslespill-stanselinje i SVG?",
+        "answer": "Plasser den eksporterte stanselinje-SVG-en på et eget ikke-trykkende skjærelag i layout- eller RIP-programvaren din, juster avgrensningsrammen til utfallsområdet og bekreft fysiske mål i millimeter eller tommer før prøvetrykk."
+      },
+      {
+        "question": "Hva er forskjellen på en puslespill-stanselinje og en Whimsy-brikke?",
+        "answer": "En stanselinje er hele vektorskjæremønsteret som omfatter ytterkonturen og alle indre skillelinjer. En Whimsy er en bestemt figurbrikke med gjenkjennelig silhuett innebygd i puslespillet. JigsawDesigner genererer ikke Whimsy-brikker automatisk; du kan i stedet bevisst tegne eller importere egne konturer og kontrollere hvordan de møter omgivende skjærelinjer."
+      },
+      {
+        "question": "Kan jeg gjenbruke én egen skjøtestil på tvers av flere puslespillstørrelser?",
+        "answer": "Ja. Lagre din åpne skjøteprofil i panelet Maler (eller eksporter den som en frittstående mal-SVG), og bruk den på nye konturer med andre mål og antall brikker."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Laserskåret Puslespill SVG — Arbeidsflyt & Sjekk",
+    "seoDescription": "Klargjør rene puslespill SVG-skjærelinjer i JigsawDesigner og sjekk enheter, skala, skjærerekkefølge, kerf og prøvesnitt for LightBurn, xTool eller Glowforge.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Kontroll av SVG-enheter, strekfarger og skjærerekkefølge ved import",
+        "paragraphs": [
+          "En av de vanligste overraskelsene når en puslespill-SVG flyttes fra et designprogram til laserprogramvare er uventet skalering. SVG-koordinater kan leses som 96 DPI, 72 DPI eller direkte millimeter avhengig av importinnstillingene i det mottakende programmet. Kontroller alltid bredde og høyde på avgrensningsrammen i millimeter eller tommer med én gang etter import, og lås sideforholdet hvis du må skalere om.",
+          "Like viktig er skjærerekkefølgen. Hvis laseren skjærer ytterkanten på et laserskåret puslespill først, kan hele platen sige litt på bikubebordet eller forskyves av luftassistansen før de indre skjøtene er ferdige, noe som ødelegger passningen på resten av brikkene. Ved å skille ytterkontur og indre skjærelinjer kan laserprogrammet legge indre skjøter i et tidligere skjærelag og ytterkanten som siste runde."
+        ],
+        "bullets": [
+          "Kontroller nøyaktige fysiske mål i skjæreprogramvaren din straks etter SVG-import.",
+          "Sett opp indre skillelinjer til å kjøre før ytterkonturen.",
+          "Kontroller punktantallet og fjern skjulte referanseformer eller ikke-skjærende lag før du starter jobben.",
+          "Slå av utilsiktet fyllgravering på skjærelag slik at hver bane kjøres rent som linjesnitt."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Test laserskjæreren din med våre gratis start-SVG-er med enkeltsnitt"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Følg hele 6-stegsguiden til laserskåret puslespill"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Kjør først et lite prøvesnitt for kerf- og materialkalibrering",
+        "paragraphs": [
+          "Enhver laseroptikk fjerner en viss materialbredde kjent som skjærespalte eller kerf — gjerne rundt 0.08 mm til 0.25 mm avhengig av fokuslinse, diode- kontra CO2-bølgelengde, luftassistanse og materialtetthet. Fordi delte enkeltsnittskjøter fjerner kerf langs begge møtende kanter samtidig, kan brikker uten forutgående test bli løsere enn ventet i mykt treverk eller for stramme dersom kraftig kerf-kompensasjon forvrenger små tapper.",
+          "Før du skjærer en hel plate med 48 eller 100 brikker, bør du beskjære eller generere en kompakt testprøve på 4 til 9 brikker i nøyaktig samme platemateriale, limbakside eller maskerte kryssfiner som du skal bruke. Sjekk kantkvalitet, soting, halsstyrke og brikkenes passform i vanlig lys, lagre deretter den verifiserte maskinprofilen i skjæreprogrammet og hold kildefilen versjonert som .jigsawproject i JigsawDesigner."
+        ],
+        "bullets": [
+          "Test på identisk materialtykkelse, maskeringstape og pålimt trykk — hvert lag påvirker fokus og skjæreatferd.",
+          "Sjekk baksiden av kryssfiner eller MDF for brannmerker fra underlaget og se at brikkene slipper rent uten makt.",
+          "Juster brikketettheten eller utvid skjøtehalsene i JigsawDesigner hvis smale tapper svir eller svekkes i tett treverk."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hvorfor bør indre skjærelinjer kjøres før ytterkanten på en laserskjærer?",
+        "answer": "Når ytterkanten skjæres sist, forblir puslespillplaten forankret i materialet rundt mens alle indre skjøter skjæres, slik at luftassistanse eller bordet ikke får emnet til å flytte eller vippe seg."
+      },
+      {
+        "question": "Hvorfor ble SVG-filen min importert i en annen fysisk størrelse i laserprogrammet?",
+        "answer": "Ulike vektor- og skjæreprogrammer bruker 96 DPI, 72 DPI eller 1 enhet = 1 mm som standard ved lesing av SVG-filer. Sjekk de importerte målene på avgrensningsrammen umiddelbart og skaler proporsjonalt til ønsket bredde og høyde."
+      },
+      {
+        "question": "Kan jeg klargjøre både puslespillgeometri og egen skjøteform på en iPad før jeg overfører til laserdatamaskinen?",
+        "answer": "Ja. JigsawDesigner kjører native på Mac, iPad og iPhone. Du kan designe og finjustere skjærelinjene på iPad eller iPhone, eksportere SVG-filen og overføre den til arbeidsstasjonen koblet til laserskjæreren."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Egen Puslespill Mal & Åpne SVG-skjøteprofiler",
+    "seoDescription": "Lag, importer og gjenbruk egne åpne Bezier-skjøtemaler i JigsawDesigner, eller last ned gratis puslespill maler i SVG for Mac, iPad og iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Oppbygning av en velfungerende åpen skjøtemal",
+        "paragraphs": [
+          "I motsetning til en lukket ytterkontur er en skjøtemal i JigsawDesigner en åpen vektorkurve som beskriver hvordan én kant beveger seg fra startpunkt til sluttpunkt med en tydelig låseform på midten. Når kurven holdes åpen i ett segment, kan den innebygde motoren skalere, vende og plassere profilen jevnt langs alle indre skjøter.",
+          "Gode egne maler har tre strukturelle kjennetegn: balanserte inn- og utgangstangenter slik at skjøten møtes uten skarpe knekk, bevisst halsbredde nok til å tåle skjæring i valgt materiale og et moderat antall ankerpunkter — typisk fire til åtte velplasserte Bezier-punkter fremfor dusinvis av urolige punkter. Færre og renere håndtak gir glattere buer på både korte og lange brikkekanter."
+        ],
+        "bullets": [
+          "La den åpne kurven starte og slutte rent langs en forutsigbar grunnlinje for jevne overganger.",
+          "Bruk håndtakssymmetri bevisst — symmetrisk for klassisk balanse eller kontrollert asymmetri for organiske blad- og bølgeformer.",
+          "Unngå sylskarpe løkker eller selvkryssende linjer inne i skjøtekurven som kan kutte over brikker ved skjæring.",
+          "Test hver ny egen profil på både lavt og høyt antall brikker for å se hvordan den skalerer langs korte kantsegmenter."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Last ned Blad- og Avrundet skjøteprofil i SVG for å studere"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Åpne hele guiden til Malredigereren"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Bygg et gjenbrukbart malbibliotek på tvers av Mac, iPad og iPhone",
+        "paragraphs": [
+          "Dersom du designer puslespill for en merkevare, undervisningsopplegg eller en håndverksbutikk, blir din egen skjøteform en gjenkjennelig signatur. I stedet for å tegne kurver på nytt for hvert oppdrag kan du bygge et lite sett gjennomprøvde skjøtemaler — for eksempel en robust profil med bred hals til tykke treplater, en klassisk balansert tapp til hverdagsserier og en uttrykksfull botanisk eller geometrisk kurve til samlerutgaver.",
+          "Fordi Malredigereren i JigsawDesigner støtter både SVG-import og SVG-eksport, kan du sikkerhetskopiere hver egen skjøteprofil som en lett, frittstående SVG-fil, dele nøyaktig samme mal mellom Mac og iPad eller arkivere den ved siden av kundens .jigsawproject-pakker for senere opplag."
+        ],
+        "bullets": [
+          "Gi hver egen mal et tydelig navn etter stil og materialklasse (for eksempel BredHals-Tre eller Organisk-Blad).",
+          "Eksporter egne skjøte-SVG-er til prosjektmappen slik at hvert oppdrag bevarer både kontur og eksakt skjøtekurve.",
+          "Last ned våre Blad- og Avrundet skjøte-SVG-er fra siden Gratis SVG-maler for å se fungerende åpen geometri i praksis."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hvorfor må en egen skjøtemal være en åpen bane fremfor en lukket form?",
+        "answer": "Motoren erstatter segmenter langs delte brikkekanter med malkurven fra startpunkt til sluttpunkt. En lukket sløyfe mangler et klart start-til-slutt-spenn for en skjøt, mens en åpen Bezier-bane passer rent inn på indre skjærelinjer."
+      },
+      {
+        "question": "Kan jeg dele mine egne skjøtemaler mellom Mac, iPad og iPhone?",
+        "answer": "Ja. Eksporter skjøteprofilen som en SVG-fil fra Malredigereren, og importer den på dine andre Apple-enheter når du vil bruke nøyaktig samme skjøtekurve."
+      },
+      {
+        "question": "Hvor kan jeg laste ned eksempler på skjøteprofiler i SVG for å inspisere dem?",
+        "answer": "Besøk siden Gratis SVG-maler for å laste ned både den bladformede og den avrundede åpne skjøteprofilen eksportert fra JigsawDesigner 1.6.0 sammen med blanke startmaler på 12–100 brikker."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "SVG Puslespill Editor & Vektorverktøy for Apple",
+    "seoDescription": "Tegn, importer og rediger puslespill SVG-skjærelinjer med Bezier-verktøy, Punktredigering, Lag, 1%–3200% zoom og .jigsawproject på Mac, iPad & iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Presisjonsredigering av punkter, lag og transformeringer opptil 3200% zoom",
+        "paragraphs": [
+          "Arbeid med puslespillskjærelinjer handler om detaljer på brøkdeler av en millimeter: en ørliten glippe i en lukket kontur, en litt trang skjøtehals ved et øre eller en finne, eller en ekstra dekorbane inne i en skjæregruppe. Vektorlerretet i JigsawDesigner skalerer jevnt fra 1% oversikt til 3200% nærbilde slik at du kan verifisere eksakt ankersammenheng uten gjetting.",
+          "Fordi Markering og Punktredigering fungerer direkte på både den genererte puslespillgruppen og importert grafikk, trenger du ikke gå innom et eget desktop-illustrasjonsprogram bare for å flytte noen ankerpunkter, låse et bakgrunnslag eller rotere oppsettet etter plateretningen. Numeriske felt for bredde, høyde, posisjon og rotasjon i Inspektøren utfyller direkte håndtak på lerretet på Mac, iPad og iPhone."
+        ],
+        "bullets": [
+          "Bruk Markering til justering av hele objekter, proporsjonal skalering, gruppering og lerretsrotasjon.",
+          "Bytt til Punktredigering for å finjustere enkelte Bezier-ankre og retningshåndtak på konturer eller genererte skjærelinjer.",
+          "Lås referansegrafikk og slå gruppesynlighet av og på i Lag for å kontrollere skjærebaner helt isolert.",
+          "Støtt deg til full angre/gjør om-historikk når du prøver ut flervalgsredigering eller sammenslåing av konturer."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Last ned eksempel-SVG-er å åpne og redigere i JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Les verktøyreferansen for vektorredigering"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Håndtering av .jigsawproject-pakker og innebygde SVG-ressurser",
+        "paragraphs": [
+          "Arbeidsprosjekter lagres som frittstående .jigsawproject-pakker med dokumentmetadata, redigerbar SVG-geometri og innebygde ressurser. Ved å holde kildeprosjekter ryddig organisert ved siden av eksporterte SVG-filer får du et tydelig skille mellom redigerbare masterfiler og ferdige leveranser til trykk- eller skjæreprogramvare.",
+          "Versjon 1.6.0 styrker bevaringen av innebygde bilder, forløpninger, mønstre og utklippsbaner når dokumenter åpnes og lagres på nytt. Når du tar inn grafikk fra eksterne tegneprogrammer, bør du bygge inn punktgrafikk direkte i SVG-filen i stedet for å lenke til eksterne HTTP-adresser, slik at filen åpnes forutsigbart uten nett på Mac, iPad og iPhone."
+        ],
+        "bullets": [
+          "Ta vare på et master-.jigsawproject-arkiv for hvert puslespilldesign slik at revisjoner aldri starter fra flate eksporter.",
+          "Bygg inn lokale bilder i SVG-filer før import i stedet for å peke til eksterne HTTP-ressurser.",
+          "Bruk hurtigtaster på Mac og iPad med eksternt tastatur for raskere verktøyskifte, zoom og gruppering."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kan jeg redigere en eksisterende puslespill SVG-mal lastet ned fra nettet?",
+        "answer": "Ja. Importer SVG-filen i JigsawDesigner, inspiser gruppene i panelet Lag, løs opp grupper eller isoler baner etter behov, finjuster ankre med Punktredigering og eksporter en oppdatert SVG."
+      },
+      {
+        "question": "Hva lagres inne i en .jigsawproject-fil?",
+        "answer": "En .jigsawproject-pakke samler dokumentmetadata, redigerbart SVG-laghierarki og innebygde lokale ressurser slik at du kan gjenåpne og oppdatere prosjekter på tvers av arbeidsøkter."
+      },
+      {
+        "question": "Støtter redigereren Apple Pencil eller berøring på iPad og iPhone?",
+        "answer": "Ja. Det innebygde Apple-grensesnittet tilpasser seg Mac, iPad og iPhone, slik at du kan tegne frihåndskonturer med Blyant (Pencil) eller Apple Pencil, justere Bezier-håndtak og gå gjennom Lag både på mobil og skrivebord."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Slik Lager Du Et Laserskåret Puslespill — SVG-guide",
+    "seoDescription": "Steg-for-steg-guide til laserskåret puslespill i SVG: lukket kontur, egne skjøtemaler, Punktredigering, kerf-test og prosjektrevisjoner.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Vurder prøvesnittet ditt og iterer i .jigsawproject",
+        "paragraphs": [
+          "Inspiser brikkene fra det lille prøvesnittet i kapp ved vanlig bruk. Løft forsiktig to sammensatte brikker i ett hjørne for å se om skjøten holder stabilt, og bøy lett over den smaleste skjøtehalsen for å sjekke at den ikke sprekker langs trefibrene eller løsner fra påmontert trykk. Føles brikkene for skjøre eller oppstår det klønete former nær buede ytterhjørner, går du tilbake til din lagrede .jigsawproject-fil i stedet for å flikke på en ferdig skjærefil.",
+          "I JigsawDesigner kan du enten flytte enkeltstående Bezier-ankre i Punktredigering eller skjule den første genererte gruppen, øke minste skjøteavstand, bytte til en kraftigere åpen skjøteprofil og generere en revidert runde med skjærelinjer i samme fil. Ryddig versjonering av masterprosjekter sparer timer hver gang du bytter treleverandør eller platetykkelse."
+        ],
+        "bullets": [
+          "Kontroller skjøtepassformen både på langs og på tvers av kryssfinerens fiberretning.",
+          "Noter bekreftet skjærehastighet, effekt, antall pass og materialtykkelse i verkstednotatene dine.",
+          "Lagre din beste skjøtemal eksportert som SVG slik at fremtidige puslespill får den samme gjennomprøvde passformen."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Last ned gratis startmaler og skjøteprofiler for å øve"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Lær hvordan du designer kraftigere egne skjøteprofiler"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Lag flere vanskelighetsgrader fra én masterkontur",
+        "paragraphs": [
+          "Når ytterkonturen og din egen skjøtemal er verifisert på ekte materiale, kan du bygge en hel serie vanskelighetsgrader — for eksempel en nybegynnerutgave på 24 brikker, en familieutgave på 48 brikker og en utfordringsutgave på 100 brikker — fra nøyaktig samme lukkede masterkontur. Ved å holde silhuettlaget låst i master-.jigsawproject-filen kan du duplisere prosjektet, justere Ønsket antall brikker og Genereringsrutenett, sjekke minste halsbredde i ny skala og eksportere rene SVG-skjærelinjer for hver utgave."
+        ],
+        "bullets": [
+          "Dupliser master-.jigsawproject for hvert brikketall slik at hver utgave forblir uavhengig redigerbar.",
+          "Kontroller smale konturspisser på nytt når du øker antall brikker, slik at det ikke dannes bittesmå kantfragmenter.",
+          "Eksporter tydelig navngitte SVG-filer med silhuettnavn, ferdige mål og antall brikker."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hvor mange brikker bør jeg starte med til mitt første laserskårne puslespill?",
+        "answer": "Start med 12 til 24 brikker på en håndterlig plate på 150–240 mm. Større brikker gjør det mye enklere å vurdere kerf-passform, soting, fjerning av maskeringstape og halsstyrke før du går videre til 48 eller 100+ brikker."
+      },
+      {
+        "question": "Trenger jeg et separat vektorprogram på datamaskinen for å justere genererte skjærelinjer?",
+        "answer": "Nei. JigsawDesigner returnerer det genererte puslespillet som en redigerbar SVG-gruppe med Lag, Markering, Punktredigering og numeriske transformeringer innebygd på Mac, iPad og iPhone."
+      },
+      {
+        "question": "Hvor kan jeg finne klare, blanke puslespill-SVG-er å teste før jeg tegner min egen kontur?",
+        "answer": "Gå til siden Gratis SVG-maler for å laste ned blanke enkeltsnitt-SVG-er med 12, 24, 48 og 100 brikker samt runde og hjerteformede startkonturer."
+      }
+    ]
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "navLabel": "قوالب SVG مجانية",
+  "homeCardEyebrow": "ملفات متجهية قابلة للتنزيل",
+  "homeCardTitle": "قوالب بازل SVG مجانية",
+  "homeCardDescription": "نزّل قوالب بازل SVG فارغة أحادية القص بـ 12 و24 و48 و100 قطعة، وحدودًا دائرية وقلبية، بالإضافة إلى أمثلة حقيقية مصدّرة من JigsawDesigner 1.6.0 وقوالب تعشيق مفتوحة.",
+  "seoTitle": "قوالب بازل SVG مجانية (12–100 قطعة) للتنزيل",
+  "seoDescription": "نزّل قالب بازل SVG مجانيًا وقابلًا للتحرير (12 و24 و48 و100 قطعة ودائرة وقلب) مع خطوط قطع حقيقية مصدّرة من JigsawDesigner 1.6.0 وملفات تعشيق مفتوحة.",
+  "eyebrow": "مكتبة قوالب SVG المجانية",
+  "title": "قوالب بازل SVG مجانية وقابلة للتحرير",
+  "intro": "نزّل قوالب بازل هندسية نظيفة أحادية القص، وحدود بداية مغلقة، وملفات SVG حقيقية مصدّرة من JigsawDesigner 1.6.0. افحص المسارات في أي محرر رسوميات متجهية، أو استورد حدودًا خارجية وقالب تعشيق إلى JigsawDesigner على Mac أو iPad أو iPhone لتوليد أعداد قطع مخصصة.",
+  "starterHeading": "قوالب بازل SVG هندسية فارغة وحدود خارجية",
+  "starterIntro": "يفصل كل ملف مستطيل أو دائري بين الإطار الخارجي (#111827) وخطوط التعشيق الداخلية المشتركة أحادية القص بمنحنيات Bezier (#1A66CC) بحيث تُقطع الحواف المتجاورة مرة واحدة بدلًا من مرتين. كما يوفر ملف القلب محيطًا مغلقًا نظيفًا جاهزًا للتقسيم بأي كثافة قطع تختارها.",
+  "exportedHeading": "خطوط قطع مصدّرة من JigsawDesigner 1.6.0 وقوالب تعشيق",
+  "exportedIntro": "استكشف خطوط قطع SVG فعلية جرى تصديرها من JigsawDesigner 1.6.0 على حدود غير منتظمة، إلى جانب ملفي SVG لقوالب تعشيق مفتوحة المسار يمكنك استيرادهما مباشرة إلى محرر القوالب (Template Editor).",
+  "guideHeading": "كيفية تخصيص قوالب البازل SVG هذه وتجهيزها للقص",
+  "guideIntro": "استخدم هذه الملفات كهندسة بداية لإعداد النماذج الأولية، أو ضبط أبعاد التخطيط، أو اختبار سير عمل القص الخاص بك.",
+  "faqHeading": "الأسئلة الشائعة",
+  "relatedHeading": "تابع سير العمل في JigsawDesigner",
+  "labels": {
+    "home": "الرئيسية",
+    "pageName": "قوالب SVG مجانية",
+    "breadcrumbs": "مسار التنقل",
+    "downloadSvg": "تنزيل SVG",
+    "pieces": "التخطيط",
+    "dimensions": "المقاس الاسمي",
+    "structure": "بنية SVG",
+    "source": "المصدر",
+    "usageNoteTitle": "ملاحظة حول الهندسة المتجهية",
+    "usageNoteBody": "تُقدَّم جميع القوالب كهندسة متجهية بصيغة SVG قابلة للتحرير من دون إعدادات خاصة بالآلة مثل القدرة أو السرعة أو تعويض شقّ القص (kerf). تحقّق دائمًا من الوحدات والمقياس وطريقة قراءة الخطوط، وأجرِ اختبارًا صغيرًا على قطعة خامة تجريبية في برنامج القص قبل العمل على اللوح الكامل.",
+    "ctaTitle": "هل تحتاج إلى عدد قطع مخصص أو حدود فريدة أو شكل تعشيق خاص؟",
+    "ctaDescription": "افتح أي حدود SVG مغلقة في JigsawDesigner 1.6.0 على Mac أو iPad أو iPhone، وارسم قالب تعشيق مفتوحًا بمنحنيات Bezier، واضبط كل عقدة بدقة. يتضمن التطبيق 5 مرات إنشاء مجانية؛ وتفتح باقة Premium الإنشاء غير المحدود وتصدير SVG.",
+    "ctaLabel": "تنزيل JigsawDesigner من App Store",
+    "ctaAria": "تنزيل JigsawDesigner من App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "قالب بازل SVG فارغ من 12 قطعة (4×3)",
+      "summary": "قطع متعشقة كبيرة مناسبة لألواح الأطفال، والنماذج الأولية من الخشب الرقائقي السميك، واختبارات معايرة شقّ القص السريعة.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "قالب خطوط قطع بازل SVG فارغ من 12 قطعة بشبكة 4 في 3 مع إطار خارجي بزوايا دائرية ووصلات داخلية زرقاء أحادية القص",
+      "sourceLabel": "قالب SVG أساسي أحادي القص",
+      "piecesLabel": "12 قطعة (شبكة 4×3)",
+      "dimensionsLabel": "مساحة فعّالة 200 × 150 مم",
+      "structureLabel": "مجموعتا outer-boundary وinternal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "قالب بازل SVG فارغ من 24 قطعة (6×4)",
+      "summary": "مقاس متوازن لألواح الصور المثبتة، وإضافات علب الهدايا، وأنشطة الصفوف الدراسية، وصواني الأكريليك.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "قالب خطوط قطع بازل SVG فارغ من 24 قطعة بشبكة 6 في 4 مع منحنيات Bezier متعشقة أحادية القص",
+      "sourceLabel": "قالب SVG أساسي أحادي القص",
+      "piecesLabel": "24 قطعة (شبكة 6×4)",
+      "dimensionsLabel": "مساحة فعّالة 240 × 160 مم",
+      "structureLabel": "مجموعتا outer-boundary وinternal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "قالب بازل SVG فارغ من 48 قطعة (8×6)",
+      "summary": "شبكة خطوط قطع متوسطة الكثافة مضبوطة لمساحات قص الليزر بمقاس A4 ومشاريع الورق المقوى أو الخشب الرقيق.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "قالب خطوط قطع بازل SVG فارغ من 48 قطعة بشبكة 8 في 6 مع ألسنة تعشيق متناوبة",
+      "sourceLabel": "قالب SVG أساسي أحادي القص",
+      "piecesLabel": "48 قطعة (شبكة 8×6)",
+      "dimensionsLabel": "مساحة فعّالة 320 × 240 مم",
+      "structureLabel": "مجموعتا outer-boundary وinternal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "قالب بازل SVG فارغ من 100 قطعة (10×10)",
+      "summary": "شبكة مربعة من 100 قطعة بخلايا مدمجة 30 × 30 مم لاختبار دقة شقّ القص ومطابقة التصاميم الكثيفة التفاصيل.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "قالب خطوط قطع بازل SVG فارغ مربع من 100 قطعة بشبكة 10 في 10",
+      "sourceLabel": "قالب SVG أساسي أحادي القص",
+      "piecesLabel": "100 قطعة (شبكة 10×10)",
+      "dimensionsLabel": "مساحة فعّالة 300 × 300 مم",
+      "structureLabel": "مجموعتا outer-boundary وinternal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "قالب بازل دائري SVG (9 قطع)",
+      "summary": "حدود خارجية دائرية مغلقة مع خطوط قطع Bezier داخلية مقصوصة بدقة عند المحيط الدائري.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "قالب بازل دائري SVG يضم 9 قطع متعشقة داخل إطار خارجي دائري",
+      "sourceLabel": "قالب SVG أساسي أحادي القص",
+      "piecesLabel": "9 قطع داخل دائرة",
+      "dimensionsLabel": "قطر خارجي 192 مم",
+      "structureLabel": "دائرة outer-boundary + خطوط قطع مقصوصة عند المحيط"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "حدود خارجية لبازل بشكل قلب SVG",
+      "summary": "محيط قلب مغلق ونظيف بمنحنيات Bezier تكعيبية، جاهز للاستيراد إلى JigsawDesigner وتقسيمه إلى أي عدد قطع مستهدف.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "مسار متجهي SVG نظيف ومغلق لحدود خارجية بشكل قلب لتوليد بازل مخصص",
+      "sourceLabel": "ملف SVG لحدود مغلقة أساسية",
+      "piecesLabel": "محيط خارجي (استورد للتوليد)",
+      "dimensionsLabel": "محيط قلب 176 × 166 مم",
+      "structureLabel": "مسار Bezier تكعيبي مغلق واحد"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "خطوط قطع بازل بشكل تنين SVG",
+      "summary": "مخرج SVG فعلي جرى توليده داخل JigsawDesigner 1.6.0 انطلاقًا من ظل تنين مركّب غير مستطيل.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "ملف بازل SVG بشكل تنين مصدّر من JigsawDesigner 1.6.0 يظهر مسارات تعشيق على امتداد محيط غير منتظم",
+      "sourceLabel": "SVG مصدّر من JigsawDesigner 1.6.0",
+      "piecesLabel": "خطوط قطع لمحيط غير منتظم",
+      "dimensionsLabel": "257 × 276 وحدة SVG",
+      "structureLabel": "مجموعة Generated Jigsaw قابلة للتحرير"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "خطوط قطع بازل بمحيط فاكهة SVG",
+      "summary": "محيط نباتي مصمَّم عبر محرك C++ الأصلي مع إرجاع مسارات متجهية قابلة للتحرير مباشرة إلى لوحة الطبقات.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "خطوط قطع بازل SVG بشكل فاكهة مصدّرة من JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG مصدّر من JigsawDesigner 1.6.0",
+      "piecesLabel": "خطوط قطع لبازل بشكل مخصص",
+      "dimensionsLabel": "425 × 425 وحدة SVG",
+      "structureLabel": "مجموعة Generated Jigsaw قابلة للتحرير"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "قالب تعشيق مفتوح المسار بشكل ورقة نبات SVG",
+      "summary": "منحنى تعشيق عضوي غير متماثل مصدّر من JigsawDesigner. استورده إلى محرر القوالب لتشكيل الحواف الداخلية.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "قالب تعشيق بازل مفتوح المسار بمنحنى Bezier بشكل ورقة نبات من JigsawDesigner 1.6.0",
+      "sourceLabel": "قالب تعشيق SVG من JigsawDesigner 1.6.0",
+      "piecesLabel": "قالب تعشيق مفتوح المسار",
+      "dimensionsLabel": "159 × 224 وحدة SVG",
+      "structureLabel": "مسار اتصال Bezier مفتوح واحد"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "قالب تعشيق مفتوح المسار برأس دائري SVG",
+      "summary": "ملف تعشيق منحني متوازن لتخصيص أسلوب الوصلات وإعادة استخدامه داخل لوحة القوالب في JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "قالب تعشيق بازل مفتوح المسار بمنحنى Bezier برأس دائري من JigsawDesigner 1.6.0",
+      "sourceLabel": "قالب تعشيق SVG من JigsawDesigner 1.6.0",
+      "piecesLabel": "قالب تعشيق مفتوح المسار",
+      "dimensionsLabel": "159 × 224 وحدة SVG",
+      "structureLabel": "مسار اتصال Bezier مفتوح واحد"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. لماذا تهم مسارات SVG المشتركة أحادية القص؟",
+      "body": "تُصدّر كثير من الرسوم العامة كل قطعة بازل كمضلّع مغلق مستقل، مما يضع خطين متطابقين فوق بعضهما مباشرة على طول كل حافة مشتركة. وعند إرسال الملف إلى آلة قص بالليزر أو قاطع شفرة، تؤدي الخطوط المكررة إلى قص المفصل نفسه مرتين، فتوسّع شقّ القص وتُحرق أعناق الوصلات الرقيقة.",
+      "bullets": [
+        "تحفظ قوالب SVG المستطيلة والدائرية هنا خطوط الالتقاء الداخلية كمسارات مشتركة متصلة داخل المجموعة #internal-cutlines.",
+        "يُفصل المحيط الخارجي داخل المجموعة #outer-boundary حتى تتمكن من ضبط برنامج القص لتنفيذ الخطوط الداخلية أولًا ثم قص الإطار الخارجي في المرحلة الأخيرة."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. استورد الحدود الخارجية أو قوالب التعشيق إلى JigsawDesigner",
+      "body": "عندما تحتاج إلى كثافة قطع مختلفة، أو شكل مخصص مثل حيوان أو شعار، أو نمط تعشيق يحمل بصمتك الخاصة، استورد أي حدود SVG مغلقة أو منحنى تعشيق مفتوحًا إلى JigsawDesigner 1.6.0.",
+      "bullets": [
+        "استورد ملف heart-puzzle-outline-v1.svg (أو ملف SVG مغلقًا من تصميمك) إلى لوحة الرسم، ثم اضبط Grid Size والعدد المستهدف للقطع (Target Piece Count) والحد الأدنى والأقصى لمسافة الوصلات (Min/Max Slot Distance).",
+        "استورد slot-leaf-v1.svg أو slot-round-v1.svg داخل محرر القوالب لمعاينة كيف تشكّل مقابض Bezier المفتوحة وصلات التعشيق المولّدة.",
+        "انتقل إلى وضع تحرير العُقد (Point Edit) بعد التوليد لتحريك نقاط الارتكاز وتخفيف الزوايا الضيقة القريبة من المحيط، ثم احفظ ملف .jigsawproject قابلًا لإعادة الاستخدام."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. راجع الوحدات والمقياس وشقّ القص قبل التنفيذ",
+      "body": "تفسّر برامج التصميم والقص المختلفة إحداثيات SVG عديمة الوحدات على أساس 96 DPI أو 72 DPI أو 1 وحدة = 1 مم. تأكّد من الأبعاد الفعلية قبل قص لوح كامل.",
+      "bullets": [
+        "افحص عرض وارتفاع إطار الإحاطة فور فتح ملف SVG في برنامج القص، وأعد تحجيمه إذا كان برنامجك يعتمد دقة DPI بالبكسل افتراضيًا.",
+        "اقصّ مقطعًا تجريبيًا بحجم 2×2 على قطعة خامة فائضة للتحقق من إحكام التعشيق ومتانة عنق الوصلة على سُمك الخشب الرقائقي أو MDF أو الأكريليك أو الكرتون المقوى المستخدم لديك."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "هل تنزيل قوالب البازل SVG الفارغة هذه مجاني؟",
+      "answer": "نعم. يمكنك تنزيل جميع ملفات SVG الهندسية الستة الأساسية وملفات الأمثلة الأربعة المصدّرة من JigsawDesigner 1.6.0 مباشرة من هذه الصفحة من دون إنشاء حساب."
+    },
+    {
+      "question": "هل يمكنني تغيير حجم قوالب SVG من دون فقدان سلاسة المنحنيات؟",
+      "answer": "نعم. يعتمد كل قالب على مسارات متجهية بمنحنيات Bezier تكعيبية لا على وحدات بكسل نقطية، لذا يحافظ التكبير والتصغير على نعومة المنحنيات. احرص دائمًا على التحقق من أقل عرض لعنق الوصلة بعد التصغير عند استخدام خامات رقيقة أو قابلة للكسر."
+    },
+    {
+      "question": "كيف أغيّر عدد القطع أو شكل التعشيق؟",
+      "answer": "استورد حدود القلب أو مستطيلًا أو أي محيط SVG مغلق إلى JigsawDesigner على Mac أو iPad أو iPhone. اختر قالب تعشيق مفتوح المسار مدمجًا أو مخصصًا، وحدد العدد المستهدف للقطع ومسافة الوصلات، ثم ولّد مجموعة خطوط قطع SVG جديدة قابلة للتحرير."
+    },
+    {
+      "question": "بأي صيغة ملف تتوفر هذه القوالب؟",
+      "answer": "تتوفر جميع القوالب في هذه الصفحة بصيغة SVG، بما يتوافق مع سير عمل الاستيراد والتصدير الأصلي لصيغة SVG في JigsawDesigner."
+    },
+    {
+      "question": "هل تتضمن هذه القوالب إعدادات سرعة الليزر أو القدرة أو تعويض شقّ القص؟",
+      "answer": "لا. توفر قوالب SVG هندسة خطوط قطع متجهية نظيفة فحسب. اضبط ترتيب القص وتعويض شقّ القص والسرعة والقدرة وفحوصات سلامة الخامة داخل برنامج القص الخاص بآلتك."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "قوالب تعشيق مخصصة",
+      "description": "ارسم قوالب اتصال مفتوحة بمنحنيات Bezier واستوردها وأعد استخدامها داخل محرر القوالب."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "مولّد مخطط قطع البازل (Dieline)",
+      "description": "تعرّف على الحدود الخارجية وخطوط القطع المشتركة والألسنة والفراغات وتنقيح المسارات المتجهية."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "سير عمل بازل القص بالليزر بصيغة SVG",
+      "description": "اتبع قائمة الفحص المسبق قبل إرسال هندسة SVG إلى برنامج التحكم بآلة القص."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "دليل صنع بازل بالقص بالليزر خطوة بخطوة",
+      "description": "تعرّف على تجهيز الحدود الخارجية والتوليد وتحرير العُقد والتحقق الميداني قبل القص."
+    }
+  ]
+}

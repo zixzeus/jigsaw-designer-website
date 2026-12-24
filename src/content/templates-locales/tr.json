@@ -1,0 +1,243 @@
+{
+  "navLabel": "Ücretsiz SVG Şablonları",
+  "homeCardEyebrow": "İndirilebilir vektör dosyaları",
+  "homeCardTitle": "Ücretsiz Yapboz Şablonu SVG Koleksiyonu",
+  "homeCardDescription": "12, 24, 48 ve 100 parçalı tek kesimli boş yapboz SVG şablonlarını, daire ve kalp dış hatlarını ve gerçek JigsawDesigner 1.6.0 dışa aktarım örnekleriyle geçme profillerini indirin.",
+  "seoTitle": "Ücretsiz Yapboz Şablonu SVG İndir (12–100 Parça)",
+  "seoDescription": "Düzenlenebilir ücretsiz yapboz ve puzzle SVG şablonlarını (12, 24, 48, 100 parça, daire, kalp), JigsawDesigner 1.6.0 kesim çizgilerini ve açık geçme profillerini indirin.",
+  "eyebrow": "Ücretsiz SVG Şablon Kitaplığı",
+  "title": "Ücretsiz Düzenlenebilir Yapboz SVG Şablonları",
+  "intro": "Temiz tek kesimli geometrik yapboz şablonlarını, kapalı başlangıç dış hatlarını ve gerçek JigsawDesigner 1.6.0 SVG dışa aktarımlarını indirin. Yolları dilediğiniz vektör düzenleyicide inceleyin ya da özel parça sayıları oluşturmak için bir dış hat ile geçme profilini Mac, iPad veya iPhone'daki JigsawDesigner uygulamasına içe aktarın.",
+  "starterHeading": "Boş Geometrik Yapboz SVG Şablonları ve Dış Hatlar",
+  "starterIntro": "Her dikdörtgen ve dairesel dosya, dış sınırı (#111827) ortak tek kesimli iç Bezier geçme çizgilerinden (#1A66CC) ayırır; böylece bitişik kenarlar iki kez değil yalnızca bir kez kesilir. Kalp dosyası, istediğiniz parça yoğunluğuyla doldurmaya hazır temiz bir kapalı sınır sunar.",
+  "exportedHeading": "JigsawDesigner 1.6.0 Dışa Aktarılan Kesim Çizgileri ve Geçme Profilleri",
+  "exportedIntro": "Düzensiz dış hatlar üzerinde JigsawDesigner 1.6.0 ile oluşturulmuş gerçek SVG kesim çizgilerini ve Şablon Düzenleyici'ye doğrudan içe aktarabileceğiniz iki açık yollu geçme profili SVG dosyasını inceleyin.",
+  "guideHeading": "Bu Yapboz SVG Şablonları Nasıl Özelleştirilir ve Hazırlanır?",
+  "guideIntro": "Bu dosyaları prototip oluşturma, yerleşim boyutlandırma veya kendi kesim iş akışınızı test etme için başlangıç geometrisi olarak kullanın.",
+  "faqHeading": "Sık sorulan sorular",
+  "relatedHeading": "JigsawDesigner iş akışlarıyla devam edin",
+  "labels": {
+    "home": "Ana Sayfa",
+    "pageName": "Ücretsiz SVG Şablonları",
+    "breadcrumbs": "İçerik haritası",
+    "downloadSvg": "SVG İndir",
+    "pieces": "Yerleşim",
+    "dimensions": "Nominal boyut",
+    "structure": "SVG yapısı",
+    "source": "Kaynak",
+    "usageNoteTitle": "Vektör geometrisi notu",
+    "usageNoteBody": "Tüm şablonlar makineye özgü güç, hız veya kerf ayarları olmadan düzenlenebilir SVG vektör geometrisi olarak sunulur. Malzemeyi kesmeden önce kesim yazılımınızda birimleri, ölçeği ve çizgi yorumunu mutlaka doğrulayın ve küçük bir artık parçada deneme kesimi yapın.",
+    "ctaTitle": "Özel bir parça sayısı, dış hat veya geçme şekli mi gerekiyor?",
+    "ctaDescription": "Mac, iPad veya iPhone'da JigsawDesigner 1.6.0 ile herhangi bir kapalı SVG dış hattını açın, kendi açık Bezier geçme profilinizi çizin ve her düğümü hassas biçimde düzenleyin. 5 kez ücretsiz oluşturma dahildir; Premium ile sınırsız oluşturma ve SVG dışa aktarma açılır.",
+    "ctaLabel": "JigsawDesigner'ı App Store'dan indirin",
+    "ctaAria": "JigsawDesigner'ı App Store'dan indirin"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "12 Parçalı Boş Yapboz SVG Şablonu (4×3)",
+      "summary": "Çocuk etkinlik panoları, kalın kontrplak prototipleri ve hızlı kerf kalibrasyon testleri için uygun büyük geçmeli parçalar.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Yuvarlatılmış dış çerçeveli ve tek kesimli mavi iç geçmelere sahip 12 parçalı 4x3 boş yapboz SVG kesim şablonu",
+      "sourceLabel": "Başlangıç tek kesimli SVG şablonu",
+      "piecesLabel": "12 parça (4×3 ızgara)",
+      "dimensionsLabel": "200 × 150 mm aktif alan",
+      "structureLabel": "outer-boundary + internal-cutlines grupları"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "24 Parçalı Boş Yapboz SVG Şablonu (6×4)",
+      "summary": "Fotoğraf baskı montajları, hediye kutusu içleri, sınıf çalışma kağıtları ve akrilik tepsi yerleşimleri için dengeli masaüstü boyutu.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Tek kesimli geçmeli Bezier çizgilerine sahip 24 parçalı 6x4 boş yapboz SVG kesim şablonu",
+      "sourceLabel": "Başlangıç tek kesimli SVG şablonu",
+      "piecesLabel": "24 parça (6×4 ızgara)",
+      "dimensionsLabel": "240 × 160 mm aktif alan",
+      "structureLabel": "outer-boundary + internal-cutlines grupları"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "48 Parçalı Boş Yapboz SVG Şablonu (8×6)",
+      "summary": "A4 sınıfı lazer kesim tablaları, kalın karton veya ince ıhlamur kontrplak projeleri için ölçeklenmiş orta yoğunluklu kesim ızgarası.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Dönüşümlü geçmeli kulakçıklara sahip 48 parçalı 8x6 boş yapboz SVG kesim şablonu",
+      "sourceLabel": "Başlangıç tek kesimli SVG şablonu",
+      "piecesLabel": "48 parça (8×6 ızgara)",
+      "dimensionsLabel": "320 × 240 mm aktif alan",
+      "structureLabel": "outer-boundary + internal-cutlines grupları"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "100 Parçalı Boş Yapboz SVG Şablonu (10×10)",
+      "summary": "İnce kerf toleransını ve yoğun görsel hizalamayı test etmek için kompakt 30 × 30 mm hücreli kare 100 parçalı ızgara.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "100 parçalı 10x10 kare boş yapboz SVG kesim şablonu",
+      "sourceLabel": "Başlangıç tek kesimli SVG şablonu",
+      "piecesLabel": "100 parça (10×10 ızgara)",
+      "dimensionsLabel": "300 × 300 mm aktif alan",
+      "structureLabel": "outer-boundary + internal-cutlines grupları"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Daire Yapboz SVG Şablonu (9 Parça)",
+      "summary": "Çevreye temiz biçimde kırpılmış iç Bezier kesim çizgilerine sahip kapalı dairesel dış sınır.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Yuvarlak dış sınır içinde 9 geçmeli parçaya sahip dairesel yapboz SVG şablonu",
+      "sourceLabel": "Başlangıç tek kesimli SVG şablonu",
+      "piecesLabel": "Daire içinde 9 parça",
+      "dimensionsLabel": "192 mm dış çap",
+      "structureLabel": "outer-boundary daire + kırpılmış kesim çizgileri"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Kalp Yapboz Dış Sınır SVG Dosyası",
+      "summary": "JigsawDesigner'a içe aktarıp istediğiniz hedef parça sayısına bölebileceğiniz temiz, kapalı kübik Bezier kalp konturu.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Özel yapboz oluşturma için temiz kapalı kalp dış sınır SVG vektör yolu",
+      "sourceLabel": "Başlangıç kapalı sınır SVG",
+      "piecesLabel": "Dış kontur (oluşturmak için içe aktarın)",
+      "dimensionsLabel": "176 × 166 mm kalp konturu",
+      "structureLabel": "Tek kapalı kübik Bezier yolu"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Ejderha Şekilli Yapboz Kesim Çizgileri SVG",
+      "summary": "Dikdörtgen olmayan karmaşık bir ejderha siluetinden JigsawDesigner 1.6.0 içinde üretilmiş gerçek SVG çıktısı.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Düzensiz bir kontur boyunca geçmeli yolları gösteren JigsawDesigner 1.6.0 çıkışlı ejderha şekilli yapboz SVG dosyası",
+      "sourceLabel": "JigsawDesigner 1.6.0 dışa aktarılan SVG",
+      "piecesLabel": "Düzensiz siluet kesim çizgileri",
+      "dimensionsLabel": "257 × 276 SVG birimi",
+      "structureLabel": "Düzenlenebilir Generated Jigsaw grubu"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Meyve Konturlu Yapboz Kesim Çizgileri SVG",
+      "summary": "Yerel C++ motoru tarafından oluşturulup Katmanlar paneline düzenlenebilir vektör yolları olarak döndürülen organik meyve silueti.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "JigsawDesigner 1.6.0'dan dışa aktarılan meyve şekilli yapboz SVG kesim çizgileri",
+      "sourceLabel": "JigsawDesigner 1.6.0 dışa aktarılan SVG",
+      "piecesLabel": "Özel şekilli yapboz kesim çizgileri",
+      "dimensionsLabel": "425 × 425 SVG birimi",
+      "structureLabel": "Düzenlenebilir Generated Jigsaw grubu"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Yaprak Açık Yollu Geçme Profili SVG",
+      "summary": "JigsawDesigner'dan dışa aktarılan asimetrik organik geçme eğrisi. İç kenarlara stil vermek için Şablon Düzenleyici'ye içe aktarın.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "JigsawDesigner 1.6.0'dan yaprak tarzı açık yollu Bezier yapboz geçme şablonu SVG",
+      "sourceLabel": "JigsawDesigner 1.6.0 geçme profili SVG",
+      "piecesLabel": "Açık yollu geçme şablonu",
+      "dimensionsLabel": "159 × 224 SVG birimi",
+      "structureLabel": "Tek açık Bezier bağlantı yolu"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Yuvarlatılmış Başlıklı Açık Yollu Geçme Profili SVG",
+      "summary": "JigsawDesigner'ın Şablonlar panelinde yeniden kullanılabilir bağlantı stilleri için dengeli eğrisel kulakçık profili.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "JigsawDesigner 1.6.0'dan yuvarlatılmış başlıklı açık yollu Bezier yapboz geçme şablonu SVG",
+      "sourceLabel": "JigsawDesigner 1.6.0 geçme profili SVG",
+      "piecesLabel": "Açık yollu geçme şablonu",
+      "dimensionsLabel": "159 × 224 SVG birimi",
+      "structureLabel": "Tek açık Bezier bağlantı yolu"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Tek kesimli ortak SVG yolları neden önemlidir?",
+      "body": "Birçok genel grafik dosyası her yapboz parçasını ayrı bir kapalı çokgen olarak dışa aktarır ve her ortak kenarda iki özdeş çizgiyi üst üste koyar. Lazer kesim makinesine veya kesim plotterına gönderildiğinde yinelenen çizgiler aynı birleşim yerini iki kez keserek kerf boşluğunu genişletir ve ince boyunları yakar.",
+      "bullets": [
+        "Buradaki dikdörtgen ve dairesel başlangıç SVG dosyaları, iç birleşim çizgilerini #internal-cutlines içinde kesintisiz ortak yollar olarak saklar.",
+        "Dış çevre #outer-boundary grubunda izole edilmiştir; böylece kesim yazılımınızda önce iç kesimleri, ardından dış çerçeve kesimini tanımlayabilirsiniz."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Dış hatları veya geçme profillerini JigsawDesigner'a içe aktarın",
+      "body": "Farklı bir parça yoğunluğuna, hayvan veya logo gibi özel bir siluete ya da kendinize özgü bir geçme profiline ihtiyacınız olduğunda, herhangi bir kapalı SVG dış hattını veya açık geçme eğrisini JigsawDesigner 1.6.0 içine aktarın.",
+      "bullets": [
+        "heart-puzzle-outline-v1.svg dosyasını (veya kendi kapalı SVG dosyanızı) tuvale içe aktarın; ardından Grid Size, hedef parça sayısı (Target Piece Count) ve Min/Max Slot Distance değerlerini ayarlayın.",
+        "Açık Bezier tutamaçlarının üretilen geçmeleri nasıl şekillendirdiğini incelemek için slot-leaf-v1.svg veya slot-round-v1.svg dosyasını Şablon Düzenleyici içine aktarın.",
+        "Oluşturma sonrasında Point Edit (Düğüm Düzenleme) moduna geçerek bağlantı noktalarını taşıyın, dış çevreye yakın dar köşeleri rahatlatın ve yeniden kullanılabilir bir .jigsawproject dosyası kaydedin."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Kesim öncesinde birimleri, ölçeği ve kerfi doğrulayın",
+      "body": "Farklı vektör ve kesim programları birimsiz SVG koordinatlarını 96 DPI, 72 DPI veya 1 birim = 1 mm olarak yorumlayabilir. Tam bir levhayı kesmeden önce fiziksel ölçüleri kontrol edin.",
+      "bullets": [
+        "SVG dosyasını kesim yazılımınızda açar açmaz sınır kutusunun genişlik ve yüksekliğini doğrulayın; aracınız piksel DPI varsayılanını kullanıyorsa yeniden ölçeklendirin.",
+        "Kullandığınız kontrplak, MDF, akrilik veya mukavva kalınlığında parça sıkılığını ve boyun dayanımını doğrulamak için artık malzemede 2×2'lik bir test bölümü kesin."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Bu boş yapboz SVG şablonlarını indirmek ücretsiz mi?",
+      "answer": "Evet. Altı başlangıç geometrik SVG dosyasının ve dört JigsawDesigner 1.6.0 örnek çıktısının tamamını hesap oluşturmadan doğrudan bu sayfadan indirebilirsiniz."
+    },
+    {
+      "question": "SVG şablonlarını eğri akıcılığını kaybetmeden yeniden boyutlandırabilir miyim?",
+      "answer": "Evet. Her şablon raster pikseller yerine kübik Bezier vektör yolları kullanır; bu nedenle ölçeklendirme eğrileri pürüzsüz tutar. İnce veya kırılgan malzemeler için küçültme yaptıktan sonra minimum geçme boynu genişliğini mutlaka kontrol edin."
+    },
+    {
+      "question": "Parça sayısını veya geçme şeklini nasıl değiştirebilirim?",
+      "answer": "Kalp dış hattını, bir dikdörtgeni veya herhangi bir kapalı SVG konturunu Mac, iPad veya iPhone'daki JigsawDesigner uygulamasına içe aktarın. Yerleşik veya özel bir açık yollu geçme şablonu seçin, hedef parça sayısını ve geçme mesafesini belirleyin ve yeni bir düzenlenebilir SVG kesim çizgisi grubu oluşturun."
+    },
+    {
+      "question": "Şablonlar hangi dosya biçiminde sunuluyor?",
+      "answer": "Bu sayfadaki tüm şablonlar, JigsawDesigner'ın yerel SVG içe ve dışa aktarma iş akışıyla uyumlu olacak şekilde SVG biçiminde sunulur."
+    },
+    {
+      "question": "Bu şablonlar lazer hızı, gücü veya kerf ayarlarını içeriyor mu?",
+      "answer": "Hayır. SVG şablonları yalnızca temiz vektör kesim geometrisi sağlar. Kesim sırası, kerf telafisi, hız, güç ve malzeme güvenliği kontrollerini kendi kesim yazılımınızda tanımlayın."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Özel Geçme Şablonları",
+      "description": "Şablon Düzenleyici'de açık yollu Bezier bağlantı profilleri çizin, içe aktarın ve yeniden kullanın."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Yapboz Bıçak İzi Oluşturucu",
+      "description": "Dış sınırlar, ortak kesim çizgileri, çıkıntılar, oyuklar ve vektör iyileştirme mantığını inceleyin."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Lazer Kesim Yapboz SVG İş Akışı",
+      "description": "SVG geometrisini kesim yazılımına göndermeden önce ön kontrol listesini uygulayın."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Adım Adım Lazer Kesim Yapboz Rehberi",
+      "description": "Dış hat hazırlığı, oluşturma, düğüm düzenleme ve kesim öncesi doğrulama adımlarını takip edin."
+    }
+  ]
+}

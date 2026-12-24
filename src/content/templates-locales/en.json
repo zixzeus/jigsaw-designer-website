@@ -1,0 +1,243 @@
+{
+  "navLabel": "Free SVG Templates",
+  "homeCardEyebrow": "Downloadable vector assets",
+  "homeCardTitle": "Free Jigsaw Puzzle SVG Templates",
+  "homeCardDescription": "Download blank 12, 24, 48, and 100-piece single-cut puzzle SVGs, circle and heart outlines, plus real JigsawDesigner 1.6.0 exported examples and slot profiles.",
+  "seoTitle": "Free Jigsaw Puzzle SVG Templates (12–100 Pieces)",
+  "seoDescription": "Download free editable jigsaw puzzle SVG templates (12, 24, 48, 100 pieces, circle, heart) plus JigsawDesigner 1.6.0 exported cutlines and open slot profiles.",
+  "eyebrow": "Free SVG Template Library",
+  "title": "Free Editable Jigsaw Puzzle SVG Templates",
+  "intro": "Download clean single-cut geometric puzzle templates, closed starter outlines, and real JigsawDesigner 1.6.0 SVG exports. Inspect the paths in any vector editor or import an outline and slot profile into JigsawDesigner on Mac, iPad, or iPhone to generate custom piece counts.",
+  "starterHeading": "Blank Geometric Puzzle SVG Templates & Outlines",
+  "starterIntro": "Each rectangular and circular file separates the outer border (#111827) from shared single-cut internal Bezier interlock lines (#1A66CC) so adjacent edges are cut once instead of twice. The heart file supplies a clean closed boundary ready to fill with any piece density.",
+  "exportedHeading": "JigsawDesigner 1.6.0 Exported Cutlines & Slot Profiles",
+  "exportedIntro": "Explore genuine SVG cutlines exported from JigsawDesigner 1.6.0 on irregular boundaries, alongside two open-path slot profile SVGs you can import directly into the Template Editor.",
+  "guideHeading": "How to Customize and Prepare These SVG Templates",
+  "guideIntro": "Use these files as starting geometry for prototyping, layout sizing, or testing your own cutting workflow.",
+  "faqHeading": "Frequently asked questions",
+  "relatedHeading": "Continue with JigsawDesigner workflows",
+  "labels": {
+    "home": "Home",
+    "pageName": "Free SVG Templates",
+    "breadcrumbs": "Breadcrumbs",
+    "downloadSvg": "Download SVG",
+    "pieces": "Layout",
+    "dimensions": "Nominal size",
+    "structure": "SVG structure",
+    "source": "Source",
+    "usageNoteTitle": "Vector geometry note",
+    "usageNoteBody": "All templates are provided as editable SVG vector geometry without machine-specific power, speed, or kerf settings. Always verify units, scale, stroke interpretation, and run a small scrap test in your downstream cutting software before committing material.",
+    "ctaTitle": "Need a custom piece count, boundary, or interlock shape?",
+    "ctaDescription": "Open any closed SVG boundary in JigsawDesigner 1.6.0 on Mac, iPad, or iPhone, draw your own open Bezier slot profile, and refine every node. Includes 5 free generations; Premium unlocks unlimited generation and SVG export.",
+    "ctaLabel": "Download JigsawDesigner on the App Store",
+    "ctaAria": "Download JigsawDesigner on the App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "12-Piece Blank Puzzle SVG (4×3)",
+      "summary": "Large interlocking pieces suited for toddler boards, thick plywood prototypes, and quick kerf calibration tests.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "12-piece 4 by 3 blank jigsaw puzzle SVG cutline template with rounded outer border and single-cut blue internal tabs",
+      "sourceLabel": "Starter single-cut SVG template",
+      "piecesLabel": "12 pieces (4×3 grid)",
+      "dimensionsLabel": "200 × 150 mm active area",
+      "structureLabel": "outer-boundary + internal-cutlines groups"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "24-Piece Blank Puzzle SVG (6×4)",
+      "summary": "Balanced tabletop size for photo mounts, gift box inserts, classroom handouts, and acrylic tray layouts.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "24-piece 6 by 4 blank jigsaw puzzle SVG cutline template with single-cut interlocking Bezier lines",
+      "sourceLabel": "Starter single-cut SVG template",
+      "piecesLabel": "24 pieces (6×4 grid)",
+      "dimensionsLabel": "240 × 160 mm active area",
+      "structureLabel": "outer-boundary + internal-cutlines groups"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "48-Piece Blank Puzzle SVG (8×6)",
+      "summary": "Medium-density cutline grid scaled for A4-class laser beds and cardstock or thin basswood projects.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "48-piece 8 by 6 blank jigsaw puzzle SVG cutline template with alternating interlocking tabs",
+      "sourceLabel": "Starter single-cut SVG template",
+      "piecesLabel": "48 pieces (8×6 grid)",
+      "dimensionsLabel": "320 × 240 mm active area",
+      "structureLabel": "outer-boundary + internal-cutlines groups"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "100-Piece Blank Puzzle SVG (10×10)",
+      "summary": "Square 100-piece grid with compact 30 × 30 mm cells for testing fine kerf tolerance and dense artwork registration.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "100-piece 10 by 10 square blank jigsaw puzzle SVG cutline template",
+      "sourceLabel": "Starter single-cut SVG template",
+      "piecesLabel": "100 pieces (10×10 grid)",
+      "dimensionsLabel": "300 × 300 mm active area",
+      "structureLabel": "outer-boundary + internal-cutlines groups"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Circular Puzzle SVG Template (9 Pieces)",
+      "summary": "Closed circular outer boundary with internal Bezier cutlines trimmed cleanly to the circumference.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Circular jigsaw puzzle SVG template with 9 interlocking pieces inside a round outer boundary",
+      "sourceLabel": "Starter single-cut SVG template",
+      "piecesLabel": "9 pieces inside circle",
+      "dimensionsLabel": "192 mm outer diameter",
+      "structureLabel": "outer-boundary circle + clipped cutlines"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Heart Puzzle Outer Boundary SVG",
+      "summary": "Clean closed cubic Bezier heart contour ready to import into JigsawDesigner and subdivide into any target piece count.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Clean closed heart outer boundary SVG vector path for custom jigsaw puzzle generation",
+      "sourceLabel": "Starter closed-boundary SVG",
+      "piecesLabel": "Outer contour (import to generate)",
+      "dimensionsLabel": "176 × 166 mm heart contour",
+      "structureLabel": "Single closed cubic Bezier path"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Dragon Shaped Puzzle Cutlines SVG",
+      "summary": "Real SVG output generated inside JigsawDesigner 1.6.0 from a complex non-rectangular dragon silhouette.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Dragon shaped jigsaw puzzle SVG exported from JigsawDesigner 1.6.0 showing interlocking paths along an irregular contour",
+      "sourceLabel": "JigsawDesigner 1.6.0 exported SVG",
+      "piecesLabel": "Irregular silhouette cutlines",
+      "dimensionsLabel": "257 × 276 SVG units",
+      "structureLabel": "Editable Generated Jigsaw group"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Fruit Contour Puzzle Cutlines SVG",
+      "summary": "Shaped botanical silhouette generated by the native C++ engine with editable vector paths returned to Layers.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Fruit shaped jigsaw puzzle SVG cutlines exported from JigsawDesigner 1.6.0",
+      "sourceLabel": "JigsawDesigner 1.6.0 exported SVG",
+      "piecesLabel": "Custom shaped puzzle cutlines",
+      "dimensionsLabel": "425 × 425 SVG units",
+      "structureLabel": "Editable Generated Jigsaw group"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Leaf Open-Path Slot Profile SVG",
+      "summary": "Custom asymmetric organic slot curve exported from JigsawDesigner. Import into the Template Editor to style internal edges.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Leaf style open-path Bezier puzzle slot template SVG from JigsawDesigner 1.6.0",
+      "sourceLabel": "JigsawDesigner 1.6.0 slot profile SVG",
+      "piecesLabel": "Open-path slot template",
+      "dimensionsLabel": "159 × 224 SVG units",
+      "structureLabel": "Single open Bezier connection path"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Rounded Knob Open-Path Slot Profile SVG",
+      "summary": "Balanced curved tab profile for reusable connection styling inside JigsawDesigner's Templates panel.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Rounded knob open-path Bezier puzzle slot template SVG from JigsawDesigner 1.6.0",
+      "sourceLabel": "JigsawDesigner 1.6.0 slot profile SVG",
+      "piecesLabel": "Open-path slot template",
+      "dimensionsLabel": "159 × 224 SVG units",
+      "structureLabel": "Single open Bezier connection path"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Why single-cut shared SVG paths matter",
+      "body": "Many generic graphics export each puzzle piece as an independent closed polygon, placing two identical lines directly on top of one another along every shared edge. When sent to a laser or drag-knife cutter, duplicated lines cut the same seam twice, widening the kerf and charring thin necks.",
+      "bullets": [
+        "The rectangular and circular starter SVGs here store internal seams as continuous shared paths inside #internal-cutlines.",
+        "The outer perimeter is isolated in #outer-boundary so you can assign internal cuts first and outer cutout second in your cutting software."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Import outlines or slot profiles into JigsawDesigner",
+      "body": "When you need a different piece density, a custom silhouette such as an animal or logo, or your own signature tab profile, import any closed SVG outline or open slot curve into JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Import heart-puzzle-outline-v1.svg (or your own closed SVG) onto the canvas, then set Grid Size, Target Piece Count, and Min/Max Slot Distance.",
+        "Import slot-leaf-v1.svg or slot-round-v1.svg inside the Template Editor to inspect how open Bezier handles shape the generated interlocks.",
+        "Switch to Point Edit after generation to move anchors, relax tight corners near the perimeter, and save a reusable .jigsawproject file."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Preflight units, scale, and kerf downstream",
+      "body": "Different vector and cutter programs interpret unitless SVG coordinates at 96 DPI, 72 DPI, or 1 unit = 1 mm. Confirm physical dimensions before cutting a full sheet.",
+      "bullets": [
+        "Check the bounding box width and height immediately after opening the SVG in your cutting software and rescale if your tool defaults to pixel DPI.",
+        "Cut a 2×2 test section on scrap stock to confirm piece fit and neck strength for your exact plywood, MDF, acrylic, or chipboard thickness."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these blank jigsaw puzzle SVG templates free to download?",
+      "answer": "Yes. You can download all six starter geometric SVG files and the four JigsawDesigner 1.6.0 sample exports directly from this page without creating an account."
+    },
+    {
+      "question": "Can I resize the SVG templates without losing curve smoothness?",
+      "answer": "Yes. Every template uses cubic Bezier vector paths rather than raster pixels, so scaling preserves smooth curves. Always check minimum tab neck width after scaling down for thin or brittle materials."
+    },
+    {
+      "question": "How do I change the piece count or tab shape?",
+      "answer": "Import the heart outline, a rectangle, or any closed SVG contour into JigsawDesigner on Mac, iPad, or iPhone. Choose a built-in or custom open-path slot template, set target piece count and slot distance, and generate a new editable SVG cutline group."
+    },
+    {
+      "question": "Which file format are the templates provided in?",
+      "answer": "Every template on this page is provided in SVG format, matching JigsawDesigner's native SVG import and export workflow."
+    },
+    {
+      "question": "Do these templates include laser speed, power, or kerf settings?",
+      "answer": "No. SVG templates supply clean vector cutline geometry only. Assign cut order, kerf offset, speed, power, and material safety checks inside your downstream cutting software."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Custom Slot Templates",
+      "description": "Draw, import, and reuse open-path Bezier connection profiles in the Template Editor."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Jigsaw Dieline Generator",
+      "description": "Understand outline boundaries, shared cutlines, tabs, blanks, and vector refinement."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Laser-Cut Jigsaw SVG Workflow",
+      "description": "Follow the preflight checklist before sending SVG geometry to downstream cutting software."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Step-by-Step Laser Puzzle Guide",
+      "description": "Walk through boundary setup, generation, point editing, and downstream validation."
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "navLabel": "Gratis SVG-mallar",
+  "homeCardEyebrow": "Nedladdningsbara vektorfiler",
+  "homeCardTitle": "Gratis pusselmallar i SVG",
+  "homeCardDescription": "Ladda ner tomma pusselmallar i SVG med enkelsnitt för 12, 24, 48 och 100 bitar, cirkel- och hjärtkonturer samt riktiga exporter och fogprofiler från JigsawDesigner 1.6.0.",
+  "seoTitle": "Gratis Pusselmall SVG (12–100 Bitar)",
+  "seoDescription": "Ladda ner gratis redigerbara pusselmallar i SVG (12, 24, 48, 100 bitar, cirkel, hjärta) samt skärlinjer och öppna fogprofiler exporterade från JigsawDesigner 1.6.0.",
+  "eyebrow": "Gratis bibliotek med SVG-mallar",
+  "title": "Gratis redigerbara pusselmallar i SVG",
+  "intro": "Ladda ner rena geometriska pusselmallar med enkelsnitt, slutna startkonturer och riktiga SVG-exporter från JigsawDesigner 1.6.0. Granska banorna i valfri vektorredigerare eller importera en kontur och fogprofil till JigsawDesigner på Mac, iPad eller iPhone för att skapa egna bitantal.",
+  "starterHeading": "Tomma geometriska pusselmallar i SVG och konturer",
+  "starterIntro": "Varje rektangulär och rund fil separerar ytterkanten (#111827) från delade inre Bezier-skärlinjer för enkelsnitt (#1A66CC), så att angränsande kanter skärs en gång i stället för två. Hjärtfilen ger en ren sluten kontur redo att fyllas med valfri bittäthet.",
+  "exportedHeading": "Skärlinjer och fogprofiler exporterade från JigsawDesigner 1.6.0",
+  "exportedIntro": "Utforska riktiga SVG-skärlinjer exporterade från JigsawDesigner 1.6.0 på oregelbundna former, tillsammans med två öppna fogprofiler i SVG som du kan importera direkt i Mallredigeraren.",
+  "guideHeading": "Så anpassar och förbereder du dessa pusselmallar i SVG",
+  "guideIntro": "Använd filerna som startgeometri för prototyper, storleksplanering eller för att testa ditt eget arbetsflöde för skärning.",
+  "faqHeading": "Vanliga frågor",
+  "relatedHeading": "Fortsätt med JigsawDesigners arbetsflöden",
+  "labels": {
+    "home": "Startsida",
+    "pageName": "Gratis SVG-mallar",
+    "breadcrumbs": "Brödsmulor",
+    "downloadSvg": "Ladda ner SVG",
+    "pieces": "Layout",
+    "dimensions": "Nominell storlek",
+    "structure": "SVG-struktur",
+    "source": "Källa",
+    "usageNoteTitle": "Om vektorgeometrin",
+    "usageNoteBody": "Alla mallar levereras som redigerbar SVG-vektorgeometri utan maskinspecifika inställningar för effekt, hastighet eller skärspalt (kerf). Kontrollera alltid enheter, skala och linjetolkning samt gör ett mindre provsnitt i spillmaterial i din skärprogramvara innan du skär i skarpt material.",
+    "ctaTitle": "Behöver du eget antal bitar, egen kontur eller fogform?",
+    "ctaDescription": "Öppna valfri sluten SVG-kontur i JigsawDesigner 1.6.0 på Mac, iPad eller iPhone, rita din egen öppna Bezier-fogprofil och finjustera varje punkt. Inkluderar 5 kostnadsfria genereringar; Premium låser upp obegränsad generering och SVG-export.",
+    "ctaLabel": "Hämta JigsawDesigner i App Store",
+    "ctaAria": "Hämta JigsawDesigner i App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Tom pusselmall SVG — 12 bitar (4×3)",
+      "summary": "Stora sammanlänkade pusselbitar lämpliga för småbarnspussel, prototyper i tjockare plywood och snabba tester av skärspalt.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Tom pusselmall i SVG med 12 bitar i 4 gånger 3 rutnät, rundad ytterkontur och blå inre enkelsnittsfogar",
+      "sourceLabel": "Startmall i SVG (enkelsnitt)",
+      "piecesLabel": "12 bitar (4×3-rutnät)",
+      "dimensionsLabel": "200 × 150 mm aktiv yta",
+      "structureLabel": "grupperna outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Tom pusselmall SVG — 24 bitar (6×4)",
+      "summary": "Balanserad bordsstorlek för fotopussel, inlägg i presentaskar, skolmaterial och pusselbrickor i akryl.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Tom pusselmall i SVG med 24 bitar i 6 gånger 4 rutnät och enkelsnittade Bezier-fogar",
+      "sourceLabel": "Startmall i SVG (enkelsnitt)",
+      "piecesLabel": "24 bitar (6×4-rutnät)",
+      "dimensionsLabel": "240 × 160 mm aktiv yta",
+      "structureLabel": "grupperna outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Tom pusselmall SVG — 48 bitar (8×6)",
+      "summary": "Skärlinjerutnät med medelhög täthet anpassat för laserbäddar i A4-klass samt kartong eller tunn lindplywood.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Tom pusselmall i SVG med 48 bitar i 8 gånger 6 rutnät och omväxlande fogar",
+      "sourceLabel": "Startmall i SVG (enkelsnitt)",
+      "piecesLabel": "48 bitar (8×6-rutnät)",
+      "dimensionsLabel": "320 × 240 mm aktiv yta",
+      "structureLabel": "grupperna outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Tom pusselmall SVG — 100 bitar (10×10)",
+      "summary": "Kvadratiskt 100-bitars rutnät med kompakta 30 × 30 mm rutor för att testa snäva toleranser för skärspalt och tät tryckpassning.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Kvadratisk tom pusselmall i SVG med 100 bitar i 10 gånger 10 rutnät",
+      "sourceLabel": "Startmall i SVG (enkelsnitt)",
+      "piecesLabel": "100 bitar (10×10-rutnät)",
+      "dimensionsLabel": "300 × 300 mm aktiv yta",
+      "structureLabel": "grupperna outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Rund pusselmall SVG (9 bitar)",
+      "summary": "Sluten cirkelformad ytterkontur med inre Bezier-skärlinjer rent avskurna mot omkretsen.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Rund pusselmall i SVG med 9 sammanlänkade bitar inuti en cirkulär ytterkant",
+      "sourceLabel": "Startmall i SVG (enkelsnitt)",
+      "piecesLabel": "9 bitar i cirkel",
+      "dimensionsLabel": "192 mm ytterdiameter",
+      "structureLabel": "cirkel outer-boundary + beskurna skärlinjer"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Hjärtformad ytterkontur för pussel SVG",
+      "summary": "Ren sluten kubisk Bezier-hjärtkontur redo att importeras i JigsawDesigner och delas upp i valfritt antal bitar.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Ren sluten hjärtformad ytterkontur i SVG-vektorformat för egen pusselgenerering",
+      "sourceLabel": "Start-SVG med sluten kontur",
+      "piecesLabel": "Ytterkontur (importera för att generera)",
+      "dimensionsLabel": "176 × 166 mm hjärtkontur",
+      "structureLabel": "Enskild sluten kubisk Bezier-bana"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Drakformat pussel — skärlinjer SVG",
+      "summary": "Äkta SVG-utdata genererad i JigsawDesigner 1.6.0 utifrån en komplex, icke-rektangulär draksiluett.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Drakformat pussel i SVG exporterat från JigsawDesigner 1.6.0 med sammanlänkade skärlinjer längs en oregelbunden kontur",
+      "sourceLabel": "Exporterad SVG från JigsawDesigner 1.6.0",
+      "piecesLabel": "Skärlinjer i oregelbunden siluett",
+      "dimensionsLabel": "257 × 276 SVG-enheter",
+      "structureLabel": "Redigerbar grupp Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Fruktkontur pussel — skärlinjer SVG",
+      "summary": "Botanisk kontursiluett skapad av den inbyggda C++-motorn med redigerbara vektorbanor som återvänder till Lager.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Fruktformat pussel med SVG-skärlinjer exporterat från JigsawDesigner 1.6.0",
+      "sourceLabel": "Exporterad SVG från JigsawDesigner 1.6.0",
+      "piecesLabel": "Skärlinjer för figurpussel",
+      "dimensionsLabel": "425 × 425 SVG-enheter",
+      "structureLabel": "Redigerbar grupp Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Bladformad öppen fogprofil SVG",
+      "summary": "Egen asymmetrisk, organisk fogkurva exporterad från JigsawDesigner. Importera i Mallredigeraren för att forma inre skarvar.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Bladformad öppen Bezier-fogmall i SVG från JigsawDesigner 1.6.0",
+      "sourceLabel": "Fogprofil i SVG från JigsawDesigner 1.6.0",
+      "piecesLabel": "Fogmall med öppen bana",
+      "dimensionsLabel": "159 × 224 SVG-enheter",
+      "structureLabel": "Enskild öppen Bezier-fogbana"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Rundad öppen fogprofil SVG",
+      "summary": "Balanserad rundad tappprofil för återanvändbar fogstil i panelen Mallar i JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Rundad öppen Bezier-fogmall i SVG från JigsawDesigner 1.6.0",
+      "sourceLabel": "Fogprofil i SVG från JigsawDesigner 1.6.0",
+      "piecesLabel": "Fogmall med öppen bana",
+      "dimensionsLabel": "159 × 224 SVG-enheter",
+      "structureLabel": "Enskild öppen Bezier-fogbana"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Varför delade SVG-banor med enkelsnitt spelar roll",
+      "body": "Många generiska filer exporterar varje pusselbit som en egen sluten polygon, vilket placerar två identiska linjer rakt ovanpå varandra längs varje delad kant. I en laserskärare eller skärplotter skär dubbla linjer samma skarv två gånger, vilket breddar skärspalten och bränner smala fästhalsar.",
+      "bullets": [
+        "De rektangulära och runda start-SVG-filerna här lagrar inre skarvar som sammanhängande delade banor i #internal-cutlines.",
+        "Ytterkonturen ligger separat i #outer-boundary så att du kan skära inre snitt först och ytterkanten sist i din skärprogramvara."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importera konturer eller fogprofiler i JigsawDesigner",
+      "body": "När du behöver en annan bittäthet, en egen siluett som ett djur eller en logotyp, eller din egen karakteristiska fogprofil importerar du valfri sluten SVG-kontur eller öppen fogkurva i JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importera heart-puzzle-outline-v1.svg (eller en egen sluten SVG) på ritytan och ställ in Genereringsrutnät, Önskat antal bitar samt minsta/största avstånd för fogar.",
+        "Importera slot-leaf-v1.svg eller slot-round-v1.svg i Mallredigeraren för att se hur öppna Bezier-handtag formar de genererade fogarna.",
+        "Byt till Punktredigering efter genereringen för att flytta ankarpunkter, mjuka upp snäva vinklar nära kanten och spara en återanvändbar .jigsawproject-fil."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Kontrollera enheter, skala och skärspalt före skärning",
+      "body": "Olika vektor- och skärprogram tolkar enhetslösa SVG-koordinater som 96 DPI, 72 DPI eller 1 enhet = 1 mm. Bekräfta de fysiska måtten innan du skär en hel skiva.",
+      "bullets": [
+        "Kontrollera ytterramens bredd och höjd direkt när du öppnar SVG-filen i skärprogrammet och skala om ifall programmet utgår från pixel-DPI.",
+        "Skär ett 2×2-provsnitt i spillmaterial för att kontrollera passform och halsstyrka för just din tjocklek av plywood, MDF, akryl eller papp."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Är dessa tomma pusselmallar i SVG gratis att ladda ner?",
+      "answer": "Ja. Du kan ladda ner alla sex geometriska start-SVG-filer och de fyra exempelexporterna från JigsawDesigner 1.6.0 direkt från den här sidan utan konto."
+    },
+    {
+      "question": "Kan jag ändra storlek på SVG-mallarna utan att kurvorna tappar skärpa?",
+      "answer": "Ja. Varje mall använder kubiska Bezier-vektorbanor i stället för rasterpixlar, så skalning bevarar mjuka kurvor. Kontrollera alltid minsta halsbredd på fogarna när du skalar ner för tunna eller spröda material."
+    },
+    {
+      "question": "Hur ändrar jag antal bitar eller formen på fogarna?",
+      "answer": "Importera hjärtkonturen, en rektangel eller valfri sluten SVG-kontur i JigsawDesigner på Mac, iPad eller iPhone. Välj en inbyggd eller egen öppen fogmall, ange önskat antal bitar och fogavstånd och generera en ny redigerbar SVG-skärlinjegrupp."
+    },
+    {
+      "question": "Vilket filformat levereras mallarna i?",
+      "answer": "Varje mall på den här sidan levereras i SVG-format, vilket matchar JigsawDesigners inbyggda arbetsflöde för SVG-import och SVG-export."
+    },
+    {
+      "question": "Innehåller mallarna inställningar för laserhastighet, effekt eller skärspalt?",
+      "answer": "Nej. SVG-mallarna innehåller enbart ren vektorgeometri för skärlinjer. Ställ in skärordning, kerf-kompensation, hastighet, effekt och säkerhetskontroller i din skärprogramvara."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Egna fogmallar",
+      "description": "Rita, importera och återanvänd öppna Bezier-fogprofiler i Mallredigeraren."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Generator för pusselstanslinjer",
+      "description": "Lär dig mer om ytterkonturer, delade skärlinjer, tappar, urtag och vektorförfining."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Arbetsflöde för laserskuret pussel i SVG",
+      "description": "Följ kontrollistan innan du skickar SVG-geometri till din laserskärprogramvara."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Steg-för-steg-guide för laserskuret pussel",
+      "description": "Gå igenom konturförberedelse, generering, punktredigering och slutkontroll."
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Puzzle-Generator & SVG-Schnittlinien-Software",
+    "seoDescription": "Erstelle bearbeitbare Puzzle-SVG-Schnittlinien aus geschlossenen Umrissen auf Mac, iPad & iPhone. Passe Teilezahl, Verzahnung und Ankerpunkte an.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Saubere geschlossene Umrisse für zuverlässige Generierung vorbereiten",
+        "paragraphs": [
+          "Die Qualität jeder generierten Puzzle-Schnittlinie beginnt bei der geschlossenen Außenkontur. Während klassische rechteckige Puzzles unkompliziert sind, bringen freie Silhouetten — etwa Tiere, Logos, Pflanzenformen oder saisonale Anhänger — schnell geometrische Grenzfälle ans Licht, wenn Kurven stark eingeschnürt sind oder sich überschneiden. Wer den Umriss vor dem Lauf der nativen C++-Engine gezielt bereinigt, vermeidet winzige Splitterteile und brüchige Randstücke.",
+          "Öffne das importierte SVG in JigsawDesigner 1.6.0 zuerst im Ebenen-Bereich und prüfe, ob der gewünschte Außenumriss aus einem durchgehend geschlossenen Pfad besteht statt aus einzelnen getrennten Liniensegmenten. Stammt die Vorlage aus einer Skizze oder automatischen Vektorisierung, entferne mit Point Edit dichte Mikroknoten entlang glatter Bögen und prüfe, dass schmale Ausläufer breiter sind als die geplante Teilebreite."
+        ],
+        "bullets": [
+          "Halte die äußere Zielsilhouette als einen einzigen geschlossenen Vektorpfad ohne sich selbst schneidende Schleifen.",
+          "Reduziere übermäßig dichte Ankerpunkt-Haufen, damit Kantenübergänge glatt und berechenbar bleiben.",
+          "Prüfe schmale Details (wie Ohren, Schwänze oder dünne Stiele) gegen deine Grid Size, damit Teile beim Schneiden stabil bleiben.",
+          "Sperre oder blende dekorative Grafik- und Referenzebenen vor dem Generieren aus, damit nur die Zielkontur berücksichtigt wird."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Kostenlose Basis-Umrisse & Blanko-Puzzle-SVGs herunterladen"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Vollständige Referenz zu den Generierungsparametern lesen"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Teilezahl, Rastergröße und Verbindungsabstand ausbalancieren",
+        "paragraphs": [
+          "Anstatt den Puzzle-Generator als Ein-Klick-Blackbox zu sehen, drehen erfahrene Gestalter zwei bis drei schnelle Parameter-Runden, um optischen Rhythmus und mechanische Stabilität auszubalancieren. Die Ziel-Teilezahl steuert die gewünschte Gesamtdichte, während Grid Size die räumliche Unterteilung bestimmt, die vorgibt, wie freie Silhouetten in benachbarte Puzzleteile aufgeteilt werden.",
+          "Minimale und maximale Verbindungsabstände (Min/Max Slot Distance) legen fest, wie nah eine Nase oder Aussparung an einer Ecke oder Nachbarverbindung liegen darf. Bei dickeren Platten wie 4 mm bis 6 mm Sperrholz oder gegossenem Acryl hält eine größere Mindestdistanz die Verzahnungen auf sicherem Abstand zu spitzen Ecken, sodass dünne Nasen beim Zusammensetzen nicht brechen. Bei leichtem Karton oder feinen Deko-Puzzles erlaubt ein engerer Bereich häufigere Verzahnungen auch an kürzeren Innenkanten.",
+          "Da JigsawDesigner jeden Durchgang als strukturierte, bearbeitbare Gruppe in den Ebenen ablegt, kannst du Varianten direkt nebeneinander vergleichen, per Sichtbarkeit die Randverteilung prüfen und die sauberste Version vor dem SVG-Export in deiner .jigsawproject-Datei sichern."
+        ],
+        "bullets": [
+          "Starte mit einer gröberen Ziel-Teilezahl, um die Silhouetten-Aufteilung zu prüfen, bevor du die Dichte steigerst.",
+          "Erhöhe Min Slot Distance, wenn du ein Layout verkleinerst oder stärkeres Holz beziehungsweise Acryl planst.",
+          "Teste eigene offene Verzahnungsvorlagen zunächst bei etwas geringerer Dichte, damit organische Formen genug Platz haben.",
+          "Bewahre eine unveränderte Kontur-Ebene in deiner .jigsawproject-Datei auf, um rasch weitere Größen abzuleiten."
+        ],
+        "note": "Sofort loslegen? Lade dir eine 12-, 24-, 48- oder 100-Teile Blanko-SVG-Vorlage oder den geschlossenen Herz-Umriss aus unseren kostenlosen SVG-Vorlagen herunter und teste Parameter direkt in JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kann JigsawDesigner Puzzles innerhalb nicht-rechteckiger Sonderformen generieren?",
+        "answer": "Ja. Zeichne eine geschlossene Kontur mit Bezier, Pencil, Kreis oder Polygon oder importiere eine geschlossene SVG-Silhouette. Die native Engine erzeugt die inneren Schnittlinien in dieser Kontur und gibt sie als bearbeitbare Gruppe zurück."
+      },
+      {
+        "question": "Wie unterscheidet sich ein nativer Apple-Puzzle-Generator von reinen Web-Tools?",
+        "answer": "Web-Generatoren liefern meist ein starres Raster ohne echte Nachbearbeitung. JigsawDesigner kombiniert native C++-Generierung mit einem vollwertigen Vektor-Editor auf Mac, iPad und iPhone — inklusive offener Bezier-Verzahnungsvorlagen, Ebenen-Verwaltung, Point Edit für einzelne Knoten und lokalen .jigsawproject-Paketen."
+      },
+      {
+        "question": "Kann ich nach dem Generieren ein einzelnes ungünstiges Puzzleteil nachbearbeiten?",
+        "answer": "Ja. Klappe die generierte Gruppe im Ebenen-Bereich auf, wähle den betreffenden Pfad und wechsle zu Point Edit, um einzelne Ankerpunkte oder Bezier-Griffe vor dem SVG-Export anzupassen."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Puzzle-Stanzform-Generator — Eigene SVG-Schnittmuster",
+    "seoDescription": "Entwirf eigene Puzzle-Stanzformen mit bearbeitbaren SVG-Schnittlinien, Bezier-Verzahnungsvorlagen, Ebenen und Point Edit auf Mac, iPad und iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Geteilte Einzelschnitt-Stanzformen statt geschlossener Einzelpolygone",
+        "paragraphs": [
+          "Im Holzpuzzle-Bau wie bei bedruckter Kartonage bestimmt die Stanzform-Geometrie, wie sauber Laserstrahl oder Bandstahl benachbarte Teile trennen. Eine saubere Einzelschnitt-Stanzform bildet jede innere Trennfuge als genau einen gemeinsamen Vektorpfad ab, statt zwei geschlossene Teilkonturen direkt übereinanderzulegen.",
+          "Liegen zwei identische Kanten deckungsgleich übereinander, fährt der Laser jede gemeinsame Naht zweimal ab — das verdoppelt Schmauchspuren, verbreitert den Schnittspalt (Kerf) und macht die fertige Steckpassung wackelig. Auch bei Schleppmesser-Plottern reißen doppelte Durchgänge Kartonfasern an engen Nasenhälsen ein. Durch Prüfen der erzeugten SVG-Gruppe in den Ebenen bei 400% bis 1600% Zoom in JigsawDesigner stellst du vor der Übergabe sicher, dass alle Innenlinien sauber bleiben."
+        ],
+        "bullets": [
+          "Trenne Außenkontur und innere Schnittlinien, damit deine Maschine zuerst innen schneidet und erst zum Schluss den Außenrand auslöst.",
+          "Vermeide doppelte Linienüberlagerungen, die zu Brandspuren im Doppelpass oder eingerissenem Karton führen.",
+          "Prüfe enge Treffpunkte entlang gebogener Außenränder vor dem SVG-Export mit Point Edit.",
+          "Halte Passermarken und Druckmotive bei kombinierten Druck-und-Schnitt-Layouts strikt getrennt von den Schneidpfaden."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Beispiel-Stanzformen mit Einzelschnitt als SVG prüfen & laden"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Checkliste für den Laserschnitt-SVG-Workflow ansehen"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Belastbare Nasenhälse und saubere Randwinkel gestalten",
+        "paragraphs": [
+          "Jede verzahnte Stanzform sucht den Ausgleich zwischen spürbarem Zusammenhalt und Bruchfestigkeit. Die schmalste Stelle am Hals einer Nase entscheidet, wie gut Puzzleteile aus Graupappe, Lindenholz oder Acryl häufiges Zusammenstecken überstehen. Ist der Hals im Verhältnis zur Materialstärke zu schmal, brechen Nasen beim Auslösen ab; ist der Kopf zu flach ausgeformt, rutschen gelegte Bereiche beim Anheben auseinander.",
+          "Mit dem Vorlageneditor von JigsawDesigner und dem anschließenden Point-Edit-Modus steuerst du sowohl die Grundform als auch jedes Detail am Rand. So entsteht eine robuste Vorlage mit breitem Hals für dickeres Holz oder Kinderpuzzles und ein klassisch konturiertes Profil für dünnes Sperrholz mit schmalem Schnittspalt — samt lokaler Ankerpunkt-Korrektur an geschwungenen Außenkonturen."
+        ],
+        "bullets": [
+          "Stimme die Halsbreite auf die Plattenstärke ab: dickere Materialien brauchen breitere Hälse und weichere Innenradien.",
+          "Kontrolliere spitze Winkel, wo eine Innenlinie auf eine gebogene Silhouette trifft, und richte den Endanker näher an der Senkrechten aus, um fragile Spitzen zu vermeiden.",
+          "Exportiere wiederverwendbare Verzahnungsvorlagen als SVG zusammen mit dem Projekt, damit eine ganze Produktlinie dasselbe Steckgefühl bietet."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Wie richte ich Druckgrafik an einer Puzzle-Stanzform als SVG aus?",
+        "answer": "Lege die exportierte Stanzform-SVG in deiner Layout- oder RIP-Software auf eine eigene nicht-druckende Schneidebene, richte ihren Begrenzungsrahmen am Druckanschnitt aus und prüfe vor dem Andruck die exakten Maße in Millimetern oder Zoll."
+      },
+      {
+        "question": "Was ist der Unterschied zwischen einer Puzzle-Stanzform und einem Whimsy-Teil?",
+        "answer": "Eine Stanzform ist das vollständige Vektor-Schnittmuster aus Außenkontur und allen inneren Trennlinien. Ein Whimsy ist ein einzelnes figürliches Motivteil innerhalb eines Puzzles. JigsawDesigner erzeugt Whimsy-Teile nicht automatisch; du kannst eigene Konturen gezielt zeichnen oder importieren und ihren Übergang zu angrenzenden Linien prüfen."
+      },
+      {
+        "question": "Kann ich einen eigenen Stanzstil für mehrere Puzzle-Größen wiederverwenden?",
+        "answer": "Ja. Speichere dein offenes Verzahnungsprofil im Vorlagen-Bereich (oder exportiere es als eigenständige Vorlagen-SVG) und wende es auf neue Umrisse mit anderen Maßen und Teilezahlen an."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Laserschnitt-Puzzle SVG: Vorlage & Checkliste",
+    "seoDescription": "Bereite saubere Puzzle-SVGs zum Lasern in JigsawDesigner vor: prüfe Einheiten, Maßstab, Schnittfolge, Kerf und Tests für LightBurn, xTool & Glowforge.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "SVG-Einheiten, Linienfarben und Schnittreihenfolge beim Import prüfen",
+        "paragraphs": [
+          "Eine der häufigsten Überraschungen beim Wechsel von der Design-App in die Lasersoftware ist ein unerwarteter Maßstab. Je nach Import-Voreinstellung werden SVG-Koordinaten mit 96 DPI, 72 DPI oder direkt in Millimetern interpretiert. Prüfe direkt nach dem Import die Breite und Höhe des Begrenzungsrahmens in Millimetern oder Zoll und sperre das Seitenverhältnis, falls skaliert werden muss.",
+          "Ebenso wichtig ist die Schnittreihenfolge. Schneidet der Laser zuerst die äußere Kontur des Puzzles aus, kann sich die gesamte Platte auf dem Wabengitter minimal absenken oder durch Air Assist verschieben, noch bevor die Innenlinien fertig sind. Durch die Trennung von Außenkontur und inneren Schnittlinien kannst du in der Lasersoftware zuerst alle Innenlinien und erst als letzten Durchgang den Außenrand schneiden."
+        ],
+        "bullets": [
+          "Kontrolliere die exakten physischen Maße sofort nach dem SVG-Import in deiner Lasersoftware.",
+          "Weise den inneren Trennlinien eine frühere Schnittebene zu als der äußeren Begrenzungskontur.",
+          "Prüfe die Knotenanzahl und entferne ausgeblendete Hilfsformen oder reine Grafikebenen vor dem Jobstart.",
+          "Deaktiviere versehentliche Flächengravur auf Schneidebenen, damit jeder Pfad strikt als Linienschnitt abgefahren wird."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Laser mit kostenlosen Einzelschnitt-Start-SVGs testen"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Kompletter 6-Schritte-Guide zum Laser-Puzzle"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Erst einen kleinen Kerf- und Material-Kalibrierungstest lasern",
+        "paragraphs": [
+          "Jede Laseroptik trägt eine endliche Materialbreite ab, den sogenannten Schnittspalt (Kerf) — häufig zwischen 0,08 mm und 0,25 mm je nach Fokuslinse, Dioden- oder CO2-Wellenlänge, Air Assist und Materialdichte. Da geteilte Einzelschnitt-Linien den Kerf gleichzeitig von beiden aneinanderstoßenden Kanten abtragen, fallen ungeprüfte Schnitte in weichem Holz leicht zu locker aus oder klemmen zu stark, wenn ein aggressiver Kerf-Versatz kleine Nasen verzieht.",
+          "Bevor du eine ganze Platte mit 48 oder 100 Teilen laserst, schneide oder generiere zuerst ein kompaktes Testmuster aus 4 bis 9 Teilen auf exakt demselben Material, derselben Kaschierung und Maskierfolie. Prüfe Kantenbild, Schmauch, Stabilität der Nasenhälse und Steckgefühl bei Tageslicht, speichere das bewährte Maschinenprofil in deiner Lasersoftware und pflege die Quelldatei sauber versioniert als .jigsawproject in JigsawDesigner."
+        ],
+        "bullets": [
+          "Teste auf identischer Plattenstärke, Maskierfolie und Klebekaschierung — jeder Aufbau verändert Fokus und Schnittverhalten.",
+          "Prüfe die Rückseite von Sperrholz oder MDF auf Schmauchspuren (Flashback) und kontrolliere, ob die Teile ohne Kraft herausfallen.",
+          "Reduziere die Teilezahl oder verbreitere Nasenhälse in JigsawDesigner, falls schmale Stege in dichtem Holz verkohlen oder schwächeln."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Warum sollten beim Lasern die inneren Schnittlinien vor der Außenkontur laufen?",
+        "answer": "Wird die Außenkontur zuletzt geschnitten, bleibt das Puzzle während aller inneren Schnitte fest im umgebenden Plattenmaterial verankert und kann weder durch Air Assist verrutschen noch ins Bett kippen."
+      },
+      {
+        "question": "Warum erscheint mein SVG in der Lasersoftware in einer anderen Größe?",
+        "answer": "Unterschiedliche Vektor- und Laserprogramme nutzen beim SVG-Import standardmäßig 96 DPI, 72 DPI oder 1 Einheit = 1 mm. Kontrolliere sofort Breite und Höhe des Rahmens und skaliere proportional auf das gewünschte Endmaß."
+      },
+      {
+        "question": "Kann ich Puzzle-Geometrie und eigene Verzahnung auf dem iPad entwerfen und später am Laser-Rechner schneiden?",
+        "answer": "Ja. JigsawDesigner läuft nativ auf Mac, iPad und iPhone. Du kannst Schnittlinien mobil auf iPad oder iPhone entwerfen und verfeinern, als SVG exportieren und an den Rechner deines Lasers übertragen."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Eigene Puzzle-Vorlage & SVG-Verzahnungsprofile",
+    "seoDescription": "Erstelle, importiere und nutze offene Bezier-Verzahnungsvorlagen in JigsawDesigner oder lade kostenlose Puzzle-Vorlagen als SVG für Mac, iPad & iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Aufbau einer sauberen offenen Verzahnungsvorlage",
+        "paragraphs": [
+          "Anders als eine geschlossene Puzzle-Außenkontur ist eine Verbindungsvorlage in JigsawDesigner eine offene Vektorkurve, die beschreibt, wie eine Kante vom Startpunkt über eine markante Verzahnung in der Mitte zum Endpunkt verläuft. Bleibt diese Kurve offen und einsträngig, kann die native Engine das Profil stufenlos skalieren, ausrichten und sauber auf innere Trennlinien übertragen.",
+          "Gelungene eigene Vorlagen folgen drei einfachen Regeln: ausgeglichene Ein- und Auslauf-Tangenten für knickfreie Übergänge, ausreichend breiter Nasenhals für sauberen Schnitt im Zielmaterial sowie eine maßvolle Knotenanzahl — meist vier bis acht klar gesetzte Bezier-Anker statt Dutzender unruhiger Punkte. Weniger, sauber geführte Griffe ergeben harmonischere Bögen auf kurzen wie langen Kanten."
+        ],
+        "bullets": [
+          "Beginne und beende die offene Kurve sauber auf einer klaren Grundlinie für glatte Übergänge.",
+          "Wähle die Griff-Symmetrie bewusst: symmetrisch für klassische Balance oder gezielt asymmetrisch für Blatt- und Wellenformen.",
+          "Vermeide hauchdünne Schlaufen oder sich kreuzende Linien innerhalb der Verzahnungskurve, die Teile beim Schneiden durchtrennen würden.",
+          "Teste jedes neue Profil bei kleiner und großer Teilezahl, um das Verhalten auf kurzen Randsegmenten zu beurteilen."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Blatt- und Rund-Verzahnungsprofile als SVG zum Studieren laden"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Vollständigen Guide zum Vorlageneditor öffnen"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Wiederverwendbare Vorlagenbibliothek für Mac, iPad und iPhone aufbauen",
+        "paragraphs": [
+          "Wenn du Puzzles für eine Marke, Schulreihen oder einen Kreativshop gestaltest, wird deine Verzahnung zum erkennbaren Markenzeichen. Statt Kurven bei jedem Auftrag neu zu zeichnen, legst du dir ein kleines Set erprobter Verbindungsvorlagen an — etwa ein breites, stabiles Profil für dickere Holzbretter, eine klassische runde Form für Standard-Sets und eine ausdrucksstarke botanische oder geometrische Kurve für Sondereditionen.",
+          "Da der Vorlageneditor in JigsawDesigner sowohl SVG-Import als auch SVG-Export unterstützt, kannst du jedes eigene Profil als kompakte eigenständige SVG-Datei sichern, exakt dieselbe Vorlage zwischen Mac und iPad austauschen oder direkt neben Kunden-.jigsawproject-Paketen für Nachbestellungen archivieren."
+        ],
+        "bullets": [
+          "Benenne jede eigene Vorlage eindeutig nach Stil und Materialklasse (z. B. Breiter-Hals-Holz oder Blatt-Organisch).",
+          "Exportiere deine Verzahnungs-SVGs in den jeweiligen Projektordner, damit Umriss und genaue Verbindungskurve zusammen archiviert bleiben.",
+          "Lade unsere Blatt- und Rund-Profile aus den kostenlosen SVG-Vorlagen herunter, um funktionierende offene Pfadgeometrie direkt zu inspizieren."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Warum muss eine eigene Verzahnungsvorlage ein offener Pfad statt einer geschlossenen Form sein?",
+        "answer": "Die Engine ersetzt Abschnitte entlang geteilter Kanten vom Start- zum Endpunkt durch die Vorlagenkurve. Eine geschlossene Schleife hat keine klare Start-Ziel-Spannweite, während ein offener Bezier-Pfad sauber auf innere Schnittlinien abgebildet wird."
+      },
+      {
+        "question": "Kann ich eigene Verzahnungsvorlagen zwischen Mac, iPad und iPhone teilen?",
+        "answer": "Ja. Exportiere das Verzahnungsprofil im Vorlageneditor als SVG-Datei und importiere es auf deinen anderen Apple-Geräten, wann immer du exakt dieselbe Verbindungskurve einsetzen möchtest."
+      },
+      {
+        "question": "Wo finde ich Beispiel-SVGs von Verzahnungsprofilen zum Anschauen?",
+        "answer": "Auf unserer Seite für kostenlose SVG-Vorlagen findest du die offenen Profile Blatt und Abgerundet aus JigsawDesigner 1.6.0 zusammen mit Blanko-Vorlagen von 12 bis 100 Teilen."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "SVG-Puzzle-Editor & Vektor-Software für Mac & iPad",
+    "seoDescription": "Zeichne, importiere und bearbeite Puzzle-SVGs mit Bezier, Point Edit, Ebenen, 1%–3200% Zoom und .jigsawproject-Dateien auf Mac, iPad und iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Präzise Knoten-, Ebenen- und Transformationsbearbeitung bis 3200% Zoom",
+        "paragraphs": [
+          "Beim Entwerfen von Puzzle-Schnittlinien entscheiden Details im Zehntelmillimeter-Bereich: eine winzige Lücke am Konturschluss, ein leicht eingeschnürter Nasenhals an Ohr oder Flosse oder ein verirrter Dekorpfad in einer Schnittgruppe. Die Vektor-Zeichenfläche von JigsawDesigner zoomt fließend von 1% Übersicht bis 3200% Detailansicht, damit du jeden Ankerpunkt sicher statt auf Verdacht prüfen kannst.",
+          "Da Select und Point Edit direkt sowohl auf die erzeugte Puzzle-Gruppe als auch auf importierte Grafiken wirken, musst du für ein paar verschobene Anker, eine gesperrte Hintergrundebene oder eine gedrehte Ausrichtung auf dein Plattenformat nicht erst in eine externe Desktop-Suite wechseln. Numerische Werte für Breite, Höhe, Position und Drehung im Inspektor ergänzen die direkte Bedienung auf Mac, iPad und iPhone."
+        ],
+        "bullets": [
+          "Nutze Select für präzises Ausrichten, proportionales Skalieren, Gruppieren und Drehen ganzer Objekte.",
+          "Wechsle zu Point Edit, um einzelne Bezier-Ankerpunkte und Richtungsgriffe an Umrissen oder generierten Linien zu korrigieren.",
+          "Sperre Referenzgrafiken und steuere die Gruppensichtbarkeit in den Ebenen, um Schnittpfade völlig isoliert zu prüfen.",
+          "Verlasse dich beim Experimentieren mit Mehrfachauswahl oder Konturanschlüssen auf den vollständigen Rückgängig-/Wiederholen-Verlauf."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Beispiel-SVGs laden und direkt in JigsawDesigner bearbeiten"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Werkzeugreferenz zur Vektorbearbeitung lesen"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": ".jigsawproject-Pakete und eingebettete SVG-Inhalte sauber verwalten",
+        "paragraphs": [
+          "Laufende Arbeiten werden als eigenständige .jigsawproject-Pakete gespeichert, die Dokumentmetadaten, bearbeitbare SVG-Geometrie und eingebettete Assets bündeln. Wenn du Quellprojekte klar getrennt neben deinen exportierten SVG-Dateien ablegst, bleiben bearbeitbare Masterdateien und fertige Ausgaben für Druck oder Schnitt jederzeit übersichtlich getrennt.",
+          "Version 1.6.0 verbessert die Erhaltung eingebetteter Bilder, Verläufe, Muster und Schnittmasken beim erneuten Öffnen und Speichern. Wenn du Grafiken aus anderen Illustrationsprogrammen übernimmst, bette Rasterbilder direkt in das SVG ein statt externe HTTP-URLs zu verknüpfen — so öffnet sich die Datei offline auf Mac, iPad und iPhone verlässlich."
+        ],
+        "bullets": [
+          "Speichere für jedes Puzzle-Motiv ein Master-.jigsawproject, damit spätere Änderungen nie auf abgeflachten Exporten aufbauen.",
+          "Bette lokale Bilder vor dem Import direkt im SVG ein, statt entfernte HTTP-Quellen zu verlinken.",
+          "Nutze Tastaturkürzel auf Mac und iPad mit externer Tastatur für schnelles Wechseln zwischen Werkzeugen, Zoom und Gruppen."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kann ich eine aus dem Internet geladene Puzzle-SVG-Vorlage bearbeiten?",
+        "answer": "Ja. Importiere das SVG in JigsawDesigner, prüfe die Gruppen im Ebenen-Bereich, löse Gruppen bei Bedarf auf, korrigiere Ankerpunkte mit Point Edit und exportiere ein aktualisiertes SVG."
+      },
+      {
+        "question": "Was steckt in einer .jigsawproject-Datei?",
+        "answer": "Ein .jigsawproject-Paket bündelt Dokumentmetadaten, die bearbeitbare SVG-Ebenenstruktur und eingebettete lokale Assets, sodass du Projekte jederzeit wieder öffnen und weiterbearbeiten kannst."
+      },
+      {
+        "question": "Unterstützt der Editor Apple Pencil und Touch auf iPad und iPhone?",
+        "answer": "Ja. Die native Apple-Oberfläche passt sich an Mac, iPad und iPhone an, sodass du mit Pencil Freihandkonturen zeichnen, Bezier-Griffe ziehen und Ebenen mobil wie am Desktop steuern kannst."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Laser-Puzzle als SVG erstellen: Schritt-für-Schritt-Guide",
+    "seoDescription": "Schritt-für-Schritt-Anleitung für dein Laserschnitt-Puzzle als SVG: geschlossener Umriss, Verzahnungsvorlage, Point Edit, Kerf-Test und Varianten.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Probeschnitt bewerten und im .jigsawproject verfeinern",
+        "paragraphs": [
+          "Prüfe die Teile deines kleinen Reststück-Tests unter normaler Handhabung. Hebe zwei zusammengesteckte Teile vorsichtig an einer Ecke an, um den Halt zu beurteilen, und belaste den schmalsten Nasenhals leicht, um sicherzugehen, dass er nicht entlang der Holzmaserung reißt oder aufgeklebtes Druckpapier ablöst. Wirken einzelne Stellen nahe geschwungener Außenränder zu filigran oder ungünstig geschnitten, kehre zu deiner gespeicherten .jigsawproject-Datei zurück statt mühsam an einer flachen Schnittdatei herumzudoktern.",
+          "In JigsawDesigner verschiebst du entweder gezielt einzelne Bezier-Anker in Point Edit oder blendest die erste generierte Gruppe aus, erhöhst Min Slot Distance, wählst eine robustere offene Verzahnungsvorlage und erzeugst im selben Dokument eine überarbeitete Variante. Sauber versionierte Masterprojekte sparen Stunden, sobald du Holzlieferanten oder Plattenstärken wechselst."
+        ],
+        "bullets": [
+          "Teste den Sitz der Verzahnungen sowohl längs als auch quer zur Faserrichtung des Sperrholzes.",
+          "Dokumentiere geprüfte Werte für Geschwindigkeit, Leistung, Durchgänge und Plattenstärke in deinen Werkstattnotizen.",
+          "Bewahre deine bewährte Verzahnungsvorlage als exportiertes SVG auf, damit künftige Puzzles exakt dieselbe Passung erreichen."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Kostenlose Startvorlagen & Verzahnungsprofile zum Üben laden"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Lernen, wie du stabilere eigene Verzahnungsprofile entwirfst"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Mehrere Schwierigkeitsstufen aus einer Master-Kontur ableiten",
+        "paragraphs": [
+          "Sobald Außenkontur und eigene Verzahnungsvorlage auf echtem Material geprüft sind, lässt sich aus demselben geschlossenen Master-Umriss eine komplette Serie aufbauen — etwa eine Einsteiger-Edition mit 24 Teilen, eine Familien-Edition mit 48 Teilen und eine 100-Teile-Ausgabe. Bleibt die Kontur-Ebene im Master-.jigsawproject gesperrt, duplizierst du einfach das Projekt, passt Ziel-Teilezahl und Grid Size an, prüfst die minimale Halsbreite im neuen Maßstab und exportierst saubere SVG-Schnittlinien für jede Variante."
+        ],
+        "bullets": [
+          "Dupliziere das Master-.jigsawproject pro Teilezahl-Stufe, damit jede Edition unabhängig bearbeitbar bleibt.",
+          "Prüfe schmale Konturspitzen bei höherer Teilezahl erneut, damit keine winzigen Randfragmente entstehen.",
+          "Vergib klare SVG-Dateinamen mit Motivname, Endmaßen und Teilezahl."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Mit wie vielen Teilen sollte ich bei meinem ersten Laser-Puzzle starten?",
+        "answer": "Beginne mit 12 bis 24 Teilen auf einer handlichen Platte von 150–240 mm. Größere Teile machen es viel einfacher, Kerf-Passung, Schmauchspuren, Abziehen der Maskierfolie und Halsstabilität zu bewerten, bevor du zu 48 oder 100+ Teilen übergehst."
+      },
+      {
+        "question": "Brauche ich eine separate Desktop-Vektor-App zum Nachbessern generierter Schnittlinien?",
+        "answer": "Nein. JigsawDesigner liefert das erzeugte Puzzle als bearbeitbare SVG-Gruppe mit integrierten Ebenen, Select, Point Edit und numerischen Transformationen auf Mac, iPad und iPhone."
+      },
+      {
+        "question": "Wo bekomme ich fertige Blanko-Puzzle-SVGs zum Testen, bevor ich einen eigenen Umriss zeichne?",
+        "answer": "In unserer Bibliothek kostenloser SVG-Vorlagen kannst du Blanko-Einzelschnitt-SVGs mit 12, 24, 48 und 100 Teilen sowie Kreis- und Herz-Startumrisse direkt herunterladen."
+      }
+    ]
+  }
+}

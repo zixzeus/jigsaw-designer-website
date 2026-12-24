@@ -1,0 +1,243 @@
+{
+  "navLabel": "Modelli SVG gratis",
+  "homeCardEyebrow": "Risorse vettoriali scaricabili",
+  "homeCardTitle": "Sagome e Modelli Puzzle SVG Gratis",
+  "homeCardDescription": "Scarica modelli di puzzle vuoti SVG a taglio singolo da 12, 24, 48 e 100 pezzi, sagome cerchio e cuore, più esempi reali e profili di incastro esportati da JigsawDesigner 1.6.0.",
+  "seoTitle": "Modelli e Sagome Puzzle SVG Gratis (12–100 Pezzi)",
+  "seoDescription": "Scarica gratis sagome e modelli di puzzle SVG modificabili (12, 24, 48, 100 pezzi, cerchio, cuore) e tracciati di taglio da JigsawDesigner 1.6.0.",
+  "eyebrow": "Libreria gratuita di modelli SVG",
+  "title": "Sagome e Modelli di Puzzle SVG Gratis e Modificabili",
+  "intro": "Scarica modelli geometrici di puzzle puliti a taglio singolo, sagome chiuse di partenza ed esportazioni SVG reali da JigsawDesigner 1.6.0. Esamina i tracciati in qualsiasi editor vettoriale oppure importa una sagoma e un profilo di incastro in JigsawDesigner su Mac, iPad o iPhone per generare il numero di pezzi che preferisci.",
+  "starterHeading": "Modelli geometrici di puzzle SVG vuoti e sagome chiuse",
+  "starterIntro": "Ogni file rettangolare e circolare separa il bordo esterno (#111827) dalle linee di taglio interne condivise in curve Bezier (#1A66CC), così ogni lato adiacente viene tagliato una sola volta invece di due. Il file a cuore offre un contorno chiuso pulito pronto da suddividere con qualsiasi densità di pezzi.",
+  "exportedHeading": "Tracciati di taglio e profili di incastro esportati da JigsawDesigner 1.6.0",
+  "exportedIntro": "Esplora veri tracciati di taglio SVG esportati da JigsawDesigner 1.6.0 su sagome irregolari, insieme a due profili di incastro SVG a tracciato aperto che puoi importare direttamente nell’editor di modelli.",
+  "guideHeading": "Come personalizzare e preparare questi modelli SVG",
+  "guideIntro": "Usa questi file come geometria iniziale per prototipi, verifica degli ingombri o test del tuo flusso di taglio.",
+  "faqHeading": "Domande frequenti",
+  "relatedHeading": "Continua con i flussi di lavoro di JigsawDesigner",
+  "labels": {
+    "home": "Home",
+    "pageName": "Modelli SVG gratis",
+    "breadcrumbs": "Percorso di navigazione",
+    "downloadSvg": "Scarica SVG",
+    "pieces": "Layout",
+    "dimensions": "Dimensioni nominali",
+    "structure": "Struttura SVG",
+    "source": "Origine",
+    "usageNoteTitle": "Nota sulla geometria vettoriale",
+    "usageNoteBody": "Tutti i modelli sono forniti come geometria vettoriale SVG modificabile, senza parametri macchina di potenza, velocità o kerf. Verifica sempre unità di misura, scala e interpretazione delle tracce ed esegui una piccola prova su materiale di scarto nel tuo software di taglio prima di lavorare il foglio definitivo.",
+    "ctaTitle": "Ti serve un numero di pezzi, una sagoma o un incastro su misura?",
+    "ctaDescription": "Apri qualsiasi contorno SVG chiuso in JigsawDesigner 1.6.0 su Mac, iPad o iPhone, disegna il tuo profilo di incastro Bezier aperto e rifinisci ogni nodo. Include 5 generazioni gratuite; Premium sblocca generazioni illimitate ed esportazione SVG.",
+    "ctaLabel": "Scarica JigsawDesigner su App Store",
+    "ctaAria": "Scarica JigsawDesigner su App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Modello Puzzle SVG vuoto da 12 pezzi (4×3)",
+      "summary": "Pezzi grandi con incastri robusti adatti a tavole per bambini, prototipi in compensato spesso e rapidi test di calibrazione del kerf.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Modello di puzzle SVG vuoto da 12 pezzi 4 per 3 con bordo esterno arrotondato e incastri interni blu a taglio singolo",
+      "sourceLabel": "Modello SVG iniziale a taglio singolo",
+      "piecesLabel": "12 pezzi (griglia 4×3)",
+      "dimensionsLabel": "Area attiva 200 × 150 mm",
+      "structureLabel": "Gruppi outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Modello Puzzle SVG vuoto da 24 pezzi (6×4)",
+      "summary": "Formato da tavolo equilibrato per stampe fotografiche, inserti di scatole regalo, attività scolastiche e vassoi in acrilico.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Modello di puzzle SVG vuoto da 24 pezzi 6 per 4 con linee di incastro Bezier a taglio singolo",
+      "sourceLabel": "Modello SVG iniziale a taglio singolo",
+      "piecesLabel": "24 pezzi (griglia 6×4)",
+      "dimensionsLabel": "Area attiva 240 × 160 mm",
+      "structureLabel": "Gruppi outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Modello Puzzle SVG vuoto da 48 pezzi (8×6)",
+      "summary": "Griglia di tracciati di media densità proporzionata a piani laser formato A4 e a progetti in cartoncino spesso o tiglio sottile.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Modello di puzzle SVG vuoto da 48 pezzi 8 per 6 con linguette di incastro alternate",
+      "sourceLabel": "Modello SVG iniziale a taglio singolo",
+      "piecesLabel": "48 pezzi (griglia 8×6)",
+      "dimensionsLabel": "Area attiva 320 × 240 mm",
+      "structureLabel": "Gruppi outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Modello Puzzle SVG vuoto da 100 pezzi (10×10)",
+      "summary": "Griglia quadrata da 100 pezzi con celle compatte da 30 × 30 mm per valutare tolleranze di kerf sottili e allineamento di grafiche dettagliate.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Modello quadrato di puzzle SVG vuoto da 100 pezzi 10 per 10",
+      "sourceLabel": "Modello SVG iniziale a taglio singolo",
+      "piecesLabel": "100 pezzi (griglia 10×10)",
+      "dimensionsLabel": "Area attiva 300 × 300 mm",
+      "structureLabel": "Gruppi outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Sagoma Puzzle Circolare SVG (9 pezzi)",
+      "summary": "Contorno esterno circolare chiuso con tracciati interni Bezier rifilati con pulizia sulla circonferenza.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Sagoma circolare di puzzle SVG con 9 pezzi ad incastro dentro un bordo esterno rotondo",
+      "sourceLabel": "Modello SVG iniziale a taglio singolo",
+      "piecesLabel": "9 pezzi nel cerchio",
+      "dimensionsLabel": "Diametro esterno 192 mm",
+      "structureLabel": "Cerchio outer-boundary + linee ritagliate"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Sagoma Esterna SVG per Puzzle a Cuore",
+      "summary": "Contorno chiuso pulito a forma di cuore in curva Bezier cubica, pronto da importare in JigsawDesigner e suddividere nel numero di pezzi desiderato.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Tracciato vettoriale SVG di sagoma esterna chiusa a cuore per creare puzzle personalizzati",
+      "sourceLabel": "SVG iniziale con sagoma chiusa",
+      "piecesLabel": "Sagoma esterna (importa per generare)",
+      "dimensionsLabel": "Sagoma cuore 176 × 166 mm",
+      "structureLabel": "Singolo tracciato Bezier cubico chiuso"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Tracciati di taglio SVG Puzzle Drago",
+      "summary": "Esportazione SVG reale generata in JigsawDesigner 1.6.0 a partire da una silhouette non rettangolare complessa di drago.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Puzzle SVG sagomato a drago esportato da JigsawDesigner 1.6.0 con tracciati di incastro su contorno irregolare",
+      "sourceLabel": "SVG esportato da JigsawDesigner 1.6.0",
+      "piecesLabel": "Tracciati su sagoma irregolare",
+      "dimensionsLabel": "257 × 276 unità SVG",
+      "structureLabel": "Gruppo modificabile Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Tracciati di taglio SVG Puzzle Frutta",
+      "summary": "Sagoma botanica generata dal motore nativo C++ con tracciati vettoriali modificabili restituiti nel pannello Livelli.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Tracciati di taglio SVG per puzzle a forma di frutta esportati da JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG esportato da JigsawDesigner 1.6.0",
+      "piecesLabel": "Tracciati di puzzle sagomato",
+      "dimensionsLabel": "425 × 425 unità SVG",
+      "structureLabel": "Gruppo modificabile Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Profilo di incastro SVG a tracciato aperto Foglia",
+      "summary": "Curva di incastro organica asimmetrica esportata da JigsawDesigner. Importala nell’editor di modelli per personalizzare i bordi interni.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Modello di incastro SVG con tracciato Bezier aperto stile foglia da JigsawDesigner 1.6.0",
+      "sourceLabel": "Profilo di incastro SVG di JigsawDesigner 1.6.0",
+      "piecesLabel": "Modello di incastro a tracciato aperto",
+      "dimensionsLabel": "159 × 224 unità SVG",
+      "structureLabel": "Singolo tracciato Bezier di giunzione aperto"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Profilo di incastro SVG a tracciato aperto Arrotondato",
+      "summary": "Profilo curvo equilibrato per riutilizzare uno stile di giunzione coerente nel pannello Modelli di JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Modello di incastro SVG con tracciato Bezier aperto arrotondato da JigsawDesigner 1.6.0",
+      "sourceLabel": "Profilo di incastro SVG di JigsawDesigner 1.6.0",
+      "piecesLabel": "Modello di incastro a tracciato aperto",
+      "dimensionsLabel": "159 × 224 unità SVG",
+      "structureLabel": "Singolo tracciato Bezier di giunzione aperto"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Perché i tracciati SVG condivisi a taglio singolo fanno la differenza",
+      "body": "Molti file generici esportano ogni tessera del puzzle come un poligono chiuso separato, sovrapponendo due linee identiche su ogni bordo in comune. Su un incisore laser o un plotter a lama trascinata, le linee duplicate tagliano due volte la stessa giunzione, allargando il kerf e bruciando i colli sottili.",
+      "bullets": [
+        "Gli SVG iniziali rettangolari e circolari di questa pagina racchiudono le giunzioni interne come tracciati continui condivisi dentro #internal-cutlines.",
+        "Il perimetro esterno è isolato in #outer-boundary, così puoi eseguire prima i tagli interni e lasciare il profilo esterno all’ultimo passaggio nel software di taglio."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importa sagome o profili di incastro in JigsawDesigner",
+      "body": "Quando ti serve una densità di pezzi diversa, una silhouette personalizzata come un animale o un logo, oppure un incastro con il tuo stile, importa qualsiasi sagoma SVG chiusa o curva aperta in JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importa heart-puzzle-outline-v1.svg (o il tuo SVG chiuso) sull’area di disegno, poi imposta Grid Size, numero di pezzi desiderato e Min/Max Slot Distance.",
+        "Importa slot-leaf-v1.svg o slot-round-v1.svg nell’editor di modelli per osservare come le maniglie Bezier aperte modellano gli incastri generati.",
+        "Passa a Point Edit dopo la generazione per spostare nodi, ammorbidire angoli stretti vicino al perimetro e salvare un file .jigsawproject riutilizzabile."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Verifica unità, scala e kerf prima del taglio",
+      "body": "Programmi vettoriali e software laser interpretano le coordinate SVG senza unità a 96 DPI, 72 DPI o 1 unità = 1 mm. Conferma sempre le misure fisiche prima di tagliare un foglio intero.",
+      "bullets": [
+        "Controlla larghezza e altezza del riquadro di delimitazione appena apri l’SVG nel software di taglio e ridimensiona se lo strumento adotta i DPI in pixel.",
+        "Taglia un campione 2×2 su scarto per verificare l’incastro e la robustezza dei colli sul tuo spessore esatto di compensato, MDF, acrilico o cartone pressato."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Questi modelli di puzzle SVG vuoti sono gratuiti?",
+      "answer": "Sì. Puoi scaricare tutti e sei i file SVG geometrici di partenza e i quattro esempi esportati da JigsawDesigner 1.6.0 direttamente da questa pagina senza registrarti."
+    },
+    {
+      "question": "Posso ridimensionare i modelli SVG senza perdere la fluidità delle curve?",
+      "answer": "Sì. Ogni modello usa tracciati vettoriali Bezier cubici anziché pixel raster, quindi il ridimensionamento mantiene curve scorrevoli. Controlla sempre la larghezza minima del collo delle linguette quando riduci le dimensioni su materiali sottili o fragili."
+    },
+    {
+      "question": "Come cambio il numero di pezzi o la forma degli incastri?",
+      "answer": "Importa la sagoma a cuore, un rettangolo o qualsiasi contorno SVG chiuso in JigsawDesigner su Mac, iPad o iPhone. Scegli un modello di incastro a tracciato aperto integrato o personalizzato, imposta il numero di pezzi e la distanza degli incastri, poi genera un nuovo gruppo di tracciati SVG modificabile."
+    },
+    {
+      "question": "In quale formato di file vengono forniti i modelli?",
+      "answer": "Tutti i modelli di questa pagina sono forniti in formato SVG, in linea con il flusso nativo di importazione ed esportazione SVG di JigsawDesigner."
+    },
+    {
+      "question": "Questi modelli includono parametri laser di velocità, potenza o kerf?",
+      "answer": "No. I modelli SVG offrono solo geometria vettoriale pulita dei tracciati di taglio. Assegna ordine di taglio, compensazione kerf, velocità, potenza e controlli di sicurezza del materiale nel tuo software di taglio."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Modelli di incastro personalizzati",
+      "description": "Disegna, importa e riutilizza profili di giunzione Bezier a tracciato aperto nell’editor di modelli."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Generatore di fustelle per puzzle",
+      "description": "Comprendi contorni esterni, tagli condivisi, linguette, incavi e rifinitura vettoriale."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Flusso SVG per puzzle a taglio laser",
+      "description": "Segui la checklist di verifica prima di inviare la geometria SVG al tuo software di taglio laser."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Guida passo dopo passo al puzzle laser",
+      "description": "Dalla preparazione della sagoma alla generazione, modifica dei nodi e prova su materiale."
+    }
+  ]
+}

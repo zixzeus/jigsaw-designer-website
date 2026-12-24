@@ -1,0 +1,243 @@
+{
+  "navLabel": "Șabloane SVG gratuite",
+  "homeCardEyebrow": "Resurse vectoriale descărcabile",
+  "homeCardTitle": "Șabloane puzzle SVG gratuite",
+  "homeCardDescription": "Descarcă șabloane puzzle SVG goale cu tăiere unică de 12, 24, 48 și 100 de piese, contururi cerc și inimă, plus exemple reale și profile de îmbinare exportate din JigsawDesigner 1.6.0.",
+  "seoTitle": "Șabloane puzzle SVG gratuite (12–100 piese)",
+  "seoDescription": "Descarcă gratuit șabloane puzzle SVG editabile (12, 24, 48, 100 piese, cerc, inimă), linii de tăiere și profile deschise din JigsawDesigner 1.6.0.",
+  "eyebrow": "Bibliotecă gratuită de șabloane SVG",
+  "title": "Șabloane puzzle SVG gratuite și editabile",
+  "intro": "Descarcă șabloane geometrice curate cu tăiere unică pentru puzzle SVG, contururi închise de pornire și exporturi reale din JigsawDesigner 1.6.0. Inspectează traseele în orice editor vectorial sau importă un contur și un profil de îmbinare în JigsawDesigner pe Mac, iPad sau iPhone pentru a genera orice număr de piese.",
+  "starterHeading": "Șabloane puzzle SVG geometrice goale și contururi",
+  "starterIntro": "Fiecare fișier dreptunghiular și circular separă conturul exterior (#111827) de liniile interne comune de îmbinare Bezier cu tăiere unică (#1A66CC), astfel încât muchiile adiacente să fie tăiate o singură dată, nu de două ori. Fișierul inimă oferă o limită închisă curată, gata de împărțit în orice densitate de piese.",
+  "exportedHeading": "Linii de tăiere și profile de îmbinare exportate din JigsawDesigner 1.6.0",
+  "exportedIntro": "Explorează linii de tăiere SVG reale exportate din JigsawDesigner 1.6.0 pe contururi neregulate, alături de două fișiere SVG cu profile de îmbinare cu traseu deschis pe care le poți importa direct în Editorul de șabloane (Template Editor).",
+  "guideHeading": "Cum să personalizezi și să pregătești aceste șabloane SVG",
+  "guideIntro": "Folosește aceste fișiere ca geometrie de pornire pentru prototipuri, dimensionarea layout-ului sau testarea propriului flux de tăiere.",
+  "faqHeading": "Întrebări frecvente",
+  "relatedHeading": "Continuă cu fluxurile de lucru JigsawDesigner",
+  "labels": {
+    "home": "Acasă",
+    "pageName": "Șabloane SVG gratuite",
+    "breadcrumbs": "Fir de navigare",
+    "downloadSvg": "Descarcă SVG",
+    "pieces": "Structură",
+    "dimensions": "Dimensiune nominală",
+    "structure": "Structură SVG",
+    "source": "Sursă",
+    "usageNoteTitle": "Notă despre geometria vectorială",
+    "usageNoteBody": "Toate șabloanele sunt furnizate ca geometrie vectorială SVG editabilă, fără setări specifice utilajului pentru putere, viteză sau lățimea tăieturii (kerf). Verifică întotdeauna unitățile, scara și interpretarea grosimii de linie, și efectuează un mic test pe material de probă în software-ul tău de tăiere înainte de a prelucra placa finală.",
+    "ctaTitle": "Ai nevoie de un număr personalizat de piese, un contur propriu sau o altă formă de îmbinare?",
+    "ctaDescription": "Deschide orice contur SVG închis în JigsawDesigner 1.6.0 pe Mac, iPad sau iPhone, desenează propriul profil de îmbinare Bezier deschis și finisează fiecare nod. Include 5 generări gratuite; Premium deblochează generarea nelimitată și exportul SVG.",
+    "ctaLabel": "Descarcă JigsawDesigner din App Store",
+    "ctaAria": "Descarcă JigsawDesigner din App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Șablon puzzle SVG gol de 12 piese (4×3)",
+      "summary": "Piese mari cu îmbinare solidă, potrivite pentru planșe de copii mici, prototipuri din placaj gros și teste rapide de calibrare a tăieturii (kerf).",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Șablon puzzle SVG gol de 12 piese, grilă 4 pe 3, cu margine exterioară rotunjită și linii interne albastre cu tăiere unică",
+      "sourceLabel": "Șablon SVG de pornire cu tăiere unică",
+      "piecesLabel": "12 piese (grilă 4×3)",
+      "dimensionsLabel": "Zonă activă 200 × 150 mm",
+      "structureLabel": "Grupuri outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Șablon puzzle SVG gol de 24 de piese (6×4)",
+      "summary": "Dimensiune echilibrată de masă pentru suporturi foto, inserții de cutii cadou, materiale educative și tăvițe din acril.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Șablon puzzle SVG gol de 24 de piese, grilă 6 pe 4, cu linii Bezier comune de îmbinare și tăiere unică",
+      "sourceLabel": "Șablon SVG de pornire cu tăiere unică",
+      "piecesLabel": "24 de piese (grilă 6×4)",
+      "dimensionsLabel": "Zonă activă 240 × 160 mm",
+      "structureLabel": "Grupuri outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Șablon puzzle SVG gol de 48 de piese (8×6)",
+      "summary": "Grilă de linii de tăiere cu densitate medie, scalată pentru mese laser de format A4 și proiecte din carton gros sau placaj subțire de tei.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Șablon puzzle SVG gol de 48 de piese, grilă 8 pe 6, cu urechi de îmbinare alternate",
+      "sourceLabel": "Șablon SVG de pornire cu tăiere unică",
+      "piecesLabel": "48 de piese (grilă 8×6)",
+      "dimensionsLabel": "Zonă activă 320 × 240 mm",
+      "structureLabel": "Grupuri outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Șablon puzzle SVG gol de 100 de piese (10×10)",
+      "summary": "Grilă pătrată de 100 de piese cu celule compacte de 30 × 30 mm pentru testarea toleranței fine a tăieturii și a alinerii graficii dense.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Șablon puzzle SVG gol pătrat de 100 de piese, grilă 10 pe 10",
+      "sourceLabel": "Șablon SVG de pornire cu tăiere unică",
+      "piecesLabel": "100 de piese (grilă 10×10)",
+      "dimensionsLabel": "Zonă activă 300 × 300 mm",
+      "structureLabel": "Grupuri outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Șablon puzzle SVG circular (9 piese)",
+      "summary": "Contur exterior circular închis, cu linii interne Bezier decupate curat până la circumferință.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Șablon puzzle SVG circular cu 9 piese care se îmbină în interiorul unui contur exterior rotund",
+      "sourceLabel": "Șablon SVG de pornire cu tăiere unică",
+      "piecesLabel": "9 piese în cerc",
+      "dimensionsLabel": "Diametru exterior 192 mm",
+      "structureLabel": "Cerc outer-boundary + linii de tăiere decupate"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Contur exterior SVG pentru puzzle în formă de inimă",
+      "summary": "Contur curat închis de inimă realizat cu curbe Bezier cubice, gata de importat în JigsawDesigner și de împărțit în orice număr dorit de piese.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Traseu vectorial SVG închis în formă de inimă pentru generarea unui puzzle personalizat",
+      "sourceLabel": "SVG de pornire cu contur închis",
+      "piecesLabel": "Contur exterior (importă pentru generare)",
+      "dimensionsLabel": "Contur inimă 176 × 166 mm",
+      "structureLabel": "Un singur traseu Bezier cubic închis"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Linii de tăiere SVG pentru puzzle în formă de dragon",
+      "summary": "Export SVG real generat în JigsawDesigner 1.6.0 dintr-o siluetă complexă, nedreptunghiulară, de dragon.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Puzzle SVG în formă de dragon exportat din JigsawDesigner 1.6.0 cu trasee de îmbinare de-a lungul unui contur neregulat",
+      "sourceLabel": "SVG exportat din JigsawDesigner 1.6.0",
+      "piecesLabel": "Linii de tăiere pe siluetă neregulată",
+      "dimensionsLabel": "257 × 276 unități SVG",
+      "structureLabel": "Grup editabil Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Linii de tăiere SVG pentru puzzle contur de fructe",
+      "summary": "Siluetă botanică generată de motorul nativ C++, cu trasee vectoriale editabile returnate în panoul Straturi (Layers).",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Linii de tăiere SVG pentru puzzle cu contur de fructe exportate din JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG exportat din JigsawDesigner 1.6.0",
+      "piecesLabel": "Linii de tăiere pentru puzzle cu formă personalizată",
+      "dimensionsLabel": "425 × 425 unități SVG",
+      "structureLabel": "Grup editabil Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Profil de îmbinare SVG cu traseu deschis tip frunză",
+      "summary": "Curbă organică asimetrică de îmbinare exportată din JigsawDesigner. Import-o în Editorul de șabloane (Template Editor) pentru a stiliza muchiile interne.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Șablon SVG cu profil de îmbinare Bezier deschis în formă de frunză din JigsawDesigner 1.6.0",
+      "sourceLabel": "Profil de îmbinare SVG din JigsawDesigner 1.6.0",
+      "piecesLabel": "Șablon de îmbinare cu traseu deschis",
+      "dimensionsLabel": "159 × 224 unități SVG",
+      "structureLabel": "Un singur traseu Bezier deschis de conexiune"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Profil de îmbinare SVG cu traseu deschis cu buton rotunjit",
+      "summary": "Profil curbat echilibrat pentru stilizarea reutilizabilă a conexiunilor în panoul Șabloane (Templates) din JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Șablon SVG cu profil de îmbinare Bezier deschis cu buton rotunjit din JigsawDesigner 1.6.0",
+      "sourceLabel": "Profil de îmbinare SVG din JigsawDesigner 1.6.0",
+      "piecesLabel": "Șablon de îmbinare cu traseu deschis",
+      "dimensionsLabel": "159 × 224 unități SVG",
+      "structureLabel": "Un singur traseu Bezier deschis de conexiune"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. De ce contează traseele SVG comune cu tăiere unică",
+      "body": "Multe grafici generice exportă fiecare piesă de puzzle ca un poligon închis independent, suprapunând două linii identice pe fiecare muchie comună. Trimise la un cutter laser sau plotter cu lamă, liniile duplicate taie aceeași îmbinare de două ori, lărgind tăietura (kerf) și arzând gâturile subțiri ale urechilor.",
+      "bullets": [
+        "Șabloanele SVG dreptunghiulare și circulare de aici salvează liniile interne ca trasee comune continue în grupul #internal-cutlines.",
+        "Perimetrul exterior este izolat în #outer-boundary, astfel încât să poți programa tăierile interne mai întâi și decuparea exterioară la final în software-ul de tăiere."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importă contururi sau profile de îmbinare în JigsawDesigner",
+      "body": "Când ai nevoie de o altă densitate de piese, de o siluetă personalizată (animal, logo, ornament) sau de propria formă distinctivă de îmbinare, importă orice contur SVG închis sau curbă deschisă de îmbinare în JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importă heart-puzzle-outline-v1.svg (sau propriul tău SVG închis) pe pânză, apoi setează Grid Size, Target Piece Count și Min/Max Slot Distance.",
+        "Importă slot-leaf-v1.svg sau slot-round-v1.svg în Editorul de șabloane (Template Editor) pentru a vedea cum mânerele Bezier deschise modelează îmbinările generate.",
+        "Comută la Editarea nodurilor (Point Edit) după generare pentru a muta noduri, a relaxa colțurile strânse de lângă margine și a salva un fișier reutilizabil .jigsawproject."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Verifică unitățile, scara și lățimea tăieturii înainte de debitare",
+      "body": "Diferite programe vectoriale și de tăiere laser interpretează coordonatele SVG fără unități la 96 DPI, 72 DPI sau 1 unitate = 1 mm. Confirmă dimensiunile fizice înainte de a tăia o coală întreagă.",
+      "bullets": [
+        "Verifică lățimea și înălțimea cadrului de încadrare imediat după deschiderea SVG-ului în software-ul de tăiere și redimensionează dacă programul folosește implicit DPI în pixeli.",
+        "Taie o secțiune de probă 2×2 pe un rest din același material pentru a verifica potrivirea pieselor și rezistența gâtului de îmbinare pe grosimea exactă de placaj, MDF, acril sau mucava."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Sunt aceste șabloane puzzle SVG goale gratuite pentru descărcare?",
+      "answer": "Da. Poți descărca toate cele șase fișiere SVG geometrice de pornire și cele patru exemple exportate din JigsawDesigner 1.6.0 direct de pe această pagină, fără să creezi cont."
+    },
+    {
+      "question": "Pot redimensiona șabloanele SVG fără să pierd finețea curbelor?",
+      "answer": "Da. Fiecare șablon folosește trasee vectoriale Bezier cubice în locul pixelilor raster, astfel că scalarea păstrează curbe netede. Verifică întotdeauna lățimea minimă a gâtului urechii după micșorare, mai ales pentru materiale subțiri sau casante."
+    },
+    {
+      "question": "Cum schimb numărul de piese sau forma îmbinărilor?",
+      "answer": "Importă conturul inimă, un dreptunghi sau orice contur SVG închis în JigsawDesigner pe Mac, iPad sau iPhone. Alege un șablon de îmbinare integrat sau un traseu deschis personalizat, setează numărul dorit de piese și distanța îmbinărilor, apoi generează un nou grup de linii de tăiere SVG editabile."
+    },
+    {
+      "question": "În ce format de fișier sunt oferite șabloanele?",
+      "answer": "Fiecare șablon de pe această pagină este disponibil în format SVG, în concordanță cu fluxul nativ de import și export SVG al aplicației JigsawDesigner."
+    },
+    {
+      "question": "Aceste șabloane includ setări de viteză, putere sau kerf pentru laser?",
+      "answer": "Nu. Șabloanele SVG furnizează exclusiv geometrie vectorială curată pentru liniile de tăiere. Configurează ordinea tăierilor, compensarea kerf, viteza, puterea și verificările de siguranță ale materialului în software-ul tău de tăiere laser."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Șabloane de îmbinare personalizate",
+      "description": "Desenează, importă și reutilizează profile de conexiune Bezier cu traseu deschis în Editorul de șabloane."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Generator de matriță de decupare puzzle",
+      "description": "Înțelege limitele exterioare, liniile comune de tăiere, proeminențele, adânciturile și rafinarea vectorială."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Flux SVG pentru puzzle cu tăiere laser",
+      "description": "Urmează lista de verificare înainte de a trimite geometria SVG către software-ul de tăiere."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Ghid pas cu pas pentru puzzle tăiat cu laser",
+      "description": "Parcurge configurarea conturului, generarea, editarea nodurilor și validarea ulterioară."
+    }
+  ]
+}

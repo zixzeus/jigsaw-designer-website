@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Generador de Puzzles y Rompecabezas SVG Editables",
+    "seoDescription": "Genera líneas de corte SVG editables para puzzles y rompecabezas en Mac, iPad y iPhone. Ajusta piezas, encajes Bezier y nodos antes de exportar.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Cómo preparar contornos cerrados limpios para una generación fiable",
+        "paragraphs": [
+          "La calidad de cualquier trazado de corte generado empieza por el contorno exterior cerrado. Mientras que los puzzles rectangulares básicos resultan directos, las siluetas personalizadas —como animales, logotipos, formas botánicas o adornos festivos— revelan casos geométricos límite cuando las curvas se estrechan demasiado o se cruzan entre sí. Preparar el contorno con cuidado antes de ejecutar el motor nativo en C++ evita astillas diminutas y fragmentos incómodos en el borde.",
+          "En JigsawDesigner 1.6.0, abre primero el SVG importado en el panel Capas y comprueba que el borde exterior previsto sea un único trazado cerrado continuo y no varios segmentos sueltos. Si el arte de origen procede de un boceto o vectorización automática, usa Point Edit para eliminar acumulaciones de micronodos en curvas suaves y confirma que las zonas estrechas superen el ancho previsto para cada pieza."
+        ],
+        "bullets": [
+          "Mantén la silueta exterior objetivo como un único trazado vectorial cerrado sin bucles autointersecados.",
+          "Simplifica los grupos excesivamente densos de nodos para que las intersecciones de borde queden suaves y predecibles.",
+          "Compara los detalles estrechos (como orejas, colas o tallos finos) con tu Grid Size para que las piezas conserven resistencia al cortarse.",
+          "Aísla gráficos decorativos o capas de referencia bloqueándolos u ocultándolos antes de iniciar la generación."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarga contornos iniciales y plantillas de rompecabezas SVG gratis"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Lee la referencia completa de parámetros de generación"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Equilibra número de piezas, tamaño de cuadrícula y distancia de encaje",
+        "paragraphs": [
+          "En lugar de tratar el generador de puzzles como una caja negra de un solo clic, quienes diseñan puzzles con regularidad realizan dos o tres pasadas rápidas de parámetros para equilibrar ritmo visual y solidez estructural. El número de piezas objetivo marca la densidad general, mientras que Grid Size define la escala de subdivisión espacial que guía cómo se reparten los contornos irregulares en piezas vecinas.",
+          "La distancia mínima y máxima de encaje (Min/Max Slot Distance) regula cuánto puede acercarse un saliente o hueco a una esquina o a otro encaje contiguo. En soportes más gruesos, como contrachapado de 4 mm a 6 mm o acrílico colado, aumentar la distancia mínima mantiene los encajes bien separados de los vértices agudos para que las pestañas finas no se fracturen al montar el rompecabezas. En cartón ligero o piezas de exposición con ilustraciones detalladas, un rango más ajustado permite encajes más frecuentes en uniones interiores cortas.",
+          "Como JigsawDesigner devuelve cada pasada como un grupo editable estructurado en Capas, puedes comparar variantes lado a lado, alternar su visibilidad para evaluar el equilibrio de bordes y guardar la versión más limpia en tu paquete .jigsawproject antes de exportar el SVG final."
+        ],
+        "bullets": [
+          "Comienza con un número de piezas objetivo moderado para validar el ajuste de la silueta antes de subir a densidades mayores.",
+          "Amplía Min Slot Distance al reducir la escala de un diseño o al preparar tableros más gruesos de madera o acrílico.",
+          "Combina plantillas de encaje abiertas personalizadas con una densidad ligeramente menor al inicio para que las pestañas orgánicas tengan espacio.",
+          "Conserva una capa intacta del contorno original en tu archivo .jigsawproject para regenerar otros tamaños en instantes."
+        ],
+        "note": "¿Necesitas geometría lista para empezar? Descarga una plantilla de puzzle SVG en blanco de 12, 24, 48 o 100 piezas o un contorno cerrado de corazón desde nuestra biblioteca de plantillas SVG gratis y prueba variaciones de parámetros en JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "¿Puede JigsawDesigner generar puzzles dentro de formas personalizadas no rectangulares?",
+        "answer": "Sí. Dibuja un contorno cerrado a medida con las herramientas Bezier, Pencil, Círculo o Polígono, o importa una silueta SVG cerrada existente. El motor nativo crea las líneas de corte internas dentro de ese límite y las devuelve como un grupo editable."
+      },
+      {
+        "question": "¿En qué se diferencia un generador nativo para Apple de los generadores solo web?",
+        "answer": "Los generadores de navegador suelen entregar una cuadrícula cerrada con muy poca edición posterior. JigsawDesigner une generación nativa en C++ con un editor vectorial completo en Mac, iPad y iPhone, permitiendo perfiles de encaje Bezier abiertos personalizados, gestión en Capas, refinamiento de nodos con Point Edit y archivos locales .jigsawproject."
+      },
+      {
+        "question": "¿Puedo ajustar una sola pieza incómoda después de generar las líneas de corte?",
+        "answer": "Sí. Despliega el grupo generado en el panel Capas, selecciona el trazado concreto y cambia a Point Edit para mover nodos individuales o ajustar manejadores Bezier antes de exportar el SVG."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Generador de Troqueles de Puzzle SVG a Medida",
+    "seoDescription": "Diseña troqueles de puzzle con líneas de corte SVG editables, plantillas de encaje Bezier reutilizables, Capas y Point Edit en Mac, iPad y iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Troqueles compartidos de corte único frente a polígonos cerrados por pieza",
+        "paragraphs": [
+          "En producción de puzzles de madera y empaques impresos, la geometría del troquel determina con qué limpieza separa las piezas contiguas un cabezal láser o una cuchilla. Un troquel limpio de corte único representa cada unión interior como un solo trazado vectorial compartido en lugar de apilar dos contornos de pieza cerrados borde contra borde.",
+          "Cuando dos aristas superpuestas ocupan las mismas coordenadas, el haz láser recorre cada unión compartida dos veces, duplicando el quemado térmico, ensanchando el kerf físico y dejando holguras en el encaje final. Incluso en plotters de cuchilla de arrastre, la doble pasada rasga las fibras de la cartulina en los cuellos estrechos. Revisar el SVG generado en Capas y acercar el zoom entre 400% y 1600% en JigsawDesigner ayuda a confirmar que las líneas internas estén limpias antes de pasarlas a producción."
+        ],
+        "bullets": [
+          "Separa el contorno exterior de las líneas de corte interiores para que la cortadora realice las uniones internas antes de soltar el perímetro.",
+          "Evita trazos duplicados superpuestos que provocan quemado por doble pasada o desgarro del papel.",
+          "Inspecciona con Point Edit las uniones ajustadas junto a bordes curvos antes de exportar el SVG.",
+          "Mantén las marcas de registro de impresión y las capas gráficas estrictamente separadas de los trazados de corte en trabajos combinados."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Inspecciona y descarga ejemplos de troqueles SVG de corte único"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Consulta la lista de verificación SVG para corte láser"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Diseño resistente de cuellos de pestaña y esquinas perimetrales limpias",
+        "paragraphs": [
+          "Todo troquel de encaje equilibra la sujeción táctil frente a la resistencia al desgarro o fractura. El punto más estrecho del cuello de una pestaña define cuánto soporta una pieza tras montajes y desmontajes repetidos en cartón prensado, madera de tilo o acrílico. Si el cuello es demasiado fino respecto al grosor del material, las piezas se rompen al sacarlas; si la cabeza es demasiado plana, los bloques montados se separan al levantarlos.",
+          "Con el editor de plantillas de JigsawDesigner y el modo Point Edit tras la generación, controlas tanto el perfil global como la geometría local. Puedes crear una plantilla de encaje de cuello ancho y suave para madera gruesa o puzzles infantiles, y un perfil clásico más definido para contrachapado fino de kerf estrecho o cartón laminado, ajustando después nodos puntuales donde una línea interior encuentra una silueta curva."
+        ],
+        "bullets": [
+          "Adapta el ancho del cuello al espesor del sustrato: materiales más gruesos requieren cuellos más anchos y radios internos más suaves.",
+          "Revisa los ángulos agudos donde una línea interior intersecta una silueta curva y acerca el nodo final a la perpendicular para evitar puntas frágiles.",
+          "Exporta los SVG de tus plantillas de encaje junto al proyecto para mantener la misma sensación de ensamblaje en toda tu colección."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "¿Cómo alinear una ilustración impresa con un troquel de puzzle SVG?",
+        "answer": "Coloca el troquel SVG exportado en una capa de corte no imprimible dentro de tu software de maquetación o RIP, alinea su cuadro delimitador con el área de sangrado impresa y verifica las dimensiones físicas en milímetros o pulgadas antes de hacer una prueba."
+      },
+      {
+        "question": "¿Cuál es la diferencia entre un troquel de puzzle y una pieza Whimsy?",
+        "answer": "Un troquel es el patrón vectorial completo de corte que abarca el contorno exterior y todas las líneas internas de separación. Una pieza Whimsy es una pieza figurativa con silueta reconocible integrada dentro del puzzle. JigsawDesigner no genera piezas Whimsy automáticamente; puedes importar o dibujar contornos propios de forma deliberada y comprobar cómo enlazan con las líneas vecinas."
+      },
+      {
+        "question": "¿Puedo reutilizar un mismo estilo de troquel en distintos tamaños de puzzle?",
+        "answer": "Sí. Guarda tu perfil de encaje de trazado abierto en el panel Plantillas (o expórtalo como archivo SVG independiente) y aplícalo a nuevos contornos con diferentes dimensiones y cantidades de piezas."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Puzzle Corte Láser SVG: Flujo y Revisión Previa",
+    "seoDescription": "Prepara líneas SVG de puzzle para corte láser en JigsawDesigner y valida unidades, escala, orden de corte, kerf y pruebas en LightBurn, xTool o Glowforge.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Revisión de unidades SVG, colores de trazo y orden de corte al importar",
+        "paragraphs": [
+          "Una de las sorpresas más habituales al pasar un puzzle SVG desde una app de diseño al software de control láser es un cambio inesperado de escala. Las coordenadas SVG pueden interpretarse a 96 DPI, 72 DPI o en milímetros directos según las preferencias de importación del programa receptor. Comprueba siempre el ancho y alto del cuadro delimitador en milímetros o pulgadas nada más importar y bloquea la proporción si necesitas reescalar.",
+          "Igual de importante es la secuencia de corte. Si el láser corta primero el contorno exterior del puzzle, toda la lámina puede descender levemente sobre la mesa de panal o desplazarse por la asistencia de aire antes de completar las uniones interiores, arruinando el registro del resto de piezas. Separar la silueta exterior de las líneas de corte internas permite asignar las líneas internas a una capa inicial y el contorno exterior a la pasada final."
+        ],
+        "bullets": [
+          "Verifica las dimensiones físicas exactas en tu software de corte justo al importar el SVG.",
+          "Asigna las líneas internas de separación de piezas antes que el contorno perimetral exterior.",
+          "Revisa el conteo de nodos y retira formas de referencia ocultas o capas gráficas ajenas al corte antes de lanzar el trabajo.",
+          "Desactiva grabados de relleno accidentales en las capas de corte para que cada trazado se interprete estrictamente como corte lineal."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Prueba tu cortadora con nuestras plantillas SVG de corte único gratis"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Sigue la guía completa en 6 pasos para puzzle láser"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Realiza primero una pequeña prueba de calibración de kerf y material",
+        "paragraphs": [
+          "Toda óptica láser retira un ancho finito de material llamado kerf, habitualmente entre 0,08 mm y 0,25 mm según la lente focal, longitud de onda de diodo o CO2, asistencia de aire y densidad del sustrato. Como las uniones compartidas de corte único retiran kerf en ambos bordes de contacto a la vez, cortar sin prueba previa puede producir piezas demasiado flojas en madera blanda o excesivamente apretadas si un desplazamiento agresivo de kerf deforma pestañas pequeñas.",
+          "Antes de cortar un tablero entero de 48 o 100 piezas, recorta o genera una muestra compacta de 4 a 9 piezas en la misma plancha, adhesivo de montaje o contrachapado enmascarado que vas a usar. Evalúa limpieza de bordes, nivel de carbonizado, solidez del cuello y sensación de encaje con buena luz, anota el perfil validado en tu software láser y mantén bien versionado el archivo fuente .jigsawproject en JigsawDesigner."
+        ],
+        "bullets": [
+          "Haz la prueba con el mismo espesor de material, cinta de enmascarar y adhesivo fotográfico: cada capa altera el foco y el corte.",
+          "Inspecciona el reverso del contrachapado o MDF para detectar marcas de retroceso y verificar que las piezas salgan limpias sin forzarlas.",
+          "Reduce la densidad de piezas o ensancha los cuellos de encaje en JigsawDesigner si las pestañas finas se carbonizan o debilitan en madera densa."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "¿Por qué deben cortarse las líneas internas del puzzle antes que el borde exterior en un láser?",
+        "answer": "Cortar el borde exterior al final mantiene la plancha del puzzle sujeta al material circundante mientras se trazan todas las uniones internas, evitando desplazamientos o inclinaciones por asistencia de aire o caída sobre la rejilla."
+      },
+      {
+        "question": "¿Por qué mi archivo SVG se importó con otro tamaño físico en el software láser?",
+        "answer": "Cada programa vectorial o de corte aplica por defecto 96 DPI, 72 DPI o 1 unidad = 1 mm al abrir archivos SVG. Comprueba el tamaño del cuadro delimitador al instante y reescala de forma proporcional al ancho y alto finales deseados."
+      },
+      {
+        "question": "¿Puedo preparar tanto la geometría del puzzle como la forma de las pestañas en iPad antes de pasar al ordenador del láser?",
+        "answer": "Sí. JigsawDesigner funciona de forma nativa en Mac, iPad y iPhone. Puedes diseñar y afinar las líneas de corte en iPad o iPhone, exportar el SVG y transferirlo al equipo conectado a tu cortadora láser."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Plantilla de Puzzle Personalizada y Encajes SVG",
+    "seoDescription": "Crea, importa y reutiliza plantillas de encaje Bezier abiertas en JigsawDesigner o descarga plantillas de rompecabezas SVG gratis para Mac, iPad y iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Anatomía de una plantilla de encaje de trazado abierto bien construida",
+        "paragraphs": [
+          "A diferencia del contorno exterior cerrado de un puzzle, una plantilla de encaje en JigsawDesigner es una curva vectorial abierta que define cómo pasa un borde desde su punto inicial hasta su punto final con una figura de encaje reconocible en el centro. Mantener esa curva abierta y en un solo segmento permite al motor nativo escalar, orientar y asentar el perfil con fluidez a lo largo de las uniones internas.",
+          "Las buenas plantillas personalizadas comparten tres hábitos estructurales: tangentes de entrada y salida equilibradas para que la unión continúe sin quiebres bruscos, holgura de cuello deliberada lo bastante ancha para resistir el corte en tu material y un número contenido de nodos —normalmente de cuatro a ocho nodos Bezier bien situados en lugar de decenas de puntos innecesarios. Menos manejadores y mejor trazados producen arcos más suaves tanto en bordes cortos como largos."
+        ],
+        "bullets": [
+          "Empieza y termina la curva abierta con limpieza sobre una línea base predecible para mantener transiciones continuas.",
+          "Controla la simetría de los manejadores: usa curvas simétricas para un equilibrio clásico o asimetría medida para estilos orgánicos de hoja u onda.",
+          "Evita lazos finísimos o trazos autointersecados dentro de la curva de encaje que puedan seccionar piezas durante el corte.",
+          "Prueba cada perfil personalizado tanto con pocas como con muchas piezas para observar cómo responde en bordes cortos cercanos al perímetro."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarga los perfiles SVG Hoja y Redondeado para analizarlos"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Abre la guía completa del editor de plantillas"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Crea una biblioteca reutilizable entre Mac, iPad y iPhone",
+        "paragraphs": [
+          "Si diseñas puzzles para una marca, una serie educativa o una tienda artesanal, la forma de tus encajes se convierte en un sello visual reconocible. En lugar de volver a dibujar curvas en cada encargo, reúne un pequeño conjunto de plantillas de encaje probadas: por ejemplo, un perfil resistente de cuello ancho para tableros de madera gruesa, una forma clásica equilibrada para ediciones de sobremesa y una curva botánica o geométrica expresiva para colecciones especiales.",
+          "Como el editor de plantillas de JigsawDesigner admite tanto importación como exportación SVG, puedes respaldar cada perfil de conexión personalizado como un archivo SVG ligero independiente, llevar exactamente la misma plantilla entre tu Mac y tu iPad o archivarla junto a los paquetes .jigsawproject de cada cliente para futuras reediciones."
+        ],
+        "bullets": [
+          "Nombra cada plantilla personalizada con claridad según su estilo y clase de material (por ejemplo, Cuello-Ancho-Madera u Hoja-Organica).",
+          "Exporta los SVG de encaje a la carpeta de cada proyecto para conservar tanto el contorno como la curva exacta de conexión.",
+          "Descarga nuestros perfiles SVG Hoja y Redondeado desde la biblioteca de plantillas SVG gratis para ver geometría abierta en funcionamiento."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "¿Por qué una plantilla de encaje personalizada debe ser un trazado abierto y no una forma cerrada?",
+        "answer": "El motor sustituye tramos de las aristas compartidas entre piezas con la curva de la plantilla desde su punto de inicio hasta su punto final. Un bucle cerrado carece de un recorrido inicio-fin claro, mientras que un trazado Bezier abierto se adapta con limpieza a las líneas de corte interiores."
+      },
+      {
+        "question": "¿Puedo compartir mis plantillas de encaje personalizadas entre Mac, iPad y iPhone?",
+        "answer": "Sí. Exporta el perfil de encaje como archivo SVG desde el editor de plantillas e impórtalo en tus otros dispositivos Apple siempre que quieras emplear exactamente la misma curva de conexión."
+      },
+      {
+        "question": "¿Dónde puedo descargar archivos SVG de perfiles de encaje de muestra para inspeccionarlos?",
+        "answer": "Visita la página de Plantillas SVG gratis para descargar tanto el perfil Hoja como el Redondeado en trazado abierto exportados desde JigsawDesigner 1.6.0, junto con plantillas en blanco de 12 a 100 piezas."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "Editor de Puzzles SVG y Dibujo Vectorial Apple",
+    "seoDescription": "Dibuja, importa y edita líneas SVG de puzzles con Bezier, Point Edit, Capas, zoom de 1% a 3200% y archivos .jigsawproject en Mac, iPad y iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Edición precisa de nodos, capas y transformaciones hasta 3200% de zoom",
+        "paragraphs": [
+          "El trabajo sobre líneas de corte de puzzles se decide en detalles submilimétricos: una diminuta abertura en el cierre de un contorno, un cuello ligeramente estrecho junto a una oreja o aleta, o un trazado decorativo infiltrado en un grupo de corte. El lienzo vectorial de JigsawDesigner escala con fluidez desde una vista general del 1% hasta una inspección de detalle al 3200% para confirmar la continuidad exacta de cada nodo sin suposiciones.",
+          "Como Select y Point Edit actúan directamente tanto sobre el grupo del puzzle generado como sobre diseños importados, no necesitas volver a una suite de ilustración de escritorio solo para mover unos nodos, bloquear una capa de fondo o girar una distribución para aprovechar tu plancha. Los campos numéricos de ancho, alto, posición y rotación en el Inspector complementan los controles táctiles en pantalla en Mac, iPad y iPhone."
+        ],
+        "bullets": [
+          "Usa Select para alinear objetos completos, escalar con proporción bloqueada, agrupar y rotar el diseño en el lienzo.",
+          "Cambia a Point Edit para afinar nodos Bezier individuales y manejadores direccionales en contornos o líneas generadas.",
+          "Bloquea gráficos de referencia y alterna la visibilidad de grupos en Capas para revisar las líneas de corte de forma aislada.",
+          "Apóyate en el historial completo de deshacer y rehacer mientras pruebas ajustes en selecciones múltiples o cierres de contorno."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarga archivos SVG de ejemplo para abrir y editar en JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Consulta la referencia de herramientas de edición vectorial"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Gestión de paquetes .jigsawproject y recursos SVG incrustados",
+        "paragraphs": [
+          "Los proyectos en curso se guardan como paquetes .jigsawproject autocontenidos que reúnen los metadatos del documento, la geometría SVG editable y los recursos incrustados. Organizar los proyectos fuente junto con los SVG exportados separa con claridad tus archivos maestros editables de los entregables finales enviados a impresión o corte.",
+          "La versión 1.6.0 refuerza la conservación de imágenes incrustadas, degradados, patrones y máscaras de recorte al reabrir y volver a guardar documentos. Cuando importes gráficos desde herramientas de ilustración externas, incrusta las imágenes de mapa de bits directamente en el SVG en lugar de enlazar URLs HTTP remotas para que el archivo se abra de forma predecible sin conexión en Mac, iPad o iPhone."
+        ],
+        "bullets": [
+          "Guarda un archivo maestro .jigsawproject para cada diseño de puzzle y evita rehacer revisiones a partir de exportaciones cerradas.",
+          "Incrusta las imágenes locales dentro del archivo SVG antes de importarlo en lugar de vincular recursos HTTP externos.",
+          "Aprovecha los atajos de teclado en Mac y en iPad con teclado externo para alternar herramientas, ajustar zoom y agrupar más rápido."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "¿Puedo editar una plantilla de puzzle SVG descargada de internet?",
+        "answer": "Sí. Importa el SVG en JigsawDesigner, inspecciona sus grupos en el panel Capas, desagrupa o aísla los trazados que necesites, afina nodos con Point Edit y exporta un SVG actualizado."
+      },
+      {
+        "question": "¿Qué se guarda dentro de un archivo .jigsawproject?",
+        "answer": "Un paquete .jigsawproject reúne los metadatos del documento, la estructura de capas SVG editable y los recursos locales incrustados para que puedas reabrir y revisar proyectos en sesiones posteriores."
+      },
+      {
+        "question": "¿Es compatible el editor con Apple Pencil o uso táctil en iPad y iPhone?",
+        "answer": "Sí. La interfaz nativa de Apple se adapta a Mac, iPad y iPhone para dibujar contornos a mano alzada con Pencil, ajustar manejadores Bezier y revisar Capas tanto en movilidad como en escritorio."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Cómo Hacer un Puzzle en Corte Láser SVG Paso a Paso",
+    "seoDescription": "Guía paso a paso para crear un puzzle de corte láser SVG: contorno cerrado, plantillas de encaje, limpieza con Point Edit, pruebas de kerf y revisiones.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Evalúa el corte de prueba e itera en .jigsawproject",
+        "paragraphs": [
+          "Examina las piezas de tu pequeña prueba en retal con un manejo normal. Levanta suavemente dos piezas encajadas por una esquina para comprobar si se sostienen bien y flexiona el cuello más estrecho para confirmar que no se abre con la veta de la madera ni despega el papel montado. Si las piezas resultan frágiles o tienen ángulos forzados cerca de curvas del perímetro, vuelve a tu documento .jigsawproject guardado en lugar de hacer retoques frágiles sobre un archivo ya aplanado para la máquina.",
+          "En JigsawDesigner puedes desplazar nodos Bezier puntuales en Point Edit o bien ocultar el primer grupo generado, aumentar Min Slot Distance, cambiar a un perfil de encaje abierto más robusto y generar una nueva pasada en el mismo archivo. Mantener versiones limpias de los proyectos maestros ahorra horas cada vez que cambias de proveedor de madera o de grosor de lámina."
+        ],
+        "bullets": [
+          "Comprueba la firmeza del encaje tanto a favor como a contrapelo de la veta del contrachapado.",
+          "Registra la velocidad, potencia, número de pasadas y espesor validados en tus notas de taller.",
+          "Conserva exportado como SVG tu perfil de encaje ganador para que futuros puzzles reproduzcan exactamente el ajuste probado."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarga plantillas iniciales y perfiles de encaje gratis para practicar"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Aprende a diseñar perfiles de encaje personalizados más resistentes"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Crea varias ediciones de dificultad desde un mismo contorno maestro",
+        "paragraphs": [
+          "Una vez validados tu silueta exterior y tu perfil de encaje en material real, puedes preparar toda una gama de dificultades —por ejemplo, una edición inicial de 24 piezas, una familiar de 48 piezas y un reto de 100 piezas— a partir del mismo contorno maestro cerrado. Mantener bloqueada la capa de silueta en tu .jigsawproject maestro te permite duplicar el proyecto, ajustar el número de piezas objetivo y Grid Size, verificar el ancho mínimo de cuello a la nueva escala y exportar líneas SVG limpias para cada referencia."
+        ],
+        "bullets": [
+          "Duplica el archivo .jigsawproject maestro para cada nivel de piezas y mantén cada edición editable por separado.",
+          "Vuelve a revisar puntas estrechas del contorno al aumentar el número de piezas para evitar fragmentos minúsculos en el borde.",
+          "Exporta archivos SVG con nombres claros que indiquen silueta, dimensiones finales y cantidad de piezas."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "¿Con cuántas piezas conviene empezar mi primer puzzle de corte láser?",
+        "answer": "Empieza con 12 a 24 piezas en un formato manejable de 150–240 mm. Las piezas más grandes facilitan comprobar el ajuste del kerf, el carbonizado, la retirada de la cinta de enmascarar y la resistencia de los cuellos antes de pasar a 48 o más de 100 piezas."
+      },
+      {
+        "question": "¿Necesito otra app vectorial de escritorio para retocar las líneas de corte generadas?",
+        "answer": "No. JigsawDesigner devuelve el puzzle generado como un grupo SVG editable con Capas, Select, Point Edit y transformaciones numéricas integradas en Mac, iPad y iPhone."
+      },
+      {
+        "question": "¿Dónde puedo conseguir archivos SVG de puzzles en blanco listos para probar antes de dibujar mi propio contorno?",
+        "answer": "Visita nuestra sección de Plantillas SVG gratis para descargar puzzles en blanco de corte único de 12, 24, 48 y 100 piezas junto con contornos iniciales de círculo y corazón."
+      }
+    ]
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Puzzel Generator & SVG Snijlijnen Software",
+    "seoDescription": "Genereer bewerkbare puzzel SVG-snijlijnen uit elke gesloten contour op Mac, iPad & iPhone. Stel stukjesaantal en verbindingen in voor jouw puzzel design.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Schone gesloten contouren voorbereiden voor betrouwbare generatie",
+        "paragraphs": [
+          "De kwaliteit van elke gegenereerde puzzelsnijlijn begint bij een strakke gesloten buitencontour. Waar standaard rechthoekige puzzels overzichtelijk zijn, leggen eigen silhouetten — zoals dieren, logo's, botanische vormen of seizoensornamenten — lastige geometrische randgevallen bloot wanneer bochten sterk knijpen of zichzelf snijden. Door de contour bewust voor te bereiden voordat je de native C++-engine start, voorkom je flinterdunne stukjes en kwetsbare randfragmenten.",
+          "Open in JigsawDesigner 1.6.0 eerst de geïmporteerde SVG in het paneel Lagen en controleer of de beoogde buitenrand uit één doorlopend gesloten pad bestaat in plaats van losse lijnsegmenten. Komt je bronvorm uit een schets of overtrekgereedschap, gebruik dan Punten bewerken om opgehoopte micro-knooppunten langs vloeiende bogen te verwijderen en controleer of smalle uitsteeksels breder zijn dan je beoogde stukjesbreedte."
+        ],
+        "bullets": [
+          "Houd het beoogde buitensilhouet als één gesloten vectorpad zonder zichzelf snijdende lussen.",
+          "Vereenvoudig dicht opeengepakte ankerclusters zodat randaansluitingen vloeiend en voorspelbaar blijven.",
+          "Controleer smalle onderdelen (zoals oren, staarten of dunne stelen) ten opzichte van het Generatieraster, zodat stukjes stevig blijven na het snijden.",
+          "Isoleer decoratieve illustraties of referentielagen door ze te vergrendelen of te verbergen voordat je genereert."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download gratis startcontouren & blanco puzzel-SVG's"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Lees het volledige overzicht van generatieparameters"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Balans tussen aantal stukjes, rastergrootte en verbindingsafstand",
+        "paragraphs": [
+          "In plaats van puzzelgeneratie te zien als één klik op een zwarte doos, werken ervaren puzzelontwerpers in twee of drie snelle rondes om visueel ritme en stevigheid op elkaar af te stemmen. Gewenst aantal stukjes bepaalt het doel voor de dichtheid, terwijl Generatieraster de onderliggende ruimtelijke indeling aanstuurt die onregelmatige contouren opdeelt in aangrenzende stukjes.",
+          "De minimale en maximale verbindingsafstand bepalen hoe dicht een nop of uitsparing bij een hoek of naastgelegen verbinding mag komen. Voor dikkere materialen zoals 4 mm tot 6 mm multiplex of gegoten acryl helpt een grotere minimale afstand om verbindingen ruim weg te houden van scherpe kruispunten, zodat dunne noppen niet afbreken tijdens het leggen. Voor lichter grijskarton of kleinere displaypuzzels zorgt een krapper bereik juist voor vaker terugkerende verbindingen langs korte binnennaden.",
+          "Omdat JigsawDesigner elke generatieronde teruggeeft als een gestructureerde, bewerkbare groep in Lagen, kun je varianten naast elkaar vergelijken, de zichtbaarheid aan- en uitzetten om de randverdeling te beoordelen en de beste versie opslaan in je .jigsawproject-pakket voordat je de definitieve SVG exporteert."
+        ],
+        "bullets": [
+          "Begin met een lager gewenst aantal stukjes om de aansluiting op het silhouet te controleren voordat je de dichtheid verhoogt.",
+          "Vergroot de minimale verbindingsafstand wanneer je een ontwerp verkleint of ontwerpt voor dikker hout en acryl.",
+          "Combineer eigen open verbindingsprofielen eerst met een iets lagere dichtheid, zodat organische verbindingen voldoende ruimte krijgen.",
+          "Bewaar één onbewerkte contourlaag in je .jigsawproject-bestand zodat je snel alternatieve formaten kunt genereren."
+        ],
+        "note": "Direct startgeometrie nodig? Haal een blanco puzzel sjabloon SVG van 12, 24, 48 of 100 stukjes of een gesloten hartcontour uit onze bibliotheek met gratis SVG-sjablonen en test parametercombinaties in JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kan JigsawDesigner puzzels genereren binnen niet-rechthoekige eigen vormen?",
+        "answer": "Ja. Teken een gesloten eigen contour met Bezier, Potlood (Pencil), Cirkel of Veelhoek, of importeer een bestaande gesloten SVG-contour. De native engine bouwt interne snijlijnen binnen die rand en geeft ze terug als een bewerkbare groep."
+      },
+      {
+        "question": "Waarin verschilt een native Apple puzzel generator van online browsergenerators?",
+        "answer": "Browsergenerators leveren meestal een vast rasterbestand op met nauwelijks ruimte voor nabewerking. JigsawDesigner combineert native C++-generatie met een volledige vector-editor op Mac, iPad en iPhone — inclusief open Bezier-verbindingsprofielen, Lagen-beheer, knooppuntverfijning met Punten bewerken en lokale .jigsawproject-archieven."
+      },
+      {
+        "question": "Kan ik één onhandig gevormd stukje aanpassen na het genereren van de snijlijnen?",
+        "answer": "Ja. Klap de gegenereerde groep uit in het paneel Lagen, selecteer het betreffende pad en schakel over naar Punten bewerken om losse ankers te verplaatsen of Bezier-handgrepen aan te passen vóór SVG-export."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Puzzel Stansvorm Generator — Eigen SVG Snijlijnen",
+    "seoDescription": "Ontwerp puzzel stansvormen met bewerkbare SVG-snijlijnen, herbruikbare Bezier-verbindingsprofielen, Lagen en Punten bewerken op Mac, iPad en iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Gedeelde enkelvoudige stansvormen versus losse gesloten stukjes",
+        "paragraphs": [
+          "Bij drukwerkverpakkingen en houten puzzels bepaalt de geometrie van de stansvorm hoe strak een snijkop of stansmes aangrenzende stukjes scheidt. Een schone enkelvoudige stansvorm legt elke interne naad vast als één gedeeld vectorpad in plaats van twee gesloten stukjescontouren strak tegen elkaar aan te stapelen.",
+          "Wanneer twee overlappende randen exact dezelfde coördinaten delen, loopt een laserstraal elke gedeelde naad twee keer af — wat zorgt voor dubbele brandsporen, een bredere fysieke kerf en een lossere pasvorm. Ook bij sleepmesplotters scheuren dubbele snijbewegingen de kartonvezels langs smalle verbindingshalzen. Door de gegenereerde SVG in Lagen te inspecteren en in te zoomen tot 400%–1600% in JigsawDesigner controleer je vóór de overdracht of alle interne snijlijnen schoon blijven."
+        ],
+        "bullets": [
+          "Scheid de buitencontour van de interne snijlijnen, zodat je machine eerst binnennaden snijdt en pas daarna de buitenrand losmaakt.",
+          "Voorkom dubbele overlappende lijnobjecten die leiden tot dubbel inbranden of inscheuren van karton.",
+          "Inspecteer krappe aansluitingen langs gebogen buitenranden met Punten bewerken voordat je de SVG exporteert.",
+          "Houd drukwerk, snijtekens en opmaaklagen strikt gescheiden van snijpaden bij gecombineerde print-en-snijprojecten."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Bekijk & download voorbeeld-stansvormen als enkelvoudige SVG"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Bekijk de voorbereidingschecklist voor lasersnijden met SVG"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Stevige verbindingshalzen en zuivere randhoeken ontwerpen",
+        "paragraphs": [
+          "Elke puzzel stansvorm zoekt de balans tussen stevige onderlinge grip en scheurweerstand. Het smalste punt van een verbindingshals bepaalt hoe goed een stukje bestand is tegen herhaaldelijk leggen en uit elkaar halen in karton, grijskarton, lindehout of acryl. Is de hals te smal voor de materiaaldikte, dan breken stukjes bij het uitdrukken; is de ronding te vlak, dan schuiven gelegde delen uit elkaar zodra je ze optilt.",
+          "Met de Sjablooneditor en Punten bewerken in JigsawDesigner stuur je zowel het globale profiel als lokale details bij. Maak bijvoorbeeld een breder verbindingsprofiel met ruime hals voor dik hardhout of kinderpuzzels en een klassieker nopprofiel voor dun multiplex of gelamineerd karton, en schuif daarna losse ankers bij op plekken waar een binnenlijn een onregelmatige buitenrand raakt."
+        ],
+        "bullets": [
+          "Stem de halsbreedte af op de materiaaldikte: dikkere platen vragen om bredere halzen en ruimere binnenradii.",
+          "Controleer scherpe hoeken waar een binnensnijlijn een gebogen silhouet raakt — plaats het eindanker dichter bij loodrecht om kwetsbare punten te vermijden.",
+          "Exporteer herbruikbare verbindingssjabloon-SVG's naast je project zodat je volledige puzzelserie dezelfde vertrouwde pasvorm krijgt."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hoe lijn ik drukwerk uit met een puzzel stansvorm SVG?",
+        "answer": "Plaats de geëxporteerde stansvorm-SVG op een aparte, niet-drukkende snijlaag in je opmaak- of RIP-software, lijn het begrenzingskader uit op je drukgebied met afloop en controleer de fysieke afmetingen in millimeters of inches voordat je een proef maakt."
+      },
+      {
+        "question": "Wat is het verschil tussen een puzzel stansvorm en een Whimsy-stukje?",
+        "answer": "Een stansvorm is het volledige vector-snijpatroon met zowel de buitencontour als alle interne scheidingslijnen. Een Whimsy is een afzonderlijk figuurstukje met een herkenbaar silhouet midden in een puzzel. JigsawDesigner genereert niet automatisch Whimsy-stukjes; je kunt wel bewust eigen contouren tekenen of importeren en beoordelen hoe ze op omliggende snijlijnen aansluiten."
+      },
+      {
+        "question": "Kan ik één eigen verbindingsstijl hergebruiken voor verschillende puzzelformaten?",
+        "answer": "Ja. Sla je open verbindingsprofiel op in het paneel Sjablonen (of exporteer het als losse sjabloon-SVG) en pas het daarna toe op nieuwe contouren met andere afmetingen en aantallen stukjes."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Lasergesneden Puzzel SVG — Workflow & Controle",
+    "seoDescription": "Bereid strakke puzzel SVG-snijlijnen voor in JigsawDesigner en check eenheden, schaal, snijvolgorde, kerf en proefsnedes voor LightBurn, xTool of Glowforge.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "SVG-eenheden, lijnkleuren en snijvolgorde controleren bij import",
+        "paragraphs": [
+          "Een van de meest voorkomende verrassingen bij het overzetten van een puzzel-SVG naar lasersnijsoftware is een onverwachte schaalverandering. SVG-coördinaten worden afhankelijk van de importinstellingen van het ontvangende programma gelezen op 96 DPI, 72 DPI of direct in millimeters. Controleer na import altijd meteen de breedte en hoogte van het begrenzingskader in millimeters of inches en schaal proportioneel bij als dat nodig is.",
+          "Minstens zo belangrijk is de snijvolgorde. Als de laser eerst de buitenrand van de lasergesneden puzzel uitsnijdt, kan de hele plaat iets zakken op het honingraatbed of verschuiven door de luchtondersteuning voordat de interne naden klaar zijn, wat de uitlijning van de overige stukjes verstoort. Door buitencontour en binnensnijlijnen gescheiden te houden, wijs je in je lasersoftware de interne sneden toe aan een eerdere laag en de buitenrand aan de laatste snijgang."
+        ],
+        "bullets": [
+          "Controleer direct na SVG-import de exacte fysieke afmetingen in je snijsoftware.",
+          "Stel in dat interne scheidingslijnen vóór de buitenste contour worden gesneden.",
+          "Controleer het aantal knooppunten en verwijder verborgen referentievormen of niet-snijdende lagen voordat je de taak start.",
+          "Schakel onbedoelde vulgravering op snijlagen uit zodat elk pad uitsluitend als lijnsnede wordt uitgevoerd."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Test je lasersnijder met onze gratis enkelvoudige start-SVG's"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Volg de volledige 6-stappengids voor lasergesneden puzzels"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Eerst een kleine kerf- en materiaalkalibratietest snijden",
+        "paragraphs": [
+          "Elke laseroptiek verwijdert een bepaalde materiaalbreedte — de zaagsnede of kerf — meestal tussen circa 0.08 mm en 0.25 mm afhankelijk van lensfocus, diode- of CO2-golflengte, luchtondersteuning en materiaaldichtheid. Omdat gedeelde enkelvoudige snijlijnen kerf wegnemen langs beide aansluitende randen tegelijk, kunnen stukjes zonder voorafgaande test te los uitvallen in zacht hout of juist klemmen als stevige kerf-compensatie kleine verbindingen vervormt.",
+          "Snijd voordat je een volledig bord van 48 of 100 stukjes uitvoert altijd eerst een compact proefvlak van 4 tot 9 stukjes uit exact dezelfde plaat, lijmlaag of afgeplakte multiplex. Beoordeel randafwerking, mate van verkoling, stevigheid van de verbindingshalzen en hoe de stukjes in elkaar klikken bij normaal licht. Leg het geteste machineprofiel vast in je lasersoftware en bewaar het bronbestand als .jigsawproject met duidelijke versies in JigsawDesigner."
+        ],
+        "bullets": [
+          "Test op exact dezelfde materiaaldikte, afplaktape en gelijmde printlaag — elke laag beïnvloedt focus en snijgedrag.",
+          "Inspecteer de achterzijde van multiplex of MDF op rooksporen en controleer of stukjes zonder forceren loskomen.",
+          "Verlaag de stukjesdichtheid of verbreed verbindingshalzen in JigsawDesigner als smalle noppen verkolen of verzwakken in dicht hout."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Waarom moeten interne puzzelsnijlijnen vóór de buitenrand worden gesneden op een lasersnijder?",
+        "answer": "Door de buitenrand als laatste te snijden blijft de puzzelplaat stevig verankerd in het omringende materiaal terwijl alle binnennaden worden gesneden, waardoor verschuiven of kantelen door luchtondersteuning of het bed wordt voorkomen."
+      },
+      {
+        "question": "Waarom importeert mijn SVG op een ander fysiek formaat in mijn lasersoftware?",
+        "answer": "Verschillende vector- en lasersnijprogramma's gaan standaard uit van 96 DPI, 72 DPI of 1 eenheid = 1 mm bij het inlezen van SVG-bestanden. Controleer direct na import de afmetingen van het begrenzingskader en schaal proportioneel naar je gewenste breedte en hoogte."
+      },
+      {
+        "question": "Kan ik de puzzelgeometrie en eigen verbindingsvorm op een iPad voorbereiden voordat ik naar mijn lasercomputer ga?",
+        "answer": "Ja. JigsawDesigner draait native op Mac, iPad en iPhone. Je kunt snijlijnen op iPad of iPhone ontwerpen en verfijnen, de SVG exporteren en deze overzetten naar de werkplek waarop je lasersnijder is aangesloten."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Eigen Puzzel Sjabloon & SVG Verbindingsprofielen",
+    "seoDescription": "Maak, importeer en hergebruik open Bezier-verbindingssjablonen in JigsawDesigner of download gratis puzzel sjablonen als SVG voor Mac, iPad en iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Opbouw van een goed werkend open verbindingsprofiel",
+        "paragraphs": [
+          "In tegenstelling tot een gesloten puzzelcontour is een verbindingssjabloon in JigsawDesigner een open vectorcurve die beschrijft hoe een rand van beginpunt naar eindpunt verloopt met een herkenbare verbinding in het midden. Door die curve open en uit één segment te houden, kan de native engine het profiel soepel schalen, draaien en langs interne naden plaatsen.",
+          "Sterke eigen sjablonen delen drie constructieve eigenschappen: gebalanceerde raaklijnen aan begin- en eindpunt zodat naden zonder knikken aansluiten, voldoende halsbreedte zodat de verbinding het snijden in jouw materiaal doorstaat, en een beheerst aantal ankers — doorgaans vier tot acht welgeplaatste Bezier-punten in plaats van tientallen onrustige knooppunten. Minder maar zuivere handgrepen geven vloeiendere bogen op zowel korte als lange randen."
+        ],
+        "bullets": [
+          "Laat de open curve netjes starten en eindigen op een voorspelbare basislijn voor vloeiende overgangen.",
+          "Kies bewust voor symmetrische of asymmetrische handgrepen — symmetrisch voor klassieke balans of beheerst asymmetrisch voor organische blad- en golfstijlen.",
+          "Vermijd messcherpe lussen of zichzelf kruisende lijnen in de verbindingscurve die stukjes tijdens het snijden kunnen doorsnijden.",
+          "Test elk nieuw eigen profiel op zowel lage als hoge aantallen stukjes om te zien hoe het zich gedraagt op korte randsegmenten."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download Blad- en Afgerond-verbindingsprofielen als SVG"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Open de volledige gids voor de Sjablooneditor"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Een herbruikbare sjablonenbibliotheek opbouwen op Mac, iPad en iPhone",
+        "paragraphs": [
+          "Ontwerp je puzzels voor een eigen merk, lesmateriaal of ambachtelijke webshop, dan wordt je verbindingsvorm een herkenbare handtekening. In plaats van voor elke opdracht opnieuw curves te tekenen, bouw je een kleine reeks geteste verbindingssjablonen op — bijvoorbeeld een stevig profiel met brede hals voor dikke houten borden, een klassieke ronde nop voor alledaagse tafelpuzzels en een uitgesproken botanische of geometrische curve voor speciale uitgaven.",
+          "Doordat de Sjablooneditor in JigsawDesigner zowel SVG-import als SVG-export ondersteunt, kun je elk eigen verbindingsprofiel opslaan als een lichtgewicht los SVG-bestand, exact hetzelfde sjabloon delen tussen Mac en iPad of het naast de .jigsawproject-bestanden van klanten archiveren voor latere herdrukken."
+        ],
+        "bullets": [
+          "Geef elk eigen sjabloon een duidelijke naam op basis van stijl en materiaalklasse (bijvoorbeeld BredeHals-Hout of Organisch-Blad).",
+          "Exporteer eigen verbindingssjablonen als SVG naar je projectmap zodat elke opdracht zowel zijn contour als het exacte verbindingsprofiel behoudt.",
+          "Download onze Blad- en Afgeronde nop-SVG's uit het overzicht met gratis SVG-sjablonen om werkende open-padgeometrie te bestuderen."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Waarom moet een eigen verbindingssjabloon een open pad zijn in plaats van een gesloten vorm?",
+        "answer": "De engine vervangt segmenten langs gedeelde randen tussen stukjes door de sjablooncurve van startpunt naar eindpunt. Een gesloten lus heeft geen duidelijk begin- en eindpunt voor een naad, terwijl een open Bezier-pad netjes op interne snijlijnen aansluit."
+      },
+      {
+        "question": "Kan ik mijn eigen verbindingssjablonen delen tussen Mac, iPad en iPhone?",
+        "answer": "Ja. Exporteer het verbindingsprofiel als SVG-bestand vanuit de Sjablooneditor en importeer het op je andere Apple-apparaten zodra je exact dezelfde verbindingscurve wilt gebruiken."
+      },
+      {
+        "question": "Waar kan ik voorbeeld-SVG's van verbindingsprofielen downloaden om te bekijken?",
+        "answer": "Ga naar de pagina Gratis SVG-sjablonen om zowel het Blad- als het Afgeronde nop-profiel uit JigsawDesigner 1.6.0 te downloaden, samen met blanco startsjablonen voor 12–100 stukjes."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "SVG Puzzel Editor & Vector Ontwerptool voor Apple",
+    "seoDescription": "Teken, importeer en bewerk puzzel SVG-snijlijnen met Bezier-gereedschap, Punten bewerken, Lagen, 1%–3200% zoom en .jigsawproject op Mac, iPad en iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Nauwkeurig knooppunten, lagen en transformaties bewerken tot 3200% zoom",
+        "paragraphs": [
+          "Bij puzzel design draait snijlijnkwaliteit om details op submillimeterniveau: een kleine opening in een gesloten contour, een iets te smalle verbindingshals bij een oor of vin, of een overgebleven sierpad in een snijgroep. Het vector-tekengebied van JigsawDesigner zoomt soepel van 1% totaaloverzicht tot 3200% detailweergave, zodat je elke ankerverbinding zonder gokwerk kunt controleren.",
+          "Omdat Selecteren en Punten bewerken rechtstreeks werken op zowel de gegenereerde puzzelgroep als geïmporteerde illustraties, hoef je niet terug te schakelen naar een zwaar desktop-illustratiepakket om een paar ankers te verschuiven, een referentielaag te vergrendelen of een ontwerp te draaien voor jouw plaatformaat. Numerieke invoer voor breedte, hoogte, positie en rotatie in het Infovenster vult directe handgrepen op het tekengebied aan op Mac, iPad en iPhone."
+        ],
+        "bullets": [
+          "Gebruik Selecteren voor het uitlijnen van hele objecten, proportioneel schalen, groeperen en roteren op het tekengebied.",
+          "Schakel naar Punten bewerken om afzonderlijke Bezier-ankers en richtinghandgrepen op contouren of gegenereerde snijlijnen te verfijnen.",
+          "Vergrendel referentiebeelden en schakel de zichtbaarheid van groepen in Lagen om snijpaden volledig geïsoleerd te controleren.",
+          "Werk met volledige ongedaan maken/opnieuw-geschiedenis bij het testen van meervoudige selecties of het samenvoegen van contouren."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download voorbeeld-SVG's om te openen en bewerken in JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Lees de referentie voor vectorbewerking"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Werken met .jigsawproject-pakketten en ingesloten SVG-elementen",
+        "paragraphs": [
+          "Werkprojecten worden opgeslagen als zelfstandige .jigsawproject-pakketten met documentmetadata, bewerkbare SVG-geometrie en ingesloten bestanden. Door bronprojecten netjes naast geëxporteerde SVG's te bewaren, houd je een duidelijke scheiding tussen je bewerkbare masterbestand en de definitieve snijbestanden voor druk- of lasersnijsoftware.",
+          "Versie 1.6.0 verbetert het behoud van ingesloten afbeeldingen, kleurverlopen, patronen en uitknippaden bij het opnieuw openen en opslaan van documenten. Wanneer je illustraties uit externe tekenprogramma's aanlevert, sluit bitmapafbeeldingen dan direct in de SVG in in plaats van te verwijzen naar externe HTTP-URL's, zodat je bestand ook offline betrouwbaar opent op Mac, iPad en iPhone."
+        ],
+        "bullets": [
+          "Bewaar voor elk puzzelontwerp een master-.jigsawproject zodat aanpassingen nooit vanaf platgeslagen exports hoeven te starten.",
+          "Sluit lokale afbeeldingen in het SVG-bestand in vóór import in plaats van te linken naar externe HTTP-adressen.",
+          "Gebruik sneltoetsen op Mac en op iPad met extern toetsenbord om sneller te wisselen tussen gereedschappen, zoomniveaus en groepen."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Kan ik een bestaand puzzel SVG-sjabloon van het web aanpassen?",
+        "answer": "Ja. Importeer de SVG in JigsawDesigner, inspecteer de groepen in het paneel Lagen, degroepeer of isoleer paden naar wens, verfijn knooppunten met Punten bewerken en exporteer een bijgewerkte SVG."
+      },
+      {
+        "question": "Wat wordt er opgeslagen in een .jigsawproject-bestand?",
+        "answer": "Een .jigsawproject-pakket bundelt je documentmetadata, bewerkbare SVG-laagstructuur en ingesloten lokale elementen, zodat je projecten over meerdere sessies heen kunt heropenen en bijwerken."
+      },
+      {
+        "question": "Ondersteunt de editor Apple Pencil of aanraakbediening op iPad en iPhone?",
+        "answer": "Ja. De native Apple-interface past zich aan Mac, iPad en iPhone aan, zodat je uit de losse hand contouren kunt tekenen met Potlood (Pencil) of Apple Pencil, Bezier-handgrepen kunt aanpassen en Lagen kunt inspecteren op zowel mobiel als desktop."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Lasergesneden Puzzel Maken — Stappenplan SVG",
+    "seoDescription": "Stappenplan voor een lasergesneden puzzel SVG: gesloten contour opzetten, eigen verbindingssjablonen, Punten bewerken, kerf-test en projectversies.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Beoordeel je proefsnede en verfijn in .jigsawproject",
+        "paragraphs": [
+          "Controleer de stukjes uit je kleine restmateriaaltest bij normaal gebruik. Til voorzichtig twee verbonden stukjes aan één hoek op om te zien of de verbinding netjes blijft zitten en buig zachtjes bij de smalste verbindingshals om te controleren of deze niet splijt langs de houtnerf of loslaat van opgeplakt drukwerk. Voelen stukjes te kwetsbaar aan of ontstaan er lastige vormen langs gebogen buitenhoeken, ga dan terug naar je opgeslagen .jigsawproject in plaats van te sleutelen aan een afgevlakt snijbestand.",
+          "In JigsawDesigner kun je óf losse Bezier-ankers verschuiven met Punten bewerken, óf de eerste gegenereerde groep verbergen, de minimale verbindingsafstand vergroten, overschakelen op een steviger open verbindingsprofiel en een vernieuwde snijlijnengroep genereren in hetzelfde bestand. Schone versiebeheer van masterprojecten bespaart uren zodra je van houtleverancier of plaatdikte wisselt."
+        ],
+        "bullets": [
+          "Test de stevigheid van de verbindingen zowel met de houtnerf mee als dwars op de nerf van het multiplex.",
+          "Noteer de geteste snijsnelheid, het vermogen, het aantal passages en de materiaaldikte in je werkplaatsnotities.",
+          "Bewaar je best presterende verbindingssjabloon als geëxporteerde SVG zodat vervolgpuzzels dezelfde geteste pasvorm hebben."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download gratis startsjablonen & verbindingsprofielen om te oefenen"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Leer hoe je stevigere eigen verbindingsprofielen ontwerpt"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Meerdere moeilijkheidsgraden maken vanuit één mastercontour",
+        "paragraphs": [
+          "Zodra je buitencontour en eigen verbindingssjabloon op echt materiaal zijn gevalideerd, bouw je vanuit exact dezelfde gesloten mastercontour eenvoudig een hele reeks moeilijkheidsgraden — bijvoorbeeld een beginnersversie van 24 stukjes, een gezinsversie van 48 stukjes en een uitdagende uitgave van 100 stukjes. Door de silhouetlaag vergrendeld te houden in je master-.jigsawproject dupliceer je het project, pas je Gewenst aantal stukjes en Generatieraster aan, controleer je de minimale halsbreedte op het nieuwe formaat en exporteer je schone SVG-snijlijnen voor elke variant."
+        ],
+        "bullets": [
+          "Dupliceer het master-.jigsawproject voor elk stukjesniveau zodat elke editie zelfstandig bewerkbaar blijft.",
+          "Controleer smalle contouruiteinden opnieuw wanneer je het aantal stukjes verhoogt, zodat er geen minuscuul randgruis ontstaat.",
+          "Exporteer duidelijk benoemde SVG-bestanden met daarin de silhouetnaam, eindafmetingen en het aantal stukjes."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Met hoeveel stukjes kan ik het best beginnen voor mijn eerste lasergesneden puzzel?",
+        "answer": "Begin met 12 tot 24 stukjes op een overzichtelijk formaat van 150–240 mm. Grotere stukjes maken het veel eenvoudiger om kerf-pasvorm, brandsporen, afplakverwijdering en halssterkte te beoordelen voordat je opschaalt naar 48 of 100+ stukjes."
+      },
+      {
+        "question": "Heb ik een apart desktop-vectorprogramma nodig om gegenereerde puzzelsnijlijnen bij te werken?",
+        "answer": "Nee. JigsawDesigner levert de gegenereerde puzzel op als bewerkbare SVG-groep met Lagen, Selecteren, Punten bewerken en numerieke transformaties ingebouwd op Mac, iPad en iPhone."
+      },
+      {
+        "question": "Waar vind ik kant-en-klare blanco puzzel-SVG's om te testen voordat ik mijn eigen contour teken?",
+        "answer": "Ga naar het overzicht Gratis SVG-sjablonen om blanco puzzelsjablonen met enkelvoudige snijlijnen voor 12, 24, 48 en 100 stukjes plus ronde en hartvormige startcontouren te downloaden."
+      }
+    ]
+  }
+}

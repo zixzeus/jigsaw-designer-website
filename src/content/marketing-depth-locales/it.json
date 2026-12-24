@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Generatore di Puzzle e Tracciati di Taglio SVG",
+    "seoDescription": "Genera tracciati di taglio SVG modificabili da qualsiasi sagoma chiusa su Mac, iPad e iPhone. Regola numero di pezzi, incastri e nodi prima di esportare.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Preparare sagome chiuse pulite per una generazione affidabile",
+        "paragraphs": [
+          "La qualità di qualunque tracciato di taglio generato nasce dalla sagoma esterna chiusa. Mentre i puzzle rettangolari di base sono immediati, le silhouette personalizzate — come animali, loghi, forme botaniche o decorazioni stagionali — fanno emergere casi limite geometrici quando le curve si stringono troppo o si incrociano. Preparare con cura la sagoma prima di avviare il motore nativo C++ previene schegge minuscole e frammenti fragili lungo il bordo.",
+          "In JigsawDesigner 1.6.0, apri prima l’SVG importato nel pannello Livelli e verifica che il contorno esterno sia un unico tracciato chiuso continuo anziché più segmenti scollegati. Se il disegno proviene da uno schizzo o da un tracciamento automatico, usa Point Edit per rimuovere gli accumuli di micro-nodi sulle curve morbide e controlla che le parti strette siano più larghe della dimensione prevista per una tessera."
+        ],
+        "bullets": [
+          "Mantieni la silhouette esterna come un singolo tracciato vettoriale chiuso privo di anelli autointersecanti.",
+          "Semplifica i gruppi troppo fitti di nodi così che le intersezioni lungo il bordo restino fluide e prevedibili.",
+          "Confronta i dettagli sottili (come orecchie, code o steli stretti) con il tuo Grid Size affinché i pezzi restino solidi dopo il taglio.",
+          "Isola le grafiche decorative o i livelli di riferimento bloccandoli o nascondendoli prima di avviare la generazione."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Scarica gratis sagome iniziali e modelli puzzle SVG vuoti"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "Leggi il riferimento completo sui parametri di generazione"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "Bilanciare numero di pezzi, dimensione griglia e distanza degli incastri",
+        "paragraphs": [
+          "Anziché trattare il generatore di puzzle come una scatola chiusa da un solo clic, i progettisti esperti eseguono due o tre prove rapide di parametri per bilanciare ritmo visivo e solidità strutturale. Il numero di pezzi desiderato guida la densità complessiva, mentre Grid Size imposta la scala di suddivisione spaziale che stabilisce come una sagoma irregolare viene ripartita in tessere adiacenti.",
+          "Le distanze minima e massima di incastro (Min/Max Slot Distance) regolano quanto una linguetta o un incavo possano avvicinarsi a un angolo o a un incastro vicino. Su materiali più spessi, come compensato da 4 mm a 6 mm o acrilico colato, aumentare la distanza minima mantiene gli incastri lontani dagli spigoli acuti evitando rotture durante il montaggio. Su cartoncino leggero o puzzle da esposizione con grafiche fini, un intervallo più stretto permette incastri più frequenti anche su lati interni corti.",
+          "Poiché JigsawDesigner restituisce ogni passaggio come gruppo strutturato modificabile in Livelli, puoi confrontare più varianti affiancate, attivare o nascondere i livelli per giudicare l’equilibrio dei bordi e salvare la versione più pulita nel pacchetto .jigsawproject prima di esportare l’SVG finale."
+        ],
+        "bullets": [
+          "Parti da un numero di pezzi moderato per verificare la distribuzione nella sagoma prima di salire a densità più alte.",
+          "Aumenta Min Slot Distance quando riduci le dimensioni del layout o progetti per legno e acrilico più spessi.",
+          "Abbina i modelli di incastro aperti personalizzati a una densità leggermente più bassa al primo test così le curve organiche hanno respiro.",
+          "Conserva un livello intatto della sagoma originale nel file .jigsawproject per rigenerare nuovi formati in pochi istanti."
+        ],
+        "note": "Ti serve una geometria subito pronta? Scarica un modello puzzle SVG vuoto da 12, 24, 48 o 100 pezzi oppure la sagoma chiusa a cuore dalla nostra libreria di modelli SVG gratis e prova i parametri in JigsawDesigner."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "JigsawDesigner può generare puzzle dentro forme personalizzate non rettangolari?",
+        "answer": "Sì. Disegna una sagoma chiusa su misura con Bezier, Pencil, Cerchio o Poligono, oppure importa una silhouette SVG chiusa. Il motore nativo costruisce le linee di taglio interne entro quel perimetro e le restituisce come gruppo modificabile."
+      },
+      {
+        "question": "In cosa si differenzia un generatore nativo Apple dai generatori solo browser?",
+        "answer": "I generatori web offrono di solito una griglia bloccata con pochissime modifiche successive. JigsawDesigner unisce generazione nativa C++ e editor vettoriale completo su Mac, iPad e iPhone — con profili di incastro Bezier aperti personalizzati, gestione dei Livelli, rifinitura nodi in Point Edit e archivi locali .jigsawproject."
+      },
+      {
+        "question": "Posso sistemare un singolo pezzo scomodo dopo aver generato i tracciati?",
+        "answer": "Sì. Espandi il gruppo generato nel pannello Livelli, seleziona il tracciato interessato e passa a Point Edit per spostare singoli nodi o regolare le maniglie Bezier prima di esportare l’SVG."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Generatore di Fustelle Puzzle — Tracciati SVG",
+    "seoDescription": "Progetta fustelle puzzle personalizzate con tracciati SVG modificabili, profili Bezier riutilizzabili, Livelli e Point Edit su Mac, iPad e iPhone.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Fustelle condivise a taglio singolo rispetto a poligoni chiusi per pezzo",
+        "paragraphs": [
+          "Nel packaging stampato e nella produzione di puzzle in legno, la geometria della fustella determina quanto nettamente la testa di taglio o la lama separano tessere vicine. Una fustella pulita a taglio singolo rappresenta ogni giunzione interna con un unico tracciato vettoriale condiviso anziché sovrapporre due contorni chiusi bordo contro bordo.",
+          "Quando due lati sovrapposti occupano le stesse coordinate, il fascio laser ripassa due volte su ogni giunzione condivisa: la bruciatura raddoppia, il kerf fisico si allarga e l’incastro finale perde tenuta. Anche sui plotter a lama trascinata, il doppio passaggio strappa le fibre del cartoncino lungo i colli sottili. Ispezionare l’SVG generato nei Livelli e ingrandire tra 400% e 1600% in JigsawDesigner aiuta a confermare tracciati interni puliti prima del passaggio alla macchina."
+        ],
+        "bullets": [
+          "Separa il contorno esterno dai tracciati interni così la macchina taglia le giunzioni interne prima di staccare il perimetro.",
+          "Evita tracce duplicate sovrapposte che causano bruciature da doppio passaggio o strappi sulla carta.",
+          "Controlla con Point Edit le giunzioni strette vicino ai bordi curvi prima di esportare l’SVG.",
+          "Mantieni crocini di registro e livelli di stampa nettamente separati dai percorsi di taglio nei lavori combinati stampa-e-taglio."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Esamina e scarica esempi di fustelle SVG a taglio singolo"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "Consulta il flusso di verifica SVG per il taglio laser"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Progettare colli delle linguette resistenti e angoli perimetrali puliti",
+        "paragraphs": [
+          "Ogni fustella ad incastro bilancia tenuta tattile e resistenza alla rottura. Il punto più stretto del collo di una linguetta determina quanto un pezzo resista a montaggi e smontaggi ripetuti su cartone pressato, tiglio o acrilico. Se il collo è troppo sottile rispetto allo spessore del supporto, i pezzi si spezzano al distacco; se la testa è poco pronunciata, i blocchi assemblati scivolano via quando li sollevi.",
+          "Con l’editor di modelli di JigsawDesigner e la modalità Point Edit dopo la generazione, controlli sia il profilo generale sia i dettagli locali. Puoi creare un modello di incastro con collo largo per legno spesso o puzzle per bambini e un profilo classico più netto per compensato sottile o cartone accoppiato, rifinendo poi i nodi nei punti in cui una linea interna incontra una sagoma curva."
+        ],
+        "bullets": [
+          "Adegua la larghezza del collo allo spessore del materiale: supporti spessi richiedono colli più larghi e raggi interni morbidi.",
+          "Controlla gli angoli acuti dove un taglio interno incontra una sagoma curva e sposta il nodo terminale più vicino alla perpendicolare per evitare punte fragili.",
+          "Esporta i modelli di incastro SVG riutilizzabili accanto al progetto per mantenere una sensazione di incastro coerente su tutta la linea."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Come allineare una grafica stampata con la fustella puzzle SVG?",
+        "answer": "Posiziona la fustella SVG esportata su un livello di taglio non stampabile nel tuo software di impaginazione o RIP, allinea il riquadro di delimitazione all’area di abbondanza della stampa e verifica le misure fisiche in millimetri o pollici prima della prova."
+      },
+      {
+        "question": "Qual è la differenza tra una fustella puzzle e un pezzo Whimsy?",
+        "answer": "Una fustella è il disegno vettoriale completo che comprende contorno esterno e tutte le linee interne di separazione. Un Whimsy è una singola tessera figurativa con sagoma riconoscibile inserita nel puzzle. JigsawDesigner non genera automaticamente pezzi Whimsy; puoi importare o disegnare contorni personalizzati in modo mirato e verificarne l’incontro con i tagli vicini."
+      },
+      {
+        "question": "Posso riutilizzare lo stesso stile di fustella su più formati di puzzle?",
+        "answer": "Sì. Salva il tuo profilo di incastro a tracciato aperto nel pannello Modelli (oppure esportalo come SVG indipendente) e applicalo a nuove sagome con dimensioni e numeri di pezzi diversi."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "File Taglio Laser Puzzle SVG: Flusso e Controlli",
+    "seoDescription": "Prepara tracciati SVG per puzzle taglio laser in JigsawDesigner e verifica unità, scala, ordine di taglio, kerf e prove su LightBurn, xTool o Glowforge.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "Controllare unità SVG, colori delle tracce e ordine di taglio all’importazione",
+        "paragraphs": [
+          "Una delle sorprese più comuni nel passaggio di un puzzle SVG dall’app di design al software di controllo laser è un ridimensionamento imprevisto. Le coordinate SVG possono essere lette a 96 DPI, 72 DPI o direttamente in millimetri a seconda delle preferenze di importazione del programma ricevente. Controlla subito larghezza e altezza del riquadro di delimitazione in millimetri o pollici all’importazione e blocca le proporzioni se serve ridimensionare.",
+          "Altrettanto decisiva è la sequenza di taglio. Se il laser taglia prima il bordo esterno del puzzle, l’intero foglio può abbassarsi leggermente sul piano a nido d’ape o spostarsi sotto il flusso d’aria prima che le giunzioni interne siano completate, compromettendo l’allineamento delle altre tessere. Separare il contorno esterno dai tagli interni consente di assegnare i tagli interni a un livello precedente e il perimetro esterno all’ultimo passaggio."
+        ],
+        "bullets": [
+          "Verifica le esatte misure fisiche nel tuo software di taglio appena importi l’SVG.",
+          "Imposta le linee interne di separazione dei pezzi prima del contorno perimetrale esterno.",
+          "Controlla il numero di nodi e rimuovi forme di riferimento nascoste o livelli grafici non destinati al taglio prima di avviare la lavorazione.",
+          "Disattiva eventuali riempimenti di incisione involontari sui livelli di taglio così ogni tracciato resta strettamente un taglio lineare."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Testa il tuo laser con i nostri modelli SVG gratis a taglio singolo"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Segui la guida completa in 6 passaggi al puzzle laser"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Eseguire prima una piccola prova di calibrazione di kerf e materiale",
+        "paragraphs": [
+          "Ogni ottica laser asporta una larghezza finita di materiale chiamata kerf — spesso compresa tra 0,08 mm e 0,25 mm a seconda della lente focale, sorgente a diodo o CO2, flusso d’aria e densità del supporto. Poiché le giunzioni condivise a taglio singolo rimuovono il kerf contemporaneamente su entrambi i bordi a contatto, tagliare senza una prova può generare pezzi troppo larghi sul legno tenero o troppo serrati se una compensazione kerf aggressiva deforma le linguette piccole.",
+          "Prima di incidere un pannello completo da 48 o 100 pezzi, ritaglia o genera un campione compatto da 4 a 9 pezzi esattamente sulla stessa lastra, colla di accoppiamento o compensato mascherato che userai. Verifica pulizia dei bordi, bruciature, tenuta dei colli e sensazione di incastro con buona luce, annota il profilo macchina validato nel software laser e mantieni il sorgente .jigsawproject ordinato e versionato in JigsawDesigner."
+        ],
+        "bullets": [
+          "Fai il test con lo stesso spessore di materiale, nastro di mascheratura e adesivo di stampa: ogni strato cambia messa a fuoco e taglio.",
+          "Controlla il retro del compensato o MDF per individuare segni di ritorno (flashback) e verifica che i pezzi cadano puliti senza forzarli.",
+          "Riduci la densità dei pezzi o allarga i colli degli incastri in JigsawDesigner se le linguette strette si bruciano o indeboliscono su legno denso."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Perché le linee interne del puzzle vanno tagliate prima del bordo esterno sul laser?",
+        "answer": "Tagliare il bordo esterno per ultimo mantiene la tavola ancorata al pannello circostante mentre vengono eseguiti tutti i tagli interni, impedendo spostamenti o inclinazioni dovuti all’aria compressa o al piano."
+      },
+      {
+        "question": "Perché il mio SVG è stato importato con dimensioni fisiche diverse nel software laser?",
+        "answer": "Programmi vettoriali e laser usano per impostazione predefinita 96 DPI, 72 DPI o 1 unità = 1 mm alla lettura di un SVG. Verifica subito le misure del riquadro di delimitazione e ridimensiona proporzionalmente al formato finale voluto."
+      },
+      {
+        "question": "Posso preparare sia la geometria del puzzle sia la forma degli incastri su iPad prima di spostarmi al computer del laser?",
+        "answer": "Sì. JigsawDesigner gira nativamente su Mac, iPad e iPhone. Puoi progettare e rifinire i tracciati su iPad o iPhone, esportare l’SVG e trasferirlo alla postazione collegata alla macchina laser."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Modello Puzzle Personalizzato e Profili Incastro SVG",
+    "seoDescription": "Crea, importa e riutilizza modelli di incastro Bezier aperti in JigsawDesigner oppure scarica sagome e modelli puzzle SVG gratis per Mac, iPad e iPhone.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "Anatomia di un modello di incastro a tracciato aperto ben progettato",
+        "paragraphs": [
+          "A differenza del contorno esterno chiuso di un puzzle, un modello di incastro in JigsawDesigner è una curva vettoriale aperta che descrive il passaggio di un bordo dal punto iniziale al punto finale con un elemento di aggancio riconoscibile al centro. Mantenere la curva aperta e in un unico segmento permette al motore nativo di scalare, orientare e adattare il profilo con fluidità lungo le giunzioni interne.",
+          "I modelli personalizzati efficaci seguono tre abitudini strutturali: tangenti di ingresso e uscita bilanciate per giunzioni senza spigoli bruschi, un collo abbastanza ampio da reggere il taglio nel materiale scelto e un numero contenuto di nodi — in genere da quattro a otto nodi Bezier ben piazzati invece di decine di punti superflui. Maniglie pulite e sobrie producono curve più armoniose sia sui lati corti sia su quelli lunghi."
+        ],
+        "bullets": [
+          "Inizia e termina la curva aperta in modo pulito su una linea di base prevedibile per mantenere transizioni continue.",
+          "Scegli intenzionalmente la simmetria delle maniglie: simmetriche per un equilibrio classico o asimmetria controllata per stili foglia e onda.",
+          "Evita anelli sottilissimi o tratti che si incrociano nella curva di incastro, perché potrebbero recidere le tessere al taglio.",
+          "Prova ogni nuovo profilo sia con pochi sia con molti pezzi per verificare come si comporta sui segmenti brevi vicino al bordo."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Scarica i profili SVG Foglia e Arrotondato per studiarli"
+          },
+          {
+            "href": "/help/templates",
+            "label": "Apri la guida completa all’editor di modelli"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Costruire una libreria riutilizzabile tra Mac, iPad e iPhone",
+        "paragraphs": [
+          "Se progetti puzzle per un brand, una serie didattica o un laboratorio artigianale, la forma dei tuoi incastri diventa una firma visiva immediata. Invece di ridisegnare curve per ogni incarico, crea un piccolo set di modelli di incastro testati: ad esempio un profilo robusto a collo largo per tavole in legno spesso, una forma classica equilibrata per i set quotidiani e una curva botanica o geometrica ricercata per le edizioni da collezione.",
+          "Poiché l’editor di modelli di JigsawDesigner supporta sia l’importazione sia l’esportazione SVG, puoi salvare ogni profilo personalizzato come file SVG leggero autonomo, condividere lo stesso modello fra Mac e iPad oppure archiviarlo accanto ai pacchetti .jigsawproject dei clienti per future ristampe."
+        ],
+        "bullets": [
+          "Assegna a ogni modello personalizzato un nome chiaro per stile e materiale (ad esempio Collo-Largo-Legno o Foglia-Organica).",
+          "Esporta gli SVG di incastro nella cartella di progetto così ogni lavoro conserva sia la sagoma sia la curva esatta di connessione.",
+          "Scarica i profili SVG Foglia e Arrotondato dalla pagina Modelli SVG gratis per vedere geometrie aperte pronte all’uso."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Perché un modello di incastro personalizzato deve essere un tracciato aperto anziché una forma chiusa?",
+        "answer": "Il motore sostituisce porzioni dei lati condivisi tra tessere con la curva del modello dal punto di partenza al punto di arrivo. Un percorso chiuso non definisce una campata inizio-fine, mentre un tracciato Bezier aperto si adatta con pulizia alle linee di taglio interne."
+      },
+      {
+        "question": "Posso condividere i miei modelli di incastro personalizzati tra Mac, iPad e iPhone?",
+        "answer": "Sì. Esporta il profilo di incastro come file SVG dall’editor di modelli e importalo sugli altri tuoi dispositivi Apple ogni volta che vuoi usare esattamente la stessa curva."
+      },
+      {
+        "question": "Dove posso scaricare file SVG di profili di incastro di esempio da ispezionare?",
+        "answer": "Visita la pagina Modelli SVG gratis per scaricare i profili aperti Foglia e Arrotondato esportati da JigsawDesigner 1.6.0, insieme ai modelli vuoti da 12 a 100 pezzi."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "Editor Puzzle SVG e Strumento Vettoriale Apple",
+    "seoDescription": "Disegna, importa e modifica tracciati puzzle SVG con Bezier, Point Edit, Livelli, zoom 1%–3200% e file .jigsawproject nativi su Mac, iPad e iPhone.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Modifica precisa di nodi, livelli e trasformazioni fino a 3200% di zoom",
+        "paragraphs": [
+          "La cura dei tracciati di un puzzle si gioca su dettagli sub-millimetrici: una minuscola apertura nella chiusura di una sagoma, un collo leggermente stretto vicino a un orecchio o a una pinna, oppure un tratto decorativo rimasto dentro un gruppo di taglio. L’area vettoriale di JigsawDesigner scala in modo fluido da una vista d’insieme all’1% fino a un controllo ravvicinato al 3200%, permettendoti di verificare la continuità dei nodi senza tirare a indovinare.",
+          "Poiché Select e Point Edit operano direttamente sia sul gruppo puzzle generato sia sulle grafiche importate, non devi passare a una suite di illustrazione desktop solo per spostare alcuni nodi, bloccare un livello di sfondo o ruotare il layout secondo il formato della tua lastra. I campi numerici di larghezza, altezza, posizione e rotazione nell’inspector affiancano il controllo diretto su Mac, iPad e iPhone."
+        ],
+        "bullets": [
+          "Usa Select per allineamento di interi oggetti, ridimensionamento proporzionale, raggruppamento e rotazione sul piano.",
+          "Passa a Point Edit per affinare singoli nodi Bezier e maniglie direzionali su sagome o tracciati generati.",
+          "Blocca le grafiche di riferimento e gestisci la visibilità dei gruppi nei Livelli per esaminare i percorsi di taglio in totale isolamento.",
+          "Affidati alla cronologia completa di annulla e ripristina mentre sperimenti modifiche su selezioni multiple o chiusure di sagome."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Scarica file SVG di esempio da aprire e modificare in JigsawDesigner"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "Leggi il riferimento agli strumenti di modifica vettoriale"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "Gestire i pacchetti .jigsawproject e le risorse SVG incorporate",
+        "paragraphs": [
+          "I progetti in lavorazione vengono salvati come pacchetti .jigsawproject autonomi che contengono metadati del documento, geometria SVG modificabile e risorse incorporate. Tenere i progetti sorgente organizzati accanto agli SVG esportati separa con chiarezza i file master modificabili dagli elaborati finali destinati a stampa o taglio.",
+          "La versione 1.6.0 rafforza la conservazione di immagini incorporate, sfumature, pattern e maschere di ritaglio alla riapertura e al nuovo salvataggio dei documenti. Quando importi grafiche da programmi di illustrazione esterni, incorpora le immagini bitmap direttamente nell’SVG invece di collegare URL HTTP remoti, così il file si aprirà in modo prevedibile offline su Mac, iPad o iPhone."
+        ],
+        "bullets": [
+          "Archivia un file master .jigsawproject per ogni design di puzzle evitando di ripartire da esportazioni appiattite.",
+          "Incorpora le immagini locali dentro il file SVG prima dell’importazione invece di collegare risorse HTTP esterne.",
+          "Sfrutta le scorciatoie da tastiera su Mac e su iPad con tastiera esterna per cambiare strumento, zoomare e raggruppare più rapidamente."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Posso modificare un modello di puzzle SVG scaricato dal web?",
+        "answer": "Sì. Importa l’SVG in JigsawDesigner, esamina i gruppi nel pannello Livelli, separa o isola i tracciati che ti servono, rifinisci i nodi con Point Edit ed esporta un SVG aggiornato."
+      },
+      {
+        "question": "Cosa viene salvato all’interno di un file .jigsawproject?",
+        "answer": "Un pacchetto .jigsawproject conserva insieme metadati del documento, gerarchia dei livelli SVG modificabili e risorse locali incorporate per riaprire e rivedere i progetti nelle sessioni successive."
+      },
+      {
+        "question": "L’editor supporta Apple Pencil e controlli touch su iPad e iPhone?",
+        "answer": "Sì. L’interfaccia nativa Apple si adatta a Mac, iPad e iPhone per disegnare sagome a mano libera con Pencil, regolare maniglie Bezier e gestire i Livelli sia in mobilità sia su scrivania."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Come Creare un Puzzle a Taglio Laser SVG: Guida",
+    "seoDescription": "Guida passo dopo passo per creare un puzzle a taglio laser SVG: sagoma chiusa, modelli di incastro, pulizia con Point Edit, test kerf e revisioni.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Valuta il taglio di prova e itera in .jigsawproject",
+        "paragraphs": [
+          "Esamina i pezzi della tua prova su scarto con una manipolazione reale. Solleva delicatamente due tessere incastrate da un angolo per verificare la tenuta e fletti leggermente il collo più sottile per confermare che non si fenda lungo la venatura del legno né sollevi la stampa accoppiata. Se alcune tessere risultano fragili o con forme scomode vicino a curve del bordo, torna al documento .jigsawproject salvato anziché intervenire su un file macchina già appiattito.",
+          "In JigsawDesigner puoi spostare singoli nodi Bezier in Point Edit oppure nascondere il primo gruppo generato, ampliare Min Slot Distance, scegliere un profilo di incastro aperto più robusto e generare una nuova versione nello stesso file. Mantenere versioni pulite dei progetti master fa risparmiare ore ogni volta che cambi fornitore di legno o spessore del pannello."
+        ],
+        "bullets": [
+          "Controlla la tenuta dell’incastro sia lungo sia trasversalmente alla venatura del compensato.",
+          "Annota nei tuoi appunti di laboratorio velocità, potenza, numero di passaggi e spessore del materiale validati.",
+          "Conserva esportato come SVG il profilo di incastro vincente così i puzzle futuri replicheranno esattamente la tenuta testata."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Scarica modelli iniziali e profili di incastro gratis per esercitarti"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Scopri come progettare profili di incastro più robusti"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Crea più edizioni di difficoltà da una sola sagoma master",
+        "paragraphs": [
+          "Una volta validati sagoma esterna e modello di incastro su materiale reale, puoi costruire un’intera scala di difficoltà — ad esempio un’edizione iniziale da 24 pezzi, una per famiglie da 48 pezzi e una sfida da 100 pezzi — a partire dalla stessa sagoma master chiusa. Lasciando bloccato il livello della silhouette nel .jigsawproject master puoi duplicare il progetto, regolare numero di pezzi desiderato e Grid Size, ricontrollare la larghezza minima dei colli alla nuova scala ed esportare tracciati SVG puliti per ogni formato."
+        ],
+        "bullets": [
+          "Duplica il .jigsawproject master per ogni livello di pezzi mantenendo ogni edizione modificabile in modo indipendente.",
+          "Ricontrolla le punte strette della sagoma quando aumenti i pezzi per evitare minuscoli frammenti lungo il bordo.",
+          "Esporta file SVG con nomi chiari che riportino sagoma, dimensioni finali e numero di pezzi."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Con quanti pezzi conviene iniziare per il primo puzzle a taglio laser?",
+        "answer": "Inizia con 12–24 pezzi su un formato gestibile di 150–240 mm. Pezzi più grandi rendono molto più semplice valutare l’incastro del kerf, la pulizia da bruciature, la rimozione della mascheratura e la tenuta dei colli prima di passare a 48 o oltre 100 pezzi."
+      },
+      {
+        "question": "Serve un’altra app vettoriale desktop per ritoccare i tracciati di puzzle generati?",
+        "answer": "No. JigsawDesigner restituisce il puzzle generato come gruppo SVG modificabile con Livelli, Select, Point Edit e trasformazioni numeriche integrati su Mac, iPad e iPhone."
+      },
+      {
+        "question": "Dove trovo file SVG di puzzle vuoti pronti per fare prove prima di disegnare la mia sagoma?",
+        "answer": "Vai nella sezione Modelli SVG gratis per scaricare puzzle vuoti a taglio singolo da 12, 24, 48 e 100 pezzi più le sagome iniziali a cerchio e a cuore."
+      }
+    ]
+  }
+}

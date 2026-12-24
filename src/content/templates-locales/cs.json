@@ -1,0 +1,243 @@
+{
+  "navLabel": "Šablony SVG zdarma",
+  "homeCardEyebrow": "Vektorové soubory ke stažení",
+  "homeCardTitle": "Šablony puzzle SVG zdarma",
+  "homeCardDescription": "Stáhněte si prázdné šablony puzzle SVG s jednoduchým řezem pro 12, 24, 48 a 100 dílků, obrysy kruhu a srdce i skutečné exporty a profily spojů z JigsawDesigner 1.6.0.",
+  "seoTitle": "Šablona puzzle SVG zdarma (12–100 dílků)",
+  "seoDescription": "Stáhněte si zdarma upravitelné šablony puzzle SVG (12, 24, 48, 100 dílků, kruh, srdce) i řezné linie a otevřené profily spojů z JigsawDesigner 1.6.0.",
+  "eyebrow": "Knihovna šablon SVG zdarma",
+  "title": "Upravitelné šablony puzzle SVG zdarma",
+  "intro": "Stáhněte si čisté geometrické šablony puzzle s jednoduchým řezem, uzavřené výchozí obrysy a reálné exporty SVG z JigsawDesigner 1.6.0. Prohlédněte si cesty v libovolném vektorovém editoru nebo importujte obrys a profil spoje do JigsawDesigner na Macu, iPadu či iPhonu a vygenerujte si vlastní počet dílků.",
+  "starterHeading": "Prázdné geometrické šablony puzzle SVG a obrysy",
+  "starterIntro": "Každý obdélníkový a kruhový soubor odděluje vnější obrys (#111827) od sdílených vnitřních řezných linií na Bézierových křivkách (#1A66CC), takže sousední hrany se řežou jednou místo dvakrát. Soubor srdce nabízí čistý uzavřený obrys připravený k rozdělení na libovolnou hustotu dílků.",
+  "exportedHeading": "Řezné linie a profily spojů exportované z JigsawDesigner 1.6.0",
+  "exportedIntro": "Prozkoumejte skutečné řezné linie SVG exportované z JigsawDesigner 1.6.0 pro nepravidelné obrysy spolu se dvěma otevřenými profily spojů SVG, které můžete rovnou importovat do Editoru šablon.",
+  "guideHeading": "Jak tyto šablony puzzle SVG upravit a připravit k řezu",
+  "guideIntro": "Použijte tyto soubory jako výchozí geometrii pro prototypy, volbu formátu nebo ověření vlastního postupu řezání.",
+  "faqHeading": "Často kladené otázky",
+  "relatedHeading": "Pokračujte v postupech s JigsawDesigner",
+  "labels": {
+    "home": "Domů",
+    "pageName": "Šablony SVG zdarma",
+    "breadcrumbs": "Drobečková navigace",
+    "downloadSvg": "Stáhnout SVG",
+    "pieces": "Rozložení",
+    "dimensions": "Nominální rozměr",
+    "structure": "Struktura SVG",
+    "source": "Zdroj",
+    "usageNoteTitle": "Poznámka k vektorové geometrii",
+    "usageNoteBody": "Všechny šablony jsou poskytovány jako upravitelná vektorová geometrie SVG bez strojních nastavení výkonu, rychlosti nebo kompenzace prořezu. Před řezáním celého materiálu vždy v cílovém řídicím softwaru zkontrolujte jednotky, měřítko, interpretaci tahů a proveďte malý zkušební řez na odřezku.",
+    "ctaTitle": "Potřebujete vlastní počet dílků, obrys nebo tvar spoje?",
+    "ctaDescription": "Otevřete libovolný uzavřený obrys SVG v JigsawDesigner 1.6.0 na Macu, iPadu nebo iPhonu, nakreslete si vlastní otevřený profil spoje Bezier a dolaďte každý uzel. Zdarma máte 5 generování; Premium odemkne neomezené generování a export SVG.",
+    "ctaLabel": "Stáhnout JigsawDesigner z App Store",
+    "ctaAria": "Stáhnout JigsawDesigner z App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Prázdná šablona puzzle SVG — 12 dílků (4×3)",
+      "summary": "Velké do sebe zapadající dílky vhodné pro dětské vkládačky, prototypy ze silnější překližky a rychlé kalibrační testy prořezu (kerf).",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Prázdná šablona puzzle SVG s 12 dílky v mřížce 4 na 3 se zaobleným vnějším okrajem a modrými vnitřními liniemi jednoduchého řezu",
+      "sourceLabel": "Výchozí šablona SVG (jednoduchý řez)",
+      "piecesLabel": "12 dílků (mřížka 4×3)",
+      "dimensionsLabel": "200 × 150 mm pracovní plochy",
+      "structureLabel": "skupiny outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Prázdná šablona puzzle SVG — 24 dílků (6×4)",
+      "summary": "Vyvážený stolní formát pro nalepené fotografie, dárkové vložky do krabiček, výukové listy a akrylové podložky.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Prázdná šablona puzzle SVG s 24 dílky v mřížce 6 na 4 se sdílenými Bézierovými liniemi jednoduchého řezu",
+      "sourceLabel": "Výchozí šablona SVG (jednoduchý řez)",
+      "piecesLabel": "24 dílků (mřížka 6×4)",
+      "dimensionsLabel": "240 × 160 mm pracovní plochy",
+      "structureLabel": "skupiny outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Prázdná šablona puzzle SVG — 48 dílků (8×6)",
+      "summary": "Středně hustá mřížka řezných linií dimenzovaná pro pracovní plochy laserů třídy A4 a projekty z kartonu nebo tenké lipové překližky.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Prázdná šablona puzzle SVG se 48 dílky v mřížce 8 na 6 se střídavými zámky",
+      "sourceLabel": "Výchozí šablona SVG (jednoduchý řez)",
+      "piecesLabel": "48 dílků (mřížka 8×6)",
+      "dimensionsLabel": "320 × 240 mm pracovní plochy",
+      "structureLabel": "skupiny outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Prázdná šablona puzzle SVG — 100 dílků (10×10)",
+      "summary": "Čtvercová mřížka se 100 dílky a kompaktními buňkami 30 × 30 mm pro testování jemné tolerance prořezu a přesného lícování grafiky.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Čtvercová prázdná šablona puzzle SVG se 100 dílky v mřížce 10 na 10",
+      "sourceLabel": "Výchozí šablona SVG (jednoduchý řez)",
+      "piecesLabel": "100 dílků (mřížka 10×10)",
+      "dimensionsLabel": "300 × 300 mm pracovní plochy",
+      "structureLabel": "skupiny outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Kruhová šablona puzzle SVG (9 dílků)",
+      "summary": "Uzavřený kruhový vnější obrys s vnitřními Bézierovými řeznými liniemi čistě oříznutými na obvod kružnice.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Kruhová šablona puzzle SVG s 9 zapadajícími dílky uvnitř kulatého obrysu",
+      "sourceLabel": "Výchozí šablona SVG (jednoduchý řez)",
+      "piecesLabel": "9 dílků uvnitř kruhu",
+      "dimensionsLabel": "192 mm vnější průměr",
+      "structureLabel": "kružnice outer-boundary + oříznuté řezné linie"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Vnější obrys puzzle SVG — Srdce",
+      "summary": "Čistý uzavřený obrys srdce na kubických Bézierových křivkách, připravený k importu do JigsawDesigner a rozdělení na libovolný počet dílků.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Čistá uzavřená vektorová cesta SVG ve tvaru srdce jako obrys pro generování puzzle",
+      "sourceLabel": "Výchozí uzavřený obrys SVG",
+      "piecesLabel": "Vnější obrys (importujte pro generování)",
+      "dimensionsLabel": "176 × 166 mm obrys srdce",
+      "structureLabel": "Jedna uzavřená kubická Bézierova cesta"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Tvarové puzzle SVG — Drak",
+      "summary": "Skutečný výstup SVG vygenerovaný v JigsawDesigner 1.6.0 ze složité neobdélníkové siluety draka.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Tvarové puzzle SVG ve tvaru draka exportované z JigsawDesigner 1.6.0 s liniemi spojů podél nepravidelného obrysu",
+      "sourceLabel": "Export SVG z JigsawDesigner 1.6.0",
+      "piecesLabel": "Řezné linie nepravidelné siluety",
+      "dimensionsLabel": "257 × 276 jednotek SVG",
+      "structureLabel": "Upravitelná skupina Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Tvarové puzzle SVG — Obrys ovoce",
+      "summary": "Botanická silueta vygenerovaná nativním enginem v C++ s upravitelnými vektorovými cestami vrácenými do panelu Vrstvy.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Řezné linie tvarového puzzle SVG ve tvaru ovoce exportované z JigsawDesigner 1.6.0",
+      "sourceLabel": "Export SVG z JigsawDesigner 1.6.0",
+      "piecesLabel": "Řezné linie tvarového puzzle",
+      "dimensionsLabel": "425 × 425 jednotek SVG",
+      "structureLabel": "Upravitelná skupina Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Otevřený profil spoje SVG — List",
+      "summary": "Vlastní asymetrická organická křivka spoje exportovaná z JigsawDesigner. Importujte ji do Editoru šablon pro stylizaci vnitřních hran.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Otevřená Bézierova křivka ve stylu listu jako šablona spoje puzzle SVG z JigsawDesigner 1.6.0",
+      "sourceLabel": "Profil spoje SVG z JigsawDesigner 1.6.0",
+      "piecesLabel": "Otevřená šablona spoje",
+      "dimensionsLabel": "159 × 224 jednotek SVG",
+      "structureLabel": "Jedna otevřená Bézierova cesta spoje"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Otevřený profil spoje SVG — Zaoblený zámek",
+      "summary": "Vyvážený zaoblený profil výstupku pro opakované použití v panelu Šablony v JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Zaoblený otevřený profil spoje puzzle na Bézierově křivce SVG z JigsawDesigner 1.6.0",
+      "sourceLabel": "Profil spoje SVG z JigsawDesigner 1.6.0",
+      "piecesLabel": "Otevřená šablona spoje",
+      "dimensionsLabel": "159 × 224 jednotek SVG",
+      "structureLabel": "Jedna otevřená Bézierova cesta spoje"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Proč záleží na sdílených SVG cestách s jednoduchým řezem",
+      "body": "Řada běžných grafik ukládá každý dílek puzzle jako samostatný uzavřený mnohoúhelník, takže na každé společné hraně leží dvě totožné čáry přesně přes sebe. Při odeslání do laserové řezačky nebo plotru s vlečným nožem zdvojené linie řežou stejný šev dvakrát, rozšiřují prořez a opalují tenké krčky výstupků.",
+      "bullets": [
+        "Obdélníkové i kruhové výchozí SVG zde ukládají vnitřní spoje jako souvislé sdílené cesty ve skupině #internal-cutlines.",
+        "Vnější obvod je oddělen ve skupině #outer-boundary, abyste v řezacím softwaru mohli nejdříve spustit vnitřní řezy a až nakonec vnější ořez."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importujte obrysy nebo profily spojů do JigsawDesigner",
+      "body": "Když potřebujete jinou hustotu dílků, vlastní siluetu (třeba zvíře nebo logo) nebo originální tvar zámku, importujte libovolný uzavřený obrys SVG či otevřenou křivku spoje do JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importujte heart-puzzle-outline-v1.svg (nebo vlastní uzavřené SVG) na plátno a nastavte Grid Size, cílový počet dílků (Target Piece Count) a rozsah Min/Max Slot Distance.",
+        "Importujte slot-leaf-v1.svg nebo slot-round-v1.svg v Editoru šablon a podívejte se, jak táhla otevřené křivky Bezier tvarují generované spoje.",
+        "Po vygenerování přepněte na Úpravu uzlů (Point Edit), posuňte vybrané kotvy, uvolněte těsné rohy u okraje a uložte si opakovaně použitelný soubor .jigsawproject."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Před řezem ověřte jednotky, měřítko a prořez",
+      "body": "Různé vektorové a řezací programy čtou bezjednotkové souřadnice SVG při 96 DPI, 72 DPI nebo 1 jednotka = 1 mm. Před vyříznutím celé desky vždy potvrďte fyzické rozměry.",
+      "bullets": [
+        "Hned po otevření SVG v řezacím programu zkontrolujte šířku a výšku ohraničujícího rámečku a přepočítejte měřítko, pokud nástroj používá výchozí pixelové DPI.",
+        "Vyřízněte testovací výřez 2×2 na odřezku, abyste ověřili lícování dílků a pevnost krčků pro konkrétní tloušťku překližky, MDF, akrylu nebo lepenky."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jsou tyto prázdné šablony puzzle SVG ke stažení zdarma?",
+      "answer": "Ano. Všech šest výchozích geometrických souborů SVG i čtyři ukázkové exporty z JigsawDesigner 1.6.0 si můžete stáhnout přímo z této stránky bez registrace."
+    },
+    {
+      "question": "Mohu změnit velikost šablon SVG bez ztráty plynulosti křivek?",
+      "answer": "Ano. Každá šablona využívá kubické vektorové křivky Bezier místo rastrových pixelů, takže zvětšování i zmenšování zachovává hladké oblouky. Při zmenšení vždy zkontrolujte minimální šířku krčku zámku pro tenké nebo křehké materiály."
+    },
+    {
+      "question": "Jak změním počet dílků nebo tvar spojů?",
+      "answer": "Importujte obrys srdce, obdélník nebo libovolný uzavřený obrys SVG do JigsawDesigner na Macu, iPadu či iPhonu. Zvolte vestavěnou nebo vlastní otevřenou šablonu spoje, nastavte cílový počet dílků a rozsah vzdáleností a vygenerujte novou upravitelnou skupinu řezných linií SVG."
+    },
+    {
+      "question": "V jakém formátu jsou šablony k dispozici?",
+      "answer": "Každá šablona na této stránce je k dispozici ve formátu SVG, což odpovídá nativnímu importu a exportu SVG v JigsawDesigner."
+    },
+    {
+      "question": "Obsahují tyto šablony nastavení rychlosti, výkonu laseru nebo kompenzace prořezu?",
+      "answer": "Ne. Šablony SVG obsahují pouze čistou vektorovou geometrii řezných linií. Pořadí řezu, kompenzaci prořezu, rychlost, výkon i bezpečnostní kontrolu materiálu nastavíte v cílovém řezacím softwaru."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Vlastní šablony spojů",
+      "description": "Kreslete, importujte a opakovaně používejte otevřené profily Bezier v Editoru šablon."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Generátor výsekových forem puzzle",
+      "description": "Seznamte se s vnějšími obrysy, sdílenými řeznými liniemi, zámky, výřezy a vektorovým doladěním."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Laserové řezání puzzle — příprava SVG",
+      "description": "Projděte si kontrolní seznam před odesláním geometrie SVG do softwaru laseru."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Návod na laserové řezání puzzle krok za krokem",
+      "description": "Kompletní postup od přípravy obrysu přes generování a úpravu uzlů až po finální test."
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "navLabel": "Modèles SVG gratuits",
+  "homeCardEyebrow": "Ressources vectorielles à télécharger",
+  "homeCardTitle": "Modèles de Puzzle SVG Gratuits",
+  "homeCardDescription": "Téléchargez des modèles de puzzle vierges à coupe unique en SVG de 12, 24, 48 et 100 pièces, des contours cercle et cœur, ainsi que de vrais exports et profils d’emboîtement JigsawDesigner 1.6.0.",
+  "seoTitle": "Modèles de Puzzle SVG Gratuits (12 à 100 Pièces)",
+  "seoDescription": "Téléchargez des modèles et gabarits de puzzle SVG gratuits (12, 24, 48, 100 pièces, cercle, cœur) et des tracés exportés de JigsawDesigner 1.6.0.",
+  "eyebrow": "Bibliothèque de modèles SVG gratuits",
+  "title": "Modèles et Gabarits de Puzzle SVG Gratuits et Modifiables",
+  "intro": "Téléchargez des modèles géométriques de puzzle propres à coupe unique, des contours fermés de départ et de véritables exports SVG de JigsawDesigner 1.6.0. Examinez les tracés dans n’importe quel éditeur vectoriel ou importez un contour et un gabarit d’emboîtement dans JigsawDesigner sur Mac, iPad ou iPhone pour générer le nombre de pièces voulu.",
+  "starterHeading": "Modèles géométriques de puzzle SVG vierges et contours",
+  "starterIntro": "Chaque fichier rectangulaire et circulaire sépare le bord extérieur (#111827) des lignes de découpe internes partagées à coupe unique en courbes Bezier (#1A66CC) afin que les bords adjacents soient coupés une seule fois au lieu de deux. Le fichier cœur fournit un contour fermé net prêt à être subdivisé avec la densité de pièces souhaitée.",
+  "exportedHeading": "Tracés de découpe et profils d’emboîtement exportés de JigsawDesigner 1.6.0",
+  "exportedIntro": "Explorez de véritables tracés de découpe SVG exportés depuis JigsawDesigner 1.6.0 sur des contours irréguliers, accompagnés de deux profils d’emboîtement SVG à tracé ouvert que vous pouvez importer directement dans l’éditeur de modèles.",
+  "guideHeading": "Comment personnaliser et préparer ces modèles SVG",
+  "guideIntro": "Utilisez ces fichiers comme géométrie de départ pour vos prototypes, le dimensionnement de vos mises en page ou les essais sur votre chaîne de découpe.",
+  "faqHeading": "Questions fréquentes",
+  "relatedHeading": "Poursuivre avec les flux de travail JigsawDesigner",
+  "labels": {
+    "home": "Accueil",
+    "pageName": "Modèles SVG gratuits",
+    "breadcrumbs": "Fil d’Ariane",
+    "downloadSvg": "Télécharger le SVG",
+    "pieces": "Disposition",
+    "dimensions": "Format nominal",
+    "structure": "Structure SVG",
+    "source": "Source",
+    "usageNoteTitle": "Note sur la géométrie vectorielle",
+    "usageNoteBody": "Tous les modèles sont fournis sous forme de géométrie vectorielle SVG modifiable, sans réglages machine de puissance, de vitesse ni de trait de coupe (kerf). Vérifiez toujours les unités, l’échelle et l’interprétation des contours, et réalisez un petit essai sur chute dans votre logiciel de découpe avant d’engager votre matériau.",
+    "ctaTitle": "Besoin d’un nombre de pièces, d’un contour ou d’un emboîtement sur mesure ?",
+    "ctaDescription": "Ouvrez n’importe quel contour SVG fermé dans JigsawDesigner 1.6.0 sur Mac, iPad ou iPhone, tracez votre propre profil d’emboîtement Bezier ouvert et affinez chaque point d’ancrage. Inclut 5 générations offertes ; Premium débloque la génération illimitée et l’export SVG.",
+    "ctaLabel": "Télécharger JigsawDesigner sur l’App Store",
+    "ctaAria": "Télécharger JigsawDesigner sur l’App Store"
+  },
+  "starterTemplates": [
+    {
+      "id": "blank-12-piece",
+      "category": "starter-grid",
+      "title": "Modèle de Puzzle SVG vierge 12 pièces (4×3)",
+      "summary": "Grandes pièces emboîtables adaptées aux plateaux pour jeunes enfants, aux prototypes en contreplaqué épais et aux tests rapides de réglage du kerf.",
+      "src": "/templates/blank-puzzle-12-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
+      "alt": "Modèle de puzzle SVG vierge de 12 pièces 4 par 3 avec bord extérieur arrondi et emboîtements internes bleus à coupe unique",
+      "sourceLabel": "Modèle SVG de départ à coupe unique",
+      "piecesLabel": "12 pièces (grille 4×3)",
+      "dimensionsLabel": "Zone active 200 × 150 mm",
+      "structureLabel": "Groupes outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-24-piece",
+      "category": "starter-grid",
+      "title": "Modèle de Puzzle SVG vierge 24 pièces (6×4)",
+      "summary": "Format de table équilibré pour montages photo, inserts de coffrets cadeaux, supports pédagogiques et plateaux en acrylique.",
+      "src": "/templates/blank-puzzle-24-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-24-piece-6x4.svg",
+      "alt": "Modèle de puzzle SVG vierge de 24 pièces 6 par 4 avec lignes d’emboîtement Bezier à coupe unique",
+      "sourceLabel": "Modèle SVG de départ à coupe unique",
+      "piecesLabel": "24 pièces (grille 6×4)",
+      "dimensionsLabel": "Zone active 240 × 160 mm",
+      "structureLabel": "Groupes outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-48-piece",
+      "category": "starter-grid",
+      "title": "Modèle de Puzzle SVG vierge 48 pièces (8×6)",
+      "summary": "Grille de découpe de densité moyenne dimensionnée pour les plateaux laser de format A4 et les projets sur carton épais ou tilleul fin.",
+      "src": "/templates/blank-puzzle-48-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-48-piece-8x6.svg",
+      "alt": "Modèle de puzzle SVG vierge de 48 pièces 8 par 6 avec tenons d’emboîtement alternés",
+      "sourceLabel": "Modèle SVG de départ à coupe unique",
+      "piecesLabel": "48 pièces (grille 8×6)",
+      "dimensionsLabel": "Zone active 320 × 240 mm",
+      "structureLabel": "Groupes outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "blank-100-piece",
+      "category": "starter-grid",
+      "title": "Modèle de Puzzle SVG vierge 100 pièces (10×10)",
+      "summary": "Grille carrée de 100 pièces aux cellules compactes de 30 × 30 mm pour vérifier les tolérances fines de kerf et le repérage de visuels détaillés.",
+      "src": "/templates/blank-puzzle-100-piece-v1.svg",
+      "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
+      "alt": "Modèle de puzzle SVG vierge carré de 100 pièces 10 par 10",
+      "sourceLabel": "Modèle SVG de départ à coupe unique",
+      "piecesLabel": "100 pièces (grille 10×10)",
+      "dimensionsLabel": "Zone active 300 × 300 mm",
+      "structureLabel": "Groupes outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "circle-9-piece",
+      "category": "shaped-outline",
+      "title": "Modèle de Puzzle Circulaire SVG (9 pièces)",
+      "summary": "Contour extérieur circulaire fermé avec tracés internes Bezier ajustés avec netteté jusqu’à la circonférence.",
+      "src": "/templates/circle-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-circle-9-piece.svg",
+      "alt": "Modèle de puzzle circulaire SVG de 9 pièces emboîtables dans un contour extérieur rond",
+      "sourceLabel": "Modèle SVG de départ à coupe unique",
+      "piecesLabel": "9 pièces dans un cercle",
+      "dimensionsLabel": "Diamètre extérieur 192 mm",
+      "structureLabel": "Cercle outer-boundary + lignes ajustées"
+    },
+    {
+      "id": "heart-outline",
+      "category": "shaped-outline",
+      "title": "Contour Extérieur SVG de Puzzle Cœur",
+      "summary": "Contour fermé de cœur propre en courbe Bezier cubique, prêt à être importé dans JigsawDesigner et subdivisé selon le nombre de pièces voulu.",
+      "src": "/templates/heart-puzzle-outline-v1.svg",
+      "filename": "jigsawdesigner-heart-boundary-outline.svg",
+      "alt": "Tracé vectoriel SVG de contour extérieur fermé en forme de cœur pour créer un puzzle personnalisé",
+      "sourceLabel": "SVG de départ à contour fermé",
+      "piecesLabel": "Contour extérieur (importer pour générer)",
+      "dimensionsLabel": "Contour cœur 176 × 166 mm",
+      "structureLabel": "Un seul tracé Bezier cubique fermé"
+    }
+  ],
+  "exportedTemplates": [
+    {
+      "id": "exported-dragon",
+      "category": "exported-example",
+      "title": "Tracés de découpe SVG Puzzle Dragon",
+      "summary": "Export SVG réel généré dans JigsawDesigner 1.6.0 à partir d’une silhouette complexe non rectangulaire de dragon.",
+      "src": "/product/dragon-v1.svg",
+      "filename": "jigsawdesigner-v1-6-dragon-example.svg",
+      "alt": "Puzzle SVG en forme de dragon exporté depuis JigsawDesigner 1.6.0 montrant les emboîtements le long d’un contour irrégulier",
+      "sourceLabel": "SVG exporté de JigsawDesigner 1.6.0",
+      "piecesLabel": "Tracés sur silhouette irrégulière",
+      "dimensionsLabel": "257 × 276 unités SVG",
+      "structureLabel": "Groupe modifiable Generated Jigsaw"
+    },
+    {
+      "id": "exported-fruit",
+      "category": "exported-example",
+      "title": "Tracés de découpe SVG Puzzle Fruits",
+      "summary": "Silhouette botanique façonnée générée par le moteur natif C++ avec des tracés vectoriels modifiables renvoyés dans Calques.",
+      "src": "/product/fruit-v1.svg",
+      "filename": "jigsawdesigner-v1-6-fruit-example.svg",
+      "alt": "Tracés de découpe SVG d’un puzzle en forme de fruits exportés depuis JigsawDesigner 1.6.0",
+      "sourceLabel": "SVG exporté de JigsawDesigner 1.6.0",
+      "piecesLabel": "Tracés de puzzle sur forme libre",
+      "dimensionsLabel": "425 × 425 unités SVG",
+      "structureLabel": "Groupe modifiable Generated Jigsaw"
+    },
+    {
+      "id": "slot-leaf",
+      "category": "slot-profile",
+      "title": "Profil d’emboîtement SVG à tracé ouvert Feuille",
+      "summary": "Courbe d’emboîtement organique asymétrique exportée depuis JigsawDesigner. Importez-la dans l’éditeur de modèles pour styliser les bords internes.",
+      "src": "/product/slot-leaf-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-leaf.svg",
+      "alt": "Modèle d’emboîtement SVG à tracé Bezier ouvert style feuille issu de JigsawDesigner 1.6.0",
+      "sourceLabel": "Profil d’emboîtement SVG JigsawDesigner 1.6.0",
+      "piecesLabel": "Modèle d’emboîtement à tracé ouvert",
+      "dimensionsLabel": "159 × 224 unités SVG",
+      "structureLabel": "Un seul tracé Bezier de jonction ouvert"
+    },
+    {
+      "id": "slot-round",
+      "category": "slot-profile",
+      "title": "Profil d’emboîtement SVG à tracé ouvert Arrondi",
+      "summary": "Profil courbe équilibré pour réutiliser un style de jonction soigné dans le panneau Modèles de JigsawDesigner.",
+      "src": "/product/slot-round-v1.svg",
+      "filename": "jigsawdesigner-slot-profile-round.svg",
+      "alt": "Modèle d’emboîtement SVG à tracé Bezier ouvert arrondi issu de JigsawDesigner 1.6.0",
+      "sourceLabel": "Profil d’emboîtement SVG JigsawDesigner 1.6.0",
+      "piecesLabel": "Modèle d’emboîtement à tracé ouvert",
+      "dimensionsLabel": "159 × 224 unités SVG",
+      "structureLabel": "Un seul tracé Bezier de jonction ouvert"
+    }
+  ],
+  "guideSteps": [
+    {
+      "id": "why-single-cut",
+      "title": "1. Pourquoi les tracés SVG partagés à coupe unique comptent",
+      "body": "De nombreux fichiers génériques exportent chaque pièce de puzzle comme un polygone fermé distinct, superposant deux lignes identiques sur chaque jonction partagée. Envoyées à une découpeuse laser ou à un traceur de découpe, ces lignes doublées passent deux fois sur la même couture, élargissant le trait de coupe et brûlant les cous fins.",
+      "bullets": [
+        "Les fichiers SVG rectangulaires et circulaires proposés ici regroupent les jonctions internes sous forme de tracés continus partagés dans #internal-cutlines.",
+        "Le périmètre extérieur est isolé dans #outer-boundary pour exécuter d’abord les coupes internes puis la découpe extérieure en dernier dans votre logiciel de pilotage."
+      ]
+    },
+    {
+      "id": "customize-in-app",
+      "title": "2. Importer des contours ou profils d’emboîtement dans JigsawDesigner",
+      "body": "Lorsque vous avez besoin d’une autre densité de pièces, d’une silhouette personnalisée comme un animal ou un logo, ou de votre propre forme de tenon, importez tout contour SVG fermé ou courbe d’emboîtement ouverte dans JigsawDesigner 1.6.0.",
+      "bullets": [
+        "Importez heart-puzzle-outline-v1.svg (ou votre propre SVG fermé) sur le canevas, puis réglez Grid Size, le nombre de pièces cible et Min/Max Slot Distance.",
+        "Importez slot-leaf-v1.svg ou slot-round-v1.svg dans l’éditeur de modèles pour observer comment les poignées Bezier ouvertes sculptent les emboîtements générés.",
+        "Passez en Point Edit après la génération pour déplacer des points d’ancrage, adoucir les angles serrés près du bord et enregistrer un fichier .jigsawproject réutilisable."
+      ]
+    },
+    {
+      "id": "preflight-before-cut",
+      "title": "3. Contrôler les unités, l’échelle et le kerf en aval",
+      "body": "Selon le logiciel vectoriel ou laser, les coordonnées SVG sans unité sont interprétées à 96 DPI, 72 DPI ou 1 unité = 1 mm. Vérifiez toujours les dimensions physiques avant de découper une plaque entière.",
+      "bullets": [
+        "Contrôlez la largeur et la hauteur du cadre englobant dès l’ouverture du SVG dans votre logiciel de découpe et redimensionnez si l’outil applique par défaut une résolution en pixels.",
+        "Découpez un échantillon 2×2 dans une chute pour vérifier le jeu d’assemblage et la solidité des cous selon votre épaisseur exacte de contreplaqué, MDF, acrylique ou carton gris."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Ces modèles de puzzle SVG vierges sont-ils gratuits ?",
+      "answer": "Oui. Vous pouvez télécharger les six fichiers SVG géométriques de départ et les quatre exemples exportés de JigsawDesigner 1.6.0 directement depuis cette page sans créer de compte."
+    },
+    {
+      "question": "Puis-je redimensionner les modèles SVG sans perdre la fluidité des courbes ?",
+      "answer": "Oui. Chaque modèle repose sur des tracés vectoriels Bezier cubiques et non sur des pixels, si bien que le changement d’échelle conserve des courbes lisses. Vérifiez toutefois la largeur minimale du cou des tenons après réduction pour les matériaux fins ou cassants."
+    },
+    {
+      "question": "Comment modifier le nombre de pièces ou la forme des emboîtements ?",
+      "answer": "Importez le contour cœur, un rectangle ou tout contour SVG fermé dans JigsawDesigner sur Mac, iPad ou iPhone. Choisissez un modèle d’emboîtement à tracé ouvert intégré ou personnalisé, définissez le nombre de pièces cible et la plage de distance, puis générez un nouveau groupe de découpe SVG modifiable."
+    },
+    {
+      "question": "Dans quel format les modèles sont-ils fournis ?",
+      "answer": "Chaque modèle de cette page est fourni au format SVG, cohérent avec le flux natif d’importation et d’exportation SVG de JigsawDesigner."
+    },
+    {
+      "question": "Ces modèles contiennent-ils des réglages laser de vitesse, puissance ou kerf ?",
+      "answer": "Non. Les modèles SVG fournissent uniquement une géométrie vectorielle propre de lignes de découpe. Définissez l’ordre de coupe, le décalage de kerf, la vitesse, la puissance et les contrôles matière dans votre logiciel de découpe."
+    }
+  ],
+  "related": [
+    {
+      "href": "/custom-jigsaw-puzzle-template",
+      "title": "Gabarits d’emboîtement personnalisés",
+      "description": "Dessinez, importez et réutilisez des profils de jonction Bezier à tracé ouvert dans l’éditeur de modèles."
+    },
+    {
+      "href": "/jigsaw-dieline-generator",
+      "title": "Générateur de tracés de découpe",
+      "description": "Maîtrisez contours extérieurs, coupes partagées, tenons, encoches et affinage vectoriel."
+    },
+    {
+      "href": "/laser-cut-jigsaw-puzzle-svg",
+      "title": "Flux SVG pour puzzle découpe laser",
+      "description": "Suivez la liste de contrôle avant d’envoyer vos tracés SVG vers votre logiciel de découpe laser."
+    },
+    {
+      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+      "title": "Guide pas à pas du puzzle laser",
+      "description": "Suivez chaque étape : préparation du contour, génération, édition des points et validation sur chute."
+    }
+  ]
+}

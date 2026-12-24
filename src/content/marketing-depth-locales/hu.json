@@ -1,0 +1,345 @@
+{
+  "jigsaw-puzzle-generator": {
+    "seoTitle": "Puzzle generátor és SVG vágásivonal-tervező szoftver",
+    "seoDescription": "Generálj szerkeszthető puzzle SVG vágási vonalakat bármilyen zárt körvonalból Macen, iPaden és iPhone-on. Állítsd be a darabszámot, illesztéseket és pontokat.",
+    "extraSections": [
+      {
+        "id": "boundary-preparation-rules",
+        "title": "Tiszta, zárt körvonalak előkészítése a megbízható generáláshoz",
+        "paragraphs": [
+          "Minden generált kirakó vágási vonalainak minősége a zárt külső körvonallal kezdődik. Míg az egyszerű téglalap alakú kirakók egyértelműek, az egyedi sziluettek — például állatfigurák, logók, növényi formák vagy ünnepi díszek — geometriai határeseteket hoznak elő, ha az ívek túl szorosan összeszűkülnek vagy a görbe önmagát metszi. A körvonal tudatos előkészítése a natív C++ motor futtatása előtt megelőzi a vékony szilánkok és törékeny peremdarabok kialakulását.",
+          "A JigsawDesigner 1.6.0 alkalmazásban először nyisd meg az importált SVG-t a Rétegek (Layers) panelen, és ellenőrizd, hogy a kívánt külső körvonal egyetlen összefüggő zárt útvonal-e, nem pedig több különálló vonalszakasz. Ha a kiinduló rajz vázlatból vagy automatikus vektorizálásból származik, használd a Pontszerkesztés (Point Edit) eszközt a sima íveken összetorlódott mikropontok ritkítására, és győződj meg arról, hogy a keskeny nyúlványok szélesebbek a tervezett darabszélességnél."
+        ],
+        "bullets": [
+          "Tartsd a cél külső sziluettet egyetlen zárt vektoros útvonalként, önmagát metsző hurkok nélkül.",
+          "Egyszerűsítsd a túl sűrű csomópont-csoportokat, hogy a szegélymetszések simák és kiszámíthatók maradjanak.",
+          "Ellenőrizd a keskeny részleteket (például füleket, farkakat vagy vékony szárakat) a Grid Size értékéhez viszonyítva, hogy a darabok vágás után is stabilak maradjanak.",
+          "Generálás előtt zárold vagy rejtsd el a díszítő grafikát és a referenciarétegeket."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ingyenes kiinduló körvonalak és üres puzzle sablon SVG-k letöltése"
+          },
+          {
+            "href": "/help/jigsaw-generation",
+            "label": "A generálási paraméterek teljes leírása"
+          }
+        ]
+      },
+      {
+        "id": "parameter-tuning-playbook",
+        "title": "A darabszám, a rácsméret és az illesztési távolság összehangolása",
+        "paragraphs": [
+          "Ahelyett, hogy egykattintásos fekete dobozként kezelnék a puzzle generátort, a tapasztalt kirakótervezők két-három gyors paraméterpróbával hangolják össze a vizuális ritmust és a szerkezeti tartósságot. A Target Piece Count a teljes sűrűségi célt adja meg, míg a Grid Size azt a térbeli felosztási léptéket szabályozza, amely a szabálytalan körvonalakat szomszédos darabokra bontja.",
+          "A Minimum és Maximum Slot Distance határozza meg, milyen közel kerülhet egy fül vagy bemetszés egy sarokhoz vagy szomszédos illesztéshez. Vastagabb alapanyagokon — például 4–6 mm-es rétegelt lemezen vagy öntött akrilon — a Minimum Slot Distance növelése kényelmes távolságban tartja az illesztéseket az éles csomópontoktól, így a vékony fülek nem törnek el összeállításkor. Könnyű lemezkartonhoz vagy részletgazdag dísztárgyakhoz a szűkebb tartomány gyakoribb kapcsolódást tesz lehetővé a rövid belső éleken is.",
+          "Mivel a JigsawDesigner minden generálást külön, szerkeszthető csoportként ad vissza a Rétegek (Layers) panelen, egymás mellett összehasonlíthatod a változatokat, a láthatóság kapcsolgatásával értékelheted a peremek egyensúlyát, majd a legtisztább verziót elmentheted a .jigsawproject csomagban a végső SVG-export előtt."
+        ],
+        "bullets": [
+          "Kezdj alacsonyabb darabszámmal a sziluett felosztásának ellenőrzéséhez, mielőtt növeled a sűrűséget.",
+          "Növeld a Minimum Slot Distance értéket kicsinyített elrendezésnél vagy vastagabb fa- és akrillapoknál.",
+          "Egyedi nyitott útvonalú illesztési sablonokhoz először kissé alacsonyabb sűrűséget próbálj, hogy az organikus füleknek legyen terük.",
+          "Őrizz meg egy érintetlen körvonalréteget a .jigsawproject fájlban, így pillanatok alatt generálhatsz eltérő méretű változatokat."
+        ],
+        "note": "Azonnali kiinduló geometriára van szükséged? Tölts le 12, 24, 48 vagy 100 darabos üres puzzle SVG sablont vagy zárt szív körvonalat az Ingyenes SVG sablonok gyűjteményünkből, és próbáld ki a paramétereket a JigsawDesignerben."
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Tud a JigsawDesigner nem téglalap alakú, egyedi formákon belül is kirakót generálni?",
+        "answer": "Igen. Rajzolj egyedi zárt körvonalat a Bezier, Ceruza (Pencil), Kör vagy Sokszög eszközökkel, vagy importálj meglévő zárt SVG sziluettet. A natív motor ezen a határon belül építi fel a belső vágási vonalakat, és szerkeszthető csoportként adja vissza őket."
+      },
+      {
+        "question": "Miben más egy natív Apple puzzle generátor a böngészőben futó generátorokhoz képest?",
+        "answer": "A böngészős generátorok többnyire zárt, alig szerkeszthető rácsfájlt adnak. A JigsawDesigner natív C++ generálást ötvöz teljes vektorszerkesztővel Macen, iPaden és iPhone-on — egyedi nyitott Bezier illesztési profilokkal, Rétegek (Layers) kezeléssel, Pontszerkesztéssel (Point Edit) és helyi .jigsawproject fájlokkal."
+      },
+      {
+        "question": "Ki tudok igazítani egyetlen kényelmetlen alakú darabot a vágási vonalak generálása után?",
+        "answer": "Igen. Nyisd ki a generált csoportot a Rétegek (Layers) panelen, jelöld ki az adott útvonalat, majd válts Pontszerkesztés (Point Edit) módra az egyes csomópontok elmozdításához vagy a Bezier vezérlőkarok finomításához SVG-export előtt."
+      }
+    ]
+  },
+  "jigsaw-dieline-generator": {
+    "seoTitle": "Puzzle stancrajz generátor — egyedi SVG vágási vonalak",
+    "seoDescription": "Tervezz egyedi puzzle stancrajzokat szerkeszthető SVG vágási vonalakkal, Bezier profilokkal, Rétegekkel és Pontszerkesztéssel Macen, iPaden és iPhone-on.",
+    "extraSections": [
+      {
+        "id": "single-cut-vs-closed-piece",
+        "title": "Egymenetes közös stancrajz kontra darabonkénti zárt sokszögek",
+        "paragraphs": [
+          "A nyomdai csomagolásgyártásban és a fa kirakók készítésénél a stancrajz geometriája dönti el, milyen tisztán választja el a vágófej vagy a stancszerszám a szomszédos darabokat. Egy tiszta, egymenetes stancrajz minden belső illesztést egyetlen közös vektoros útvonalként tárol, ahelyett hogy két zárt darabkörvonalat fektetne pontosan egymásra.",
+          "Ha két átfedő él azonos koordinátákon fut, a lézersugár kétszer halad végig minden közös vonalon — megduplázva az égésnyomot, kiszélesítve a fizikai vágásrést (kerf) és fellazítva a kész kirakó illeszkedését. Még vágóplottereken is felszakítja a karton rostjait a dupla menet a szűk fülnyakaknál. A generált SVG megvizsgálása a Rétegek (Layers) panelen és 400%–1600%-os nagyításban a JigsawDesignerben segít meggyőződni róla, hogy a belső vágási vonalak tiszták maradnak a továbbadás előtt."
+        ],
+        "bullets": [
+          "Válaszd külön a külső körvonalat a belső vágási vonalaktól, hogy a gép előbb a belső illesztéseket, majd utoljára a külső keretet vágja ki.",
+          "Kerüld az átfedő dupla vonalakat, amelyek kétszeres megperzselődést vagy papírszakadást okoznak.",
+          "SVG-export előtt vizsgáld meg Pontszerkesztéssel (Point Edit) az ívelt külső peremek menti szűk találkozásokat.",
+          "Kombinált nyomtatás-és-vágás (print-and-cut) projekteknél tartsd szigorúan külön a nyomdai illesztőjeleket és grafikai rétegeket a vágási útvonalaktól."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Egymenetes stancrajz minta SVG-k megtekintése és letöltése"
+          },
+          {
+            "href": "/laser-cut-jigsaw-puzzle-svg",
+            "label": "A lézervágott puzzle SVG ellenőrzési munkafolyamata"
+          }
+        ]
+      },
+      {
+        "id": "interlock-geometry-engineering",
+        "title": "Tartós fülnyakak és tiszta peremsarkok tervezése",
+        "paragraphs": [
+          "Minden összekapcsolódó stancrajz egyensúlyt keres az összetartó erő és a szakadási szilárdság között. A fül nyakának legkeskenyebb pontja határozza meg, mennyire bírják a darabok az ismételt összeállítást és szétszedést kartonban, lemezkartonban, hársfa rétegelt lemezben vagy akrilban. Ha a nyak túl szűk az anyagvastagsághoz képest, a darabok kicsomagoláskor eltörhetnek; ha a fül feje túl lapos, az összeállított részek felemeléskor szétcsúsznak.",
+          "A JigsawDesigner Sablonszerkesztőjével (Template Editor) és a generálás utáni Pontszerkesztés (Point Edit) móddal a teljes profilt és a helyi geometriát egyaránt kézben tartod. Készíthetsz lágyabb, széles nyakú illesztési sablont vastag keményfához vagy gyerekeknek szóló kirakókhoz, illetve határozottabb klasszikus fülprofilt vékony rétegelt lemezhez vagy kasírozott kartonhoz, majd egyesével finomíthatod a csomópontokat ott, ahol egy belső vonal szabálytalan sziluettel találkozik."
+        ],
+        "bullets": [
+          "Igazítsd a nyakszélességet az anyagvastagsághoz: a vastagabb lemezek szélesebb nyakat és lágyabb belső íveket igényelnek.",
+          "Ellenőrizd a hegyes szögeket, ahol egy belső vágási vonal ívelt külső sziluetthez ér — mozgasd a végpontot merőlegesebb irányba a törékeny csúcsok elkerüléséhez.",
+          "Exportáld a újrahasznosítható illesztési sablon SVG-ket a projekt mellé, hogy a teljes termékcsaládod egységes illeszkedési élményt nyújtson."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hogyan igazítsam a nyomtatott grafikát egy puzzle stancrajz SVG-hez?",
+        "answer": "Helyezd az exportált stancrajz SVG-t külön, nem nyomtatandó vágási rétegre a tördelő- vagy RIP-szoftveredben, igazítsd a befoglaló keretét a kifutóval ellátott nyomtatási területhez, majd próbadarab előtt ellenőrizd a fizikai méreteket milliméterben vagy hüvelykben."
+      },
+      {
+        "question": "Mi a különbség a puzzle stancrajz és a figurális (Whimsy) darab között?",
+        "answer": "A stancrajz a teljes vektoros vágásminta, amely a külső körvonalat és az összes belső darabelválasztó vonalat lefedi. A Whimsy egy felismerhető figurális sziluettel rendelkező különleges darab a kirakón belül. A JigsawDesigner nem generál automatikusan Whimsy darabokat; tudatosan rajzolhatsz vagy importálhatsz egyedi körvonalakat, és ellenőrizheted, hogyan csatlakoznak a környező vágási vonalakhoz."
+      },
+      {
+        "question": "Használhatok egyetlen egyedi stancstílust több különböző kirakóméretnél?",
+        "answer": "Igen. Mentsd el a nyitott útvonalú illesztési profilodat a Sablonok (Templates) panelen (vagy exportáld önálló sablon SVG-ként), majd alkalmazd eltérő méretű és darabszámú új körvonalakra."
+      }
+    ]
+  },
+  "laser-cut-jigsaw-puzzle-svg": {
+    "seoTitle": "Lézervágott puzzle SVG munkafolyamat és ellenőrzés",
+    "seoDescription": "Készíts tiszta lézervágott puzzle SVG vonalakat JigsawDesignerben, majd ellenőrizd a méretarányt, vágási sorrendet és kerfet LightBurn, xTool vagy Glowforge alatt.",
+    "extraSections": [
+      {
+        "id": "units-scale-and-layer-handoff",
+        "title": "SVG-mértékegységek, vonalszínek és vágási sorrend ellenőrzése importáláskor",
+        "paragraphs": [
+          "A tervezőalkalmazásból a lézervezérlő szoftverbe való átvitel egyik leggyakoribb meglepetése a váratlan átméreteződés. A fogadó program importálási beállításaitól függően az SVG koordinátái 96 DPI, 72 DPI vagy közvetlen milliméteres egységként értelmeződhetnek. Importálás után azonnal ellenőrizd a befoglaló keret szélességét és magasságát milliméterben vagy hüvelykben, és zárold a képarányt, ha átméretezésre van szükség.",
+          "Ugyanennyire fontos a vágási sorrend. Ha a lézer először a kirakó külső peremét vágja ki, a teljes lap kissé lejjebb süllyedhet a méhsejtrácsra vagy elmozdulhat a levegőrásegítés (air assist) alatt, mielőtt a belső vonalak elkészülnének, rontva a többi darab illeszkedését. A külső körvonal elkülönítése a belső vágási vonalaktól lehetővé teszi, hogy a lézerszoftver a belső vonalakat korábbi, a külső keretet pedig utolsó vágási rétegre tegye."
+        ],
+        "bullets": [
+          "Az SVG importálása után azonnal ellenőrizd a pontos fizikai méreteket a vágószoftverben.",
+          "Állítsd be, hogy a belső elválasztó vágási vonalak a külső peremkörvonal előtt fussanak le.",
+          "Ellenőrizd a csomópontok számát, és a munka indítása előtt távolíts el minden rejtett referenciaalakzatot vagy nem vágandó grafikai réteget.",
+          "Kapcsold ki a véletlen kitöltés-gravírozást (fill) a vágási rétegeken, hogy minden útvonal szigorúan vonalvágásként fusson."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Teszteld a lézervágódat ingyenes egymenetes kiinduló SVG-kkel"
+          },
+          {
+            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+            "label": "Kövesd a teljes 6 lépéses lézervágott puzzle útmutatót"
+          }
+        ]
+      },
+      {
+        "id": "kerf-and-material-test-grid",
+        "title": "Kis vágásrés- (kerf) és anyagkalibrációs próba futtatása elsőként",
+        "paragraphs": [
+          "Minden lézeroptika meghatározott szélességű anyagot távolít el vágáskor — ezt nevezzük vágásrésnek (kerf), amely jellemzően 0,08 mm és 0,25 mm között mozog a fókuszlencsétől, a dióda vagy CO2 hullámhossztól, a levegőrásegítéstől és az anyag sűrűségétől függően. Mivel a közös egymenetes puzzle-vágás mindkét érintkező élből egyszerre vesz le kerfet, próba nélkül a darabok puhafán túl lazán illeszkedhetnek, agresszív kerf-kompenzációnál pedig torzulhatnak a kis fülek.",
+          "Mielőtt teljes 48 vagy 100 darabos táblát vágnál, vágj le vagy generálj egy tömör, 4–9 darabos próbamezőt pontosan ugyanarra a lemezre, ragasztóhátoldalra vagy maszkolt rétegelt lemezre, amelyet használni fogsz. Valódi fényben ellenőrizd az élek tisztaságát, a füstnyom mértékét, a fülnyakak tartósságát és az összeállítás érzetét, majd rögzítsd a bevált gépprofilt a vágószoftverben, miközben a forrás .jigsawproject fájlt tisztán verziózva megőrzöd a JigsawDesignerben."
+        ],
+        "bullets": [
+          "Ugyanolyan anyagvastagságon, maszkolószalaggal és felkasírozott nyomattal tesztelj — mindegyik módosítja a fókuszt és a vágási viselkedést.",
+          "Ellenőrizd a rétegelt lemez vagy MDF hátoldalát visszaverődési égésnyomok szempontjából, és győződj meg róla, hogy a darabok kézi erőltetés nélkül kiesnek.",
+          "Módosítsd a darabsűrűséget vagy szélesítsd a fülnyakakat a JigsawDesignerben, ha a keskeny fülek sűrű fán megégnek vagy meggyengülnek."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Miért kell lézervágón a belső puzzle-vonalakat a külső keret előtt kivágni?",
+        "answer": "Ha a külső körvonalat vágod utoljára, a tábla végig rögzítve marad a környező lemezben, amíg az összes belső illesztés elkészül, így nem mozdul el vagy billen meg a levegőrásegítéstől és a méhsejtrácsra eséstől."
+      },
+      {
+        "question": "Miért jelent meg az SVG más fizikai méretben a lézerszoftveremben?",
+        "answer": "Az egyes vektoros és lézervezérlő programok alapértelmezetten 96 DPI, 72 DPI vagy 1 egység = 1 mm szerint olvassák az SVG fájlokat. Importáláskor rögtön ellenőrizd a befoglaló keret méreteit, és arányosan skálázd a kívánt kész szélességre és magasságra."
+      },
+      {
+        "question": "Előkészíthetem a kirakó geometriáját és az egyedi fülformát iPaden, mielőtt átviszem a lézervágó gépére?",
+        "answer": "Igen. A JigsawDesigner natívan fut Macen, iPaden és iPhone-on. iPaden vagy iPhone-on megtervezheted és finomíthatod a vágási vonalakat, exportálhatod az SVG-t, majd átküldheted a lézervágóhoz csatlakoztatott munkaállomásra."
+      }
+    ]
+  },
+  "custom-jigsaw-puzzle-template": {
+    "seoTitle": "Egyedi puzzle sablon és nyitott SVG illesztési profilok",
+    "seoDescription": "Készíts és importálj nyitott Bezier illesztési sablonokat JigsawDesignerben, vagy tölts le ingyenes puzzle SVG sablonokat Macre, iPadre és iPhone-ra.",
+    "extraSections": [
+      {
+        "id": "anatomy-of-open-slot-path",
+        "title": "A jól működő, nyitott útvonalú illesztési sablon felépítése",
+        "paragraphs": [
+          "A zárt kirakó-külső körvonallal ellentétben a JigsawDesigner illesztési sablonja nyitott vektoros görbe, amely meghatározza, hogyan halad egy él a kezdőponttól a végpontig a középen elhelyezkedő jellegzetes kapcsolódási formával. Ha ez a görbe nyitott és egyszakaszos marad, a natív motor simán tudja méretezni, tájolni és elhelyezni a profilt a belső illesztések mentén.",
+          "A jól bevált egyedi sablonok három szerkezeti elvet követnek: kiegyensúlyozott belépő és kilépő érintők, hogy az él éles törések nélkül csatlakozzon; szándékosan megválasztott, elég széles fülnyak, amely kibírja a kiválasztott anyag vágását; valamint visszafogott csomópontszám — jellemzően négy-nyolc pontosan elhelyezett Bezier csomópont több tucat zajos pont helyett. Kevesebb, tisztább vezérlőkar simább íveket ad rövid és hosszú éleken egyaránt."
+        ],
+        "bullets": [
+          "Kezdd és fejezd be a nyitott görbét tisztán egy kiszámítható alapvonal mentén, hogy az átmenetek folyamatosak maradjanak.",
+          "Használd tudatosan a vezérlőkarok szimmetriáját — szimmetrikus görbéket a klasszikus egyensúlyhoz, vagy kontrollált aszimmetriát az organikus levél- és hullámformákhoz.",
+          "Kerüld a hajszálvékony hurkokat vagy önmagukat metsző szakaszokat az illesztési görbén belül, amelyek vágáskor átvághatják a darabot.",
+          "Próbálj ki minden új egyedi profilt alacsony és magas darabszámmal is, hogy lásd, hogyan skálázódik a rövid pereméleken."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Levél és Lekerekített illesztési profil SVG-k letöltése tanulmányozáshoz"
+          },
+          {
+            "href": "/help/templates",
+            "label": "A Sablonszerkesztő teljes útmutatójának megnyitása"
+          }
+        ]
+      },
+      {
+        "id": "template-library-portability",
+        "title": "Újrahasznosítható műhely-sablontár építése Mac, iPad és iPhone között",
+        "paragraphs": [
+          "Ha márkának, oktatási sorozatnak vagy kézműves műhelynek tervezel kirakókat, az egyedi illesztésforma felismerhető vizuális védjeggyé válik. Ahelyett, hogy minden megrendeléshez újrarajzolnád a görbéket, állíts össze egy kis készletet kipróbált illesztési sablonokból — például egy széles nyakú, strapabíró profilt vastag fa táblákhoz, egy klasszikus kiegyensúlyozott fület hétköznapi asztali szettekhez, és egy karakteres botanikai vagy geometrikus ívet gyűjtői kiadásokhoz.",
+          "Mivel a JigsawDesigner Sablonszerkesztője (Template Editor) támogatja az SVG-importot és az SVG-exportot is, minden egyedi csatlakozási profilt elmenthetsz könnyű, önálló SVG-fájlként, pontosan ugyanazt a sablont megoszthatod Mac és iPad között, vagy archiválhatod az ügyfél .jigsawproject csomagja mellett a későbbi utánrendelésekhez."
+        ],
+        "bullets": [
+          "Nevezd el egyértelműen az egyedi sablonokat stílus és anyagkategória szerint (például Szeles-Nyak-Fa vagy Organikus-Level).",
+          "Exportáld az egyedi illesztési SVG-ket a projektmappába, hogy minden megbízás őrizze mind a körvonalat, mind a pontos illesztési görbét.",
+          "Töltsd le Levél és Lekerekített fülű profil SVG-inket az Ingyenes SVG sablonok oldalról, és nézd meg működés közben a nyitott útvonalú geometriát."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Miért kell egy egyedi illesztési sablonnak nyitott útvonalnak lennie zárt alakzat helyett?",
+        "answer": "A motor a közös darabélek szakaszait cseréli le a sablongörbére a kezdőponttól a végpontig. Egy zárt huroknak nincs egyértelmű kezdő- és végpont közötti élszakasza, míg egy nyitott Bezier útvonal tisztán illeszkedik a belső vágási vonalakra."
+      },
+      {
+        "question": "Megoszthatom az egyedi illesztési sablonjaimat Mac, iPad és iPhone között?",
+        "answer": "Igen. Exportáld az illesztési profilt SVG-fájlként a Sablonszerkesztőből (Template Editor), majd importáld a többi Apple-eszközödön, amikor pontosan ugyanazt a csatlakozási görbét szeretnéd használni."
+      },
+      {
+        "question": "Honnan tölthetek le minta illesztési profil SVG-ket vizsgálathoz?",
+        "answer": "Látogass el az Ingyenes SVG sablonok oldalra, ahol letöltheted a JigsawDesigner 1.6.0-ból exportált Levél és Lekerekített fülű nyitott profil SVG-ket, valamint üres, 12–100 darabos kiinduló sablonokat."
+      }
+    ]
+  },
+  "svg-puzzle-editor": {
+    "seoTitle": "SVG puzzle szerkesztő és vektoros rajzeszköz Apple-re",
+    "seoDescription": "Rajzolj, importálj és szerkessz puzzle SVG vonalakat Bezier eszközökkel, Pontszerkesztéssel, Rétegekkel, 1%–3200% zoommal Macen, iPaden és iPhone-on.",
+    "extraSections": [
+      {
+        "id": "precision-editing-workflow",
+        "title": "Pontos csomópont-, réteg- és transzformációszerkesztés akár 3200%-os nagyítással",
+        "paragraphs": [
+          "A puzzle vágási vonalak finomítása tizedmilliméteres részleteken múlik: egy apró rés a körvonal zárásánál, egy kissé szűk fülnyak egy fül vagy uszony mellett, vagy egy vágási csoportban maradt felesleges díszítő vonal. A JigsawDesigner vektoros vászna 1%-os áttekintéstől egészen 3200%-os közeli vizsgálatig simán nagyítható, így találgatás nélkül ellenőrizheted a csomópontok pontos folytonosságát.",
+          "Mivel a Kijelölés (Select) és a Pontszerkesztés (Point Edit) közvetlenül a generált kirakócsoporton és az importált grafikán is működik, nem kell visszaváltanod külön asztali rajzprogramba néhány csomópont elmozdításához, egy háttérréteg zárolásához vagy az elrendezés lemezirányhoz igazításához. A Tulajdonságpanel (Inspector) numerikus szélesség-, magasság-, pozíció- és forgatásértékei jól kiegészítik a vásznon lévő kezelőpontokat Macen, iPaden és iPhone-on."
+        ],
+        "bullets": [
+          "Használd a Kijelölés (Select) eszközt egész objektumok igazításához, aránytartó átméretezéshez, csoportosításhoz és vásznon történő elforgatáshoz.",
+          "Válts Pontszerkesztés (Point Edit) módra egyes Bezier csomópontok és vezérlőkarok finomításához körvonalakon vagy generált vágási vonalakon.",
+          "Zárold a referenciagrafikákat, és kapcsold ki-be a csoportok láthatóságát a Rétegek (Layers) panelen, hogy a vágási útvonalakat teljesen elkülönítve vizsgáld.",
+          "Támaszkodj a teljes visszavonás/ismétlés (undo/redo) előzményre többszörös kijelölések vagy körvonal-egyesítések kipróbálásakor."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Minta SVG-k letöltése megnyitáshoz és szerkesztéshez a JigsawDesignerben"
+          },
+          {
+            "href": "/help/vector-editing",
+            "label": "A vektoros szerkesztőeszközök leírása"
+          }
+        ]
+      },
+      {
+        "id": "project-packages-and-svg-fidelity",
+        "title": "A .jigsawproject csomagok és a beágyazott SVG-elemek kezelése",
+        "paragraphs": [
+          "A munkaprojektek önálló .jigsawproject csomagként kerülnek mentésre, amelyek tartalmazzák a dokumentum metaadatait, a szerkeszthető SVG-geometriát és a beágyazott erőforrásokat. Ha a forrásprojekteket az exportált SVG-k mellett rendszerezve tartod, tisztán elkülönülnek a szerkeszthető mesterfájlok a nyomdának vagy vágószoftvernek átadott végleges fájloktól.",
+          "Az 1.6.0 verzió megerősíti a beágyazott képek, színátmenetek, minták és vágómaszkok (clipping paths) megőrzését a dokumentumok újranyitásakor és újramentésekor. Külső grafikai programból érkező anyagoknál ágyazd be közvetlenül a raszterképeket az SVG-be külső HTTP-hivatkozások helyett, hogy a fájl offline is kiszámíthatóan megnyíljon Macen, iPaden vagy iPhone-on."
+        ],
+        "bullets": [
+          "Őrizz meg egy mester .jigsawproject archívumot minden puzzle-tervhez, hogy a módosításokat soha ne kelljen lapított exportból kezdeni.",
+          "Importálás előtt ágyazd be a helyi képeket az SVG-fájlokba a távoli HTTP-linkek helyett.",
+          "Használj billentyűparancsokat Macen és külső billentyűzettel használt iPaden az eszközváltás, nagyítás és csoportosítás felgyorsításához."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Szerkeszthetek internetről letöltött meglévő puzzle SVG sablont?",
+        "answer": "Igen. Importáld az SVG-t a JigsawDesignerbe, nézd meg a csoportjait a Rétegek (Layers) panelen, bontsd fel vagy különítsd el a szükséges útvonalakat, finomítsd a csomópontokat Pontszerkesztéssel (Point Edit), majd exportálj frissített SVG-t."
+      },
+      {
+        "question": "Mit tartalmaz egy .jigsawproject fájl?",
+        "answer": "A .jigsawproject csomag együtt tárolja a dokumentum metaadatait, a szerkeszthető SVG-réteghierarchiát és a beágyazott helyi elemeket, így a projekteket későbbi munkamenetekben is újranyithatod és módosíthatod."
+      },
+      {
+        "question": "Támogatja a szerkesztő az Apple Pencilt vagy az érintésvezérlést iPaden és iPhone-on?",
+        "answer": "Igen. A natív Apple felület alkalmazkodik a Mac, iPad és iPhone képernyőméretekhez, így szabadkézi körvonalakat rajzolhatsz a Ceruza (Pencil) eszközzel, igazíthatod a Bezier vezérlőkarokat, és mobilon is átnézheted a Rétegeket."
+      }
+    ]
+  },
+  "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "seoTitle": "Lézervágott puzzle készítése SVG-ből lépésről lépésre",
+    "seoDescription": "Lépésről lépésre útmutató lézervágott puzzle SVG készítéséhez: zárt körvonal, egyedi illesztési sablonok, Pontszerkesztés, kerf-próba és projektverziók.",
+    "extraSections": [
+      {
+        "id": "refine-fit-and-revisions",
+        "title": "5. Értékeld a próbavágást, és finomíts a .jigsawproject fájlban",
+        "paragraphs": [
+          "Vizsgáld meg a kis próbadarabokat rendes kézbevétel közben. Emelj meg finoman két összekapcsolt darabot az egyik sarkánál, hogy lásd, biztosan tart-e az illesztés, és hajlítsd meg enyhén a legkeskenyebb fülnyakat, ellenőrizve, nem reped-e el a fa száliránya mentén és nem válik-e fel a kasírozott nyomat. Ha a darabok túl törékenynek tűnnek vagy kényelmetlen az alakjuk az ívelt peremsarkoknál, térj vissza a mentett .jigsawproject dokumentumhoz ahelyett, hogy egy lapított vágófájlban próbálnál kockázatos módosításokat végezni.",
+          "A JigsawDesignerben vagy elmozdíthatsz egyes Bezier csomópontokat Pontszerkesztéssel (Point Edit), vagy kikapcsolhatod az első generált csoport láthatóságát, növelheted a Minimum Slot Distance értéket, válthatsz egy masszívabb nyitott illesztési profilra, és új vágásivonal-menetet generálhatsz ugyanabban a fájlban. A tiszta mesterprojektek verziózása órákat takarít meg, amikor faanyag-beszállítót vagy lemezvastagságot váltasz."
+        ],
+        "bullets": [
+          "Ellenőrizd az illeszkedés feszességét a rétegelt lemez szálirányával párhuzamosan és arra merőlegesen is.",
+          "Jegyezd fel műhelyjegyzeteidben a bevált lézersebességet, teljesítményt, menetszámot és anyagvastagságot.",
+          "Őrizd meg SVG-ként exportálva a bevált illesztési sablont, így a későbbi kirakók ugyanazt a tesztelt illeszkedést kapják."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ingyenes kiinduló sablonok és illesztési profilok letöltése gyakorláshoz"
+          },
+          {
+            "href": "/custom-jigsaw-puzzle-template",
+            "label": "Tanuld meg, hogyan tervezz strapabíróbb egyedi illesztési profilokat"
+          }
+        ]
+      },
+      {
+        "id": "scale-multi-size-editions",
+        "title": "6. Készíts többféle nehézségi fokozatot egyetlen mesterkörvonalból",
+        "paragraphs": [
+          "Miután a külső sziluett és az egyedi illesztési sablon valódi anyagon is bizonyított, ugyanabból a zárt mesterkörvonalból teljes nehézségi sorozatot építhetsz — például 24 darabos kezdő kiadást, 48 darabos családi változatot és 100 darabos kihívást. Ha a sziluettréteget zárolva tartod a mester .jigsawproject fájlban, egyszerűen megkettőzheted a projektet, módosíthatod a Target Piece Count és a Grid Size értékeket, ellenőrizheted az új lépték minimális nyakszélességét, majd tiszta SVG vágási vonalakat exportálhatsz minden változathoz."
+        ],
+        "bullets": [
+          "Készíts külön másolatot a mester .jigsawproject fájlból minden darabszám-szinthez, hogy az egyes kiadások önállóan szerkeszthetők maradjanak.",
+          "A darabszám növelésekor mindig ellenőrizd újra a keskeny körvonalcsúcsokat, nehogy apró peremtöredékek keletkezzenek.",
+          "Exportálj egyértelműen elnevezett SVG fájlokat, amelyek tartalmazzák a sziluett nevét, a kész méreteket és a darabszámot."
+        ]
+      }
+    ],
+    "extraFaq": [
+      {
+        "question": "Hány darabbal érdemes kezdeni az első lézervágott puzzle elkészítését?",
+        "answer": "Kezdj 12–24 darabbal egy jól kezelhető, 150–240 mm-es táblán. A nagyobb darabokon sokkal könnyebb értékelni a kerf-illeszkedést, az égésnyomot, a maszkolás eltávolítását és a fülnyakak szilárdságát, mielőtt 48 vagy 100+ darabra lépsz tovább."
+      },
+      {
+        "question": "Szükségem van külön asztali vektorgrafikai programra a generált vágási vonalak módosításához?",
+        "answer": "Nem. A JigsawDesigner szerkeszthető SVG-csoportként adja vissza a generált kirakót, beépített Rétegek (Layers), Kijelölés (Select), Pontszerkesztés (Point Edit) és numerikus transzformációs eszközökkel Macen, iPaden és iPhone-on."
+      },
+      {
+        "question": "Honnan tölthetek le azonnal kipróbálható üres puzzle SVG fájlokat, mielőtt saját körvonalat rajzolnék?",
+        "answer": "Látogass el az Ingyenes SVG sablonok oldalunkra, ahonnan letölthetsz 12, 24, 48 és 100 darabos egymenetes üres puzzle SVG-ket, valamint kör és szív kiinduló körvonalakat."
+      }
+    ]
+  }
+}
