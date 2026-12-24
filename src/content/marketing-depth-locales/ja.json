@@ -1,6 +1,6 @@
 {
   "jigsaw-puzzle-generator": {
-    "seoTitle": "ジグソーパズル作成ソフト・SVGカットライン生成ツール",
+    "seoTitle": "ジグソーパズル 作成 ソフト・SVGカットライン生成",
     "seoDescription": "Mac・iPad・iPhoneで任意の閉じた外形から編集可能なジグソーパズルSVGカットラインを生成。ピース数やスロット調整、点編集まで対応。",
     "extraSections": [
       {
@@ -231,7 +231,7 @@
     ]
   },
   "svg-puzzle-editor": {
-    "seoTitle": "パズル用SVGエディター＆Apple向けベクター描画ツール",
+    "seoTitle": "パズル デザイン & SVGエディター（Apple向け）",
     "seoDescription": "Bezierツール、Point Edit、Layers、1%〜3200%ズーム、.jigsawproject保存でSVGパズルカットラインをMac・iPad・iPhone上で自在に編集。",
     "extraSections": [
       {
