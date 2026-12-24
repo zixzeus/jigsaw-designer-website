@@ -79,6 +79,13 @@ export default async function LocaleLayout({
 
   return (
     <html lang={localeSpec.htmlLang} dir={localeSpec.direction} data-scroll-behavior="smooth">
+      <head>
+        <script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="Hn3Kq0IdDZpMwsUKBZxP6g"
+          async
+        />
+      </head>
       <body className="antialiased">
         <NextIntlClientProvider messages={clientMessages}>
           {children}
