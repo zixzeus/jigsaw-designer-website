@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Șabloane puzzle SVG pentru tăiere laser cu tăiere unică: fără ardere dublă a marginilor",
+    "seoTitle": "Șabloane puzzle SVG cu tăiere unică pentru laser",
+    "seoDescription": "Află de ce șabloanele puzzle SVG cu trasee Bezier comune și tăiere unică elimină arderea dublă, jocul kerf și timpii mari de tăiere în LightBurn, xTool și Glowforge.",
+    "eyebrow": "Ghid de inginerie vectorială laser",
+    "intro": "Dacă piesele tale de puzzle din lemn sau acril ies de pe masa tip fagure cu gâturile urechilor înnegrite și o îmbinare prea largă, cauza aproape sigură o reprezintă poligoanele vectoriale închise dublate pe fiecare piesă. Iată cum rezolvă problema direct la sursă geometria SVG comună cu tăiere unică.",
+    "directAnswer": {
+      "label": "Răspuns rapid",
+      "text": "Un fișier puzzle SVG cu tăiere unică (single-cut) memorează fiecare graniță interioară dintre două piese vecine ca un singur traseu Bezier cubic comun, în locul a două contururi închise suprapuse. Deoarece fasciculul laser parcurge fiecare muchie internă o singură dată în loc de două ori, fișierele cu tăiere unică se taie cu aproximativ 40%–48% mai rapid, elimină carbonizarea dublă pe gâturile fine ale urechilor și păstrează o potrivire curată în LightBurn, xTool Creative Space și Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "Pânza JigsawDesigner 1.6.0 afișând traseele interioare generate cu tăiere unică organizate curat în panoul Straturi",
+      "caption": "JigsawDesigner generează trasee interioare comune de tăiere separate de conturul exterior închis, într-un grup SVG editabil."
+    },
+    "highlights": [
+      "Un singur traseu vectorial comun pe fiecare muchie internă — zero linii dublate care ard același lemn de două ori",
+      "Separare clară pe straturi între liniile interne (tăiate primele) și conturul exterior al puzzle-ului (tăiat ultimul)",
+      "Inspectare până la zoom 3200% cu Point Edit în JigsawDesigner pe Mac, iPad și iPhone",
+      "Card gratuit de testare kerf 2×2 și șabloane SVG de 12–100 piese cu tăiere unică gata de descărcare imediată"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "De ce poligoanele SVG închise pe fiecare piesă compromit puzzle-urile tăiate cu laser",
+        "paragraphs": [
+          "Platformele de ilustrații clipart și exportatoarele pentru jocuri desenează de regulă fiecare piesă de puzzle ca o formă închisă independentă, pentru ca piesele să poată fi trase separat pe ecran. Vizual, o grilă de 48 de piese închise arată identic cu o matriță de decupare — până când o trimiți către un laser CO2 sau cu diodă.",
+          "Pe fiecare latură internă, marginea dreaptă a Piesei A stă exact pe aceleași coordonate X/Y ca marginea stângă a Piesei B. Dacă programul de tăiere nu elimină integral curbele cubice suprapuse, laserul trage de două ori peste fiecare gât de îmbinare: descarcă energie termică dublă în fibrele înguste de lemn, lărgește fanta kerf și lasă funingine rășinoasă pe banda de mascare."
+        ],
+        "specTable": {
+          "caption": "Impact măsurat în atelier: SVG comun cu tăiere unică vs poligoane închise pe piesă (placă 48 piese, 320×240 mm)",
+          "headers": [
+            "Factor de producție laser",
+            "SVG interior comun (tăiere unică)",
+            "SVG cu poligoane închise suprapuse",
+            "De ce contează"
+          ],
+          "rows": [
+            [
+              "Treceri pe muchiile interne",
+              "14 trasee comune continue (1 trecere/muchie)",
+              "96 muchii suprapuse de piese (2 treceri/muchie)",
+              "Elimină încălzirea redundantă pe gâturile fragile"
+            ],
+            [
+              "Fantă kerf efectivă (placaj tei 3 mm)",
+              "0,12–0,18 mm tăietură cu un fascicul",
+              "0,22–0,34 mm șanț lărgit și carbonizat",
+              "Menține secțiunile asamblate ferme fără sfărâmarea gâtului"
+            ],
+            [
+              "Cursă estimată a capului laser",
+              "~3,6 metri traseu vectorial total",
+              "~6,4 metri traseu total (+78% deplasare suplimentară)",
+              "Înjumătățește aproape timpul de lucru la serii"
+            ],
+            [
+              "Controlul ordinii de tăiere",
+              "#internal-cutlines întâi → #outer-boundary la final",
+              "Căderea pe rând a pieselor mișcă placa în timpul lucrului",
+              "Placa rămâne fixată plan sub presiunea jetului de aer"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarcă șabloane SVG verificate cu tăiere unică și cardul kerf 2×2"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Cum verifici structura cu tăiere unică și ordinea de tăiere înainte de pornirea laserului",
+        "paragraphs": [
+          "În JigsawDesigner 1.6.0, liniile de tăiere generate revin direct în panoul Straturi (Layers) ca trasee vectoriale structurate și editabile, nu ca un obiect opac aplatizat. Poți comuta independent conturul exterior și grupul liniilor interne, poți mări până la 3200% acolo unde muchiile întâlnesc margini curbate și poți exporta geometrie SVG curată.",
+          "La importul oricărui fișier puzzle SVG în LightBurn, xTool Creative Space sau Glowforge, fă trei verificări de 15 secunde: confirmă lățimea și înălțimea fizică în milimetri (corectând eventuala diferență 72 DPI vs 96 DPI), asigură-te că fiecare strat de tăiere este setat pe Line/Cut și nu pe Fill/Engrave, și programează liniile interne înaintea perimetrului exterior."
+        ],
+        "bullets": [
+          "Taie liniile interne primele, cât timp rama exterioară a materialului menține placa plană pe masa fagure.",
+          "Rulează Cardul gratuit de calibrare kerf laser 2×2 (60 × 60 mm) ori de câte ori schimbi lotul de placaj sau banda de mascare.",
+          "Păstrează straturile decorative de gravare sau semnele de registru pentru tipar blocate pe grupuri colorate separate."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Vizualizare Point Edit în JigsawDesigner 1.6.0 verificând nodurile și mânerele Bezier cu tăiere unică de-a lungul urechilor",
+          "caption": "Mărește până la 3200% în Point Edit pentru a inspecta nodurile Bezier individuale și deschiderea gâtului urechilor."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Când este esențial SVG cu tăiere unică vs când sunt necesare piese închise separat",
+      "bestFitTitle": "Folosește fișiere SVG comune cu tăiere unică (JigsawDesigner) pentru",
+      "bestFitItems": [
+        "Tăiere cu laser CO2, diodă și fibră pe placaj, lemn de tei, MDF, furnir, acril turnat și mucava",
+        "Plottere de decupare cu lamă sau cuțit rotativ și pregătirea matrițelor de ștanțare pentru ambalaje",
+        "Siluete personalizate și stiluri proprii de urechi Bezier deschise editate pe Mac, iPad sau iPhone"
+      ],
+      "otherFitTitle": "Folosește forme de piese închise separat doar când",
+      "otherFitItems": [
+        "Animezi piese individuale desprinse într-un program de motion-graphics sau într-un joc web 2D",
+        "Separi intenționat piesele pe coală pentru a tăia marchetărie intarsie cu compensare individuală de kerf piesă cu piesă"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Cum îmi dau seama dacă un fișier puzzle SVG este cu adevărat cu tăiere unică?",
+        "answer": "Deschide fișierul SVG în JigsawDesigner (sau în editorul tău vectorial), comută pe Point Edit ori Straturi și dă clic pe o ureche interioară. Dacă mutarea sau ascunderea acelui traseu lasă spațiu gol dedesubt, fără o a doua linie identică suprapusă, îmbinarea este cu tăiere unică."
+      },
+      {
+        "question": "Repară funcția „Remove Overlapping Lines” din LightBurn curbele Bezier suprapuse ale pieselor închise?",
+        "answer": "Eliminarea suprapunerilor din LightBurn funcționează sigur pe segmente drepte identice, dar curbele Bezier cubice opuse, cu sens invers de parcurgere sau mici diferențe de rotunjire în virgulă mobilă, scapă deseori de filtrare și tot sunt tăiate de două ori. Pornirea de la geometrie SVG autentică cu tăiere unică elimină complet riscul."
+      },
+      {
+        "question": "Pot testa gratuit chiar acum un fișier SVG cu tăiere unică pe laserul meu?",
+        "answer": "Da. Vizitează pagina Șabloane SVG gratuite pentru a descărca fără cont Cardul de calibrare kerf laser 2×2 (60 × 60 mm), hexagonul de 36 de piese și șabloanele goale de 12–100 de piese cu tăiere unică."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Ghid kerf și gâturi de îmbinare pentru lemn și acril",
+        "description": "Tabele numerice pentru lățimea gâtului și dimensiunea pieselor pe lemn, acril și carton de 2–6 mm."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Flux SVG pentru puzzle tăiat cu laser",
+        "description": "Verificare completă de la JigsawDesigner către LightBurn, xTool și Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Șabloane SVG gratuite cu tăiere unică",
+        "description": "Descarcă 8 șabloane geometrice cu tăiere unică și 4 exporturi JigsawDesigner 1.6.0."
+      }
+    ],
+    "labels": {
+      "home": "Acasă",
+      "help": "Centru de ajutor",
+      "contents": "În această pagină",
+      "breadcrumbs": "Fir de navigare",
+      "highlights": "Idei principale",
+      "faq": "Întrebări frecvente",
+      "related": "Continuă explorarea",
+      "ctaTitle": "Generează șabloane puzzle SVG curate cu tăiere unică pe Mac, iPad și iPhone",
+      "ctaDescription": "Descarcă JigsawDesigner din App Store. Încearcă 5 generări gratuite; treci la Premium pentru generare nelimitată și export SVG.",
+      "ctaLabel": "Vezi în App Store"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Creator de puzzle în siluete personalizate: animale, inimi, cercuri și sigle",
+    "seoTitle": "Creator puzzle în siluete — contururi SVG proprii",
+    "seoDescription": "Creează linii de tăiere puzzle SVG în interiorul siluetelor de animale, inimi, cercuri, hexagoane și sigle pe Mac, iPad și iPhone cu JigsawDesigner.",
+    "eyebrow": "Design de puzzle nedreptunghiular",
+    "intro": "Majoritatea scripturilor online obligă orice proiect să intre într-un dreptunghi obișnuit cu patru colțuri. Motorul nativ C++ din JigsawDesigner împarte siluete vectoriale închise arbitrare — animale, forme botanice, inimi, hexagoane, mascote și embleme de brand — în linii de tăiere SVG editabile.",
+    "directAnswer": {
+      "label": "Răspuns rapid",
+      "text": "Pentru a realiza un puzzle SVG cu formă nedreptunghiulară, desenează sau importă un singur contur vectorial închis (precum silueta unui animal, o inimă, un cerc sau o emblemă) în JigsawDesigner 1.6.0 pe Mac, iPad sau iPhone. Reglează Grid Size, Target Piece Count și Minimum Slot Distance astfel încât extremitățile înguste să rămână solide, generează liniile de tăiere și ajustează colțurile ascuțite de pe perimetru în Point Edit înainte de exportul SVG."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Spațiul de lucru JigsawDesigner 1.6.0 afișând linii de tăiere puzzle generate în interiorul unui contur nedreptunghiular de dragon",
+      "caption": "Generează linii de tăiere SVG cu îmbinare direct în siluete organice complexe și rafinează fiecare nod pe pânză."
+    },
+    "highlights": [
+      "Funcționează cu orice contur SVG închis unic — cercuri, inimi, hexagoane, animale, hărți sau sigle de brand",
+      "Desenează contururi direct cu Bezier, Creion (suport Apple Pencil), Cerc, Dreptunghi sau Poligon",
+      "Rezultatul revine ca grup editabil în Straturi, astfel încât intersecțiile de pe margine pot fi reglate la zoom 3200%",
+      "Salvează siluetele master în pachete .jigsawproject pentru a lansa rapid ediții de 24, 48 sau 100 de piese"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Cum pregătești contururile de animale, inimi și sigle ca piesele de margine să fie rezistente",
+        "paragraphs": [
+          "Siluetele neregulate aduc două provocări geometrice pe care plăcile dreptunghiulare nu le întâlnesc: extremități înguste (aripi de dragon, urechi de iepure, tulpini de litere) și curbe diagonale abrupte unde o linie interioară ar putea întâlni marginea sub o pană fragilă de 20 de grade.",
+          "Înainte de a apăsa Generate, compară cea mai îngustă zonă a conturului cu lățimea țintă a pieselor. Netezirea micronodurilor zimțate din vectorizarea automată și păstrarea detaliilor interioare gravate pe un strat de referință blocat asigură că generatorul primește o singură limită exterioară închisă și curată."
+        ],
+        "specTable": {
+          "caption": "Ghid de pregătire a conturului siluetei și reglare a parametrilor",
+          "headers": [
+            "Tip siluetă",
+            "Atenționare geometrică principală",
+            "Reglaj recomandat de parametri",
+            "Verificare Point Edit după generare"
+          ],
+          "rows": [
+            [
+              "Cerc / medalion rotund",
+              "Fragmente subțiri tip coardă lângă polul superior și inferior",
+              "Grid Size moderat + Min Slot Distance echilibrat",
+              "Verifică întâlnirea liniilor extreme cu arcul la 75°–90°"
+            ],
+            [
+              "Inimă / frunză botanică",
+              "Despicătura superioară și vârful ascuțit de jos",
+              "Ajustează grila sau numărul de piese ca vârful să formeze o piesă întreagă",
+              "Inspectează joncțiunea superioară la zoom 800%+"
+            ],
+            [
+              "Siluetă animal / mascotă",
+              "Urechi, cozi, picioare sau coarne înguste",
+              "Menține lățimea extremității >= 1,2× lățimea piesei sau lărgește conturul",
+              "Elimină sau unește orice linie mică de pe vârful membrelor subțiri"
+            ],
+            [
+              "Hexagon / insignă geometrică",
+              "Șase vârfuri de 120° și laturi drepte înclinate",
+              "Corelează Grid Size cu deschiderea laturilor; mărește Min Slot Distance",
+              "Confirmă că niciun gât de ureche nu aglomerează un vârf al hexagonului"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarcă conturul Inimă, Cercul de 9 piese, Hexagonul de 36 piese și Dragonul SVG"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Finisarea intersecțiilor cu marginile curbate în Point Edit",
+        "paragraphs": [
+          "Ceea ce diferențiază un puzzle artizanal tăiat cu laserul de un export brut dintr-un script este modul curat în care liniile interne întâlnesc silueta exterioară sculptată. Deoarece JigsawDesigner nu blochează traseele generate, treizeci de secunde în Point Edit îți permit să glisezi o intersecție cu câțiva milimetri mai departe de o curbă strânsă sau să relaxezi o tangentă Bezier, astfel încât fiecare piesă de margine să fie durabilă."
+        ],
+        "bullets": [
+          "Păstrează o copie blocată a stratului original neatins al siluetei în fișierul .jigsawproject.",
+          "Combină siluetele organice cu profile personalizate de îmbinare deschise (precum curba Frunză) pentru ediții tematice unitare.",
+          "Testează mai întâi extremitățile înguste ale siluetei pe un rest de material pentru a confirma că nimic nu se rupe la scoaterea pieselor."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner rulând nativ pe iPad în timpul editării curbelor vectoriale și a straturilor unui puzzle",
+          "caption": "Schițează sau importă siluete personalizate pe iPad ori Mac, generează liniile de tăiere și reglează nodurile de pe perimetru."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Capabilitățile pe siluete personalizate și limitele oneste ale aplicației",
+      "bestFitTitle": "JigsawDesigner excelează la",
+      "bestFitItems": [
+        "Generarea liniilor SVG editabile cu îmbinare în contururi unice închise nedreptunghiulare (animale, inimi, cercuri, insigne)",
+        "Asocierea siluetelor personalizate cu stiluri proprii de urechi Bezier cu traseu deschis pe Mac, iPad și iPhone",
+        "Rafinarea manuală în Point Edit după generare acolo unde liniile interne întâlnesc curbe complexe"
+      ],
+      "otherFitTitle": "Limite actuale de cunoscut",
+      "otherFitItems": [
+        "Inserarea automată a pieselor figurative Whimsy în interiorul grilei nu este automatizată — desenează sau plasează contururile interioare manual",
+        "Contururile cu întreruperi deschise trebuie închise într-un singur traseu exterior continuu înainte de generare"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Pot importa un animal sau o siglă SVG din Illustrator, Affinity ori Inkscape?",
+        "answer": "Da. Exportă sau salvează silueta exterioară ca un singur traseu SVG închis, import-o în JigsawDesigner 1.6.0 pe Mac, iPad sau iPhone, selectează conturul închis și generează în interior linii de tăiere editabile."
+      },
+      {
+        "question": "De ce nu a generat linii de tăiere silueta mea importată?",
+        "answer": "Verifică panoul Straturi și mărește capetele în Point Edit: cauza cea mai frecventă este un contur deschis format din mai multe segmente neunite sau un traseu compus cu insule interioare rătăcite. Unește sau simplifică mai întâi marginea exterioară într-un singur traseu închis."
+      },
+      {
+        "question": "Există exemple de puzzle cu formă personalizată pe care le pot descărca și inspecta?",
+        "answer": "Da. Pagina noastră Șabloane SVG gratuite include linii de tăiere autentice în formă de Dragon și Fructe exportate din JigsawDesigner 1.6.0, plus un Cerc de 9 piese, un Hexagon de 36 de piese și conturul închis de pornire Inimă."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Generator de puzzle SVG",
+        "description": "Prezentarea generării native în C++ și a reglării parametrilor."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Șabloane personalizate de îmbinare Bezier",
+        "description": "Asociază siluetele cu profile organice sau cu gât lat pentru urechi."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Șabloane SVG gratuite în forme și grile",
+        "description": "Descarcă șabloanele SVG Dragon, Fructe, Hexagon, Cerc și Inimă."
+      }
+    ],
+    "labels": {
+      "home": "Acasă",
+      "help": "Centru de ajutor",
+      "contents": "În această pagină",
+      "breadcrumbs": "Fir de navigare",
+      "highlights": "Capabilități cheie",
+      "faq": "Întrebări frecvente",
+      "related": "Continuă explorarea",
+      "ctaTitle": "Transformă orice siluetă SVG închisă într-un puzzle personalizat",
+      "ctaDescription": "Descarcă JigsawDesigner pe Mac, iPad sau iPhone. Include 5 generări gratuite; Premium deblochează generarea nelimitată și exportul SVG.",
+      "ctaLabel": "Vezi în App Store"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Tabele de referință pentru gâtul urechilor, dimensiunea pieselor și kerf la puzzle din lemn și acril",
+    "seoTitle": "Puzzle din lemn și acril: tabele gâturi și kerf",
+    "seoDescription": "Tabele practice în milimetri pentru puzzle-uri tăiate cu laser din lemn, placaj, MDF, acril și carton: lățime minimă piesă, raport gât ureche, kerf și teste 2×2.",
+    "eyebrow": "Referință materiale și îmbinări",
+    "intro": "Un profil de ureche care se simte ferm în carton cașerat de 2 mm se va despica pe fibră în placaj de mesteacăn de 5 mm sau va fisura acrilul turnat casant de 3 mm. Folosește aceste tabele în milimetri pentru a dimensiona grilele de piese și șabloanele personalizate de îmbinare înainte de a tăia plăci întregi.",
+    "directAnswer": {
+      "label": "Regulă practică de dimensionare pe material",
+      "text": "Menține cel mai îngust gât al urechii de puzzle la cel puțin 1,0× până la 1,3× grosimea materialului — și niciodată sub 2,8–3,5 mm pe placaj de 3 mm sau sub 4,0–5,0 mm pe lemn de 4–6 mm și acril turnat. Fanta tipică kerf a unui laser CO2/diodă îndepărtează 0,08–0,22 mm de-a lungul liniilor comune cu tăiere unică; validează întotdeauna îmbinarea pe un eșantion 2×2 de 60 × 60 mm cu aceeași mascare și adeziv înainte de placa finală."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Editorul de șabloane din JigsawDesigner 1.6.0 ajustând mânerele Bezier cu traseu deschis pentru lărgirea gâtului urechii",
+      "caption": "Modelează profile cu gât lat pentru lemn sau butoni clasici pentru carton subțire în Editorul de șabloane JigsawDesigner și salvează-le ca șabloane SVG."
+    },
+    "highlights": [
+      "Matrice în milimetri pentru lățimea gâtului și dimensiunea minimă a piesei pe 6 materiale uzuale la laser",
+      "Explicație clară a modului în care kerf-ul pe tăiere unică influențează fermitatea la asamblare",
+      "Protocol de calibrare 2×2 în 60 de secunde folosind cardul nostru gratuit SVG de 60 × 60 mm",
+      "Profile Bezier cu traseu deschis reutilizabile pe fiecare material între Mac, iPad și iPhone"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Dimensiunea recomandată a piesei, lățimea gâtului urechii și kerf-ul laser în funcție de material",
+        "paragraphs": [
+          "Orientarea fibrei lemnului și fragilitatea acrilului stabilesc cât de măruntă poate fi în siguranță grila unui puzzle. Placajul și lemnul masiv de tei se despică ușor atunci când un gât îngust este paralel cu fibra furnirului exterior, în timp ce acrilul turnat nu are fibră, dar cedează la colțurile interioare ascuțite dacă arcele Bezier se strâng brusc.",
+          "Consultă tabelul tehnic de mai jos pentru a corela grosimea substratului cu lățimi minime realiste ale pieselor și dimensiuni sigure ale gâtului în JigsawDesigner."
+        ],
+        "specTable": {
+          "caption": "Tabel de referință pentru material, lățimea piesei și lățimea minimă a gâtului la puzzle-uri tăiate cu laser",
+          "headers": [
+            "Substrat și grosime",
+            "Fantă tipică kerf (tăiere unică)",
+            "Lățime recomandată piesă",
+            "Lățime minimă sigură a gâtului"
+          ],
+          "rows": [
+            [
+              "1,8–2,2 mm mucava cașerată / carton gri",
+              "0,08–0,14 mm",
+              "18–28 mm (clasic de masă)",
+              "2,4–3,2 mm (18%–22% din muchie)"
+            ],
+            [
+              "3,0 mm placaj laser de tei / mesteacăn",
+              "0,11–0,18 mm",
+              "24–38 mm",
+              "3,2–4,5 mm (20%–25% din muchie)"
+            ],
+            [
+              "3,0 mm MDF de înaltă densitate / HDF",
+              "0,12–0,20 mm",
+              "22–35 mm",
+              "3,0–4,2 mm (izotrop, fără despicare pe fibră)"
+            ],
+            [
+              "4,0–5,0 mm placaj furniruit cu lemn tare",
+              "0,15–0,24 mm",
+              "32–50 mm",
+              "4,5–6,5 mm (gât lat rotunjit)"
+            ],
+            [
+              "6,0 mm lemn gros pentru copii / seturi cadou",
+              "0,18–0,28 mm",
+              "45–75 mm (piese robuste)",
+              "6,5–9,0 mm (profil blând de buton)"
+            ],
+            [
+              "3,0 mm acril turnat (cu folie de mascare)",
+              "0,10–0,18 mm (margine topită lucioasă)",
+              "28–45 mm",
+              "4,0–5,5 mm (arce line, zero frângeri ascuțite)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Cum calibrezi fermitatea îmbinării în 60 de secunde cu un eșantion de probă 2×2",
+        "paragraphs": [
+          "Pe o muchie comună de puzzle cu tăiere unică, activarea unei „compensări exterioare kerf” obișnuite în software-ul laser nu ajută — deplasarea unui singur traseu comun spre stânga lărgește Piesa A exact cu cât îngustează Piesa B! În schimb, potrivirea la tăiere unică se obține menținând fanta fasciculului îngustă (focalizare exactă, optică curată, o singură trecere la viteză și putere corecte) și alegând o evazare bine proporționată a butonului Bezier.",
+          "Descarcă gratuit Cardul nostru SVG de calibrare kerf laser 2×2 (`60 × 60 mm`) sau decupează un colț de 4 piese din fișierul tău `.jigsawproject`, taie-l pe un rest din aceeași placă mascată și verifică trei indicii fizice: detașare curată fără lovire, zero urme brune de fum sub banda de mascare și rezistența gâtului solicitat transversal pe fibră."
+        ],
+        "bullets": [
+          "Testează mereu cu banda de transfer din hârtie sau laminarea printului UV deja aplicată — straturile de suprafață schimbă focalizarea și lățimea kerf.",
+          "Pentru acril turnat, folosește asistență de aer la presiune redusă și mânere Bezier cu rază largă în Editorul de șabloane pentru a preveni microfisurile de tensiune.",
+          "Salvează șabloane separate denumite clar (`3mm-Mesteacan-Clasic.svg`, `5mm-Copii-GatLat.svg`, `3mm-Acril-Neted.svg`) în JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarcă gratuit cardul SVG de testare kerf laser 2×2 (60 × 60 mm)"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Calculează numărul de piese și dimensiunile fizice ale plăcii"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Când reglezi geometria în JigsawDesigner vs în programul CAM al laserului",
+      "bestFitTitle": "Ajustează în JigsawDesigner când",
+      "bestFitItems": [
+        "Gâturile urechilor se rup pe fibra lemnului sau crăpă acrilul → lărgește curba gâtului în Editorul de șabloane sau crește Grid Size",
+        "Urechile se înghesuie prea aproape de colțuri → mărește Minimum Slot Distance în parametrii proiectului",
+        "Vrei forme tactile diferite ale urechilor pentru mesteacăn de 3 mm față de plăci pentru copii de 6 mm"
+      ],
+      "otherFitTitle": "Ajustează în LightBurn / xTool / Glowforge când",
+      "otherFitItems": [
+        "Tăieturile sunt late și puternic arse → reverifică focalizarea lentilei, crește viteza, evită trecerile multiple lente și verifică jetul de aer",
+        "Reflexia de pe masa fagure pătează spatele lemnului → ridică placa pe distanțiere sau aplică bandă de hârtie cu aderență redusă"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Ar trebui să activez Kerf Offset în LightBurn pe un fișier puzzle SVG cu tăiere unică?",
+        "answer": "Nu — pe o linie interioară comună cu tăiere unică, decalarea liniei o mută în interiorul unei piese vecine în detrimentul piesei pereche, în loc să compenseze ambele laturi. Obții o îmbinare mai fermă prin reglarea exactă a înălțimii focale, folosirea unei lentile cu punct focal fin și desenarea unor butoni cu evazare mai pronunțată în Editorul de șabloane JigsawDesigner."
+      },
+      {
+        "question": "Care este cel mai bun lemn pentru puzzle-uri tăiate cu laser?",
+        "answer": "Placajul de tei clasa laser de 3 mm, placajul de mesteacăn baltic fără goluri interioare cu adeziv interior adecvat laserului (adezivul fenolic de exterior se arde mai închis) și MDF/HDF de densitate mare se taie cel mai uniform, fără noduri de adeziv care să blocheze fasciculul."
+      },
+      {
+        "question": "De ce se fisurează mai ușor urechile de puzzle din acril decât cele din lemn?",
+        "answer": "Acrilul turnat și cel extrudat sunt materiale plastice sensibile la concentratori de tensiune: orice unghi brusc sau gât îngustat concentrează tensiunea de încovoiere la îmbinarea pieselor. Folosește mânere Bezier cubice netede, cu rază largă, și o lățime a gâtului de minimum 4,0–5,5 mm pe acril de 3 mm."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Ghid SVG laser cu tăiere unică",
+        "description": "De ce traseele Bezier interioare comune taie mai curat și mai rapid decât poligoanele închise."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Șabloane personalizate de îmbinare deschise",
+        "description": "Construiește și salvează profile Bezier pe materiale între Mac, iPad și iPhone."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Test kerf 2×2 și șabloane SVG goale gratuite",
+        "description": "Descarcă cardul de calibrare 2×2 (60 × 60 mm) și șabloanele de 12–100 de piese."
+      }
+    ],
+    "labels": {
+      "home": "Acasă",
+      "help": "Centru de ajutor",
+      "contents": "În această pagină",
+      "breadcrumbs": "Fir de navigare",
+      "highlights": "Repere principale",
+      "faq": "Întrebări frecvente",
+      "related": "Continuă explorarea",
+      "ctaTitle": "Proiectează profile de îmbinare adaptate fiecărui material pe dispozitive Apple",
+      "ctaDescription": "Descarcă JigsawDesigner pe Mac, iPad sau iPhone. Include 5 generări gratuite; Premium deblochează generarea nelimitată și exportul SVG.",
+      "ctaLabel": "Vezi în App Store"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner vs generatoare online de puzzle SVG în browser: comparație tehnică",
+    "seoTitle": "JigsawDesigner vs generatoare online de puzzle SVG în browser",
+    "seoDescription": "Compară JigsawDesigner (aplicație nativă Mac, iPad și iPhone) cu generatoarele gratuite de puzzle SVG din browser și pluginurile desktop pe 7 criterii practice.",
+    "eyebrow": "Ghid comparativ de instrumente",
+    "intro": "Scripturile web gratuite pe o singură pagină sunt utile atunci când ai nevoie de o simplă grilă dreptunghiulară o dată pe an. Iată o comparație tehnică obiectivă care arată unde se opresc scripturile din browser — și ce deblochează un atelier vectorial nativ pentru makeri, profesori și studiouri.",
+    "directAnswer": {
+      "label": "Rezumat comparativ",
+      "text": "Generatoarele de puzzle SVG din browser sunt practice pentru descărcări instantanee de grile dreptunghiulare rânduri × coloane cu formule fixe ale urechilor, dar nu oferă generare în siluete nedreptunghiulare, desenare de profile Bezier proprii, editare de noduri după generare sau salvarea proiectului. JigsawDesigner 1.6.0 este o aplicație nativă Mac, iPad și iPhone care îmbină generarea C++ pe contururi arbitrare cu un editor vectorial SVG cu zoom 3200%, Straturi, Point Edit și pachete .jigsawproject (5 generări gratuite de probă; Premium $12.99/lună sau $99.99/an)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "Spațiul de lucru nativ macOS SVG din JigsawDesigner 1.6.0 cu Straturi, Inspector și comenzi pentru liniile de tăiere",
+      "caption": "Spațiu de lucru vectorial nativ pe macOS, iPadOS și iOS care reunește generarea de puzzle, șabloanele de îmbinare și ajustarea Point Edit."
+    },
+    "highlights": [
+      "Siluete SVG închise arbitrare (animale, sigle, inimi, hexagoane) față de formulare web limitate la dreptunghi",
+      "Editor de șabloane Bezier cu traseu deschis față de glisoare matematice rigide de variație",
+      "Straturi + editare de noduri Point Edit la zoom 3200% după generare, în aceeași aplicație",
+      "Execuție nativă offline pe Mac, iPad și iPhone cu arhive reutilizabile .jigsawproject"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Matrice comparativă: JigsawDesigner vs scripturi SVG în browser vs extensii pentru aplicații desktop",
+        "paragraphs": [
+          "Creatorii care evaluează instrumente pentru linii de tăiere puzzle compară de obicei trei variante: scripturi web SVG gratuite (precum generatoarele dreptunghiulare JavaScript în stil Draradech), extensii pentru programe vectoriale desktop (scripturi Inkscape sau Illustrator) și un editor nativ dedicat precum JigsawDesigner.",
+          "Tabelul de mai jos compară cele trei fluxuri pe șapte criterii esențiale în lucrul zilnic cu laserul și matrițele de decupare."
+        ],
+        "specTable": {
+          "caption": "Comparație în 3 direcții: JigsawDesigner 1.6.0 vs scripturi gratuite în browser vs pluginuri desktop",
+          "headers": [
+            "Capabilitate",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Scripturi SVG online gratuite în browser",
+            "Extensii / scripturi vectoriale desktop"
+          ],
+          "rows": [
+            [
+              "Forme ale conturului exterior",
+              "Orice siluetă SVG închisă (animale, inimi, sigle, cercuri, poligoane, dreptunghiuri)",
+              "Doar dreptunghiuri (ocazional cerc fix)",
+              "De regulă grilă dreptunghiulară; cere decupare booleană manuală pentru forme"
+            ],
+            [
+              "Formă personalizată ureche / îmbinare",
+              "Editor vizual de șabloane Bezier deschise cu import/export SVG",
+              "Formulă clasică fixă cu glisoare numerice de variație și mărime",
+              "Parametri ficși în script; altfel redesenare manuală pe fiecare muchie"
+            ],
+            [
+              "Editare noduri după generare",
+              "Point Edit, Straturi, transformări numerice și zoom 1%–3200% integrate",
+              "Niciuna — exportă direct un fișier static",
+              "Editabil în aplicația gazdă pe desktop (fără flux nativ pe iPad/iPhone)"
+            ],
+            [
+              "Muchii comune cu tăiere unică",
+              "Da — grup vectorial curat și editabil de linii de tăiere",
+              "Variază (unele scot tăiere unică, altele bucle închise pe piesă)",
+              "Depinde de întreținerea scriptului terț"
+            ],
+            [
+              "Arhivă de revizii ale proiectului",
+              "Fișiere autonome .jigsawproject care păstrează straturile și imaginile SVG încorporate",
+              "Nicio stare salvată după închiderea filei din browser",
+              "Fișierul document al aplicației gazdă"
+            ],
+            [
+              "Dispozitive suportate și lucru offline",
+              "Nativ offline pe macOS, iPadOS (Apple Pencil) și iOS",
+              "Orice browser web (cere încărcarea paginii; orientat pe mouse)",
+              "Doar sisteme de operare desktop"
+            ],
+            [
+              "Preț",
+              "Descărcare gratuită cu 5 generări; Premium $12.99/lună sau $99.99/an",
+              "Gratuit",
+              "Plugin gratuit sau abonament plătit la suita gazdă"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "De ce editarea Point Edit după generare economisește ore la comenzile reale",
+        "paragraphs": [
+          "Chiar și la un puzzle simplu, o grilă automată poate plasa uneori o ureche chiar peste ochiul unei persoane dintr-un portret, poate atinge o literă din sigla brandului sau poate îngusta o piesă de margine lângă un contur curbat. Cu o descărcare statică din browser, corectarea a două linii înseamnă importul SVG-ului brut în alt program vectorial, căutarea prin trasee compuse neetichetate și lipirea manuală a capetelor Bezier.",
+          "În JigsawDesigner, generarea și editarea vectorială se află pe aceeași pânză: activezi stratul cu grafica de referință, muți sau remodelezi linia respectivă în Point Edit, salvezi arhiva `.jigsawproject` și exporți fișierul SVG final."
+        ],
+        "bullets": [
+          "Ai nevoie imediat de o grilă dreptunghiulară sau hexagonală gratuită? Descarcă cele 8 fișiere SVG verificate cu tăiere unică din pagina Șabloane SVG gratuite.",
+          "Testează motorul nativ C++ din JigsawDesigner pe propriile contururi SVG folosind cele 5 generări gratuite incluse în App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ia gratuit șabloanele SVG goale cu tăiere unică și cardul kerf 2×2"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Explorează editorul vectorial SVG integrat în JigsawDesigner"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Recomandare onestă: alege instrumentul potrivit proiectului tău",
+      "bestFitTitle": "Alege JigsawDesigner când",
+      "bestFitItems": [
+        "Lucrezi pe Mac, iPad sau iPhone și creezi puzzle-uri în forme personalizate, stiluri proprii de urechi sau game de produse în mai multe dimensiuni",
+        "Vrei să suprapui grafica de referință în Straturi și să ajustezi fin noduri Bezier individuale înainte de tăiere",
+        "Apreciezi performanța nativă offline și arhivele autonome de revizii .jigsawproject"
+      ],
+      "otherFitTitle": "Un script gratuit în browser (sau biblioteca noastră SVG gratuită) este suficient când",
+      "otherFitItems": [
+        "Ai nevoie astăzi doar de o grilă dreptunghiulară standard de 12, 24, 48 sau 100 de piese (descarc-o gratuit de la noi fără înregistrare)",
+        "Lucrezi exclusiv pe Windows sau Linux fără acces la un Mac, iPad ori iPhone"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Pot încerca JigsawDesigner pe propria mea formă SVG înainte să plătesc?",
+        "answer": "Da. Descarcă JigsawDesigner din App Store pe Mac, iPad sau iPhone — include 5 generări gratuite de puzzle, astfel încât poți importa propriul contur SVG închis, poți testa șabloanele de îmbinare și poți inspecta liniile editabile pe pânză înainte de abonamentul Premium pentru generare nelimitată și export SVG."
+      },
+      {
+        "question": "Rulează JigsawDesigner pe Windows sau Android?",
+        "answer": "JigsawDesigner este construit nativ pentru platformele Apple (Mac, iPad și iPhone). Utilizatorii de Windows și Linux pot descărca și folosi gratuit toate cele 12 fișiere SVG de pe pagina noastră Șabloane SVG gratuite în LightBurn, Inkscape sau orice flux de tăiere."
+      },
+      {
+        "question": "Poate JigsawDesigner să deschidă și să editeze fișiere SVG create de generatoare online?",
+        "answer": "Da. Poți importa fișiere vectoriale SVG în JigsawDesigner 1.6.0, le poți inspecta traseele în Straturi, poți ajusta nodurile cu Point Edit și poți exporta geometria SVG actualizată."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Creator de puzzle în siluete",
+        "description": "Vezi cum devin contururile de animale, inimi și sigle puzzle-uri cu îmbinare."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Editor nativ Apple pentru puzzle SVG",
+        "description": "Descoperă Straturile, instrumentele Bezier, Point Edit și zoom-ul de 3200%."
+      },
+      {
+        "href": "/pricing",
+        "title": "Abonamente JigsawDesigner și test gratuit",
+        "description": "Consultă cele 5 generări gratuite și detaliile abonamentului Premium din App Store."
+      }
+    ],
+    "labels": {
+      "home": "Acasă",
+      "help": "Centru de ajutor",
+      "contents": "În această pagină",
+      "breadcrumbs": "Fir de navigare",
+      "highlights": "Puncte cheie ale comparației",
+      "faq": "Întrebări frecvente",
+      "related": "Continuă explorarea",
+      "ctaTitle": "Încearcă 5 generări gratuite de puzzle pe Mac, iPad sau iPhone",
+      "ctaDescription": "Descarcă JigsawDesigner din App Store. Prețurile și disponibilitatea actuale sunt afișate pentru magazinul regiunii tale.",
+      "ctaLabel": "Vezi în App Store"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Număr de piese puzzle, grilă rânduri × coloane și dimensiuni placă — ghid de referință",
+    "seoTitle": "Număr piese puzzle, grilă și tabel dimensiuni placă",
+    "seoDescription": "Tabele de referință care corelează numărul de piese puzzle (12 până la 500 piese) cu grilele rânduri × coloane, dimensiunile finale în milimetri și lățimea sigură a pieselor.",
+    "eyebrow": "Referință dimensionare și grile",
+    "intro": "De ce atât de multe puzzle-uri comerciale etichetate „100 de piese” sau „500 de piese” conțin în realitate 96, 108 sau 504 piese? Deoarece grilele dreptunghiulare curate se descompun în rânduri × coloane întregi cu celule aproape pătrate. Folosește aceste tabele pentru a alege dimensiunile exacte și setarea Grid Size în JigsawDesigner.",
+    "directAnswer": {
+      "label": "Formulă rapidă de dimensionare",
+      "text": "Pentru piese echilibrate, urmărește celule aproape pătrate în care lățimea piesei = lățimea plăcii ÷ coloane și înălțimea piesei = înălțimea plăcii ÷ rânduri rămân într-un raport de aspect între 1:1 și 1,25:1. Păstrează lățimea individuală a piesei >= 40–60 mm pentru puzzle-uri de copii / lemn de 6 mm, 25–38 mm pentru cadouri din lemn tăiate cu laser de 3 mm și 18–24 mm pentru puzzle-uri de adulți de 100–500 de piese din carton cașerat."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Panoul Project Parameters din JigsawDesigner 1.6.0 cu glisoarele Grid Size, Target Piece Count și Minimum/Maximum Slot Distance",
+      "caption": "Reglează Grid Size, Target Piece Count și Minimum/Maximum Slot Distance în inspectorul de parametri ai proiectului din JigsawDesigner."
+    },
+    "highlights": [
+      "Tabel exact de factorizare coloane × rânduri de la probele kerf de 4 piese până la plăcile de 504 piese",
+      "Dimensiuni finale în milimetri corelate cu mesele laser uzuale A4, 300×300 mm, xTool și Glowforge",
+      "Limite de siguranță pentru lățimea pieselor ca gâturile urechilor să rămână solide în lemn, acril și carton",
+      "Cum lucrează împreună Target Piece Count și Grid Size pe siluete nedreptunghiulare"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Numere standard de piese puzzle, grile rânduri × coloane și dimensiuni ale plăcii",
+        "paragraphs": [
+          "Când proiectezi pentru o fotografie cu raportul 3:2, 4:3 sau 1:1, alegerea unei perechi de rânduri și coloane cu același raport previne piesele alungite și înguste care se pot rupe la mijloc. În plus, verificarea lățimii și înălțimii finale față de mesele laser desktop uzuale (precum `300 × 300 mm`, `320 × 240 mm` sau zona `490 × 275 mm` pe Glowforge) evită micșorarea pe ultima sută de metri care ar subția gâturile sub limita de siguranță."
+        ],
+        "specTable": {
+          "caption": "Matrice de referință pentru factorizarea grilei, dimensiunea plăcii și mărimea piesei individuale",
+          "headers": [
+            "Categorie ediție și piese exacte",
+            "Grilă (Col. × Rânduri)",
+            "Dimensiune recomandată placă (mm)",
+            "Celulă nominală și public țintă"
+          ],
+          "rows": [
+            [
+              "Eșantion calibrare kerf (4 piese)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · Test rapid 60 sec pentru kerf și urechi"
+            ],
+            [
+              "Copii mici / lemn gros (12 piese)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (sau 240 × 180 mm)",
+              "50 × 50 mm · Placaj 4–6 mm și preșcolari"
+            ],
+            [
+              "Cadou foto / școală (24 piese)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (încape pe format A4)",
+              "40 × 40 mm · Cadouri din lemn sau acril de 3–4 mm"
+            ],
+            [
+              "Format de masă laser A4 (48 piese)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Puzzle familial echilibrat din lemn"
+            ],
+            [
+              "Pătrat mediu / tăviță (64–81 piese)",
+              "8 × 8 sau 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Încape pe mese laser de 300 × 300 mm"
+            ],
+            [
+              "Pătrat clasic de 100 (100 piese)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · Mesteacăn/tei de 3 mm sau MDF"
+            ],
+            [
+              "Peisaj clasa 100 (96 sau 108 piese)",
+              "12 × 8 (3:2) sau 12 × 9 (4:3)",
+              "360 × 240 mm sau 360 × 270 mm",
+              "30 × 30 mm · Potrivit pentru fotografii 3:2 și 4:3"
+            ],
+            [
+              "Colecție clasa 250 (252 piese)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Masă laser lată (Glowforge / CO2)"
+            ],
+            [
+              "Provocare clasa 500 (504 piese)",
+              "24 × 21 (8:7) sau 28 × 18 (14:9)",
+              "520 × 455 mm sau 560 × 360 mm",
+              "20–21,6 mm · Carton subțire 1,8–2,2 mm / lentilă fină CO2"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarcă șabloanele SVG gata dimensionate: 2×2, 12, 24, 36-hexagon, 48 și 100 piese"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Estimarea numărului de piese în siluete circulare, de inimă și de animale",
+        "paragraphs": [
+          "O siluetă personalizată ocupă doar o fracțiune — **raportul său de umplere** — din dreptunghiul exterior de încadrare `L × Î`. Un cerc ocupă `78,5%` (`π/4`) din pătratul său, un hexagon regulat ocupă `86,6%`, o inimă aproximativ `65%–70%`, iar o siluetă ramificată de dragon sau cerb cu coarne poate ocupa doar `35%–50%` din cadrul său.",
+          "În JigsawDesigner nu este nevoie să calculezi manual raportul de umplere: setează **Target Piece Count** la numărul final dorit și ajustează **Grid Size** pentru a păstra lățimea celulelor potrivită grosimii materialului, apoi inspectează grupul generat în Straturi și regenerează densități alternative în câteva clipe."
+        ],
+        "bullets": [
+          "Când micșorezi un SVG exportat în aplicația laser, împarte lățimea minimă a gâtului la același factor de scară pentru a te asigura că gâtul rămâne >= 3,0 mm pe lemn de 3 mm.",
+          "Duplică fișierul master .jigsawproject pentru a păstra edițiile de 24, 48 și 100 de piese clar separate."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "Pânza JigsawDesigner 1.6.0 afișând dimensiunile unui contur SVG importat și o ierarhie vectorială editabilă curată",
+          "caption": "Verifică dimensiunile exacte ale obiectelor în Inspector și compară mai multe variante de densitate într-un singur fișier .jigsawproject."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Alegerea densității potrivite de piese pentru masa laser și publicul tău",
+      "bestFitTitle": "Rămâi la 12–100 de piese (celule de 28–50 mm) când",
+      "bestFitItems": [
+        "Tai placaj de 3–6 mm, lemn de tei sau acril turnat pe lasere desktop cu diodă sau CO2 de 40W–60W",
+        "Realizezi cărți de oaspeți pentru nunți, planșe pentru copii, materiale didactice sau puzzle-uri artizanale în formă de animale",
+        "Îți dorești zero gâturi rupte și timpi rapizi de tăiere de 3–12 minute pe placă"
+      ],
+      "otherFitTitle": "Treci la 150–500+ piese (celule de 18–25 mm) când",
+      "otherFitItems": [
+        "Folosești mucava cașerată de 1,8–2,5 mm, MDF dens sau furnir fin de lemn tare cu o lentilă CO2 cu distanță focală scurtă",
+        "Masa de lucru a laserului găzduiește confortabil coli de 450–600 mm cu exhaustare puternică și asistență cu aer"
+      ]
+    },
+    "faq": [
+      {
+        "question": "De ce un puzzle dreptunghiular de „500 de piese” are de obicei 504 piese?",
+        "answer": "Numărul 500 se descompune aproape de raportul pătrat doar ca 25 × 20, ceea ce impune un format fix 5:4. Numerele compuse apropiate precum 504 (24 × 21 sau 28 × 18) și 108 (12 × 9) se potrivesc proporțiilor foto uzuale 4:3 și 3:2, menținând piesele individuale aproape pătrate."
+      },
+      {
+        "question": "Care este cea mai mică dimensiune sigură a piesei pentru placaj de 3 mm la tăiere laser?",
+        "answer": "Pe placaj de tei sau mesteacăn de 3 mm, păstrarea lățimii nominale a piesei la minimum 24–30 mm asigură un gât al urechii de circa 3,2–4,5 mm — suficient de solid pentru a rezista ruperii transversal pe fibra furnirului."
+      },
+      {
+        "question": "Pot descărca grile SVG gata dimensionate de 12, 24, 48 și 100 de piese pentru testare pe masa mea laser?",
+        "answer": "Da. Descarcă gratuit toate cele 8 șabloane geometrice SVG cu tăiere unică — inclusiv 2×2 (60×60 mm), 12 piese (200×150 mm), 24 piese (240×160 mm), hexagonul de 36 piese, 48 piese (320×240 mm) și 100 piese (300×300 mm) — de pe pagina Șabloane SVG gratuite."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Tabele kerf și gâturi pentru lemn și acril",
+        "description": "Corelează lățimea aleasă a celulei cu grosimea minimă sigură a gâtului pe material."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Ghid pas cu pas pentru puzzle tăiat cu laser",
+        "description": "Parcurs complet de la conturul închis până la testul 2×2 și edițiile multi-dimensiune."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Șabloane SVG gratuite cu tăiere unică",
+        "description": "Descarcă șabloanele SVG 2×2, 12, 24, 36-hexagon, 48 și 100 de piese."
+      }
+    ],
+    "labels": {
+      "home": "Acasă",
+      "help": "Centru de ajutor",
+      "contents": "În această pagină",
+      "breadcrumbs": "Fir de navigare",
+      "highlights": "Concluzii de dimensionare",
+      "faq": "Întrebări frecvente",
+      "related": "Continuă explorarea",
+      "ctaTitle": "Reglează exact dimensiunile grilei și numărul de piese pe Mac, iPad și iPhone",
+      "ctaDescription": "Descarcă JigsawDesigner din App Store. Încearcă 5 generări gratuite; Premium deblochează generarea nelimitată și exportul SVG.",
+      "ctaLabel": "Vezi în App Store"
+    }
+  }
+}

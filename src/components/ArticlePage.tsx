@@ -1,6 +1,6 @@
 import Image from "next/image";
 import {notFound} from "next/navigation";
-import type {ReactNode} from "react";
+import type {CSSProperties, ReactNode} from "react";
 
 import {getMediaDimensions} from "@/config/media";
 import {PRODUCT_FACTS} from "@/config/product";
@@ -150,6 +150,25 @@ export default function ArticlePage({
             </nav>
           </div>
 
+          {content.directAnswer && !isHelpArticle ? (
+            <section
+              aria-labelledby="article-direct-answer"
+              className="mx-auto max-w-7xl px-5 pt-10 md:px-8"
+            >
+              <div className="max-w-4xl rounded-2xl border border-primary/30 bg-primary-ultra-light/65 p-6 md:p-7">
+                <p
+                  id="article-direct-answer"
+                  className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-dark dark:text-primary-light"
+                >
+                  {content.directAnswer.label}
+                </p>
+                <p className="prose-copy mt-2.5 text-base leading-7 text-foreground">
+                  {content.directAnswer.text}
+                </p>
+              </div>
+            </section>
+          ) : null}
+
           {content.highlights?.length && !isHelpArticle ? (
             <section className="mx-auto max-w-7xl px-5 py-10 md:px-8">
               <h2 className="text-sm font-semibold text-foreground">
@@ -242,6 +261,40 @@ export default function ArticlePage({
             })}
           </div>
 
+          {content.fitGuidance && !isHelpArticle ? (
+            <section aria-labelledby="article-fit-heading" className="border-t border-border py-14 md:py-20">
+              <div className="mx-auto max-w-7xl px-5 md:px-8">
+                <h2 id="article-fit-heading" className="display-title text-2xl font-semibold tracking-tight md:text-3xl">
+                  {content.fitGuidance.heading}
+                </h2>
+                <div className="mt-7 grid gap-6 md:grid-cols-2">
+                  <div className="rounded-2xl border border-primary/35 bg-primary-ultra-light/40 p-6">
+                    <h3 className="text-lg font-semibold">{content.fitGuidance.bestFitTitle}</h3>
+                    <ul className="mt-4 space-y-3 text-sm leading-6 text-gray-700 dark:text-gray-200">
+                      {content.fitGuidance.bestFitItems.map((item) => (
+                        <li key={item} className="flex gap-3">
+                          <span className="font-semibold text-primary-dark dark:text-primary-light" aria-hidden="true">✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rounded-2xl border border-border bg-background-secondary/65 p-6">
+                    <h3 className="text-lg font-semibold">{content.fitGuidance.otherFitTitle}</h3>
+                    <ul className="mt-4 space-y-3 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                      {content.fitGuidance.otherFitItems.map((item) => (
+                        <li key={item} className="flex gap-3">
+                          <span className="font-semibold text-gray-500" aria-hidden="true">→</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ) : null}
+
           {content.faq?.length ? (
             <section className="border-t border-border py-16 md:py-24">
               <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
@@ -292,7 +345,8 @@ export default function ArticlePage({
 }
 
 function SectionDetails({section}: {section: ContentSection}) {
-  if (!section.paragraphs.length && !section.bullets?.length && !section.note && !section.links?.length && !section.supplements?.length) return null;
+  if (!section.paragraphs.length && !section.bullets?.length && !section.specTable && !section.note && !section.links?.length && !section.supplements?.length) return null;
+  const captionId = `${section.id}-spec-caption`;
   return <>
     {section.paragraphs.length > 0 && <div className="prose-copy mt-6 space-y-5 text-[1.05rem] leading-8 text-gray-600 dark:text-gray-300">
       {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -300,6 +354,46 @@ function SectionDetails({section}: {section: ContentSection}) {
     {section.bullets?.length ? <ul className="mt-7 divide-y divide-border border-y border-border text-sm leading-6">
       {section.bullets.map((bullet) => <li key={bullet} className="flex gap-3 py-3.5"><span className="text-primary-dark dark:text-primary-light" aria-hidden="true">✓</span><span>{bullet}</span></li>)}
     </ul> : null}
+    {section.specTable ? (
+      <div
+        tabIndex={0}
+        role="region"
+        aria-labelledby={section.specTable.caption ? captionId : undefined}
+        aria-label={section.specTable.caption ? undefined : section.title}
+        className="jd-table-region mt-7"
+      >
+        <table
+          className="jd-responsive-table"
+          style={
+            Object.fromEntries(
+              section.specTable.headers.map((h, idx) => [`--col-${idx + 1}`, JSON.stringify(h)]),
+            ) as CSSProperties
+          }
+        >
+          {section.specTable.caption ? <caption id={captionId}>{section.specTable.caption}</caption> : null}
+          <thead>
+            <tr>
+              {section.specTable.headers.map((header) => (
+                <th key={header} scope="col">{header}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {section.specTable.rows.map((row, rowIdx) => (
+              <tr key={`${section.id}-row-${rowIdx}`}>
+                {row.map((cell, cellIdx) =>
+                  cellIdx === 0 ? (
+                    <th key={`${section.id}-r-${rowIdx}-c-0`} scope="row">{cell}</th>
+                  ) : (
+                    <td key={`${section.id}-r-${rowIdx}-c-${cellIdx}`}>{cell}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : null}
     {section.note && <p className="mt-7 border-s-2 border-primary ps-5 text-sm leading-6 text-gray-700 dark:text-gray-200">{section.note}</p>}
     {section.supplements?.map((item) => <div key={item.id} id={item.id} className="mt-8 scroll-mt-28 border-t border-border pt-8">
       <h3 className="text-xl font-semibold">{item.title}</h3><SectionDetails section={item} />

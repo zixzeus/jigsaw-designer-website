@@ -2,14 +2,14 @@
   "navLabel": "Mẫu SVG miễn phí",
   "homeCardEyebrow": "Tài nguyên vector tải về miễn phí",
   "homeCardTitle": "Mẫu tranh ghép hình puzzle SVG miễn phí",
-  "homeCardDescription": "Tải miễn phí mẫu xếp hình puzzle SVG cắt đơn 12, 24, 48 và 100 mảnh, đường bao hình tròn và trái tim, cùng các mẫu đường cắt và biên dạng khớp nối xuất trực tiếp từ JigsawDesigner 1.6.0.",
-  "seoTitle": "Mẫu Tranh Ghép Hình Puzzle SVG Miễn Phí (12–100 Mảnh)",
-  "seoDescription": "Tải miễn phí mẫu ghép hình SVG chỉnh sửa được (12, 24, 48, 100 mảnh, hình tròn, trái tim) cùng file cắt laser và mẫu khớp nối mở xuất từ JigsawDesigner 1.6.0.",
+  "homeCardDescription": "Tải thẻ kiểm tra kerf laser 2×2, lục giác 36 mảnh, mẫu puzzle SVG cắt đơn trống 12–100 mảnh, đường bao tròn & trái tim cùng file xuất từ JigsawDesigner 1.6.0.",
+  "seoTitle": "Mẫu Puzzle SVG Miễn Phí & Thẻ Test Kerf Laser 2×2",
+  "seoDescription": "Tải 8 mẫu tranh ghép hình puzzle SVG cắt đơn miễn phí (thẻ test kerf 2×2, lục giác 36 mảnh, lưới 12–100 mảnh, tròn, trái tim) cùng file xuất JigsawDesigner 1.6.0.",
   "eyebrow": "Thư viện mẫu SVG miễn phí",
   "title": "Mẫu Tranh Ghép Hình Puzzle SVG Chỉnh Sửa Được Miễn Phí",
-  "intro": "Tải về các mẫu xếp hình puzzle SVG hình học cắt một nét gọn gàng, đường bao khép kín khởi đầu và các file SVG xuất thực tế từ JigsawDesigner 1.6.0. Bạn có thể kiểm tra đường dẫn trong bất kỳ trình chỉnh sửa vector nào hoặc nhập đường bao và mẫu khớp nối vào JigsawDesigner trên Mac, iPad hoặc iPhone để tạo số lượng mảnh tùy chỉnh.",
+  "intro": "Tải về các mẫu xếp hình puzzle SVG hình học cắt một nét gọn sạch — bao gồm thẻ kiểm tra hiệu chỉnh kerf laser 2×2 kích thước 60 × 60 mm và lưới lục giác 36 mảnh — cùng đường bao khép kín khởi đầu và file SVG xuất thực tế từ JigsawDesigner 1.6.0. Kiểm tra đường dẫn trong bất kỳ trình sửa vector nào hoặc nhập đường bao và mẫu khớp nối vào JigsawDesigner trên Mac, iPad, iPhone để tạo số mảnh tùy chỉnh.",
   "starterHeading": "Mẫu Tranh Ghép Hình SVG Trống & Đường Bao Khởi Đầu",
-  "starterIntro": "Mỗi tệp hình chữ nhật và hình tròn đều tách riêng đường viền ngoài (#111827) khỏi các đường cắt khớp nối Bezier dùng chung bên trong (#1A66CC) để cạnh kề nhau chỉ cắt một lần thay vì hai lần. Tệp hình trái tim cung cấp một đường bao khép kín gọn sạch, sẵn sàng chia thành bất kỳ mật độ mảnh nào.",
+  "starterIntro": "Mỗi tệp hình chữ nhật, lục giác và hình tròn đều tách riêng đường viền ngoài (#111827) khỏi các đường cắt khớp nối Bezier cắt đơn dùng chung bên trong (#1A66CC) để cạnh liền kề chỉ cắt một lần thay vì hai lần. Tệp hình trái tim cung cấp đường bao khép kín sạch sẽ, sẵn sàng chia theo mọi mật độ mảnh.",
   "exportedHeading": "Đường Cắt & Mẫu Khớp Nối Xuất Thực Tế Từ JigsawDesigner 1.6.0",
   "exportedIntro": "Khám phá các file đường cắt SVG xuất thực tế từ JigsawDesigner 1.6.0 trên những đường bao không đều, đi kèm hai file SVG biên dạng khớp nối dạng đường mở có thể nhập trực tiếp vào Template Editor.",
   "guideHeading": "Cách Tùy Chỉnh và Chuẩn Bị Các Mẫu SVG Này",
@@ -26,13 +26,31 @@
     "structure": "Cấu trúc SVG",
     "source": "Nguồn",
     "usageNoteTitle": "Lưu ý về hình học vector",
-    "usageNoteBody": "Tất cả mẫu đều được cung cấp dưới dạng hình học vector SVG có thể chỉnh sửa, không kèm thông số công suất, tốc độ hay độ rộng vết cắt (kerf) theo từng máy. Luôn kiểm tra đơn vị, tỷ lệ, cách hiểu nét vẽ và chạy thử một mẫu nhỏ trên vật liệu thừa trong phần mềm cắt laser của bạn trước khi cắt tấm thật.",
+    "usageNoteBody": "Tất cả mẫu được cung cấp dưới dạng hình học vector SVG chỉnh sửa được, không kèm thông số công suất, tốc độ hay bù kerf riêng theo máy. Luôn kiểm tra đơn vị, tỷ lệ, cách hiểu nét vẽ và chạy thử mẫu 2×2 trên vật liệu thừa trong phần mềm cắt trước khi cắt tấm nguyên.",
     "ctaTitle": "Cần số mảnh, đường bao hoặc kiểu khớp nối thiết kế riêng?",
     "ctaDescription": "Mở bất kỳ đường bao SVG khép kín nào trong JigsawDesigner 1.6.0 trên Mac, iPad hoặc iPhone, vẽ biên dạng khớp nối Bezier đường mở của riêng bạn và tinh chỉnh từng điểm neo. Bao gồm 5 lượt tạo miễn phí; Premium mở khóa tạo không giới hạn và xuất SVG.",
     "ctaLabel": "Tải JigsawDesigner trên App Store",
-    "ctaAria": "Tải JigsawDesigner trên App Store"
+    "ctaAria": "Tải JigsawDesigner trên App Store",
+    "shareHeading": "Chia Sẻ Hoặc Ghi Nguồn Bộ Mẫu SVG Cắt Đơn Này",
+    "shareIntro": "Bạn đang chia sẻ dự án cắt laser tranh ghép hình trên Instructables, Reddit hay diễn đàn maker? Sao chép liên kết ghi nguồn Markdown chỉ với một cú nhấp:",
+    "copyShareBtn": "Sao chép liên kết Markdown",
+    "copiedLabel": "Đã sao chép vào bộ nhớ tạm",
+    "copyFailedLabel": "Sao chép thất bại"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "Thẻ Kiểm Tra Hiệu Chỉnh Kerf Laser 2×2 SVG",
+      "summary": "Mẫu thử cắt đơn 4 mảnh nhỏ gọn 60 × 60 mm giúp căn chỉnh độ rộng khe cắt laser (kerf), vết ám khói và độ khít cổ tai khớp trên gỗ hoặc mica thừa trước khi cắt cả tấm.",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "Mẫu tranh ghép hình SVG kiểm tra hiệu chỉnh kerf laser 2×2 gồm 4 mảnh với đường cắt đơn màu xanh bên trong ô vuông 60 nhân 60 mm",
+      "sourceLabel": "Mẫu SVG cắt đơn khởi đầu",
+      "piecesLabel": "4 mảnh (mẫu thử 2×2)",
+      "dimensionsLabel": "60 × 60 mm vùng cắt",
+      "structureLabel": "Nhóm outer-boundary + internal-cutlines"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
@@ -58,6 +76,19 @@
       "piecesLabel": "24 mảnh (lưới 6×4)",
       "dimensionsLabel": "240 × 160 mm vùng cắt",
       "structureLabel": "Nhóm outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "Mẫu Puzzle Hình Lục Giác 36 Mảnh SVG",
+      "summary": "Đường viền lục giác đều đỉnh phẳng đi kèm các đường cắt khớp nối Bezier dùng chung cắt một nét được cắt gọn sát sáu cạnh nghiêng.",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "Mẫu tranh ghép hình SVG cắt đơn hình lục giác với các đường khớp nối Bezier bên trong cắt gọn theo viền ngoài sáu cạnh",
+      "sourceLabel": "Mẫu SVG cắt đơn khởi đầu",
+      "piecesLabel": "36 mảnh trong hình lục giác",
+      "dimensionsLabel": "Lục giác 208 × 180 mm",
+      "structureLabel": "outer-boundary lục giác + đường cắt đã cắt gọn"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. Vì sao đường dẫn SVG cắt đơn dùng chung lại quan trọng",
       "body": "Nhiều file đồ họa thông thường xuất từng mảnh ghép như một đa giác khép kín riêng lẻ, khiến hai đường giống hệt nhau chồng khít lên nhau dọc theo mọi cạnh chung. Khi đưa vào máy cắt laser hoặc máy cắt dao kéo, các nét trùng lặp sẽ cắt cùng một đường ranh hai lần, làm rộng khe kerf và cháy sém phần cổ mảnh.",
       "bullets": [
-        "Các mẫu SVG khởi đầu hình chữ nhật và hình tròn ở đây lưu các cạnh nối bên trong thành đường dẫn liền mạch dùng chung trong #internal-cutlines.",
+        "Các mẫu SVG khởi đầu hình chữ nhật, lục giác và hình tròn tại đây lưu các cạnh nối bên trong thành đường dẫn liền mạch dùng chung trong #internal-cutlines.",
         "Chu vi ngoài được tách riêng vào #outer-boundary để bạn dễ gán cắt bên trong trước và cắt viền ngoài sau cùng trong phần mềm điều khiển cắt."
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. Kiểm tra đơn vị, tỷ lệ và kerf trước khi cắt",
+      "title": "3. Chạy thẻ kiểm tra kerf 2×2 và xác nhận đơn vị vật lý",
       "body": "Các phần mềm vector và phần mềm điều khiển máy cắt khác nhau diễn giải tọa độ SVG không đơn vị theo 96 DPI, 72 DPI hoặc 1 đơn vị = 1 mm. Hãy luôn xác nhận kích thước vật lý trước khi cắt cả tấm vật liệu.",
       "bullets": [
         "Kiểm tra ngay chiều rộng và chiều cao khung bao sau khi mở SVG trong phần mềm cắt và thu phóng lại nếu công cụ mặc định theo DPI pixel.",
-        "Cắt thử một mảng 2×2 trên vật liệu thừa để kiểm chứng độ khít giữa các mảnh và độ bền cổ tai trên đúng độ dày gỗ ép, MDF, mica hoặc bìa cứng bạn sử dụng."
+        "Cắt thử Thẻ Kiểm Tra Hiệu Chỉnh Kerf Laser 2×2 kích thước 60 × 60 mm trên vật liệu thừa trước để xác nhận độ khít và sức bền cổ tai khớp trên đúng độ dày ván ép, MDF, mica hoặc bìa cứng của bạn."
       ]
     }
   ],
   "faq": [
     {
       "question": "Các mẫu tranh ghép hình SVG trống này có được tải miễn phí không?",
-      "answer": "Có. Bạn có thể tải trực tiếp cả 6 file SVG hình học khởi đầu và 4 file xuất mẫu từ JigsawDesigner 1.6.0 ngay trên trang này mà không cần tạo tài khoản."
+      "answer": "Có. Bạn có thể tải trực tiếp cả 8 file SVG hình học khởi đầu và 4 file xuất mẫu từ JigsawDesigner 1.6.0 ngay trên trang này mà không cần tạo tài khoản."
     },
     {
       "question": "Tôi có thể đổi kích thước mẫu SVG mà không làm mất độ mượt đường cong không?",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "Hướng Dẫn SVG Cắt Đơn Cho Máy Laser",
+      "description": "Tìm hiểu vì sao đường cắt dùng chung bên trong ngăn cháy kép trên LightBurn, xTool và Glowforge."
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "Bảng Thông Số Cổ Tai & Kerf Gỗ / Mica",
+      "description": "Tra cứu tỷ lệ cổ tai khuyến nghị, bề rộng mảnh và thông số test 2×2 theo vật liệu."
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "Tạo Puzzle Theo Hình Bóng Tùy Chỉnh",
+      "description": "Tạo đường cắt khớp nối bên trong đường bao động vật, trái tim, hình tròn và logo."
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "Mẫu Khớp Nối Tùy Chỉnh",
       "description": "Vẽ, nhập và tái sử dụng các biên dạng kết nối Bezier đường mở trong Template Editor."
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "Trình Tạo Khuôn Bế Tranh Ghép Hình",
-      "description": "Hiểu rõ đường bao ngoài, đường cắt dùng chung, tai lồi/hốc lõm và tinh chỉnh vector."
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "Quy Trình File Cắt Laser Puzzle SVG",
-      "description": "Thực hiện danh sách kiểm tra trước khi đưa hình học SVG vào phần mềm cắt laser."
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "Hướng Dẫn Từng Bước Làm Puzzle Cắt Laser",
-      "description": "Đi từng bước từ thiết lập đường bao, tạo mảnh, Point Edit đến kiểm thử trên máy cắt."
     }
   ]
 }

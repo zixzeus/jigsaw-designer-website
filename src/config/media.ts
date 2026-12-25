@@ -76,6 +76,8 @@ export const VERSIONED_MEDIA_DIMENSIONS = {
   "/product/sprite-v1.svg": {width: 425, height: 425},
   "/product/slot-leaf-v1.svg": {width: 159, height: 224},
   "/product/slot-round-v1.svg": {width: 159, height: 224},
+  "/templates/2x2-laser-kerf-calibration-test-v1.svg": {width: 120, height: 120},
+  "/templates/36-piece-hexagon-single-cut-v1.svg": {width: 260, height: 230},
   "/templates/blank-puzzle-12-piece-v1.svg": {width: 220, height: 170},
   "/templates/blank-puzzle-24-piece-v1.svg": {width: 260, height: 180},
   "/templates/blank-puzzle-48-piece-v1.svg": {width: 340, height: 260},

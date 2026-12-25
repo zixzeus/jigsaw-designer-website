@@ -2,14 +2,14 @@
   "navLabel": "Moldes SVG grátis",
   "homeCardEyebrow": "Arquivos vetoriais para download",
   "homeCardTitle": "Moldes de Quebra-Cabeça SVG Grátis",
-  "homeCardDescription": "Baixe moldes de quebra-cabeça SVG em branco com corte único de 12, 24, 48 e 100 peças, contornos de círculo e coração, além de exemplos reais e perfis de encaixe exportados do JigsawDesigner 1.6.0.",
-  "seoTitle": "Moldes de Quebra-Cabeça SVG Grátis (12–100 Peças)",
-  "seoDescription": "Baixe moldes de quebra-cabeça SVG editáveis grátis (12, 24, 48, 100 peças, círculo e coração) além de linhas de corte reais do JigsawDesigner 1.6.0.",
+  "homeCardDescription": "Baixe um cartão de teste de kerf a laser 2×2, um hexágono de 36 peças, moldes SVG em branco de corte único (12–100 peças), contornos de círculo e coração e exportações do JigsawDesigner 1.6.0.",
+  "seoTitle": "Moldes Quebra-Cabeça SVG Grátis e Cartão Kerf 2×2",
+  "seoDescription": "Baixe 8 moldes de quebra-cabeça SVG grátis de corte único (cartão de teste kerf 2×2, hexágono 36 peças, grades 12–100, círculo, coração) e exports JigsawDesigner 1.6.0.",
   "eyebrow": "Biblioteca de moldes SVG grátis",
   "title": "Moldes de Quebra-Cabeça SVG Grátis e Editáveis",
-  "intro": "Baixe moldes geométricos limpos de quebra-cabeça com corte único, contornos fechados iniciais e exportações SVG reais do JigsawDesigner 1.6.0. Inspecione os caminhos em qualquer editor vetorial ou importe um contorno e um perfil de encaixe no JigsawDesigner no Mac, iPad ou iPhone para gerar a quantidade de peças desejada.",
+  "intro": "Baixe moldes geométricos limpos de quebra-cabeça com corte único — incluindo um cartão de teste de kerf a laser 2×2 de 60 × 60 mm e uma grade hexagonal de 36 peças — além de contornos fechados iniciais e exportações SVG reais do JigsawDesigner 1.6.0. Inspecione os caminhos em qualquer editor vetorial ou importe um contorno e um perfil de encaixe no JigsawDesigner no Mac, iPad ou iPhone para gerar contagens de peças sob medida.",
   "starterHeading": "Moldes geométricos de quebra-cabeça SVG em branco e contornos",
-  "starterIntro": "Cada arquivo retangular e circular separa a borda externa (#111827) das linhas internas compartilhadas de corte único em curvas Bezier (#1A66CC), para que bordas adjacentes sejam cortadas uma única vez em vez de duas. O arquivo de coração traz um contorno fechado limpo pronto para receber qualquer densidade de peças.",
+  "starterIntro": "Cada arquivo retangular, hexagonal e circular separa a borda externa (#111827) das linhas internas compartilhadas de corte único em curvas Bezier (#1A66CC), para que bordas adjacentes sejam cortadas uma única vez em vez de duas. O arquivo de coração traz um contorno fechado limpo pronto para receber qualquer densidade de peças.",
   "exportedHeading": "Linhas de corte e perfis de encaixe exportados do JigsawDesigner 1.6.0",
   "exportedIntro": "Explore linhas de corte SVG reais exportadas pelo JigsawDesigner 1.6.0 em silhuetas irregulares, junto com dois perfis de encaixe SVG em caminho aberto que você pode importar direto no editor de modelos.",
   "guideHeading": "Como personalizar e preparar estes moldes SVG",
@@ -26,13 +26,31 @@
     "structure": "Estrutura SVG",
     "source": "Origem",
     "usageNoteTitle": "Nota sobre geometria vetorial",
-    "usageNoteBody": "Todos os moldes são fornecidos como geometria vetorial SVG editável, sem configurações de potência, velocidade ou kerf específicas de máquina. Sempre confira unidades, escala e interpretação de traços, e faça um pequeno teste em retalho no seu software de corte antes de cortar a chapa final.",
+    "usageNoteBody": "Todos os moldes são fornecidos como geometria vetorial SVG editável, sem configurações de potência, velocidade ou kerf específicas de máquina. Sempre confira unidades, escala e interpretação de traços e execute o teste 2×2 em retalho no seu software de corte antes de cortar a chapa inteira.",
     "ctaTitle": "Precisa de uma contagem de peças, contorno ou formato de encaixe sob medida?",
     "ctaDescription": "Abra qualquer contorno SVG fechado no JigsawDesigner 1.6.0 no Mac, iPad ou iPhone, desenhe seu próprio perfil de encaixe Bezier aberto e refine cada nó. Inclui 5 gerações grátis; o Premium libera geração ilimitada e exportação SVG.",
     "ctaLabel": "Baixar JigsawDesigner na App Store",
-    "ctaAria": "Baixar JigsawDesigner na App Store"
+    "ctaAria": "Baixar JigsawDesigner na App Store",
+    "shareHeading": "Compartilhe ou credite estes moldes SVG de corte único",
+    "shareIntro": "Vai mostrar um quebra-cabeça cortado a laser no Instructables, Reddit ou fórum maker? Copie este link de atribuição em Markdown com um clique:",
+    "copyShareBtn": "Copiar link Markdown",
+    "copiedLabel": "Copiado para a área de transferência",
+    "copyFailedLabel": "Falha ao copiar"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "Cartão de Teste de Calibração de Kerf a Laser 2×2 SVG",
+      "summary": "Amostra compacta de 4 peças (60 × 60 mm) com corte único para calibrar kerf do laser, nível de queima e firmeza do pescoço das abas em retalhos de madeira ou acrílico antes de cortar uma chapa completa.",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "Quebra-cabeça SVG de teste de calibração de kerf a laser 2 por 2 de 4 peças com junções internas azuis de corte único em um quadrado de 60 por 60 milímetros",
+      "sourceLabel": "Molde SVG inicial de corte único",
+      "piecesLabel": "4 peças (amostra de teste 2×2)",
+      "dimensionsLabel": "Área ativa de 60 × 60 mm",
+      "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
@@ -58,6 +76,19 @@
       "piecesLabel": "24 peças (grade 6×4)",
       "dimensionsLabel": "Área ativa de 240 × 160 mm",
       "structureLabel": "Grupos outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "Molde de Quebra-Cabeça Hexagonal de 36 Peças SVG",
+      "summary": "Contorno externo hexagonal geométrico de topo plano preenchido com junções Bezier compartilhadas de corte único aparadas com limpeza nas seis bordas anguladas.",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "Molde de quebra-cabeça hexagonal SVG de corte único com junções internas Bezier encaixáveis aparadas em uma borda externa de seis lados",
+      "sourceLabel": "Molde SVG inicial de corte único",
+      "piecesLabel": "36 peças no hexágono",
+      "dimensionsLabel": "Hexágono de 208 × 180 mm",
+      "structureLabel": "Hexágono outer-boundary + linhas aparadas"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. Por que caminhos SVG compartilhados de corte único fazem diferença",
       "body": "Muitos arquivos genéricos exportam cada peça do quebra-cabeça como um polígono fechado independente, colocando duas linhas idênticas exatamente uma sobre a outra em cada borda compartilhada. Ao enviar para corte a laser ou plotter de recorte, linhas duplicadas cortam a mesma junção duas vezes, alargando o kerf e queimando pescoços finos.",
       "bullets": [
-        "Os SVGs iniciais retangulares e circulares desta página guardam as junções internas como caminhos contínuos compartilhados dentro de #internal-cutlines.",
+        "Os SVGs iniciais retangulares, hexagonais e circulares desta página guardam as junções internas como caminhos contínuos compartilhados dentro de #internal-cutlines.",
         "O perímetro externo fica isolado em #outer-boundary para que você configure os cortes internos primeiro e o recorte externo por último no seu software de corte."
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. Confira unidades, escala e kerf antes de cortar",
+      "title": "3. Corte o cartão de kerf 2×2 e confira as unidades físicas",
       "body": "Diferentes programas vetoriais e de corte interpretam coordenadas SVG sem unidade em 96 DPI, 72 DPI ou 1 unidade = 1 mm. Confirme as dimensões físicas antes de cortar uma chapa inteira.",
       "bullets": [
         "Verifique a largura e a altura da caixa delimitadora assim que abrir o SVG no seu software de corte e redimensione se a ferramenta usar DPI de pixel por padrão.",
-        "Corte uma amostra 2×2 em retalho para conferir o encaixe das peças e a resistência dos pescoços na espessura exata de compensado, MDF, acrílico ou papelão cinza."
+        "Corte primeiro o Cartão de Teste de Calibração de Kerf a Laser 2×2 de 60 × 60 mm em retalho para confirmar o encaixe das peças e a resistência dos pescoços na espessura exata de compensado, MDF, acrílico ou papelão cinza."
       ]
     }
   ],
   "faq": [
     {
       "question": "Estes moldes de quebra-cabeça SVG em branco são gratuitos?",
-      "answer": "Sim. Você pode baixar todos os seis arquivos SVG geométricos iniciais e os quatro exemplos exportados do JigsawDesigner 1.6.0 diretamente nesta página sem criar conta."
+      "answer": "Sim. Você pode baixar todos os oito arquivos SVG geométricos iniciais e os quatro exemplos exportados do JigsawDesigner 1.6.0 diretamente nesta página sem criar conta."
     },
     {
       "question": "Posso redimensionar os moldes SVG sem perder a suavidade das curvas?",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "Guia de SVG a laser de corte único",
+      "description": "Veja por que caminhos internos compartilhados evitam queima dupla no LightBurn, xTool e Glowforge."
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "Tabelas de kerf e abas para madeira e acrílico",
+      "description": "Confira proporções de pescoço, larguras de peça e parâmetros de teste 2×2 por material."
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "Criador de quebra-cabeças com silhueta",
+      "description": "Gere linhas de corte encaixáveis dentro de contornos de animais, corações, círculos e logotipos."
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "Modelos de encaixe personalizados",
       "description": "Desenhe, importe e reutilize perfis de conexão Bezier em caminho aberto no editor de modelos."
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "Gerador de faca de corte para quebra-cabeça",
-      "description": "Entenda contornos externos, cortes compartilhados, abas, reentrâncias e refinamento vetorial."
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "Fluxo SVG de quebra-cabeça corte a laser",
-      "description": "Siga o checklist pré-corte antes de enviar a geometria SVG para seu software de corte a laser."
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "Guia passo a passo de quebra-cabeça a laser",
-      "description": "Acompanhe preparo do contorno, geração, edição de nós e validação em retalho."
     }
   ]
 }

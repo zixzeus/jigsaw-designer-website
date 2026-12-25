@@ -2,14 +2,14 @@
   "navLabel": "Modelli SVG gratis",
   "homeCardEyebrow": "Risorse vettoriali scaricabili",
   "homeCardTitle": "Sagome e Modelli Puzzle SVG Gratis",
-  "homeCardDescription": "Scarica modelli di puzzle vuoti SVG a taglio singolo da 12, 24, 48 e 100 pezzi, sagome cerchio e cuore, più esempi reali e profili di incastro esportati da JigsawDesigner 1.6.0.",
-  "seoTitle": "Modelli e Sagome Puzzle SVG Gratis (12–100 Pezzi)",
-  "seoDescription": "Scarica gratis sagome e modelli di puzzle SVG modificabili (12, 24, 48, 100 pezzi, cerchio, cuore) e tracciati di taglio da JigsawDesigner 1.6.0.",
+  "homeCardDescription": "Scarica una scheda test kerf laser 2×2, un esagono da 36 pezzi, modelli di puzzle SVG vuoti a taglio singolo (12–100 pezzi), sagome cerchio e cuore ed esportazioni reali da JigsawDesigner 1.6.0.",
+  "seoTitle": "Modelli Puzzle SVG Gratis e Scheda Test Kerf 2×2",
+  "seoDescription": "Scarica 8 modelli di puzzle SVG gratis a taglio singolo (scheda test kerf 2×2, esagono 36 pezzi, griglie 12–100, cerchio, cuore) ed export JigsawDesigner 1.6.0.",
   "eyebrow": "Libreria gratuita di modelli SVG",
   "title": "Sagome e Modelli di Puzzle SVG Gratis e Modificabili",
-  "intro": "Scarica modelli geometrici di puzzle puliti a taglio singolo, sagome chiuse di partenza ed esportazioni SVG reali da JigsawDesigner 1.6.0. Esamina i tracciati in qualsiasi editor vettoriale oppure importa una sagoma e un profilo di incastro in JigsawDesigner su Mac, iPad o iPhone per generare il numero di pezzi che preferisci.",
+  "intro": "Scarica modelli geometrici di puzzle puliti a taglio singolo — inclusi una scheda test kerf laser 2×2 da 60 × 60 mm e una griglia esagonale da 36 pezzi — insieme a sagome chiuse di partenza ed esportazioni SVG reali da JigsawDesigner 1.6.0. Esamina i tracciati in qualsiasi editor vettoriale oppure importa una sagoma e un profilo di incastro in JigsawDesigner su Mac, iPad o iPhone per generare il numero di pezzi desiderato.",
   "starterHeading": "Modelli geometrici di puzzle SVG vuoti e sagome chiuse",
-  "starterIntro": "Ogni file rettangolare e circolare separa il bordo esterno (#111827) dalle linee di taglio interne condivise in curve Bezier (#1A66CC), così ogni lato adiacente viene tagliato una sola volta invece di due. Il file a cuore offre un contorno chiuso pulito pronto da suddividere con qualsiasi densità di pezzi.",
+  "starterIntro": "Ogni file rettangolare, esagonale e circolare separa il bordo esterno (#111827) dalle linee di taglio interne condivise a taglio singolo in curve Bezier (#1A66CC), così ogni lato adiacente viene tagliato una sola volta invece di due. Il file a cuore offre un contorno chiuso pulito pronto da suddividere con qualsiasi densità di pezzi.",
   "exportedHeading": "Tracciati di taglio e profili di incastro esportati da JigsawDesigner 1.6.0",
   "exportedIntro": "Esplora veri tracciati di taglio SVG esportati da JigsawDesigner 1.6.0 su sagome irregolari, insieme a due profili di incastro SVG a tracciato aperto che puoi importare direttamente nell’editor di modelli.",
   "guideHeading": "Come personalizzare e preparare questi modelli SVG",
@@ -26,13 +26,31 @@
     "structure": "Struttura SVG",
     "source": "Origine",
     "usageNoteTitle": "Nota sulla geometria vettoriale",
-    "usageNoteBody": "Tutti i modelli sono forniti come geometria vettoriale SVG modificabile, senza parametri macchina di potenza, velocità o kerf. Verifica sempre unità di misura, scala e interpretazione delle tracce ed esegui una piccola prova su materiale di scarto nel tuo software di taglio prima di lavorare il foglio definitivo.",
+    "usageNoteBody": "Tutti i modelli sono forniti come geometria vettoriale SVG modificabile, senza parametri macchina di potenza, velocità o kerf. Verifica sempre unità di misura, scala e interpretazione delle tracce ed esegui il test 2×2 su scarto nel tuo software di taglio prima di lavorare l’intero pannello.",
     "ctaTitle": "Ti serve un numero di pezzi, una sagoma o un incastro su misura?",
     "ctaDescription": "Apri qualsiasi contorno SVG chiuso in JigsawDesigner 1.6.0 su Mac, iPad o iPhone, disegna il tuo profilo di incastro Bezier aperto e rifinisci ogni nodo. Include 5 generazioni gratuite; Premium sblocca generazioni illimitate ed esportazione SVG.",
     "ctaLabel": "Scarica JigsawDesigner su App Store",
-    "ctaAria": "Scarica JigsawDesigner su App Store"
+    "ctaAria": "Scarica JigsawDesigner su App Store",
+    "shareHeading": "Condividi o cita questi modelli SVG a taglio singolo",
+    "shareIntro": "Condividi un puzzle tagliato al laser su Instructables, Reddit o un forum maker? Copia questo link di attribuzione Markdown con un clic:",
+    "copyShareBtn": "Copia link Markdown",
+    "copiedLabel": "Copiato negli appunti",
+    "copyFailedLabel": "Copia non riuscita"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "Scheda Test Calibrazione Kerf Laser 2×2 SVG",
+      "summary": "Campione compatto da 4 pezzi (60 × 60 mm) a taglio singolo per tarare kerf laser, bruciatura e tenuta del collo delle linguette su scarti di legno o acrilico prima di tagliare la lastra intera.",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "Puzzle SVG test di calibrazione kerf laser 2 per 2 da 4 pezzi con giunzioni interne blu a taglio singolo in un quadrato di 60 per 60 millimetri",
+      "sourceLabel": "Modello SVG iniziale a taglio singolo",
+      "piecesLabel": "4 pezzi (campione test 2×2)",
+      "dimensionsLabel": "Area attiva 60 × 60 mm",
+      "structureLabel": "Gruppi outer-boundary + internal-cutlines"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
@@ -58,6 +76,19 @@
       "piecesLabel": "24 pezzi (griglia 6×4)",
       "dimensionsLabel": "Area attiva 240 × 160 mm",
       "structureLabel": "Gruppi outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "Sagoma Puzzle Esagonale da 36 Pezzi SVG",
+      "summary": "Contorno esterno esagonale geometrico a lato piatto riempito con giunzioni Bezier condivise a taglio singolo rifilate con pulizia su tutti e sei i lati inclinati.",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "Modello di puzzle esagonale SVG a taglio singolo con tracciati interni Bezier ad incastro rifilati su un bordo esterno a sei lati",
+      "sourceLabel": "Modello SVG iniziale a taglio singolo",
+      "piecesLabel": "36 pezzi nell’esagono",
+      "dimensionsLabel": "Esagono 208 × 180 mm",
+      "structureLabel": "Esagono outer-boundary + linee ritagliate"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. Perché i tracciati SVG condivisi a taglio singolo fanno la differenza",
       "body": "Molti file generici esportano ogni tessera del puzzle come un poligono chiuso separato, sovrapponendo due linee identiche su ogni bordo in comune. Su un incisore laser o un plotter a lama trascinata, le linee duplicate tagliano due volte la stessa giunzione, allargando il kerf e bruciando i colli sottili.",
       "bullets": [
-        "Gli SVG iniziali rettangolari e circolari di questa pagina racchiudono le giunzioni interne come tracciati continui condivisi dentro #internal-cutlines.",
+        "Gli SVG iniziali rettangolari, esagonali e circolari di questa pagina racchiudono le giunzioni interne come tracciati continui condivisi dentro #internal-cutlines.",
         "Il perimetro esterno è isolato in #outer-boundary, così puoi eseguire prima i tagli interni e lasciare il profilo esterno all’ultimo passaggio nel software di taglio."
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. Verifica unità, scala e kerf prima del taglio",
+      "title": "3. Esegui la scheda kerf 2×2 e verifica le unità fisiche",
       "body": "Programmi vettoriali e software laser interpretano le coordinate SVG senza unità a 96 DPI, 72 DPI o 1 unità = 1 mm. Conferma sempre le misure fisiche prima di tagliare un foglio intero.",
       "bullets": [
         "Controlla larghezza e altezza del riquadro di delimitazione appena apri l’SVG nel software di taglio e ridimensiona se lo strumento adotta i DPI in pixel.",
-        "Taglia un campione 2×2 su scarto per verificare l’incastro e la robustezza dei colli sul tuo spessore esatto di compensato, MDF, acrilico o cartone pressato."
+        "Taglia prima la Scheda Test Calibrazione Kerf Laser 2×2 da 60 × 60 mm su materiale di scarto per confermare precisione d’incastro e robustezza dei colli sul tuo spessore esatto di compensato, MDF, acrilico o cartone pressato."
       ]
     }
   ],
   "faq": [
     {
       "question": "Questi modelli di puzzle SVG vuoti sono gratuiti?",
-      "answer": "Sì. Puoi scaricare tutti e sei i file SVG geometrici di partenza e i quattro esempi esportati da JigsawDesigner 1.6.0 direttamente da questa pagina senza registrarti."
+      "answer": "Sì. Puoi scaricare tutti e otto i file SVG geometrici di partenza e i quattro esempi esportati da JigsawDesigner 1.6.0 direttamente da questa pagina senza registrarti."
     },
     {
       "question": "Posso ridimensionare i modelli SVG senza perdere la fluidità delle curve?",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "Guida SVG laser a taglio singolo",
+      "description": "Scopri perché i tracciati interni condivisi evitano la doppia bruciatura in LightBurn, xTool e Glowforge."
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "Tabelle kerf e colli per legno e acrilico",
+      "description": "Consulta proporzioni del collo, larghezza pezzi e parametri di prova 2×2 per materiale."
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "Creatore di puzzle sagomati",
+      "description": "Genera tracciati ad incastro dentro sagome di animali, cuori, cerchi e loghi."
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "Modelli di incastro personalizzati",
       "description": "Disegna, importa e riutilizza profili di giunzione Bezier a tracciato aperto nell’editor di modelli."
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "Generatore di fustelle per puzzle",
-      "description": "Comprendi contorni esterni, tagli condivisi, linguette, incavi e rifinitura vettoriale."
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "Flusso SVG per puzzle a taglio laser",
-      "description": "Segui la checklist di verifica prima di inviare la geometria SVG al tuo software di taglio laser."
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "Guida passo dopo passo al puzzle laser",
-      "description": "Dalla preparazione della sagoma alla generazione, modifica dei nodi e prova su materiale."
     }
   ]
 }

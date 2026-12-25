@@ -2,14 +2,14 @@
   "navLabel": "무료 SVG 도안",
   "homeCardEyebrow": "다운로드 가능한 벡터 리소스",
   "homeCardTitle": "무료 직소퍼즐 SVG 도안 템플릿",
-  "homeCardDescription": "12, 24, 48, 100조각 단일 칼선 빈 퍼즐 SVG와 원형·하트 외곽선, JigsawDesigner 1.6.0에서 실제 내보낸 칼선 예시 및 슬롯 프로파일을 무료로 다운로드하세요.",
-  "seoTitle": "무료 퍼즐 도안 SVG 템플릿 (12–100조각 직소퍼즐)",
-  "seoDescription": "편집 가능한 무료 직소퍼즐 도안 SVG(12, 24, 48, 100조각, 원형, 하트)와 JigsawDesigner 1.6.0 레이저 커팅 칼선 및 오픈 슬롯 프로파일을 다운로드하세요.",
+  "homeCardDescription": "2×2 레이저 커프 테스트 카드, 36조각 육각형, 12–100조각 단일 칼선 빈 퍼즐 SVG, 원형·하트 외곽선, 그리고 JigsawDesigner 1.6.0 내보내기 샘플을 무료로 다운로드하세요.",
+  "seoTitle": "무료 직소퍼즐 SVG 도안 & 2×2 레이저 커프 카드",
+  "seoDescription": "무료 단일 칼선 직소퍼즐 SVG 도안 8종(2×2 커프 테스트 카드, 36조각 육각형, 12–100조각 그리드, 원형, 하트)과 JigsawDesigner 1.6.0 칼선 내보내기 샘플을 다운로드하세요.",
   "eyebrow": "무료 SVG 템플릿 라이브러리",
   "title": "편집 가능한 무료 직소퍼즐 SVG 도안 템플릿",
-  "intro": "중복선이 없는 단일 칼선 기하학 퍼즐 도안, 닫힌 시작 외곽선, 그리고 JigsawDesigner 1.6.0에서 실제로 내보낸 SVG 예시를 무료로 받아보세요. 어떤 벡터 편집기에서도 경로를 확인할 수 있으며, Mac, iPad, iPhone의 JigsawDesigner로 외곽선과 슬롯 프로파일을 가져와 원하는 조각 수로 새로 생성할 수 있습니다.",
+  "intro": "60 × 60 mm 크기의 2×2 레이저 커프 보정 테스트 카드와 36조각 육각형 그리드를 포함한 깔끔한 단일 칼선 기하학 퍼즐 도안, 닫힌 시작 외곽선, JigsawDesigner 1.6.0 실제 내보내기 SVG를 받아보세요. 벡터 편집기에서 경로를 점검하거나 Mac, iPad, iPhone용 JigsawDesigner로 외곽선과 슬롯 프로파일을 가져와 맞춤 조각 수를 생성할 수 있습니다.",
   "starterHeading": "빈 기하학 직소퍼즐 SVG 도안 및 외곽선",
-  "starterIntro": "사각형과 원형 파일은 외곽 테두리(#111827)와 공유 단일 칼선 내부 Bezier 연결선(#1A66CC)을 분리해 인접 경계를 두 번이 아니라 한 번만 재단하도록 구성되어 있습니다. 하트 파일은 원하는 조각 밀도로 채울 수 있는 깔끔한 닫힌 외곽선을 제공합니다.",
+  "starterIntro": "사각형, 육각형 및 원형 파일은 외곽 테두리(#111827)와 공유 단일 칼선 내부 Bezier 연결선(#1A66CC)을 분리해 인접 경계를 두 번이 아닌 한 번만 재단합니다. 하트 파일은 원하는 조각 밀도로 채울 수 있는 깔끔한 닫힌 외곽선을 제공합니다.",
   "exportedHeading": "JigsawDesigner 1.6.0 실제 내보내기 칼선 및 슬롯 프로파일",
   "exportedIntro": "비정형 실루엣에서 JigsawDesigner 1.6.0으로 실제 내보낸 SVG 칼선과 Template Editor로 바로 가져올 수 있는 두 가지 오픈 경로 슬롯 프로파일 SVG를 살펴보세요.",
   "guideHeading": "SVG 퍼즐 도안 커스터마이징 및 커팅 전 점검 방법",
@@ -26,13 +26,31 @@
     "structure": "SVG 구조",
     "source": "출처",
     "usageNoteTitle": "벡터 지오메트리 안내",
-    "usageNoteBody": "모든 도안은 특정 장비의 출력, 속도 또는 커프(kerf) 설정이 포함되지 않은 편집 가능한 SVG 벡터 지오메트리로 제공됩니다. 실제 자재를 커팅하기 전에 반드시 사용 중인 커팅 소프트웨어에서 단위, 축척, 선 해석 방식을 확인하고 자투리 자재로 소규모 테스트 커팅을 진행하세요.",
+    "usageNoteBody": "모든 도안은 장비별 출력, 속도 또는 커프(kerf) 설정이 없는 편집 가능한 SVG 벡터 지오메트리로 제공됩니다. 전체 판재를 절단하기 전 반드시 커팅 소프트웨어에서 단위, 축척, 선 해석 방식을 확인하고 자투리 자재로 2×2 테스트 커팅을 먼저 실행하세요.",
     "ctaTitle": "원하는 조각 수, 외곽선 또는 연결부 모양이 필요하신가요?",
     "ctaDescription": "Mac, iPad, iPhone의 JigsawDesigner 1.6.0에서 닫힌 SVG 외곽선을 열고 나만의 오픈 Bezier 슬롯 프로파일을 그린 뒤 모든 노드를 정교하게 다듬어 보세요. 무료 생성 5회가 포함되며, Premium으로 무제한 생성과 SVG 내보내기를 이용할 수 있습니다.",
     "ctaLabel": "App Store에서 JigsawDesigner 다운로드",
-    "ctaAria": "App Store에서 JigsawDesigner 다운로드"
+    "ctaAria": "App Store에서 JigsawDesigner 다운로드",
+    "shareHeading": "단일 칼선 SVG 도안 공유 및 출처 표기",
+    "shareIntro": "Instructables, Reddit 또는 메이커 커뮤니티에 레이저 커팅 퍼즐 제작기를 공유하시나요? 클릭 한 번으로 Markdown 출처 링크를 복사하세요:",
+    "copyShareBtn": "Markdown 링크 복사",
+    "copiedLabel": "클립보드에 복사됨",
+    "copyFailedLabel": "복사 실패"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "2×2 레이저 커프 보정 테스트 카드 SVG",
+      "summary": "전체 판재를 자르기 전에 자투리 목재나 아크릴로 레이저 커프(절단폭), 그을음 정도, 탭 목 결합 강도를 빠르게 점검하는 60 × 60 mm 4조각 단일 칼선 테스트 도안입니다.",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "60×60밀리미터 정사각형 안에 파란색 단일 칼선 내부 이음선을 담은 4조각 2×2 레이저 커프 보정 테스트 직소퍼즐 SVG",
+      "sourceLabel": "단일 칼선 스타터 SVG 도안",
+      "piecesLabel": "4조각 (2×2 테스트 시편)",
+      "dimensionsLabel": "60 × 60 mm 작업 영역",
+      "structureLabel": "outer-boundary + internal-cutlines 그룹"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
@@ -58,6 +76,19 @@
       "piecesLabel": "24조각 (6×4 그리드)",
       "dimensionsLabel": "240 × 160 mm 작업 영역",
       "structureLabel": "outer-boundary + internal-cutlines 그룹"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "36조각 육각형 퍼즐 SVG 도안",
+      "summary": "여섯 개의 비스듬한 외곽 변에 깔끔하게 맞춰 정리된 단일 칼선 공유 Bezier 이음선으로 채운 평평한 상단 정육각형 퍼즐 도안입니다.",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "6면 외곽 테두리에 맞춰 정리된 맞물림 내부 Bezier 이음선을 가진 육각형 단일 칼선 직소퍼즐 SVG 도안",
+      "sourceLabel": "단일 칼선 스타터 SVG 도안",
+      "piecesLabel": "육각형 내부 36조각",
+      "dimensionsLabel": "208 × 180 mm 육각형",
+      "structureLabel": "육각형 outer-boundary + 클리핑된 칼선"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. 단일 칼선 공유 SVG 경로가 중요한 이유",
       "body": "일반적인 그래픽 파일은 각 퍼즐 조각을 독립된 닫힌 다각형으로 내보내어 모든 공유 경계선 위에 동일한 선이 두 번 겹치게 됩니다. 이 파일을 레이저 커터나 드래그 나이프 커터로 보내면 같은 이음선을 두 번 절단해 커프가 넓어지고 얇은 목 부분이 그을리거나 찢어집니다.",
       "bullets": [
-        "이 페이지의 사각형 및 원형 스타터 SVG는 내부 이음선을 #internal-cutlines 안의 연속 공유 경로로 저장합니다.",
+        "이 페이지의 사각형, 육각형 및 원형 스타터 SVG는 내부 이음선을 #internal-cutlines 안의 연속 공유 경로로 저장합니다.",
         "외곽 테두리는 #outer-boundary로 분리되어 있어 커팅 소프트웨어에서 내부 재단 후 마지막에 외곽선을 절단하도록 쉽게 지정할 수 있습니다."
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. 커팅 전 단위, 크기 및 커프 사전 점검",
+      "title": "3. 2×2 커프 테스트 카드 실행 및 물리 단위 확인",
       "body": "벡터 프로그램과 커팅 소프트웨어마다 단위가 없는 SVG 좌표를 96 DPI, 72 DPI 또는 1단위 = 1 mm 중 다르게 해석합니다. 전체 판재를 절단하기 전에 실제 물리 치수를 반드시 확인하세요.",
       "bullets": [
         "커팅 소프트웨어에서 SVG를 열자마자 바운딩 박스의 너비와 높이를 확인하고, 픽셀 DPI 기준으로 불러와졌다면 비율을 고정해 크기를 조정하세요.",
-        "실제 사용할 합판, MDF, 아크릴 또는 합지 두께와 동일한 자투리 자재에 2×2 영역을 테스트 커팅해 결합감과 탭 목 강도를 검증하세요."
+        "실제 사용할 합판, MDF, 아크릴 또는 보드지 두께의 자투리 자재에 60 × 60 mm 2×2 레이저 커프 보정 테스트 카드를 먼저 커팅해 결합감과 탭 목 내구성을 확인하세요."
       ]
     }
   ],
   "faq": [
     {
       "question": "이 빈 직소퍼즐 SVG 도안 템플릿은 무료로 다운로드할 수 있나요?",
-      "answer": "네. 6개의 기하학 스타터 SVG 파일과 4개의 JigsawDesigner 1.6.0 내보내기 샘플 모두 계정 가입 없이 이 페이지에서 바로 무료 다운로드할 수 있습니다."
+      "answer": "네. 8개의 기하학 스타터 SVG 파일과 4개의 JigsawDesigner 1.6.0 내보내기 샘플 모두 계정 가입 없이 이 페이지에서 바로 무료 다운로드할 수 있습니다."
     },
     {
       "question": "SVG 도안 크기를 조절해도 곡선이 매끄럽게 유지되나요?",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "단일 칼선 레이저 SVG 가이드",
+      "description": "LightBurn, xTool, Glowforge에서 이중 그을림을 막아주는 공유 내부 경로 원리 알아보기."
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "목재·아크릴 탭 폭 & 커프 기준표",
+      "description": "자재별 권장 탭 목 비율, 최소 조각 폭 및 2×2 테스트 기준을 확인하세요."
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "자유 모양 실루엣 퍼즐 제작",
+      "description": "동물, 하트, 원형, 로고 외곽선 안에 맞물림 퍼즐 칼선을 생성하는 방법."
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "맞춤 슬롯 템플릿",
-      "description": "Template Editor에서 오픈 경로 Bezier 연결 프로파일을 직접 그리고 가져와 재사용하는 방법."
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "퍼즐 칼선 생성기",
-      "description": "외곽선 경계, 단일 공유 칼선, 탭·홈 구조 및 벡터 정밀 편집 원리를 알아보세요."
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "레이저 커팅 퍼즐 SVG 워크플로",
-      "description": "SVG 지오메트리를 레이저 커팅 소프트웨어로 넘기기 전 필수 사전 점검 체크리스트."
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "레이저 커팅 퍼즐 단계별 가이드",
-      "description": "외곽선 준비부터 생성, Point Edit 보정, 커팅 검증까지 차근차근 따라 해 보세요."
+      "description": "Template Editor에서 오픈 경로 Bezier 연결 프로파일을 그리고 가져와 재사용하세요."
     }
   ]
 }

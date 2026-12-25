@@ -2,14 +2,14 @@
   "navLabel": "Templat SVG Percuma",
   "homeCardEyebrow": "Aset vektor boleh muat turun",
   "homeCardTitle": "Templat Teka-teki Jigsaw SVG Percuma",
-  "homeCardDescription": "Muat turun templat teka-teki jigsaw SVG kosong potongan tunggal 12, 24, 48 dan 100 kepingan, garis luar bulatan dan hati, serta contoh garisan pemotong dan profil slot sebenar yang dieksport dari JigsawDesigner 1.6.0.",
-  "seoTitle": "Templat Teka-teki Jigsaw SVG Percuma (12–100 Kepingan)",
-  "seoDescription": "Muat turun templat teka-teki jigsaw SVG percuma (12, 24, 48, 100 keping, bulatan, hati) serta contoh eksport dan profil slot JigsawDesigner 1.6.0.",
+  "homeCardDescription": "Muat turun kad ujian kerf laser 2×2, heksagon 36 kepingan, SVG puzzle kosong potongan tunggal 12–100 kepingan, garis luar bulatan & hati serta eksport JigsawDesigner 1.6.0.",
+  "seoTitle": "Templat Puzzle SVG Percuma & Kad Ujian Kerf 2×2",
+  "seoDescription": "Muat turun 8 templat teka-teki jigsaw SVG potongan tunggal percuma (kad ujian kerf 2×2, heksagon 36 kepingan, grid 12–100, bulatan, hati) serta eksport JigsawDesigner 1.6.0.",
   "eyebrow": "Pustaka Templat SVG Percuma",
   "title": "Templat Teka-teki Jigsaw SVG Boleh Sunting Percuma",
-  "intro": "Muat turun templat teka-teki geometrik potongan tunggal yang kemas, garis luar tertutup permulaan, dan eksport SVG sebenar daripada JigsawDesigner 1.6.0. Semak laluan vektor dalam mana-mana penyunting vektor atau import garis luar dan profil slot ke JigsawDesigner pada Mac, iPad atau iPhone untuk menjana bilangan kepingan tersuai.",
+  "intro": "Muat turun templat teka-teki geometrik potongan tunggal yang kemas — termasuk kad ujian penentukuran kerf laser 2×2 bersaiz 60 × 60 mm dan grid heksagon 36 kepingan — bersama garis luar tertutup permulaan dan eksport SVG sebenar daripada JigsawDesigner 1.6.0. Semak laluan dalam mana-mana penyunting vektor atau import garis luar dan profil slot ke JigsawDesigner pada Mac, iPad atau iPhone untuk menjana bilangan kepingan tersuai.",
   "starterHeading": "Templat Teka-teki SVG Geometrik Kosong & Garis Luar",
-  "starterIntro": "Setiap fail segi empat tepat dan bulatan mengasingkan sempadan luar (#111827) daripada garisan pemotong Bezier dalaman berkongsi potongan tunggal (#1A66CC) supaya sisi bersebelahan dipotong sekali sahaja dan bukan dua kali. Fail berbentuk hati membekalkan sempadan tertutup kemas yang sedia dibahagikan kepada sebarang kepadatan kepingan.",
+  "starterIntro": "Setiap fail segi empat tepat, heksagon dan bulatan mengasingkan sempadan luar (#111827) daripada garisan pemotong Bezier dalaman berkongsi potongan tunggal (#1A66CC) supaya sisi bersebelahan dipotong sekali sahaja dan bukannya dua kali. Fail berbentuk hati menyediakan sempadan tertutup bersih yang sedia dibahagikan kepada sebarang kepadatan kepingan.",
   "exportedHeading": "Garisan Pemotong & Profil Slot Eksport JigsawDesigner 1.6.0",
   "exportedIntro": "Terokai garisan pemotong SVG tulen yang dieksport dari JigsawDesigner 1.6.0 bagi bentuk luar tidak sekata, bersama dua SVG profil slot laluan terbuka yang boleh diimport terus ke dalam Template Editor.",
   "guideHeading": "Cara Menyesuaikan dan Menyediakan Templat SVG Ini",
@@ -26,13 +26,31 @@
     "structure": "Struktur SVG",
     "source": "Sumber",
     "usageNoteTitle": "Nota geometri vektor",
-    "usageNoteBody": "Semua templat disediakan sebagai geometri vektor SVG yang boleh disunting tanpa tetapan kuasa, kelajuan atau kerf khusus mesin. Sentiasa sahkan unit, skala, tafsiran garisan dan jalankan ujian potong kecil pada bahan lebihan dalam perisian pemotong anda sebelum memotong bahan sebenar.",
+    "usageNoteBody": "Semua templat disediakan sebagai geometri vektor SVG boleh disunting tanpa tetapan kuasa, kelajuan atau kerf khusus mesin. Sentiasa sahkan unit, skala, tafsiran garisan dan jalankan ujian 2×2 pada bahan lebihan dalam perisian pemotong anda sebelum memotong kepingan penuh.",
     "ctaTitle": "Perlukan bilangan kepingan, garis luar atau bentuk sambungan tersuai?",
     "ctaDescription": "Buka mana-mana sempadan SVG tertutup dalam JigsawDesigner 1.6.0 pada Mac, iPad atau iPhone, lukis profil slot Bezier laluan terbuka anda sendiri dan perhalusi setiap nod. Termasuk 5 kali penjanaan percuma; Premium membuka penjanaan tanpa had dan eksport SVG.",
     "ctaLabel": "Muat turun JigsawDesigner di App Store",
-    "ctaAria": "Muat turun JigsawDesigner di App Store"
+    "ctaAria": "Muat turun JigsawDesigner di App Store",
+    "shareHeading": "Kongsi atau Beri Kredit Templat SVG Potongan Tunggal Ini",
+    "shareIntro": "Berkongsi projek teka-teki potongan laser di Instructables, Reddit atau forum pembuat? Salin pautan kredit Markdown ini dengan satu klik:",
+    "copyShareBtn": "Salin Pautan Markdown",
+    "copiedLabel": "Disalin ke papan keratan",
+    "copyFailedLabel": "Gagal menyalin"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "Kad Ujian Penentukuran Kerf Laser 2×2 SVG",
+      "summary": "Sampel ujian potongan tunggal 4 kepingan padat bersaiz 60 × 60 mm untuk melaras kerf laser, kesan hangus dan kekemasan leher tab pada kayu atau akrilik lebihan sebelum memotong papan penuh.",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "SVG teka-teki jigsaw ujian penentukuran kerf laser 2 kali 2 empat kepingan dengan garisan sambungan dalaman biru potongan tunggal dalam petak 60 kali 60 milimeter",
+      "sourceLabel": "Templat SVG permulaan potongan tunggal",
+      "piecesLabel": "4 kepingan (sampel ujian 2×2)",
+      "dimensionsLabel": "Kawasan aktif 60 × 60 mm",
+      "structureLabel": "Kumpulan outer-boundary + internal-cutlines"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
@@ -58,6 +76,19 @@
       "piecesLabel": "24 kepingan (grid 6×4)",
       "dimensionsLabel": "Kawasan aktif 240 × 160 mm",
       "structureLabel": "Kumpulan outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "Templat Teka-teki Heksagon 36 Kepingan SVG",
+      "summary": "Kontur luar segi enam puncak rata geometrik yang diisi dengan garisan sambungan Bezier berkongsi potongan tunggal yang dipangkas kemas pada keenam-enam sisi condong.",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "Templat teka-teki jigsaw SVG potongan tunggal berbentuk heksagon dengan garisan sambungan Bezier dalaman dipangkas kemas pada sempadan enam sisi",
+      "sourceLabel": "Templat SVG permulaan potongan tunggal",
+      "piecesLabel": "36 kepingan dalam heksagon",
+      "dimensionsLabel": "Heksagon 208 × 180 mm",
+      "structureLabel": "outer-boundary heksagon + garisan pemotong diklip"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. Mengapa laluan SVG potongan tunggal berkongsi amat penting",
       "body": "Banyak grafik biasa mengeksport setiap kepingan teka-teki sebagai poligon tertutup berasingan sehingga meletakkan dua garisan yang sama bertindih pada setiap sisi berkongsi. Apabila dihantar ke pemotong laser atau pemotong pisau seret, garisan berganda akan memotong sambungan yang sama dua kali, melebarkan kerf dan menghanguskan bahagian leher tab yang nipis.",
       "bullets": [
-        "Templat SVG permulaan segi empat tepat dan bulatan di sini menyimpan sambungan dalaman sebagai laluan berkongsi berterusan dalam #internal-cutlines.",
+        "Templat SVG permulaan segi empat tepat, heksagon dan bulatan di sini menyimpan sambungan dalaman sebagai laluan berkongsi berterusan dalam #internal-cutlines.",
         "Sempadan luar diasingkan dalam #outer-boundary supaya anda boleh menetapkan potongan dalaman terlebih dahulu diikuti potongan luar di akhir dalam perisian pemotong anda."
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. Semak unit, skala dan kerf sebelum memotong",
+      "title": "3. Jalankan kad ujian kerf 2×2 dan semak unit fizikal",
       "body": "Perisian vektor dan mesin pemotong yang berbeza mentafsir koordinat SVG tanpa unit pada 96 DPI, 72 DPI atau 1 unit = 1 mm. Pastikan dimensi fizikal yang tepat sebelum memotong seluruh kepingan bahan.",
       "bullets": [
         "Semak lebar dan tinggi kotak sempadan sebaik sahaja membuka SVG dalam perisian pemotong dan skalakan semula jika perisian menggunakan lalai DPI piksel.",
-        "Potong bahagian ujian 2×2 pada bahan lebihan untuk mengesahkan ketepatan cantuman dan ketahanan leher tab mengikut ketebalan papan lapis, MDF, akrilik atau kadbod anda."
+        "Potong Kad Ujian Penentukuran Kerf Laser 2×2 bersaiz 60 × 60 mm pada bahan lebihan terlebih dahulu untuk mengesahkan kesesuaian cantuman dan kekuatan leher tab bagi ketebalan papan lapis, MDF, akrilik atau kadbod anda."
       ]
     }
   ],
   "faq": [
     {
       "question": "Adakah templat teka-teki jigsaw SVG kosong ini percuma untuk dimuat turun?",
-      "answer": "Ya. Anda boleh memuat turun kesemua enam fail SVG geometrik permulaan serta empat contoh eksport JigsawDesigner 1.6.0 terus daripada halaman ini tanpa perlu mendaftar akaun."
+      "answer": "Ya. Anda boleh memuat turun kesemua lapan fail SVG geometrik permulaan serta empat contoh eksport JigsawDesigner 1.6.0 terus daripada halaman ini tanpa perlu mendaftar akaun."
     },
     {
       "question": "Bolehkah saiz templat SVG diubah tanpa menjejaskan kelicinan lengkung?",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "Panduan SVG Laser Potongan Tunggal",
+      "description": "Lihat mengapa laluan dalaman berkongsi mengelakkan kesan terbakar berganda dalam LightBurn, xTool dan Glowforge."
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "Jadual Kerf Tab Kayu & Akrilik",
+      "description": "Semak nisbah leher tab, lebar kepingan dan parameter ujian 2×2 mengikut jenis bahan."
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "Pembuat Teka-teki Siluet Bentuk Tersuai",
+      "description": "Jana garisan pemotong bercantum di dalam garis luar haiwan, hati, bulatan dan logo."
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "Templat Slot Tersuai",
       "description": "Lukis, import dan guna semula profil sambungan Bezier laluan terbuka dalam Template Editor."
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "Penjana Garisan Acuan Potong",
-      "description": "Fahami sempadan luar, garisan pemotong berkongsi, tab, lekukan dan pengemasan vektor."
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "Aliran Kerja SVG Potongan Laser",
-      "description": "Ikuti senarai semak sebelum menghantar geometri SVG ke perisian pemotong laser."
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "Panduan Langkah Demi Langkah Puzzle Laser",
-      "description": "Ikuti langkah penyediaan garis luar, penjanaan, Point Edit dan pengesahan potongan."
     }
   ]
 }

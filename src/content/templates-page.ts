@@ -92,6 +92,11 @@ export interface TemplatesPageContent {
     readonly ctaDescription: string;
     readonly ctaLabel: string;
     readonly ctaAria: string;
+    readonly shareHeading?: string;
+    readonly shareIntro?: string;
+    readonly copyShareBtn?: string;
+    readonly copiedLabel?: string;
+    readonly copyFailedLabel?: string;
   };
   readonly starterTemplates: readonly PuzzleTemplateItem[];
   readonly exportedTemplates: readonly PuzzleTemplateItem[];

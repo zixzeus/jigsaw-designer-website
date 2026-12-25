@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "Generatore di Puzzle e Tracciati di Taglio SVG",
     "seoDescription": "Genera tracciati di taglio SVG modificabili da qualsiasi sagoma chiusa su Mac, iPad e iPhone. Regola numero di pezzi, incastri e nodi prima di esportare.",
+    "directAnswer": {
+      "label": "Risposta rapida",
+      "text": "JigsawDesigner 1.6.0 è un generatore nativo di puzzle per Mac, iPad e iPhone che crea tracciati di taglio SVG modificabili a taglio singolo dentro qualsiasi sagoma vettoriale chiusa — non solo rettangoli. Puoi regolare numero di pezzi desiderato, Grid Size, Min/Max Slot Distance e modelli di incastro Bezier aperti riutilizzabili, rifinendo i nodi fino al 3200% di zoom prima dell’esportazione SVG (5 generazioni gratuite incluse; Premium sblocca generazioni illimitate ed export SVG)."
+    },
+    "fitGuidance": {
+      "heading": "Quando scegliere JigsawDesigner e quando usare un altro strumento",
+      "bestFitTitle": "Scegli JigsawDesigner quando ti servono",
+      "bestFitItems": [
+        "Tracciati puzzle SVG modificabili generati dentro silhouette non rettangolari (animali, loghi, cerchi, decorazioni) oltre ai rettangoli",
+        "Profili di incastro Bezier a tracciato aperto, Livelli e modifica dei nodi Point Edit in un’unica app nativa per Mac, iPad e iPhone",
+        "Archivi .jigsawproject autonomi per ritoccare densità dei pezzi o singoli angoli nelle revisioni successive"
+      ],
+      "otherFitTitle": "Usa un altro strumento quando richiedi",
+      "otherFitItems": [
+        "Un gioco interattivo nel browser in cui gli utenti risolvono puzzle fotografici digitali invece di esportare tracciati di taglio",
+        "G-code macchina diretto, driver di potenza/velocità laser o formati documento diversi da SVG"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -16,14 +34,49 @@
           "Confronta i dettagli sottili (come orecchie, code o steli stretti) con il tuo Grid Size affinché i pezzi restino solidi dopo il taglio.",
           "Isola le grafiche decorative o i livelli di riferimento bloccandoli o nascondendoli prima di avviare la generazione."
         ],
+        "specTable": {
+          "caption": "Matrice di controllo dei parametri di generazione in JigsawDesigner",
+          "headers": [
+            "Controllo generatore",
+            "Effetto geometrico sui tracciati",
+            "Quando aumentarlo",
+            "Quando ridurlo"
+          ],
+          "rows": [
+            [
+              "Target Piece Count (Pezzi obiettivo)",
+              "Imposta la densità complessiva di suddivisione nella sagoma chiusa",
+              "Tavole fisiche grandi o edizioni sfida per adulti",
+              "Puzzle per bimbi, legno massello spesso o dettagli stretti"
+            ],
+            [
+              "Grid Size (Dimensione griglia)",
+              "Regola la spaziatura delle celle lungo contorni irregolari",
+              "Compensato o acrilico da 4–6 mm che richiede colli larghi",
+              "Cartoncino a kerf fine o tavole compatte da 100+ pezzi"
+            ],
+            [
+              "Min / Max Slot Distance",
+              "Tutela la distanza tra linguette e spigoli adiacenti",
+              "Evitare colli strozzati vicino a curve strette della sagoma",
+              "Consentire incastri anche lungo lati interni più corti"
+            ],
+            [
+              "Modello di incastro aperto",
+              "Sostituisce i tratti interni dritti con la tua curva Bezier",
+              "Profilo a collo largo per legno e set per bambini",
+              "Foglia organica o bulbo classico per puzzle da esposizione"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Scarica gratis sagome iniziali e modelli puzzle SVG vuoti"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "Leggi il riferimento completo sui parametri di generazione"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "Scopri i flussi di lavoro per puzzle sagomati personalizzati"
           }
         ]
       },
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "Generatore di Fustelle Puzzle — Tracciati SVG",
     "seoDescription": "Progetta fustelle puzzle personalizzate con tracciati SVG modificabili, profili Bezier riutilizzabili, Livelli e Point Edit su Mac, iPad e iPhone.",
+    "directAnswer": {
+      "label": "Risposta rapida",
+      "text": "Una fustella puzzle pulita separa il perimetro esterno chiuso dai tracciati interni condivisi a taglio singolo, così fascio laser, fustella rotativa o lama trascinata percorrono ogni bordo tessera una sola volta invece di tagliare due volte poligoni sovrapposti. JigsawDesigner 1.6.0 genera gruppi vettoriali modificabili su Mac, iPad e iPhone con modelli Bezier aperti e ispezione nodi al 3200%."
+    },
+    "fitGuidance": {
+      "heading": "Ambito della fustella e passaggio alla produzione",
+      "bestFitTitle": "Usa JigsawDesigner per produrre",
+      "bestFitItems": [
+        "Geometria fustella SVG condivisa a taglio singolo in sagome rettangolari, circolari, a cuore o contorni di brand",
+        "Colli delle linguette Bezier coerenti e riutilizzabili calibrati per cartone, tiglio, compensato o acrilico",
+        "Livelli di taglio SVG verificati pronti da allineare sull’abbondanza grafica nel tuo software di impaginazione o CAM"
+      ],
+      "otherFitTitle": "Completa a valle nel tuo software grafico / CAM",
+      "otherFitItems": [
+        "Separazioni colore CMYK di stampa, crocini di registro/abbondanza e ponticelli per filetti d’acciaio",
+        "Velocità, potenza laser, assistenza d’aria e compensazione kerf specifiche della macchina"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -76,14 +147,44 @@
           "Controlla con Point Edit le giunzioni strette vicino ai bordi curvi prima di esportare l’SVG.",
           "Mantieni crocini di registro e livelli di stampa nettamente separati dai percorsi di taglio nei lavori combinati stampa-e-taglio."
         ],
+        "specTable": {
+          "caption": "Confronto geometrico fustelle: tracciati condivisi a taglio singolo vs poligoni chiusi sovrapposti",
+          "headers": [
+            "Parametro di produzione",
+            "Giunzioni interne condivise (taglio singolo)",
+            "Poligoni chiusi sovrapposti per tessera"
+          ],
+          "rows": [
+            [
+              "Passaggi per giunzione interna",
+              "1 passaggio per lato condiviso",
+              "2 passaggi sovrapposti su ogni giunzione interna"
+            ],
+            [
+              "Kerf laser e bruciatura bordi",
+              "Kerf pulito a singolo fascio (0,08–0,22 mm tipico)",
+              "Incastro allentato + forte alone di fumo sui colli"
+            ],
+            [
+              "Tempo ciclo macchina",
+              "Tempo di taglio base",
+              "Durata di taglio circa 1,7×–1,9× superiore"
+            ],
+            [
+              "Plotter a lama trascinata",
+              "Singola passata fluida lungo le curve Bezier",
+              "Il secondo passaggio solleva e strappa le fibre della carta"
+            ]
+          ]
+        },
         "links": [
+          {
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "Leggi l’approfondimento sulla Guida SVG laser a taglio singolo"
+          },
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Esamina e scarica esempi di fustelle SVG a taglio singolo"
-          },
-          {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "Consulta il flusso di verifica SVG per il taglio laser"
           }
         ]
       },
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "File Taglio Laser Puzzle SVG: Flusso e Controlli",
     "seoDescription": "Prepara tracciati SVG per puzzle taglio laser in JigsawDesigner e verifica unità, scala, ordine di taglio, kerf e prove su LightBurn, xTool o Glowforge.",
+    "directAnswer": {
+      "label": "Riepilogo preflight laser",
+      "text": "Per puzzle a taglio laser puliti in LightBurn, xTool Creative Space o Glowforge, esporta tracciati SVG a taglio singolo da JigsawDesigner, verifica subito le dimensioni in millimetri all’importazione (evitando scarti 72/96 DPI), imposta i tagli interni prima del bordo perimetrale esterno e valida la tenuta del kerf su un campione 2×2 da 60 × 60 mm sullo stesso legno o acrilico mascherato."
+    },
+    "fitGuidance": {
+      "heading": "Come JigsawDesigner lavora insieme al tuo software laser",
+      "bestFitTitle": "Prepara in JigsawDesigner (Mac, iPad, iPhone)",
+      "bestFitItems": [
+        "Silhouette chiusa su misura o cornice rettangolare + linee interne Bezier condivise a taglio singolo",
+        "Larghezza dei colli adeguata al materiale tramite modelli aperti personalizzati e pulizia in Point Edit",
+        "Esportazione vettoriale SVG pulita priva di bordi duplicati sovrapposti"
+      ],
+      "otherFitTitle": "Configura in LightBurn / xTool / Glowforge",
+      "otherFitItems": [
+        "Controllo millimetri del riquadro di delimitazione e priorità colore (tagli interni prima, bordo esterno per ultimo)",
+        "Potenza, velocità, altezza focale, flusso d’aria ed eventuale offset kerf dopo il test 2×2 su scarto"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -133,14 +252,43 @@
           "Controlla il numero di nodi e rimuovi forme di riferimento nascoste o livelli grafici non destinati al taglio prima di avviare la lavorazione.",
           "Disattiva eventuali riempimenti di incisione involontari sui livelli di taglio così ogni tracciato resta strettamente un taglio lineare."
         ],
+        "specTable": {
+          "caption": "Checklist di scala SVG e ordine di taglio nei principali software laser",
+          "headers": [
+            "Software controllo laser",
+            "Unità SVG predefinita",
+            "Sequenza di taglio consigliata",
+            "Primo controllo dopo l’import"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (impostabile a 72 DPI nelle Preferenze)",
+              "Livello 01 Blu (#1A66CC) interno prima → Livello 02 Nero (#111827) esterno ultimo",
+              "Confermare L × A in mm nella barra numerica con lucchetto attivo"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / unità viewBox SVG",
+              "Tagliare prima il gruppo interno → passaggio perimetrale esterno per ultimo",
+              "Verificare larghezza in mm e impostare la modalità su Taglio (non Incisione)"
+            ],
+            [
+              "Glowforge App",
+              "Area di lavoro SVG standard a 96 DPI",
+              "Ordinare la barra laterale sinistra: tagli interni sopra il bordo esterno",
+              "Controllare i righelli rispetto al pannello mascherato sul piano"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Testa il tuo laser con i nostri modelli SVG gratis a taglio singolo"
+            "label": "Scarica gratis la Scheda SVG di Calibrazione Kerf Laser 2×2"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "Segui la guida completa in 6 passaggi al puzzle laser"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "Consulta le tabelle di colli e kerf per legno e acrilico"
           }
         ]
       },
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "Modello Puzzle Personalizzato e Profili Incastro SVG",
     "seoDescription": "Crea, importa e riutilizza modelli di incastro Bezier aperti in JigsawDesigner oppure scarica sagome e modelli puzzle SVG gratis per Mac, iPad e iPhone.",
+    "directAnswer": {
+      "label": "Risposta rapida",
+      "text": "In JigsawDesigner 1.6.0 un modello personalizzato di puzzle lavora su due livelli: (1) qualsiasi sagoma esterna SVG chiusa (rettangolo, cerchio, cuore, animale, logo) definisce il bordo del puzzle, e (2) una curva Bezier cubica a tracciato aperto nell’editor di modelli definisce il profilo linguetta/incavo riutilizzabile applicato ai lati interni — esportabile come file SVG autonomo tra Mac, iPad e iPhone."
+    },
+    "fitGuidance": {
+      "heading": "Scegliere tra SVG iniziali gratuiti e modelli di incastro personalizzati",
+      "bestFitTitle": "Usa i modelli aperti personalizzati in JigsawDesigner quando",
+      "bestFitItems": [
+        "desideri una forma di incastro distintiva per il tuo marchio (foglia, onda, linguetta larga per legno o pomello bimbi)",
+        "devi allargare il rapporto del collo per acrilico colato fragile o compensato da 5–6 mm senza ridisegnare ogni giunzione",
+        "produci edizioni multi-formato (24, 48, 100+ pezzi) che devono condividere lo stesso identico stile di incastro"
+      ],
+      "otherFitTitle": "Scarica i nostri SVG iniziali vuoti gratuiti quando",
+      "otherFitItems": [
+        "vuoi subito una scheda test kerf 2×2, un esagono da 36 pezzi o una griglia classica da 12/24/48/100 pezzi",
+        "cerchi file SVG aperti Foglia e Arrotondato già pronti da studiare prima di disegnare i tuoi"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -190,6 +356,35 @@
           "Evita anelli sottilissimi o tratti che si incrociano nella curva di incastro, perché potrebbero recidere le tessere al taglio.",
           "Prova ogni nuovo profilo sia con pochi sia con molti pezzi per verificare come si comporta sui segmenti brevi vicino al bordo."
         ],
+        "specTable": {
+          "caption": "Linee guida per profili di incastro Bezier a tracciato aperto per stile",
+          "headers": [
+            "Stile profilo incastro",
+            "Nodi Bezier consigliati",
+            "Rapporto collo / lato tessera",
+            "Materiale consigliato"
+          ],
+          "rows": [
+            [
+              "Pomello arrotondato a collo largo",
+              "5–7 nodi simmetrici morbidi",
+              "22%–28% della lunghezza del lato",
+              "Tiglio e betulla 4–6 mm, tavole per bambini"
+            ],
+            [
+              "Bulbo classico da tavolo",
+              "6–8 nodi cubici bilanciati",
+              "17%–22% della lunghezza del lato",
+              "Cartone pressato 2–3 mm, MDF e cartoncino accoppiato"
+            ],
+            [
+              "Foglia organica / onda asimmetrica",
+              "6–9 nodi Bezier direzionali",
+              "20%–26% con raggi interni dolci",
+              "Impiallacciato 3–4 mm e set acrilici da collezione"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
@@ -233,6 +428,24 @@
   "svg-puzzle-editor": {
     "seoTitle": "Editor Puzzle SVG e Strumento Vettoriale Apple",
     "seoDescription": "Disegna, importa e modifica tracciati puzzle SVG con Bezier, Point Edit, Livelli, zoom 1%–3200% e file .jigsawproject nativi su Mac, iPad e iPhone.",
+    "directAnswer": {
+      "label": "Risposta rapida",
+      "text": "JigsawDesigner 1.6.0 unisce un generatore di tracciati puzzle e un editor vettoriale SVG nativo Apple per Mac, iPad e iPhone. Invece di esportare percorsi bloccati da riparare in programmi CAD desktop esterni, ogni puzzle generato arriva direttamente nei Livelli con zoom dall’1% al 3200%, modifica nodi Bezier in Point Edit, trasformazioni numeriche e salvataggio in pacchetti .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Dove brilla l’editor SVG di JigsawDesigner rispetto alle suite desktop",
+      "bestFitTitle": "Ideale per chi progetta puzzle e desidera",
+      "bestFitItems": [
+        "Zero passaggi esterni: disegnare o importare una sagoma SVG, generare i tagli e correggere i nodi sul bordo nella stessa area di lavoro",
+        "Modifica vettoriale nativa con Apple Pencil, trackpad e touch su Mac, iPad e iPhone con zoom 1%–3200%",
+        "Import/export SVG pulito più archivi .jigsawproject che preservano immagini bitmap incorporate, sfumature e maschere"
+      ],
+      "otherFitTitle": "Affiancalo a un’app di stampa / taglio quando servono",
+      "otherFitItems": [
+        "Impaginazione editoriale multipagina, preflight CMYK tipografico o fotoritocco raster",
+        "Controllo hardware diretto su macchine laser, plotter da taglio o pantografi CNC"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -247,14 +460,44 @@
           "Blocca le grafiche di riferimento e gestisci la visibilità dei gruppi nei Livelli per esaminare i percorsi di taglio in totale isolamento.",
           "Affidati alla cronologia completa di annulla e ripristina mentre sperimenti modifiche su selezioni multiple o chiusure di sagome."
         ],
+        "specTable": {
+          "caption": "Panoramica degli strumenti di modifica vettoriale in JigsawDesigner 1.6.0",
+          "headers": [
+            "Funzione dell’editor",
+            "Controlli supportati",
+            "Impiego principale nel design di puzzle"
+          ],
+          "rows": [
+            [
+              "Primitive di disegno",
+              "Bezier, Pencil, Linea, Rettangolo, Cerchio, Poligono",
+              "Creare sagome chiuse su misura o curve aperte per incastri"
+            ],
+            [
+              "Point Edit e maniglie",
+              "Spostamento nodi, tangenti Bezier cubiche, pulizia punti",
+              "Ammorbidire angoli acuti lungo bordi curvi di animali o loghi"
+            ],
+            [
+              "Zoom area e Inspector",
+              "Zoom 1%–3200% + campi numerici X/Y, L/A e rotazione",
+              "Verifica sub-millimetrica delle giunzioni e dimensionamento esatto"
+            ],
+            [
+              "Livelli e .jigsawproject",
+              "Visibilità, blocco, gerarchia gruppi, immagini SVG incorporate",
+              "Tenere ordinati grafica di riferimento, sagoma master e varianti"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Scarica file SVG di esempio da aprire e modificare in JigsawDesigner"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "Leggi il riferimento agli strumenti di modifica vettoriale"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "Confronta JigsawDesigner con i generatori di puzzle online"
           }
         ]
       },
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "Come Creare un Puzzle a Taglio Laser SVG: Guida",
     "seoDescription": "Guida passo dopo passo per creare un puzzle a taglio laser SVG: sagoma chiusa, modelli di incastro, pulizia con Point Edit, test kerf e revisioni.",
+    "directAnswer": {
+      "label": "Flusso in 6 passaggi",
+      "text": "Per realizzare un puzzle a taglio laser pulito: (1) prepara un’unica sagoma esterna SVG chiusa, (2) scegli o disegna un modello di incastro aperto adatto al materiale, (3) genera giunzioni interne a taglio singolo in JigsawDesigner, (4) controlla gli incroci sul perimetro ad alto zoom con Point Edit, (5) esegui un test 2×2 da 60 × 60 mm in LightBurn/xTool/Glowforge (tagli interni prima del bordo) e (6) gestisci le varianti in .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Checklist prima di tagliare l’intera lastra di legno o acrilico",
+      "bestFitTitle": "Pronto a tagliare il pannello intero quando",
+      "bestFitItems": [
+        "il campione 2×2 su scarto si stacca in modo netto senza forzare i pezzi e resta unito sollevandolo delicatamente da due angoli",
+        "i tracciati interni sono assegnati a un passaggio laser precedente rispetto al contorno esterno",
+        "larghezza e altezza fisiche in millimetri coincidono con la stampa accoppiata o la tavola grezza dopo l’import SVG"
+      ],
+      "otherFitTitle": "Fermati e correggi prima in JigsawDesigner quando",
+      "otherFitItems": [
+        "i colli delle linguette bruciano o si spezzano lungo la venatura (allarga il collo nell’editor di modelli o aumenta Grid Size)",
+        "compaiono minuscole schegge appuntite lungo orecchie o angoli stretti di una sagoma (sposta i nodi in Point Edit)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -303,14 +564,44 @@
           "Annota nei tuoi appunti di laboratorio velocità, potenza, numero di passaggi e spessore del materiale validati.",
           "Conserva esportato come SVG il profilo di incastro vincente così i puzzle futuri replicheranno esattamente la tenuta testata."
         ],
+        "specTable": {
+          "caption": "Guida diagnostica e correzioni dal test di taglio 2×2 su scarto",
+          "headers": [
+            "Osservazione sul test 2×2",
+            "Probabile causa",
+            "Correzione consigliata"
+          ],
+          "rows": [
+            [
+              "I colli si spezzano o bruciano marrone scuro",
+              "Collo troppo stretto per lo spessore o linea a doppio passaggio",
+              "Usare SVG a taglio singolo + allargare il collo o aumentare Grid Size"
+            ],
+            [
+              "I pezzi ballano larghi e si staccano",
+              "Kerf laser ampio (lente fuori fuoco o passata lenta troppo potente)",
+              "Verificare altezza focale, alzare velocità / ridurre potenza o tarare il kerf"
+            ],
+            [
+              "La fila esterna si sposta a metà lavoro",
+              "Il bordo esterno è stato tagliato prima della fine dei tagli interni",
+              "Spostare #internal-cutlines prima di #outer-boundary nell’ordine laser"
+            ],
+            [
+              "Minuscola scheggia a cuneo sul bordo curvo",
+              "Il punto finale incontra una curva ripida con un angolo acuto",
+              "Spostare il nodo terminale verso i 90° perpendicolari in Point Edit"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Scarica modelli iniziali e profili di incastro gratis per esercitarti"
+            "label": "Scarica il file SVG di calibrazione kerf laser 2×2 e le griglie iniziali"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "Scopri come progettare profili di incastro più robusti"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Consulta le tabelle per numero di pezzi e dimensioni della tavola"
           }
         ]
       },

@@ -1,5 +1,23 @@
 {
   "jigsaw-puzzle-generator": {
+    "directAnswer": {
+      "label": "核心速览",
+      "text": "JigsawDesigner 1.6.0 是一款运行在 Mac、iPad 与 iPhone 上的原生拼图生成器，不仅支持矩形，还能在任意闭合矢量轮廓内部构建可编辑的单线共边 SVG 切割线。设计师可精确调控目标片数、网格大小、最小/最大卡槽距离以及可复用的开放路径 Bezier 卡槽模板，并在导出 SVG 前以最高 3200% 缩放微调锚点（内置 5 次免费生成；升级 Premium 解锁无限生成与 SVG 导出）。"
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner 适用场景与其他工具对比",
+      "bestFitTitle": "以下场景推荐选择 JigsawDesigner",
+      "bestFitItems": [
+        "需要在动物、徽标、圆形、节日挂饰等非矩形异形轮廓及标准矩形内生成可编辑 SVG 拼图切割线",
+        "希望在同一款原生 Mac、iPad、iPhone 应用内完成自定义开放路径 Bezier 卡槽设计、图层管理与点编辑节点微调",
+        "需要保存自包含的 .jigsawproject 项目包，以便在不同版本中随时调整片数密度或局部边角"
+      ],
+      "otherFitTitle": "以下需求建议使用其他工具",
+      "otherFitItems": [
+        "需要让玩家直接在网页浏览器中在线拼照片的数字拼图游戏，而非导出矢量切割刀模",
+        "需要直接输出机床 G-code、驱动激光功率/速度硬件或导出非 SVG 文档格式"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -17,13 +35,48 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "前往免费 SVG 模板库下载起始外框与空白刀模"
+            "label": "下载免费起始外框与空白拼图 SVG"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "查看完整生成参数参考"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "了解自定义异形轮廓拼图工作流"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "JigsawDesigner 生成参数控制对照表",
+          "headers": [
+            "生成控制项",
+            "对切割线的几何影响",
+            "何时调高 / 放宽",
+            "何时调低 / 收紧"
+          ],
+          "rows": [
+            [
+              "目标片数（Target Piece Count）",
+              "决定闭合外轮廓内部的整体分片密度",
+              "大尺寸实体拼图板或成人高难度版本",
+              "幼儿启蒙拼图、厚实硬木板或细窄肢体轮廓"
+            ],
+            [
+              "网格大小（Grid Size）",
+              "控制跨越不规则轮廓的底层单元间距",
+              "需要宽颈卡扣的 4–6 mm 厚夹板或亚克力",
+              "细刀缝卡纸或紧凑型 100 片以上拼图板"
+            ],
+            [
+              "最小 / 最大卡槽距离",
+              "控制卡扣与相邻转角之间的安全留白",
+              "防止异形急弯附近出现易折断的细窄卡扣颈",
+              "允许较短的内部分片边也能排布互锁卡扣"
+            ],
+            [
+              "开放路径卡槽模板",
+              "用自定义 Bezier 卡扣曲线替换内部直线段",
+              "木质与儿童拼图选用宽颈圆润轮廓",
+              "展示级拼图选用有机叶片或经典圆头轮廓"
+            ]
+          ]
+        }
       },
       {
         "id": "parameter-tuning-playbook",
@@ -38,7 +91,8 @@
           "缩小整体幅面或加工较厚板材时，优先放宽最小卡槽距离以保证颈部强度。",
           "搭配复杂自定义卡槽曲线时先用中等片数试跑，确保相邻卡扣互不干涉。",
           "在 .jigsawproject 中保留原始未修改的外轮廓图层，便于衍生多规格片数版本。"
-        ]
+        ],
+        "note": "需要现成的起始几何图形？可前往免费 SVG 模板库下载 2×2 激光刀缝测试卡、36 片六边形或 12–100 片空白 SVG，在 JigsawDesigner 中直接测试参数变化。"
       }
     ],
     "extraFaq": [
@@ -57,6 +111,24 @@
     ]
   },
   "jigsaw-dieline-generator": {
+    "directAnswer": {
+      "label": "核心速览",
+      "text": "规范的拼图刀模会将闭合外边框与单线共边内部接缝路径分离，使激光束、圆压圆模切刀与刻字拖刀在每条拼片边界上只走刀一次，避免重叠闭合多边形造成的重复切割。JigsawDesigner 1.6.0 可在 Mac、iPad 与 iPhone 上生成可编辑矢量刀模分组，支持自定义开放路径 Bezier 卡槽模板与 3200% 缩放节点检查。"
+    },
+    "fitGuidance": {
+      "heading": "刀模设计职责与下游生产衔接",
+      "bestFitTitle": "使用 JigsawDesigner 完成",
+      "bestFitItems": [
+        "在矩形、圆形、心形或定制品牌异形轮廓内生成单线共边共享 SVG 刀模几何",
+        "按卡纸、椴木、桦木夹板或亚克力特性定制统一且可复用的开放路径 Bezier 卡扣颈宽",
+        "输出经高倍检查的干净 SVG 切割图层，便于在下游排版或切割软件中对齐出血画面"
+      ],
+      "otherFitTitle": "在下游印前排版 / CAM 软件中完成",
+      "otherFitItems": [
+        "CMYK 印刷分色、裁切出血标记与钢刀木模搭桥跳刀（Nick）设置",
+        "特定激光机型的速度、功率、气泵辅助与刀缝偏移参数配置"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -73,14 +145,44 @@
         ],
         "links": [
           {
-            "href": "/free-puzzle-svg-templates",
-            "label": "下载单线共享刀模 SVG 示例"
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "阅读单线共边激光拼图 SVG 深度指南"
           },
           {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "查看激光切割 SVG 预检流程"
+            "href": "/free-puzzle-svg-templates",
+            "label": "查看并下载单线共边刀模 SVG 示例"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "刀模几何对比：单线共边共享路径 vs 逐片重叠闭合多边形",
+          "headers": [
+            "生产指标",
+            "单线共边内部接缝",
+            "逐片重叠闭合多边形"
+          ],
+          "rows": [
+            [
+              "内部接缝走刀次数",
+              "每条共边仅切 1 次",
+              "每条内部接缝重叠走刀 2 次"
+            ],
+            [
+              "激光刀缝与边缘碳化",
+              "干净的单光束刀缝（常见 0.08–0.22 mm）",
+              "刀缝变宽导致拼片松垮，卡扣颈部严重熏黑"
+            ],
+            [
+              "单板加工耗时",
+              "基准正常切割时长",
+              "切割耗时增加至约 1.7×–1.9×"
+            ],
+            [
+              "拖刀 / 刻字机表现",
+              "刀尖沿 Bezier 卡扣顺滑单次划过",
+              "二次重复下刀掀起并撕裂覆膜纸板纤维"
+            ]
+          ]
+        }
       },
       {
         "id": "interlock-geometry-engineering",
@@ -112,6 +214,24 @@
     ]
   },
   "laser-cut-jigsaw-puzzle-svg": {
+    "directAnswer": {
+      "label": "激光预检摘要",
+      "text": "要在 LightBurn、xTool Creative Space 或 Glowforge 中获得干净的激光切割拼图，请从 JigsawDesigner 导出单线共边 SVG 切割线，导入后立即核对毫米物理尺寸（防止 72/96 DPI 换算漂移），将内部接缝设为先于外边框切割，并先用完全相同遮蔽纸与厚度的木板或亚克力余料试切 60 × 60 mm 2×2 测试样卡验证松紧度。"
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner 与激光控制软件如何分工配合",
+      "bestFitTitle": "在 JigsawDesigner（Mac / iPad / iPhone）中准备",
+      "bestFitItems": [
+        "闭合异形轮廓或矩形外框 + 单线共边内部 Bezier 互锁切割线",
+        "借助自定义开放路径卡槽模板与点编辑微调出匹配板材厚度的安全卡扣颈宽",
+        "无重叠重复边线的干净 SVG 矢量导出文件"
+      ],
+      "otherFitTitle": "在 LightBurn / xTool / Glowforge 中配置",
+      "otherFitItems": [
+        "核对毫米边界框尺寸、按图层颜色设定切割优先级（先切内部接缝，最后切外框）",
+        "基于 2×2 余料试切结果配置激光功率、速度、焦距高度、气泵辅助及可选刀缝偏移"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -129,13 +249,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "下载免费单线拼图 SVG 测试你的激光流程"
+            "label": "免费下载 2×2 激光刀缝校准测试卡 SVG"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "查看完整激光切割拼图分步指南"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "查看木质与亚克力卡扣颈宽及刀缝参数表"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "主流激光软件导入 SVG 尺寸与走刀顺序核对清单",
+          "headers": [
+            "激光控制软件",
+            "默认 SVG 单位假设",
+            "推荐切割顺序",
+            "导入后首项检查"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI（可在设置中切换为 72 DPI）",
+              "01 蓝色层（#1A66CC）内线先切 → 02 黑色层（#111827）外框后切",
+              "锁定比例图标后在顶部数值栏确认毫米宽 × 高"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / SVG viewBox 单位",
+              "内部路径组先切 → 外围轮廓最后切断",
+              "核对毫米宽度并将加工模式设为切割（Cut）而非雕刻"
+            ],
+            [
+              "Glowforge App",
+              "96 DPI 标准 SVG 工作区",
+              "左侧工序栏将内部切割线排在外框上方",
+              "对照贴好遮蔽纸的实木/板材标尺核对实际尺寸"
+            ]
+          ]
+        }
       },
       {
         "id": "kerf-and-material-test-grid",
@@ -167,6 +316,24 @@
     ]
   },
   "custom-jigsaw-puzzle-template": {
+    "directAnswer": {
+      "label": "核心速览",
+      "text": "在 JigsawDesigner 1.6.0 中，自定义拼图模板包含两个层级：（1）任意闭合 SVG 外轮廓（矩形、圆形、心形、动物、徽标）定义拼图外边界；（2）模板编辑器中的开放路径三次 Bezier 曲线定义应用于所有内部接缝的可复用凸榫/卡槽形态，并可导出为独立 SVG 在 Mac、iPad 与 iPhone 间通用。"
+    },
+    "fitGuidance": {
+      "heading": "如何选择：免费起始 SVG 模板还是自定义卡槽模板",
+      "bestFitTitle": "以下情况适合在 JigsawDesigner 中自制开放路径卡槽",
+      "bestFitItems": [
+        "希望打造具有品牌辨识度的专属互锁造型（叶片、波浪、厚木板宽颈卡扣或幼儿圆头凸榫）",
+        "针对易脆浇铸亚克力或 5–6 mm 厚夹板需要统一加宽颈部比例，而不想逐条手动重画",
+        "开发多规格系列（24、48、100+ 片）并要求全系保持一致的卡扣手感"
+      ],
+      "otherFitTitle": "以下情况可直接下载免费空白起始 SVG",
+      "otherFitItems": [
+        "现在立刻需要现成的 2×2 刀缝测试卡、36 片六边形或 12/24/48/100 片标准单线网格",
+        "想先下载现成的叶片款与圆润凸榫开放路径 SVG 研究曲线结构，再动手绘制自己的模板"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -184,13 +351,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "下载叶片与圆润卡槽 SVG 示例学习结构"
+            "label": "下载叶片与圆润卡槽轮廓 SVG 学习结构"
           },
           {
             "href": "/help/templates",
-            "label": "阅读完整卡槽模板编辑器指南"
+            "label": "打开完整卡槽模板编辑器指南"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "不同风格开放路径 Bezier 卡槽设计参考规范",
+          "headers": [
+            "卡槽轮廓风格",
+            "推荐 Bezier 锚点数",
+            "推荐颈宽占边长比例",
+            "适用板材匹配"
+          ],
+          "rows": [
+            [
+              "宽颈圆头凸榫（Wide-Neck）",
+              "5–7 个平滑对称锚点",
+              "单边跨度的 22%–28%",
+              "4–6 mm 椴木、桦木夹板与低龄儿童拼图板"
+            ],
+            [
+              "经典桌面圆头（Classic Bulb）",
+              "6–8 个均衡三次锚点",
+              "单边跨度的 17%–22%",
+              "2–3 mm 灰板、MDF 与覆膜厚卡纸"
+            ],
+            [
+              "有机叶片 / 非对称波浪",
+              "6–9 个带方向控制锚点",
+              "20%–26% 且配柔和内圆角",
+              "3–4 mm 硬木贴面夹板与收藏级亚克力拼图"
+            ]
+          ]
+        }
       },
       {
         "id": "template-library-portability",
@@ -222,6 +418,24 @@
     ]
   },
   "svg-puzzle-editor": {
+    "directAnswer": {
+      "label": "核心速览",
+      "text": "JigsawDesigner 1.6.0 将拼图切割线生成器与运行于 Mac、iPad、iPhone 的原生 Apple SVG 矢量编辑器融为一体。生成的拼图不会变成必须靠外部桌面 CAD 软件才能修改的死锁线条，而是直接进入图层面板，支持 1%–3200% 缩放、点编辑微调 Bezier 锚点、精确数值变换以及保存自包含的 .jigsawproject 项目包。"
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner 矢量编辑器与大型桌面套件的定位互补",
+      "bestFitTitle": "非常适合追求以下体验的创作者",
+      "bestFitItems": [
+        "零软件往返：在同一画布内绘制或导入 SVG 外框、生成切割线并直接修整边缘紧凑节点",
+        "跨 Mac、iPad（支持 Apple Pencil）与 iPhone 的原生触控/触控板矢量编辑与 1%–3200% 缩放检查",
+        "干净的 SVG 导入导出搭配保留嵌入位图、渐变与裁剪路径的 .jigsawproject 母版归档"
+      ],
+      "otherFitTitle": "以下环节请搭配印前排版 / 切割控制软件",
+      "otherFitItems": [
+        "多页画册文字排版、CMYK 印刷印前分色预检或位图照片精修",
+        "直接连接并驱动激光切割机、刻字机或 CNC 雕刻机硬件运行"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -239,13 +453,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "下载示例 SVG 在编辑器中上手练习"
+            "label": "下载示例 SVG 在 JigsawDesigner 中打开编辑"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "阅读完整矢量编辑工具参考"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "对比 JigsawDesigner 与在线网页拼图生成脚本"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "JigsawDesigner 1.6.0 矢量编辑工具能力总览",
+          "headers": [
+            "编辑器模块",
+            "支持的控制能力",
+            "核心拼图设计用途"
+          ],
+          "rows": [
+            [
+              "基础绘图图元",
+              "Bezier、Pencil、直线、矩形、圆形、多边形",
+              "绘制闭合异形拼图轮廓或开放路径卡槽曲线"
+            ],
+            [
+              "点编辑与控制柄",
+              "移动锚点、调节三次 Bezier 切线手柄、清理冗余节点",
+              "舒缓动物或徽标弧形边界处的锐角切割交点"
+            ],
+            [
+              "画布缩放与属性检查器",
+              "1%–3200% 连续缩放 + X/Y、宽/高与旋转角度数值输入",
+              "亚毫米级接缝闭合检查与精确拼图板定尺"
+            ],
+            [
+              "图层面板与 .jigsawproject",
+              "显隐、锁定、分组层级、嵌入 SVG 图像保留",
+              "清晰隔离参考底图、原始母版外框与多轮切割线方案"
+            ]
+          ]
+        }
       },
       {
         "id": "project-packages-and-svg-fidelity",
@@ -277,6 +521,24 @@
     ]
   },
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
+    "directAnswer": {
+      "label": "六步制作流程概览",
+      "text": "制作干净的激光切割拼图只需 6 步：（1）准备单一闭合 SVG 外轮廓；（2）选择或绘制匹配板材厚度的开放路径卡槽模板；（3）在 JigsawDesigner 中生成单线共边内部接缝；（4）高倍放大并用点编辑检查外周交点；（5）在 LightBurn/xTool/Glowforge 中按“先内线后外框”顺序试切 60 × 60 mm 2×2 样卡；（6）在 .jigsawproject 中归档并衍生多规格片数版本。"
+    },
+    "fitGuidance": {
+      "heading": "切割整张木板或亚克力前的放行检查清单",
+      "bestFitTitle": "满足以下条件即可正式切割整板",
+      "bestFitItems": [
+        "2×2 余料试切片无需硬掰即可自然脱落，且捏住两角轻轻提起时互锁稳固不散落",
+        "激光软件中内部切割线的切割顺序已排在外边框之前",
+        "导入 SVG 后核对的毫米物理宽高与裱好画面的底板或原材尺寸完全一致"
+      ],
+      "otherFitTitle": "出现以下情况请先回 JigsawDesigner 调整",
+      "otherFitItems": [
+        "卡扣颈部烧穿碳化或顺木纹折断（在模板编辑器中加宽卡槽颈部或增大网格大小）",
+        "异形轮廓的细耳或急弯处切出细小尖角碎屑（用点编辑微调收尾锚点角度）"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -293,13 +555,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "下载免费起始模板与卡槽示例上手测试"
+            "label": "下载 2×2 激光刀缝校准测试卡与起始网格 SVG"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "学习如何设计更耐用的自定义卡槽轮廓"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "查阅拼图片数、行列网格与物理尺寸换算表"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "2×2 余料试切常见问题诊断与调优对照表",
+          "headers": [
+            "2×2 试切现象",
+            "常见根本原因",
+            "推荐解决办法"
+          ],
+          "rows": [
+            [
+              "卡扣颈部易折断或焦黑严重",
+              "相对板材厚度颈宽过窄，或导入了双线重叠接缝",
+              "改用单线共边 SVG，并在模板编辑器加宽颈部或调大网格大小"
+            ],
+            [
+              "拼片晃动松垮、提起即散",
+              "激光刀缝偏宽（焦点未对准，或功率过高且走速过慢）",
+              "重新校准焦距高度，适当提速/降功率，避免慢速重复切穿"
+            ],
+            [
+              "切到后半程外圈拼片错位偏移",
+              "外边框先于内部切割线被切断，板材下沉或被吹偏",
+              "在激光切割顺序中将 #internal-cutlines 移至 #outer-boundary 之前"
+            ],
+            [
+              "弧形外缘出现极细三角碎屑",
+              "内部切割线终点以过小锐角斜交陡峭外轮廓",
+              "在点编辑中将终点锚点向接近 90° 垂直方向微调"
+            ]
+          ]
+        }
       },
       {
         "id": "scale-multi-size-editions",

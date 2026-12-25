@@ -2,14 +2,14 @@
   "navLabel": "Darmowe szablony SVG",
   "homeCardEyebrow": "Wektorowe pliki do pobrania",
   "homeCardTitle": "Darmowe szablony puzzli SVG",
-  "homeCardDescription": "Pobierz puste szablony puzzli SVG z pojedynczym cięciem (12, 24, 48 i 100 elementów), kontury koła i serca oraz prawdziwe eksporty i profile łączeń z JigsawDesigner 1.6.0.",
-  "seoTitle": "Darmowe szablony puzzli SVG (12–100 elementów)",
-  "seoDescription": "Pobierz darmowe edytowalne szablony puzzli SVG (12, 24, 48, 100 elementów, koło, serce) oraz linie cięcia i otwarte profile łączeń z JigsawDesigner 1.6.0.",
+  "homeCardDescription": "Pobierz kartę testową rzazu lasera 2×2, sześciokąt 36 elementów, puste szablony puzzli SVG z pojedynczym cięciem (12–100 elementów), kontury koła i serca oraz eksporty z JigsawDesigner 1.6.0.",
+  "seoTitle": "Darmowe szablony puzzli SVG i test rzazu 2×2",
+  "seoDescription": "Pobierz 8 darmowych szablonów puzzli SVG z pojedynczym cięciem (test rzazu 2×2, sześciokąt 36 el., siatki 12–100 el., koło, serce) oraz eksporty z JigsawDesigner 1.6.0.",
   "eyebrow": "Biblioteka darmowych szablonów SVG",
   "title": "Darmowe edytowalne szablony puzzli SVG",
-  "intro": "Pobierz czyste geometryczne szablony puzzli z pojedynczym cięciem, zamknięte kontury startowe oraz prawdziwe eksporty SVG z JigsawDesigner 1.6.0. Sprawdź ścieżki w dowolnym edytorze wektorowym albo zaimportuj kontur i profil łączenia do JigsawDesigner na Macu, iPadzie lub iPhonie, aby wygenerować własną liczbę elementów.",
+  "intro": "Pobierz czyste geometryczne szablony puzzli z pojedynczym cięciem — w tym kartę kalibracji rzazu lasera 2×2 (60 × 60 mm) oraz sześciokątną siatkę 36 elementów — a także zamknięte kontury startowe i prawdziwe eksporty SVG z JigsawDesigner 1.6.0. Sprawdź ścieżki w dowolnym edytorze wektorowym albo zaimportuj kontur i profil łączenia do JigsawDesigner na Macu, iPadzie lub iPhonie, aby wygenerować własną liczbę elementów.",
   "starterHeading": "Puste geometryczne szablony puzzli SVG i kontury",
-  "starterIntro": "Każdy plik prostokątny i okrągły oddziela zewnętrzny kontur (#111827) od współdzielonych wewnętrznych linii cięcia Béziera (#1A66CC), dzięki czemu przylegające krawędzie są cięte raz zamiast dwukrotnie. Plik serca zapewnia czysty zamknięty obrys gotowy do podziału na dowolną liczbę elementów.",
+  "starterIntro": "Każdy plik prostokątny, sześciokątny i okrągły oddziela zewnętrzny kontur (#111827) od współdzielonych wewnętrznych linii cięcia Béziera (#1A66CC), dzięki czemu przylegające krawędzie są cięte raz zamiast dwukrotnie. Plik serca zapewnia czysty zamknięty obrys gotowy do podziału na dowolną liczbę elementów.",
   "exportedHeading": "Linie cięcia i profile łączeń wyeksportowane z JigsawDesigner 1.6.0",
   "exportedIntro": "Poznaj rzeczywiste linie cięcia SVG wyeksportowane z JigsawDesigner 1.6.0 na nieregularnych obrysach oraz dwa otwarte profile łączeń SVG, które możesz zaimportować bezpośrednio do Edytora szablonów.",
   "guideHeading": "Jak dostosować i przygotować te szablony puzzli SVG",
@@ -26,18 +26,36 @@
     "structure": "Struktura SVG",
     "source": "Źródło",
     "usageNoteTitle": "Uwaga o geometrii wektorowej",
-    "usageNoteBody": "Wszystkie szablony są udostępniane jako edytowalna geometria wektorowa SVG bez parametrów mocy, prędkości ani korekcji rzazu dla konkretnej maszyny. Zawsze zweryfikuj jednostki, skalę i interpretację obrysów oraz wykonaj krótkie cięcie próbne na skrawku materiału w swoim oprogramowaniu sterującym przed rozpoczęciem właściwej pracy.",
+    "usageNoteBody": "Wszystkie szablony są udostępniane jako edytowalna geometria wektorowa SVG bez parametrów mocy, prędkości ani korekcji rzazu dla konkretnej maszyny. Zawsze zweryfikuj jednostki, skalę i interpretację obrysów oraz wykonaj próbę 2×2 na skrawku materiału w swoim oprogramowaniu sterującym przed wycięciem pełnego arkusza.",
     "ctaTitle": "Potrzebujesz własnej liczby elementów, obrysu lub kształtu łączenia?",
     "ctaDescription": "Otwórz dowolny zamknięty kontur SVG w JigsawDesigner 1.6.0 na Macu, iPadzie lub iPhonie, narysuj własny otwarty profil łączenia Bezier i dopracuj każdy węzeł. Wersja darmowa obejmuje 5 generowań; Premium odblokowuje generowanie bez limitu i eksport SVG.",
     "ctaLabel": "Pobierz JigsawDesigner z App Store",
-    "ctaAria": "Pobierz JigsawDesigner z App Store"
+    "ctaAria": "Pobierz JigsawDesigner z App Store",
+    "shareHeading": "Udostępnij lub oznacz te szablony SVG z pojedynczym cięciem",
+    "shareIntro": "Pokazujesz wycinane laserowo puzzle na Instructables, Reddicie lub forum majsterkowiczów? Skopiuj link z oznaczeniem źródła w Markdown jednym kliknięciem:",
+    "copyShareBtn": "Kopiuj link Markdown",
+    "copiedLabel": "Skopiowano do schowka",
+    "copyFailedLabel": "Nie udało się skopiować"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "Karta testowa kalibracji rzazu lasera 2×2 SVG",
+      "summary": "Kompaktowa próbka 4 elementów (60 × 60 mm) z pojedynczym cięciem do sprawdzenia szerokości rzazu, przypaleń i spasowania szyjek wypustek na skrawku drewna lub akrylu przed cięciem pełnej płyty.",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "Karta testowa kalibracji rzazu lasera 2 na 2 (4 elementy) w formacie SVG z niebieskimi pojedynczymi liniami cięcia w kwadracie 60 na 60 milimetrów",
+      "sourceLabel": "Startowy szablon SVG (pojedyncze cięcie)",
+      "piecesLabel": "4 elementy (próbka testowa 2×2)",
+      "dimensionsLabel": "60 × 60 mm obszaru roboczego",
+      "structureLabel": "grupy outer-boundary + internal-cutlines"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
       "title": "Pusty szablon puzzli SVG — 12 elementów (4×3)",
-      "summary": "Duże zazębiające się elementy odpowiednie do układanek dla najmłodszych, prototypów z grubszej sklejki oraz szybkich testów kalibracji rzazu.",
+      "summary": "Duże zazębiające się elementy odpowiednie do układanek dla najmłodszych, prototypów z grubszej sklejki oraz prac plastycznych w szkole.",
       "src": "/templates/blank-puzzle-12-piece-v1.svg",
       "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
       "alt": "Pusty szablon puzzli SVG 12 elementów w siatce 4 na 3 z zaokrąglonym zewnętrznym obrysem i niebieskimi pojedynczymi liniami cięcia",
@@ -58,6 +76,19 @@
       "piecesLabel": "24 elementy (siatka 6×4)",
       "dimensionsLabel": "240 × 160 mm obszaru roboczego",
       "structureLabel": "grupy outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "Sześciokątny szablon puzzli SVG — 36 elementów",
+      "summary": "Geometryczny zewnętrzny kontur sześciokąta wypełniony współdzielonymi liniami cięcia Béziera czysto dociętymi do wszystkich sześciu skośnych krawędzi.",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "Sześciokątny szablon puzzli SVG z pojedynczym cięciem i wewnętrznymi szwami Béziera dociętymi do sześciobocznego obrysu",
+      "sourceLabel": "Startowy szablon SVG (pojedyncze cięcie)",
+      "piecesLabel": "36 elementów w sześciokącie",
+      "dimensionsLabel": "208 × 180 mm sześciokąta",
+      "structureLabel": "sześciokąt outer-boundary + przycięte linie cięcia"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. Dlaczego współdzielone ścieżki SVG z pojedynczym cięciem mają znaczenie",
       "body": "Wiele ogólnych grafik zapisuje każdy element puzzli jako osobny zamknięty wielokąt, nakładając dwie identyczne linie dokładnie na siebie wzdłuż każdej wspólnej krawędzi. Podczas cięcia laserem lub ploterem nożowym zdublowane linie przecinają tę samą szczelinę dwa razy, poszerzając rzaz i przypalając cienkie szyjki wypustek.",
       "bullets": [
-        "Prostokątne i okrągłe szablony startowe zapisują wewnętrzne podziały jako ciągłe współdzielone ścieżki wewnątrz grupy #internal-cutlines.",
+        "Prostokątne, sześciokątne i okrągłe szablony startowe zapisują wewnętrzne podziały jako ciągłe współdzielone ścieżki wewnątrz grupy #internal-cutlines.",
         "Zewnętrzny obrys znajduje się osobno w grupie #outer-boundary, dzięki czemu w programie tnącym możesz ustawić najpierw cięcia wewnętrzne, a dopiero na końcu wycięcie obwodu."
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. Sprawdź jednostki, skalę i rzaz przed cięciem",
+      "title": "3. Wytnij kartę testową rzazu 2×2 i sprawdź wymiary fizyczne",
       "body": "Różne programy wektorowe i sterowniki maszyn interpretują bezjednostkowe współrzędne SVG jako 96 DPI, 72 DPI albo 1 jednostka = 1 mm. Przed wycięciem całego arkusza zawsze zweryfikuj fizyczne wymiary.",
       "bullets": [
         "Natychmiast po otwarciu pliku SVG w oprogramowaniu do cięcia sprawdź szerokość i wysokość obwiedni i przeskaluj projekt, jeśli program domyślnie używa DPI w pikselach.",
-        "Wytnij próbny fragment 2×2 na skrawku materiału, aby sprawdzić spasowanie elementów i wytrzymałość szyjek dla konkretnej grubości sklejki, MDF, akrylu lub tektury."
+        "Wytnij najpierw Kartę testową kalibracji rzazu lasera 2×2 (60 × 60 mm) na skrawku materiału, aby potwierdzić spasowanie elementów i wytrzymałość szyjek dla konkretnej grubości sklejki, MDF, akrylu lub tektury."
       ]
     }
   ],
   "faq": [
     {
       "question": "Czy te puste szablony puzzli SVG można pobrać za darmo?",
-      "answer": "Tak. Wszystkie sześć startowych geometrycznych plików SVG oraz cztery przykładowe eksporty z JigsawDesigner 1.6.0 możesz pobrać bezpośrednio z tej strony bez zakładania konta."
+      "answer": "Tak. Wszystkie osiem startowych geometrycznych plików SVG oraz cztery przykładowe eksporty z JigsawDesigner 1.6.0 możesz pobrać bezpośrednio z tej strony bez zakładania konta."
     },
     {
       "question": "Czy mogę zmienić rozmiar szablonu SVG bez utraty gładkości krzywych?",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "Poradnik SVG z pojedynczym cięciem na laser",
+      "description": "Zobacz, dlaczego współdzielone ścieżki wewnętrzne eliminują podwójne przypalanie w LightBurn, xTool i Glowforge."
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "Tabele szyjek wypustek i rzazu dla drewna i akrylu",
+      "description": "Sprawdź zalecane proporcje szyjek, szerokości elementów i parametry próby 2×2 według materiału."
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "Generator puzzli o niestandardowych kształtach",
+      "description": "Generuj linie cięcia wewnątrz sylwetek zwierząt, serc, okręgów i znaków logo."
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "Własne szablony łączeń",
       "description": "Rysuj, importuj i wykorzystuj ponownie otwarte profile łączeń Bezier w Edytorze szablonów."
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "Generator wykrojników puzzli",
-      "description": "Poznaj zasady budowania obrysów, współdzielonych linii cięcia, wypustek, wycięć i edycji wektorowej."
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "Cięcie laserowe puzzli — obieg SVG",
-      "description": "Skorzystaj z listy kontrolnej przed wysłaniem geometrii SVG do oprogramowania lasera."
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "Poradnik cięcia laserowego puzzli krok po kroku",
-      "description": "Przejdź przez przygotowanie obrysu, generowanie, edycję węzłów i końcową weryfikację."
     }
   ]
 }

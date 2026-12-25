@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Panduan Teka-teki Jigsaw SVG Potongan Tunggal: Elak Kesan Terbakar Berganda Laser",
+    "seoTitle": "Panduan Puzzle SVG Potongan Tunggal untuk Pemotong Laser",
+    "seoDescription": "Ketahui mengapa puzzle SVG potongan tunggal (laluan Bezier berkongsi) mengelakkan kesan hangus berganda, kerf longgar & masa potong lama dalam LightBurn, xTool, Glowforge.",
+    "eyebrow": "Panduan Kejuruteraan Vektor Laser",
+    "intro": "Jika kepingan teka-teki kayu atau akrilik potongan laser keluar daripada alas sarang lebah dengan leher tab hangus hitam dan cantuman longgar bergoyang, poligon vektor tertutup bertindih mengikut kepingan hampir pasti menjadi puncanya. Berikut ialah cara geometri SVG potongan tunggal berkongsi menyelesaikan masalah ini terus dari puncanya.",
+    "directAnswer": {
+      "label": "Jawapan Ringkas",
+      "text": "Fail teka-teki jigsaw SVG potongan tunggal (single-cut) menyimpan setiap sempadan dalaman antara dua kepingan bersebelahan sebagai satu laluan Bezier kubik berkongsi, bukannya dua garis luar kepingan tertutup yang bertindih. Oleh sebab pancaran laser melintasi setiap sambungan dalaman sekali sahaja dan bukannya dua kali, SVG potongan tunggal memotong kira-kira 40%–48% lebih pantas, menghapuskan kesan asap terbakar berganda pada leher tab halus dan mengekalkan cantuman kerf tunggal yang kemas dalam LightBurn, xTool Creative Space serta Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "Kanvas JigsawDesigner 1.6.0 memaparkan laluan teka-teki jigsaw dalaman potongan tunggal yang tersusun kemas di dalam panel Layers",
+      "caption": "JigsawDesigner menjana laluan garisan pemotong dalaman berkongsi yang diasingkan daripada sempadan luar tertutup di dalam kumpulan SVG boleh disunting."
+    },
+    "highlights": [
+      "Satu laluan vektor berkongsi bagi setiap sambungan dalaman — sifar garisan berganda yang membakar kayu sama dua kali",
+      "Pengasingan lapisan jelas antara garisan pemotong dalaman (potong dahulu) dan sempadan luar teka-teki (potong terakhir)",
+      "Boleh diperiksa sehingga zum 3200% dengan Point Edit dalam JigsawDesigner pada Mac, iPad dan iPhone",
+      "Kad ujian kerf 2×2 & templat SVG potongan tunggal 12–100 kepingan boleh dimuat turun percuma untuk ujian segera"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Mengapa poligon SVG tertutup per kepingan merosakkan teka-teki potongan laser",
+        "paragraphs": [
+          "Pasaran grafik clip-art dan pengeksport sprite permainan lazimnya membina grafik teka-teki dengan melukis setiap kepingan sebagai bentuk tertutup berasingan supaya kepingan boleh diseret keluar di skrin. Secara visual, grid 48 kepingan tertutup kelihatan sama seperti dieline potongan — sehinggalah anda menghantarnya ke pemotong laser CO2 atau diod.",
+          "Di sepanjang setiap sisi dalaman, sempadan kanan Kepingan A terletak tepat pada koordinat X/Y yang sama dengan sempadan kiri Kepingan B. Melainkan perisian pemotong anda membuang lengkung kubik bertindih berlawanan arah tanpa gagal, laser akan menembak dua kali sepanjang setiap leher tab dalaman: melepaskan tenaga haba berganda ke dalam serat kayu sempit, melebarkan jurang kerf dan meninggalkan jelaga damar melekit pada pita pelindung."
+        ],
+        "specTable": {
+          "caption": "Impak Terukur di Bengkel: SVG Berkongsi Potongan Tunggal vs Poligon Tertutup per Kepingan (Papan 48 Kepingan 320×240 mm)",
+          "headers": [
+            "Faktor Pengeluaran Laser",
+            "SVG Dalaman Berkongsi Potongan Tunggal",
+            "SVG Poligon Tertutup Bertindih",
+            "Mengapa Ia Penting"
+          ],
+          "rows": [
+            [
+              "Laluan Sambungan Dalaman",
+              "14 laluan grid/kontur berkongsi berterusan (1 laluan/sambungan)",
+              "96 sisi kepingan bertindih (2 laluan/sambungan)",
+              "Menghapuskan haba berlebihan pada leher tab yang rapuh"
+            ],
+            [
+              "Jurang Kerf Efektif (Basswood 3 mm)",
+              "0.12–0.18 mm kerf pancaran tunggal",
+              "0.22–0.34 mm alur hangus melebar",
+              "Mengekalkan bahagian bercantum rapat tanpa merapuhkan leher"
+            ],
+            [
+              "Anggaran Jarak Perjalanan Kepala Laser",
+              "~3.6 meter jumlah laluan vektor",
+              "~6.4 meter jumlah laluan vektor (+78% perjalanan tambahan)",
+              "Mengurangkan hampir separuh masa operasi mesin bagi tempahan pukal"
+            ],
+            [
+              "Kawalan Urutan Potongan",
+              "#internal-cutlines dahulu → #outer-boundary terakhir",
+              "Kepingan jatuh satu demi satu mengalih papan di pertengahan kerja",
+              "Kepingan bahan kekal rata menahan tekanan bantuan udara"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Muat turun SVG permulaan potongan tunggal yang disahkan & kad kerf 2×2"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Cara mengesahkan struktur potongan tunggal dan urutan potongan sebelum memulakan laser",
+        "paragraphs": [
+          "Dalam JigsawDesigner 1.6.0, garisan pemotong teka-teki yang dijana dikembalikan terus ke panel Layers sebagai laluan vektor berstruktur yang boleh disunting, bukannya blok rata yang terkunci. Anda boleh menogol sempadan luar dan kumpulan garisan dalaman secara berasingan, mengezum sehingga 3200% untuk memeriksa pertemuan pada sempadan melengkung dan mengeksport geometri SVG yang bersih.",
+          "Apabila mengimport sebarang SVG teka-teki ke dalam LightBurn, xTool Creative Space atau Glowforge, lakukan tiga semakan 15 saat: sahkan lebar dan tinggi fizikal dalam milimeter (membetulkan sebarang andaian 72 DPI vs 96 DPI), pastikan setiap lapisan potongan ditetapkan kepada Line/Cut dan bukannya Fill/Engrave, serta jadualkan garisan pemotong dalaman mendahului bingkai sempadan luar."
+        ],
+        "bullets": [
+          "Potong sambungan dalaman terlebih dahulu sementara bingkai bahan luar menahan papan kekal rata di atas alas sarang lebah.",
+          "Jalankan Kad Ujian Penentukuran Kerf Laser 2×2 bersaiz 60 × 60 mm percuma setiap kali menukar kelompok kayu atau pita pelindung.",
+          "Kunci lapisan ukiran hiasan atau tanda pendaftaran cetakan pada kumpulan berkod warna yang berasingan."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Paparan Point Edit JigsawDesigner 1.6.0 memeriksa titik penambat dan pemegang Bezier potongan tunggal sepanjang tab teka-teki",
+          "caption": "Zum sehingga 3200% dalam Point Edit untuk memeriksa titik penambat Bezier potongan tunggal dan kelegaan leher tab."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Bila SVG Potongan Tunggal Wajib Digunakan vs Bila Kepingan Tertutup Diperlukan",
+      "bestFitTitle": "Gunakan SVG Berkongsi Potongan Tunggal (JigsawDesigner) Untuk",
+      "bestFitItems": [
+        "Pemotongan laser CO2, diod dan gentian pada papan lapis, basswood, MDF, venir kayu keras, akrilik tuang serta papan cip",
+        "Plotter kraf pisau seret / mata berputar dan penyediaan dieline acuan pisau keluli pembungkusan",
+        "Siluet bentuk tersuai dan gaya tab Bezier laluan terbuka yang disunting pada Mac, iPad atau iPhone"
+      ],
+      "otherFitTitle": "Gunakan Bentuk Kepingan Tertutup Berasingan Hanya Apabila",
+      "otherFitItems": [
+        "Anda menganimasikan kepingan teka-teki yang berterbangan secara individu di dalam perisian grafik gerak atau permainan web 2D",
+        "Anda sengaja menjarakkan kepingan di atas papan untuk memotong tatahan kayu (marquetry) berpampasan kerf satu demi satu"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Bagaimanakah cara memastikan fail puzzle SVG benar-benar potongan tunggal?",
+        "answer": "Buka SVG dalam JigsawDesigner (atau penyunting vektor anda), tukar kepada Point Edit atau Layers dan klik satu tab dalaman. Jika mengalih atau menyembunyikan laluan tersebut mendedahkan ruang kosong yang bersih — bukannya garisan kedua yang sama di bawahnya — sambungan itu ialah potongan tunggal."
+      },
+      {
+        "question": "Adakah ciri 'Remove Overlapping Lines' LightBurn membaiki lengkung Bezier kepingan tertutup bertindih?",
+        "answer": "Pembuangan tindihan LightBurn berfungsi baik pada segmen garis lurus yang sama, tetapi lengkung Bezier kubik bertentangan arah mula/akhir atau berbeza pembundaran titik terapung kecil sering terlepas dan tetap dipotong dua kali. Bermula dengan geometri SVG potongan tunggal tulen mengelakkan masalah ini sepenuhnya."
+      },
+      {
+        "question": "Bolehkah saya menguji SVG potongan tunggal pada mesin laser saya sekarang secara percuma?",
+        "answer": "Ya. Lawati halaman Templat SVG Percuma kami untuk memuat turun Kad Ujian Penentukuran Kerf Laser 2×2 (60 × 60 mm), heksagon 36 kepingan dan SVG kosong potongan tunggal 12–100 kepingan tanpa perlu mendaftar akaun."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Panduan Kerf Tab Kayu & Akrilik",
+        "description": "Jadual berangka lebar leher tab dan saiz kepingan bagi kayu, akrilik serta kadbod 2–6 mm."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Aliran Kerja SVG Puzzle Potongan Laser",
+        "description": "Aliran kerja semakan lengkap daripada JigsawDesigner ke LightBurn, xTool dan Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Templat SVG Potongan Tunggal Percuma",
+        "description": "Muat turun 8 SVG geometrik potongan tunggal dan 4 contoh eksport JigsawDesigner 1.6.0."
+      }
+    ],
+    "labels": {
+      "home": "Utama",
+      "help": "Pusat Bantuan",
+      "contents": "Di halaman ini",
+      "breadcrumbs": "Laluan navigasi",
+      "highlights": "Intipati utama",
+      "faq": "Soalan lazim",
+      "related": "Teruskan meneroka",
+      "ctaTitle": "Jana puzzle SVG potongan tunggal yang bersih pada Mac, iPad & iPhone",
+      "ctaDescription": "Muat turun JigsawDesigner daripada App Store. Cuba 5 penjanaan percuma; naik taraf ke Premium untuk penjanaan tanpa had dan eksport SVG.",
+      "ctaLabel": "Lihat di App Store"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Pembuat Teka-teki Jigsaw Siluet Bentuk Tersuai: Haiwan, Hati, Bulatan & Logo",
+    "seoTitle": "Pembuat Puzzle Bentuk Tersuai — Garis Luar SVG Siluet",
+    "seoDescription": "Cipta garisan pemotong teka-teki jigsaw SVG bentuk tersuai di dalam siluet haiwan, hati, bulatan, heksagon & logo pada Mac, iPad & iPhone dengan JigsawDesigner.",
+    "eyebrow": "Reka Bentuk Teka-teki Bukan Segi Empat Tepat",
+    "intro": "Kebanyakan skrip teka-teki dalam talian memaksa setiap projek menjadi segi empat tepat empat bucu biasa. Enjin C++ natif JigsawDesigner membahagikan sebarang siluet vektor tertutup — haiwan, botani, hati, heksagon, maskot dan lambang jenama — kepada garisan pemotong SVG bercantum yang boleh disunting.",
+    "directAnswer": {
+      "label": "Jawapan Ringkas",
+      "text": "Untuk menghasilkan SVG teka-teki jigsaw bentuk tersuai bukan segi empat tepat, lukis atau import satu kontur vektor tertutup (seperti siluet haiwan, hati, bulatan atau lambang) ke dalam JigsawDesigner 1.6.0 pada Mac, iPad atau iPhone. Tetapkan Saiz Grid, Sasaran Bilangan Kepingan dan Jarak Slot Minimum supaya bahagian hujung sempit kekal kukuh, jana garisan pemotong, kemudian kemaskan bucu sempadan tirus dalam Point Edit sebelum mengeksport SVG."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Ruang kerja JigsawDesigner 1.6.0 memaparkan garisan pemotong teka-teki bercantum yang dijana di dalam kontur naga bukan segi empat tepat",
+      "caption": "Jana garisan pemotong SVG bercantum terus di dalam siluet organik kompleks dan perhalusi setiap titik penambat di atas kanvas."
+    },
+    "highlights": [
+      "Berfungsi dengan mana-mana satu kontur SVG tertutup — bulatan, hati, heksagon, haiwan, peta negeri atau tanda jenama",
+      "Lukis garis luar secara terus menggunakan alat Bezier, Pencil (menyokong Apple Pencil), Bulatan, Segi Empat Tepat atau Poligon",
+      "Dikembalikan sebagai kumpulan Layers boleh disunting supaya persimpangan tepi boleh dianjakkan sehingga zum 3200%",
+      "Simpan siluet induk dalam pakej .jigsawproject untuk menghasilkan edisi 24, 48 atau 100 kepingan dengan pantas"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Cara menyediakan kontur haiwan, hati dan logo supaya kepingan tepi kekal kukuh",
+        "paragraphs": [
+          "Siluet tidak sekata memperkenalkan dua cabaran geometri yang tidak pernah dihadapi papan segi empat tepat: unjuran sempit (seperti sayap naga, telinga arnab atau batang huruf serif) dan lengkung pepenjuru curam tempat garisan grid dalaman boleh bertemu sempadan luar pada sudut baji 20 darjah yang rapuh.",
+          "Sebelum mengklik Generate, semak bahagian paling sempit kontur anda berbanding lebar kepingan sasaran. Melicinkan nod mikro bergerigi hasil surihan automatik dan meletakkan butiran mata atau ukiran dalaman pada lapisan rujukan berkunci memastikan penjana melihat satu sempadan luar tertutup yang bersih."
+        ],
+        "specTable": {
+          "caption": "Panduan Penyediaan Kontur Siluet Bentuk Tersuai & Pelarasan Parameter",
+          "headers": [
+            "Jenis Siluet",
+            "Perhatian Geometri Utama",
+            "Pelarasan Parameter Disyorkan",
+            "Semakan Point Edit Pasca-Jana"
+          ],
+          "rows": [
+            [
+              "Bulatan / Pingat Bulat",
+              "Serpihan sabit nipis berhampiran kutub atas/bawah",
+              "Saiz Grid sederhana + Jarak Slot Min seimbang",
+              "Sahkan sambungan paling luar bertemu lengkok hampir 75°–90°"
+            ],
+            [
+              "Hati / Daun Botani",
+              "Lekuk belahan atas & hujung tajam bawah",
+              "Laraskan grid atau bilangan kepingan agar hujung bawah menjadi satu kepingan padu",
+              "Periksa persimpangan lekuk atas pada zum 800%+"
+            ],
+            [
+              "Siluet Haiwan / Maskot",
+              "Telinga, ekor, kaki atau tanduk yang sempit",
+              "Pastikan lebar anggota >= 1.2× lebar kepingan atau lebarkan imbangan garis luar",
+              "Buang atau gabungkan garisan hujung halus merentasi anggota nipis"
+            ],
+            [
+              "Heksagon / Lencana Geometrik",
+              "Enam bucu 120° & sisi rata condong",
+              "Padankan Saiz Grid dengan rentang sisi-ke-sisi; naikkan Jarak Slot Min",
+              "Pastikan tiada leher tab berhimpit pada bucu heksagon"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Muat turun SVG garis luar Hati, Bulatan 9 kepingan, Heksagon 36 kepingan & Naga"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Mengemaskan persimpangan sempadan melengkung dalam Point Edit",
+        "paragraphs": [
+          "Perkara yang membezakan teka-teki bentuk tersuai potongan laser bertaraf butik daripada hasil skrip automatik ialah betapa kemasnya sambungan dalaman mendarat pada siluet luar. Oleh sebab JigsawDesigner tidak pernah mengunci laluan yang dijana, tiga puluh saat dengan Point Edit membolehkan anda menggelongsorkan titik persimpangan beberapa milimeter menjauhi selekoh sempit atau melonggarkan tangen Bezier supaya setiap kepingan tepi terasa kukuh."
+        ],
+        "bullets": [
+          "Simpan satu salinan berkunci bagi lapisan siluet asal yang tidak disentuh di dalam fail .jigsawproject.",
+          "Gabungkan siluet organik dengan profil slot laluan terbuka tersuai (seperti lengkung slot Daun) bagi edisi bertema yang seragam.",
+          "Uji potong bahagian hujung siluet sempit pada bahan lebihan dahulu untuk mengesahkan tiada bahagian patah semasa dibuka."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner beroperasi secara natif pada iPad menyunting lengkung vektor teka-teki tersuai dan lapisan",
+          "caption": "Lakar atau import siluet tersuai pada iPad atau Mac, jana garisan pemotong dan perhalusi titik penambat sempadan."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Keupayaan Siluet Bentuk Tersuai & Sempadan Skop Jujur",
+      "bestFitTitle": "JigsawDesigner Cemerlang Dalam",
+      "bestFitItems": [
+        "Menjana sambungan SVG bercantum boleh disunting di dalam satu kontur tertutup bukan segi empat tepat (haiwan, hati, bulatan, lencana)",
+        "Menggandingkan siluet tersuai dengan gaya tab Bezier laluan terbuka tersuai pada Mac, iPad dan iPhone",
+        "Pengemasan Point Edit manual pasca-penjanaan di tempat garisan pemotong dalaman bertemu lengkung kompleks"
+      ],
+      "otherFitTitle": "Sempadan Skop Semasa Yang Perlu Diketahui",
+      "otherFitItems": [
+        "Kemasukan kepingan figura Whimsy secara automatik di dalam grid dalaman tidak diautomasikan — lukis atau letakkan kontur dalaman secara manual",
+        "Kontur dengan jurang terbuka yang terputus mesti ditutup menjadi satu laluan luar berterusan sebelum penjanaan"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Bolehkah saya mengimport SVG haiwan atau logo daripada Illustrator, Affinity atau Inkscape?",
+        "answer": "Ya. Eksport atau simpan siluet luar sebagai satu laluan SVG tertutup, import ke dalam JigsawDesigner 1.6.0 pada Mac, iPad atau iPhone, pilih kontur tertutup tersebut dan jana garisan pemotong teka-teki boleh disunting di dalamnya."
+      },
+      {
+        "question": "Mengapa siluet yang saya import gagal menjana garisan pemotong?",
+        "answer": "Semak panel Layers dan zum masuk pada titik hujung menggunakan Point Edit: punca paling biasa ialah kontur terbuka daripada beberapa segmen tidak bersambung atau laluan majmuk yang mengandungi pulau dalaman terasing. Sambung atau ringkaskan sempadan luar menjadi satu laluan tertutup dahulu."
+      },
+      {
+        "question": "Adakah contoh teka-teki bentuk tersuai disediakan untuk dimuat turun dan diperiksa?",
+        "answer": "Ya. Halaman Templat SVG Percuma kami menyertakan garisan pemotong SVG bentuk Naga dan Buah sebenar yang dieksport daripada JigsawDesigner 1.6.0, bersama Bulatan 9 kepingan, Heksagon 36 kepingan dan garis luar permulaan Hati tertutup."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Penjana Teka-teki Jigsaw",
+        "description": "Gambaran keseluruhan penjanaan garisan pemotong C++ natif dan pelarasan parameter."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Templat Slot Bezier Tersuai",
+        "description": "Gandingkan siluet bentuk tersuai dengan profil tab organik atau leher lebar."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Templat SVG Bentuk & Grid Percuma",
+        "description": "Muat turun SVG permulaan Naga, Buah, Heksagon, Bulatan dan Hati."
+      }
+    ],
+    "labels": {
+      "home": "Utama",
+      "help": "Pusat Bantuan",
+      "contents": "Di halaman ini",
+      "breadcrumbs": "Laluan navigasi",
+      "highlights": "Keupayaan utama",
+      "faq": "Soalan lazim",
+      "related": "Teruskan meneroka",
+      "ctaTitle": "Tukarkan sebarang siluet SVG tertutup menjadi teka-teki jigsaw tersuai",
+      "ctaDescription": "Muat turun JigsawDesigner pada Mac, iPad atau iPhone. Termasuk 5 penjanaan percuma; Premium membuka penjanaan tanpa had dan eksport SVG.",
+      "ctaLabel": "Lihat di App Store"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Jadual Rujukan Leher Tab, Saiz Kepingan & Kerf Teka-teki Laser Kayu dan Akrilik",
+    "seoTitle": "Jadual Leher Tab & Kerf Puzzle Laser Kayu & Akrilik",
+    "seoDescription": "Jadual milimeter praktikal untuk teka-teki jigsaw potongan laser kayu, papan lapis, MDF, akrilik & kadbod: lebar kepingan minimum, nisbah leher tab, kerf & ujian 2×2.",
+    "eyebrow": "Rujukan Bahan & Sambungan",
+    "intro": "Profil tab yang terasa kemas pada kadbod berlamina 2 mm akan patah mengikut urat kayu pada papan lapis birch 5 mm atau meretakkan akrilik tuang 3 mm yang rapuh. Gunakan jadual rujukan milimeter ini untuk menentukan saiz grid kepingan dan templat slot tersuai sebelum memotong kepingan penuh.",
+    "directAnswer": {
+      "label": "Petua Saiz Mengikut Bahan",
+      "text": "Pastikan bahagian leher tab teka-teki paling sempit sekurang-kurangnya 1.0× hingga 1.3× ketebalan bahan anda — dan jangan sesekali lebih sempit daripada 2.8–3.5 mm pada papan lapis 3 mm atau 4.0–5.0 mm pada kayu 4–6 mm serta akrilik tuang. Kerf laser CO2/diod lazim menyingkirkan 0.08–0.22 mm sepanjang sambungan berkongsi potongan tunggal; sentiasa sahkan kesesuaian menggunakan sampel ujian 2×2 bersaiz 60 × 60 mm dengan pita pelindung dan pelekat yang sama sebelum memotong papan penuh."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Template Editor JigsawDesigner 1.6.0 melaraskan pemegang Bezier laluan terbuka untuk melebarkan kelegaan leher tab",
+      "caption": "Bentukkan profil kayu leher lebar atau tombol papan nipis dalam Template Editor JigsawDesigner dan simpan sebagai templat SVG boleh guna semula."
+    },
+    "highlights": [
+      "Matriks lebar leher tab dan saiz kepingan minimum (mm) merentas 6 bahan puzzle laser utama",
+      "Penerangan jelas tentang bagaimana kerf potongan tunggal berkongsi mempengaruhi kekemasan cantuman",
+      "Protokol penentukuran 2×2 selama 60 saat menggunakan SVG kad ujian 60 × 60 mm percuma kami",
+      "Profil slot Bezier laluan terbuka mengikut bahan yang mudah dibawa merentas Mac, iPad dan iPhone"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Saiz kepingan, lebar leher tab dan kerf laser yang disyorkan mengikut bahan",
+        "paragraphs": [
+          "Arah urat kayu dan kerapuhan akrilik menentukan had selamat saiz grid teka-teki boleh dikecilkan. Papan lapis dan kayu basswood mudah terbelah apabila leher tab sempit selari dengan urat venir permukaan, manakala akrilik tuang tahan belahan urat tetapi retak pada bucu dalaman tajam jika lengkung Bezier mencerut secara mendadak.",
+          "Gunakan jadual rujukan kejuruteraan di bawah untuk memadankan ketebalan bahan anda dengan lebar kepingan minimum dan dimensi leher tab yang realistik di dalam JigsawDesigner."
+        ],
+        "specTable": {
+          "caption": "Jadual Rujukan Bahan, Lebar Kepingan & Lebar Leher Tab Minimum Selamat bagi Teka-teki Potongan Laser",
+          "headers": [
+            "Bahan & Ketebalan",
+            "Kerf Potongan Tunggal Lazim",
+            "Lebar Kepingan Disyorkan",
+            "Lebar Leher Tab Selamat Minimum"
+          ],
+          "rows": [
+            [
+              "1.8–2.2 mm Papan Cip Berlamina / Greyboard",
+              "0.08–0.14 mm",
+              "18–28 mm (meja klasik)",
+              "2.4–3.2 mm (18%–22% daripada sisi)"
+            ],
+            [
+              "3.0 mm Papan Lapis Laser Basswood / Birch",
+              "0.11–0.18 mm",
+              "24–38 mm",
+              "3.2–4.5 mm (20%–25% daripada sisi)"
+            ],
+            [
+              "3.0 mm MDF Ketumpatan Tinggi / Hardboard",
+              "0.12–0.20 mm",
+              "22–35 mm",
+              "3.0–4.2 mm (sekata, tiada rekahan urat)"
+            ],
+            [
+              "4.0–5.0 mm Papan Lapis Venir Kayu Keras",
+              "0.15–0.24 mm",
+              "32–50 mm",
+              "4.5–6.5 mm (leher bulat lebar)"
+            ],
+            [
+              "6.0 mm Kayu Tebal Kanak-kanak / Warisan",
+              "0.18–0.28 mm",
+              "45–75 mm (kepingan besar)",
+              "6.5–9.0 mm (profil tombol lembut)"
+            ],
+            [
+              "3.0 mm Akrilik Tuang / Cast Acrylic (Berpita)",
+              "0.10–0.18 mm (tepi cair berkilat)",
+              "28–45 mm",
+              "4.0–5.5 mm (lengkok licin, sifar bucu tajam)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Cara menentukur kekemasan cantuman dalam 60 saat dengan sampel ujian 2×2",
+        "paragraphs": [
+          "Pada sambungan teka-teki berkongsi potongan tunggal, mengaktifkan 'outward kerf offset' biasa dalam perisian laser tidak membantu — menganjak satu laluan berkongsi ke kiri hanya menjadikan Kepingan A lebih lebar sambil mengecilkan Kepingan B dengan jumlah yang tepat sama! Sebaliknya, kekemasan potongan tunggal dikawal dengan memastikan kerf pancaran kekal halus (ketinggian fokus tepat, optik bersih, satu laluan bersih pada kelajuan/kuasa sesuai) serta memilih kembang tombol Bezier yang seimbang.",
+          "Muat turun SVG Kad Ujian Penentukuran Kerf Laser 2×2 `60 × 60 mm` percuma kami (atau pangkas bucu 4 kepingan daripada `.jigsawproject` anda), potong pada bucu bahan lebihan berpita pelindung yang tepat sama, dan uji tiga petunjuk fizikal: tanggal kemas tanpa diketuk, sifar kesan asap perang di bawah pita pelindung dan ketahanan lentur leher merentas urat kayu."
+        ],
+        "bullets": [
+          "Sentiasa uji dengan pita pemindah kertas atau lamina cetakan UV sudah ditampal — salutan permukaan mengubah fokus laser dan lebar kerf.",
+          "Bagi akrilik tuang, gunakan bantuan udara bertekanan rendah dan pemegang Bezier berjejari lebar yang licin dalam Template Editor untuk mengelakkan retakan mikro.",
+          "Simpan templat slot berasingan mengikut nama bahan (`3mm-Birch-Classic.svg`, `5mm-Toddler-WideNeck.svg`, `3mm-Acrylic-Smooth.svg`) dalam JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Muat turun percuma SVG Ujian Kerf Laser 2×2 (60 × 60 mm)"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Kira bilangan kepingan & dimensi fizikal papan teka-teki"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Bila Perlu Melaras Geometri dalam JigsawDesigner vs CAM Laser",
+      "bestFitTitle": "Laraskan dalam JigsawDesigner Apabila",
+      "bestFitItems": [
+        "Leher tab patah mengikut urat kayu atau meretakkan akrilik → lebarkan lengkung leher dalam Template Editor atau naikkan Saiz Grid",
+        "Tab terlalu rapat dengan bucu kepingan → naikkan Jarak Slot Minimum dalam Project Parameters",
+        "Anda mahukan bentuk tab yang berbeza rasa antara birch 3 mm dengan papan kanak-kanak 6 mm"
+      ],
+      "otherFitTitle": "Laraskan dalam LightBurn / xTool / Glowforge Apabila",
+      "otherFitItems": [
+        "Sambungan lebar dan hangus teruk → sahkan semula fokus kanta, tingkatkan kelajuan, elakkan laluan berulang perlahan dan semak bantuan udara",
+        "Pantulan sarang lebah mengotorkan belakang kayu → tinggikan bahan menggunakan pin atau tampal pita kertas lekat rendah di belakang"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Perlukah saya mengaktifkan Kerf Offset dalam LightBurn pada puzzle SVG potongan tunggal?",
+        "answer": "Tidak — pada garisan dalaman berkongsi potongan tunggal, mengimbangi garisan hanya menolaknya ke dalam satu kepingan bersebelahan dengan mengorbankan kepingan pasangannya dan bukannya memampas kedua-dua belah. Capai cantuman potongan tunggal lebih kemas dengan melaras ketinggian fokus tepat, menggunakan kanta fokus pendek jika ada, serta mereka bentuk lengkung tombol lebih mendalam dalam Template Editor JigsawDesigner."
+      },
+      {
+        "question": "Apakah kayu terbaik untuk teka-teki jigsaw potongan laser?",
+        "answer": "Papan lapis basswood gred laser 3 mm, birch Baltik bebas lompang dengan gam dalaman selamat-laser (gam fenolik luaran hangus lebih gelap) dan MDF/hardboard ketumpatan tinggi memotong paling konsisten tanpa lompang gam dalaman yang menghalang pancaran."
+      },
+      {
+        "question": "Mengapa tab teka-teki akrilik lebih mudah retak berbanding kayu?",
+        "answer": "Akrilik tuang dan tersemperit ialah plastik peka-takuk: sebarang bucu tajam atau leher terhimpit menumpukan tegasan lentur apabila kepingan ditekan bercantum. Gunakan pemegang Bezier kubik licin berjejari lebar dengan lebar leher sekurang-kurangnya 4.0–5.5 mm pada akrilik 3 mm."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Panduan SVG Laser Potongan Tunggal",
+        "description": "Mengapa laluan Bezier dalaman berkongsi memotong lebih bersih dan pantas berbanding poligon tertutup."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Templat Slot Laluan Terbuka Tersuai",
+        "description": "Bina dan simpan profil tab Bezier mengikut bahan merentas Mac, iPad dan iPhone."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Ujian Kerf 2×2 & SVG Kosong Percuma",
+        "description": "Muat turun kad penentukuran 2×2 (60 × 60 mm) dan templat 12–100 kepingan."
+      }
+    ],
+    "labels": {
+      "home": "Utama",
+      "help": "Pusat Bantuan",
+      "contents": "Di halaman ini",
+      "breadcrumbs": "Laluan navigasi",
+      "highlights": "Sorotan rujukan",
+      "faq": "Soalan lazim",
+      "related": "Teruskan meneroka",
+      "ctaTitle": "Reka profil slot teka-teki mengikut spesifikasi bahan pada peranti Apple",
+      "ctaDescription": "Muat turun JigsawDesigner pada Mac, iPad atau iPhone. Termasuk 5 penjanaan percuma; Premium membuka penjanaan tanpa had dan eksport SVG.",
+      "ctaLabel": "Lihat di App Store"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner vs Penjana Puzzle SVG Pelayar Dalam Talian: Perbandingan Teknikal",
+    "seoTitle": "JigsawDesigner vs Penjana Puzzle SVG Dalam Talian",
+    "seoDescription": "Bandingkan JigsawDesigner (aplikasi natif Mac, iPad & iPhone) dengan penjana jigsaw SVG pelayar web percuma dan pemalam CAD desktop merentas 7 kriteria pembuat.",
+    "eyebrow": "Panduan Perbandingan Alat",
+    "intro": "Skrip web satu halaman percuma amat berguna apabila anda hanya memerlukan grid segi empat tepat asas sekali setahun. Berikut ialah perbandingan kejuruteraan objektif yang menunjukkan had skrip pelayar percuma — dan keupayaan yang dibuka oleh meja kerja teka-teki vektor natif untuk pembuat, pendidik serta studio kraf.",
+    "directAnswer": {
+      "label": "Ringkasan Perbandingan",
+      "text": "Penjana jigsaw SVG berasaskan pelayar cemerlang untuk muat turun segera grid segi empat tepat baris × lajur dengan formula lengkung tab tetap, tetapi tiada penjanaan siluet bukan segi empat tepat, reka bentuk slot Bezier tersuai, penyuntingan nod pasca-jana dan simpanan projek. JigsawDesigner 1.6.0 ialah aplikasi natif Mac, iPad dan iPhone yang menggabungkan penjanaan kontur bebas C++ dengan penyunting vektor SVG zum 3200%, Layers, Point Edit dan pakej .jigsawproject (5 percubaan penjanaan percuma; Premium $12.99/bln atau $99.99/thn)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "Ruang kerja teka-teki SVG macOS natif JigsawDesigner 1.6.0 dengan Layers, Inspector dan kawalan garisan pemotong tersuai",
+      "caption": "Ruang kerja vektor natif macOS, iPadOS dan iOS yang menggabungkan penjanaan teka-teki, templat slot tersuai dan pengemasan Point Edit."
+    },
+    "highlights": [
+      "Siluet SVG tertutup bebas (haiwan, logo, hati, heksagon) vs borang web segi empat tepat sahaja",
+      "Template Editor slot Bezier laluan terbuka visual vs pelungsur angka rawak matematik tetap",
+      "Layers pasca-penjanaan + pengemasan nod Point Edit zum 3200% dalam aplikasi yang sama",
+      "Pelaksanaan luar talian natif Mac, iPad dan iPhone dengan arkib .jigsawproject boleh guna semula"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Matriks perbandingan bersebelahan: JigsawDesigner vs Skrip SVG Pelayar vs Pemalam Ilustrasi Desktop",
+        "paragraphs": [
+          "Pembuat yang menilai alat garisan pemotong teka-teki lazimnya membandingkan tiga pilihan: skrip halaman web SVG percuma (seperti penjana JavaScript segi empat tepat gaya Draradech), sambungan vektor desktop umum (seperti skrip Inkscape atau Illustrator), dan penyunting teka-teki natif khusus seperti JigsawDesigner.",
+          "Jadual di bawah membandingkan ketiga-tiga aliran kerja merentas tujuh keupayaan paling penting dalam kerja pemotongan laser dan dieline harian."
+        ],
+        "specTable": {
+          "caption": "Perbandingan 3 Aliran Kerja: JigsawDesigner 1.6.0 vs Skrip Pelayar Percuma vs Pemalam Desktop",
+          "headers": [
+            "Keupayaan",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Skrip SVG Pelayar Dalam Talian Percuma",
+            "Sambungan / Skrip Vektor Desktop"
+          ],
+          "rows": [
+            [
+              "Bentuk Sempadan Luar",
+              "Sebarang siluet SVG tertutup (haiwan, hati, logo, bulatan, poligon, segi empat tepat)",
+              "Segi empat tepat (dan sesekali bulatan tetap) sahaja",
+              "Lazimnya grid segi empat tepat; kliping Boolean manual diperlukan bagi bentuk lain"
+            ],
+            [
+              "Bentuk Tab / Slot Tersuai",
+              "Template Editor Bezier laluan terbuka visual dengan import/eksport SVG",
+              "Formula tombol klasik tetap dengan pelungsur rawak/saiz tab",
+              "Parameter skrip tetap; perlu lukis semula manual bagi setiap sisi"
+            ],
+            [
+              "Suntingan Nod Pasca-Jana",
+              "Point Edit, Layers, transformasi berangka & zum 1%–3200% terbina dalam",
+              "Tiada — terus mengeksport fail statik",
+              "Boleh disunting dalam aplikasi induk desktop (tiada aliran natif iPad/iPhone)"
+            ],
+            [
+              "Sambungan Berkongsi Potongan Tunggal",
+              "Ya — kumpulan garisan pemotong vektor bersih boleh disunting",
+              "Berbeza-beza (ada potongan tunggal, ada gelung kepingan tertutup)",
+              "Bergantung pada penyelenggaraan skrip pihak ketiga"
+            ],
+            [
+              "Arkib Semakan Projek",
+              "Fail kendiri .jigsawproject mengekalkan lapisan & imej SVG terbenam",
+              "Tiada status projek disimpan sebaik tab pelayar ditutup",
+              "Fail dokumen aplikasi induk"
+            ],
+            [
+              "Peranti & Kegunaan Luar Talian",
+              "Natif macOS, iPadOS (Apple Pencil) dan iOS secara luar talian",
+              "Sebarang pelayar web (perlu muat halaman; berorientasikan tetikus desktop)",
+              "OS desktop sahaja"
+            ],
+            [
+              "Harga",
+              "Muat turun percuma dengan 5 penjanaan percuma; Premium $12.99/bln atau $99.99/thn",
+              "Percuma",
+              "Pemalam percuma atau langganan pakej perisian induk berbayar"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Mengapa Point Edit pasca-penjanaan menjimatkan berjam-jam pada tempahan sebenar",
+        "paragraphs": [
+          "Walaupun pada teka-teki mudah, grid automatik kadangkala meletakkan tab tepat merentasi mata subjek potret, menghimpit huruf logo jenama atau mencerut kepingan tepi pada sempadan melengkung. Dengan muat turun pelayar statik, membaiki dua sambungan sahaja bermakna mengimport SVG mentah ke program vektor lain, mencari laluan majmuk tanpa label dan menyambung titik hujung Bezier secara manual.",
+          "Dalam JigsawDesigner, penjanaan dan penyuntingan vektor berada pada kanvas yang sama: hidupkan lapisan karya rujukan, anjak atau bentuk semula sambungan berkenaan dalam Point Edit, simpan arkib `.jigsawproject` dan eksport SVG siap."
+        ],
+        "bullets": [
+          "Perlukan grid segi empat tepat atau heksagon percuma sekarang? Muat turun 8 SVG potongan tunggal yang disahkan di hab Templat SVG Percuma kami.",
+          "Uji enjin C++ natif JigsawDesigner pada garis luar SVG tersuai anda menggunakan 5 penjanaan percuma yang disertakan di App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Dapatkan SVG kosong potongan tunggal & kad ujian kerf 2×2 percuma"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Terokai penyunting vektor SVG terbina dalam JigsawDesigner"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Cadangan Jujur: Pilih Alat Yang Tepat Untuk Projek Anda",
+      "bestFitTitle": "Pilih JigsawDesigner Apabila",
+      "bestFitItems": [
+        "Anda bekerja pada Mac, iPad atau iPhone dan membina teka-teki bentuk tersuai, gaya tab berjenama atau rangkaian produk pelbagai saiz",
+        "Anda mahu menindih grafik rujukan dalam Layers dan memperhalusi titik penambat Bezier individu sebelum memotong",
+        "Anda menghargai prestasi luar talian natif serta arkib semakan kendiri .jigsawproject"
+      ],
+      "otherFitTitle": "Skrip Pelayar Percuma (atau Hab SVG Percuma Kami) Memadai Apabila",
+      "otherFitItems": [
+        "Anda hanya memerlukan satu grid segi empat tepat piawai 12, 24, 48 atau 100 kepingan hari ini (muat turun percuma tanpa pendaftaran)",
+        "Anda bekerja sepenuhnya pada Windows atau Linux tanpa peranti Mac, iPad atau iPhone"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Bolehkah saya mencuba JigsawDesigner pada bentuk SVG tersuai saya sendiri sebelum membayar?",
+        "answer": "Ya. Muat turun JigsawDesigner daripada App Store pada Mac, iPad atau iPhone — ia menyertakan 5 penjanaan teka-teki percuma supaya anda boleh mengimport kontur SVG tertutup sendiri, menguji templat slot tersuai dan memeriksa garisan pemotong di atas kanvas sebelum melanggan Premium untuk penjanaan tanpa had dan eksport SVG."
+      },
+      {
+        "question": "Adakah JigsawDesigner beroperasi pada Windows atau Android?",
+        "answer": "JigsawDesigner dibina secara natif untuk platform Apple (Mac, iPad dan iPhone). Pembuat Windows dan Linux masih boleh memuat turun dan menggunakan kesemua 12 fail SVG percuma di halaman Templat SVG Percuma kami dalam LightBurn, Inkscape atau sebarang aliran pemotong."
+      },
+      {
+        "question": "Bolehkah JigsawDesigner membuka dan menyunting SVG yang dicipta oleh penjana puzzle dalam talian?",
+        "answer": "Ya. Anda boleh mengimport fail SVG vektor piawai ke dalam JigsawDesigner 1.6.0, memeriksa laluannya dalam Layers, mengemaskan titik penambat dengan Point Edit dan mengeksport geometri SVG yang dikemas kini."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Pembuat Puzzle Siluet Bentuk Tersuai",
+        "description": "Lihat bagaimana kontur haiwan, hati dan logo menjadi teka-teki bercantum."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Penyunting Puzzle SVG Natif Apple",
+        "description": "Periksa keupayaan Layers, alat Bezier, Point Edit dan zum 3200%."
+      },
+      {
+        "href": "/pricing",
+        "title": "Pelan & Percubaan JigsawDesigner",
+        "description": "Semak 5 penjanaan percuma dan butiran langganan App Store Premium."
+      }
+    ],
+    "labels": {
+      "home": "Utama",
+      "help": "Pusat Bantuan",
+      "contents": "Di halaman ini",
+      "breadcrumbs": "Laluan navigasi",
+      "highlights": "Sorotan perbandingan",
+      "faq": "Soalan lazim",
+      "related": "Teruskan meneroka",
+      "ctaTitle": "Cuba 5 penjanaan teka-teki percuma pada Mac, iPad atau iPhone",
+      "ctaDescription": "Muat turun JigsawDesigner daripada App Store. Harga dan ketersediaan semasa dipaparkan mengikut gedung rantau anda.",
+      "ctaLabel": "Lihat di App Store"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Panduan Rujukan Bilangan Kepingan Teka-teki, Grid Baris × Lajur & Saiz Papan",
+    "seoTitle": "Jadual Bilangan Kepingan Puzzle, Saiz Grid & Dimensi",
+    "seoDescription": "Jadual rujukan memadankan bilangan kepingan teka-teki jigsaw (12 hingga 500 kepingan) dengan grid baris × lajur, saiz papan milimeter siap dan lebar kepingan selamat.",
+    "eyebrow": "Rujukan Saiz & Grid",
+    "intro": "Mengapa begitu banyak teka-teki komersial berlabel '100 kepingan' atau '500 kepingan' sebenarnya mengandungi 96, 108 atau 504 kepingan? Kerana grid segi empat tepat yang kemas perlu difaktorkan kepada nombor bulat baris × lajur dengan sel kepingan hampir segi empat sama. Gunakan jadual saiz ini untuk memilih dimensi tepat dan tetapan Grid Size JigsawDesigner.",
+    "directAnswer": {
+      "label": "Formula Pantas Penentuan Saiz",
+      "text": "Untuk kepingan bercantum yang seimbang, sasarkan sel grid hampir segi empat sama di mana lebar kepingan = lebar papan ÷ lajur dan tinggi kepingan = tinggi papan ÷ baris kekal dalam nisbah aspek 1:1 hingga 1.25:1. Pastikan lebar setiap kepingan >= 40–60 mm bagi teka-teki kayu kanak-kanak/6 mm, 25–38 mm bagi hadiah kayu potongan laser 3 mm piawai, dan 18–24 mm bagi teka-teki papan cip berlamina dewasa 100–500 kepingan."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Panel Project Parameters JigsawDesigner 1.6.0 memaparkan pelungsur Grid Size, Target Piece Count dan Jarak Slot Minimum/Maksimum",
+      "caption": "Laraskan Grid Size, Sasaran Bilangan Kepingan dan Jarak Slot Minimum/Maksimum dengan tepat dalam Inspector Project Parameters JigsawDesigner."
+    },
+    "highlights": [
+      "Jadual pemfaktoran grid lajur × baris tepat daripada sampel kerf 4 kepingan sehingga papan 504 kepingan",
+      "Saiz papan siap milimeter yang dipadankan dengan tapak laser A4, 12×12 inci, xTool dan Glowforge",
+      "Had selamat lebar kepingan supaya leher tab kekal kukuh pada kayu, akrilik dan kadbod",
+      "Cara Target Piece Count dan Grid Size berfungsi bersama pada siluet bukan segi empat tepat"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Bilangan kepingan teka-teki piawai, grid lajur × baris dan dimensi papan",
+        "paragraphs": [
+          "Apabila mereka bentuk mengikut nisbah aspek foto 3:2, 4:3 atau 1:1, memilih pasangan lajur-kali-baris yang nisbahnya sepadan dengan dimensi papan mengelakkan kepingan kurus memanjang yang mudah patah di tengah. Selain itu, menyemak lebar dan tinggi siap berbanding tapak laser desktop biasa (seperti `300 × 300 mm`, `320 × 240 mm` atau ruang kerja Glowforge `490 × 275 mm`) mengelakkan pengecilan saat akhir yang menyusutkan leher tab di bawah had selamat."
+        ],
+        "specTable": {
+          "caption": "Matriks Rujukan Pemfaktoran Grid Teka-teki Jigsaw, Saiz Papan & Dimensi Kepingan Individu",
+          "headers": [
+            "Tahap Edisi & Kepingan Tepat",
+            "Grid (Lajur × Baris)",
+            "Saiz Papan Disyorkan (mm)",
+            "Saiz Sel Nominal & Sasaran"
+          ],
+          "rows": [
+            [
+              "Sampel Penentukuran Kerf (4 keping)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · Ujian kerf laser & tab 60 saat"
+            ],
+            [
+              "Kanak-kanak Kecil / Kayu Tebal (12 keping)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (atau 240 × 180 mm)",
+              "50 × 50 mm · Papan lapis 4–6 mm & pembelajaran awal"
+            ],
+            [
+              "Hadiah Foto / Bilik Darjah (24 keping)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (muat bahan A4)",
+              "40 × 40 mm · Hadiah kayu atau akrilik 3–4 mm"
+            ],
+            [
+              "Meja Laser Kelas A4 (48 keping)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Teka-teki kayu keluarga seimbang"
+            ],
+            [
+              "Segi Empat Sama Sederhana / Dulang (64–81 keping)",
+              "8 × 8 atau 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Muat tapak diod/CO2 300 × 300 mm"
+            ],
+            [
+              "Segi Empat Sama Klasik 100 (100 keping)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · Birch/basswood 3 mm atau MDF"
+            ],
+            [
+              "Landskap Kelas 100 (96 atau 108 keping)",
+              "12 × 8 (3:2) atau 12 × 9 (4:3)",
+              "360 × 240 mm atau 360 × 270 mm",
+              "30 × 30 mm · Sepadan fotografi 3:2 / 4:3"
+            ],
+            [
+              "Koleksi Kelas 250 (252 keping)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Tapak laser lebar (Glowforge / CO2)"
+            ],
+            [
+              "Cabaran Kelas 500 (504 keping)",
+              "24 × 21 (8:7) atau 28 × 18 (14:9)",
+              "520 × 455 mm atau 560 × 360 mm",
+              "20–21.6 mm · Papan nipis 1.8–2.2 mm / kanta CO2 halus"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Muat turun SVG sedia guna 2×2, 12, 24, heksagon 36, 48 & 100 kepingan"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Menganggar bilangan kepingan di dalam siluet bulatan, hati dan haiwan",
+        "paragraphs": [
+          "Siluet tersuai hanya memenuhi sebahagian keluasan — dipanggil **nisbah isian (fill ratio)** — daripada kotak segi empat tepat luar `L × T`. Bulatan mengisi `78.5%` (`π/4`) kotak segi empat samanya, heksagon sekata mengisi `86.6%`, bentuk hati mengisi kira-kira `65%–70%`, manakala siluet naga bersayap atau rusa bertanduk mungkin hanya mengisi `35%–50%` kotak sempadannya.",
+          "Dalam JigsawDesigner, anda tidak perlu mengira matematik nisbah isian secara manual: tetapkan **Target Piece Count** kepada jumlah akhir yang diingini dan laraskan **Grid Size** supaya lebar sel dalaman bersesuaian dengan ketebalan bahan, kemudian periksa kumpulan yang dijana dalam Layers dan bandingkan kepadatan lain dalam sekelip mata."
+        ],
+        "bullets": [
+          "Apabila mengecilkan SVG eksport dalam aplikasi pemotong, bahagikan lebar leher tab minimum dengan faktor skala yang sama untuk memastikan leher kekal >= 3.0 mm pada kayu 3 mm.",
+          "Duplikasi fail induk .jigsawproject anda untuk mengasingkan SKU edisi 24 kepingan, 48 kepingan dan 100 kepingan dengan kemas."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "Kanvas JigsawDesigner 1.6.0 memaparkan dimensi garis luar SVG yang diimport dan hierarki vektor boleh disunting yang bersih",
+          "caption": "Periksa dimensi objek tepat dalam Inspector dan bandingkan beberapa variasi kepadatan kepingan dalam satu .jigsawproject."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Memilih Kepadatan Kepingan Yang Tepat Untuk Tapak Laser & Pengguna Anda",
+      "bestFitTitle": "Kekal Pada 12–100 Kepingan (Sel 28–50 mm) Apabila",
+      "bestFitItems": [
+        "Memotong papan lapis, basswood atau akrilik tuang 3–6 mm pada laser diod desktop atau laser CO2 40W–60W",
+        "Membuat buku tetamu perkahwinan, papan kanak-kanak kecil, bahan bantu mengajar atau teka-teki siluet haiwan butik",
+        "Anda mahukan sifar leher tab patah dan masa kitaran laser pantas 3–12 minit setiap papan"
+      ],
+      "otherFitTitle": "Tingkatkan Kepada 150–500+ Kepingan (Sel 18–25 mm) Apabila",
+      "otherFitItems": [
+        "Menggunakan greyboard berlamina 1.8–2.5 mm, MDF padat atau kayu venir nipis dengan kanta CO2 jarak fokus pendek yang tajam",
+        "Tapak kerja laser anda memuatkan kepingan 450–600 mm dengan selesa berserta sedutan asap dan bantuan udara yang kuat"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Mengapa teka-teki segi empat tepat '500 kepingan' lazimnya mempunyai 504 kepingan?",
+        "answer": "Angka 500 hanya difaktorkan menghampiri nisbah segi empat sama sebagai 25 × 20, yang memaksa bentuk papan tetap pada nisbah 5:4. Nombor komposit berdekatan seperti 504 (24 × 21 atau 28 × 18) dan 108 (12 × 9) sepadan dengan nisbah foto biasa 4:3 serta 3:2 sambil mengekalkan setiap kepingan hampir segi empat sama."
+      },
+      {
+        "question": "Apakah saiz kepingan teka-teki terkecil yang selamat bagi papan lapis 3 mm pada pemotong laser?",
+        "answer": "Pada papan lapis basswood atau birch 3 mm, memastikan lebar kepingan nominal pada atau melebihi 24–30 mm menjamin leher tab kekal sekitar 3.2–4.5 mm — cukup kukuh untuk menahan patah merentasi urat venir permukaan."
+      },
+      {
+        "question": "Bolehkah saya memuat turun grid SVG 12, 24, 48 dan 100 kepingan bersaiz sedia untuk diuji pada tapak mesin saya?",
+        "answer": "Ya. Muat turun kesemua 8 templat SVG geometrik potongan tunggal — termasuk 2×2 (60×60 mm), 12 kepingan (200×150 mm), 24 kepingan (240×160 mm), heksagon 36 kepingan, 48 kepingan (320×240 mm) dan 100 kepingan (300×300 mm) — secara percuma di halaman Templat SVG Percuma kami."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Jadual Kerf Tab Kayu & Akrilik",
+        "description": "Padankan lebar sel pilihan anda dengan ketebalan leher tab minimum selamat mengikut bahan."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Panduan Langkah Demi Langkah Puzzle Laser",
+        "description": "Panduan menyeluruh daripada garis luar tertutup hingga ujian 2×2 dan edisi pelbagai saiz."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Templat SVG Potongan Tunggal Percuma",
+        "description": "Muat turun SVG potongan tunggal 2×2, 12, 24, heksagon 36, 48 dan 100 kepingan."
+      }
+    ],
+    "labels": {
+      "home": "Utama",
+      "help": "Pusat Bantuan",
+      "contents": "Di halaman ini",
+      "breadcrumbs": "Laluan navigasi",
+      "highlights": "Intipati penentuan saiz",
+      "faq": "Soalan lazim",
+      "related": "Teruskan meneroka",
+      "ctaTitle": "Laraskan saiz grid & bilangan kepingan teka-teki tepat pada Mac, iPad & iPhone",
+      "ctaDescription": "Muat turun JigsawDesigner daripada App Store. Cuba 5 penjanaan percuma; Premium membuka penjanaan tanpa had dan eksport SVG.",
+      "ctaLabel": "Lihat di App Store"
+    }
+  }
+}

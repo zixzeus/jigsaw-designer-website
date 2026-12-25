@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Guia de Quebra-Cabeça SVG de Corte Único: Elimine a Queima Dupla no Laser",
+    "seoTitle": "Guia Quebra-Cabeça SVG de Corte Único para Laser",
+    "seoDescription": "Saiba por que moldes de quebra-cabeça SVG de corte único eliminam queima dupla, folga de kerf e demora no LightBurn, xTool e Glowforge.",
+    "eyebrow": "Engenharia vetorial para corte a laser",
+    "intro": "Se as peças do seu quebra-cabeça de madeira ou acrílico saem da mesa colmeia com os pescoços das abas chamuscados de preto e encaixe frouxo, polígonos vetoriais duplicados peça por peça quase sempre são os culpados. Veja como a geometria SVG compartilhada de corte único corrige o problema na origem.",
+    "directAnswer": {
+      "label": "Resposta rápida",
+      "text": "Um SVG de quebra-cabeça de corte único armazena cada divisão interna entre duas peças vizinhas como um único caminho Bezier cúbico compartilhado, em vez de dois contornos fechados sobrepostos. Como o feixe laser percorre cada junção interna apenas uma vez em vez de duas, arquivos de corte único cortam cerca de 40% a 48% mais rápido, eliminam a carbonização dupla nos pescoços finos e preservam o ajuste firme do kerf no LightBurn, xTool Creative Space e Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "Tela do JigsawDesigner 1.6.0 mostrando caminhos internos de quebra-cabeça de corte único organizados no painel Camadas",
+      "caption": "O JigsawDesigner gera linhas de corte internas compartilhadas separadas do contorno externo fechado dentro de um grupo SVG editável."
+    },
+    "highlights": [
+      "Um único caminho vetorial compartilhado por junção interna — zero linhas duplicadas queimando a mesma madeira duas vezes",
+      "Separação limpa de camadas entre cortes internos (executados primeiro) e borda externa do quebra-cabeça (executada por último)",
+      "Inspecionável em até 3200% de zoom com Point Edit no JigsawDesigner para Mac, iPad e iPhone",
+      "Cartão de teste de kerf 2×2 gratuito e moldes SVG de corte único de 12 a 100 peças prontos para download"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Por que polígonos SVG fechados por peça estragam quebra-cabeças a laser",
+        "paragraphs": [
+          "Bancos de imagens vetoriais e exportadores de jogos costumam montar gráficos de quebra-cabeça desenhando cada peça individual como um objeto fechado separado para que possam ser arrastadas na tela. Visualmente, uma grade de 48 peças fechadas parece idêntica a uma faca de corte — até ser enviada para um laser CO2 ou diodo.",
+          "Ao longo de cada aresta interna, a borda direita da Peça A ocupa exatamente as mesmas coordenadas X/Y da borda esquerda da Peça B. A menos que o software da cortadora remova curvas cúbicas opostas sem falhas, o laser dispara duas vezes em cada pescoço de aba: despeja o dobro de calor nas fibras estreitas da madeira, alarga a fenda de kerf e deixa fuligem resinosa sob a fita de mascaramento."
+        ],
+        "specTable": {
+          "caption": "Impacto medido na oficina: SVG compartilhado de corte único vs. polígonos fechados (placa de 48 peças, 320×240 mm)",
+          "headers": [
+            "Fator de produção a laser",
+            "SVG interno compartilhado (corte único)",
+            "SVG de polígonos fechados empilhados",
+            "Por que importa"
+          ],
+          "rows": [
+            [
+              "Passadas nas junções internas",
+              "14 caminhos contínuos compartilhados (1 passada/junção)",
+              "96 bordas de peças sobrepostas (2 passadas/junção)",
+              "Elimina o dobro de calor acumulado em pescoços frágeis"
+            ],
+            [
+              "Folga efetiva de kerf (madeira leve 3 mm)",
+              "0,12–0,18 mm em feixe único",
+              "0,22–0,34 mm de sulco carbonizado alargado",
+              "Mantém os blocos montados firmes sem esfarelar"
+            ],
+            [
+              "Percurso estimado do cabeçote",
+              "~3,6 metros de caminho vetorial total",
+              "~6,4 metros de caminho (+78% de deslocamento extra)",
+              "Quase reduz pela metade o tempo de máquina em lotes"
+            ],
+            [
+              "Controle da ordem de corte",
+              "#internal-cutlines primeiro → #outer-boundary por último",
+              "Queda peça a peça desloca a chapa no meio do corte",
+              "A chapa permanece presa e plana contra o sopro de ar"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe SVGs iniciais verificados de corte único e o cartão de kerf 2×2"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Como conferir a estrutura de corte único e a sequência antes de acionar o laser",
+        "paragraphs": [
+          "No JigsawDesigner 1.6.0, as linhas de corte geradas retornam direto ao painel Camadas como caminhos vetoriais estruturados e editáveis, e não como um bloco achatado opaco. Você pode alternar a borda externa e o grupo interno de forma independente, aproximar o zoom até 3200% para revisar onde as costuras encontram bordas curvas e exportar geometria SVG limpa.",
+          "Ao importar qualquer quebra-cabeça SVG no LightBurn, xTool Creative Space ou Glowforge, faça três checagens de 15 segundos: confira largura e altura físicas em milímetros (corrigindo interpretações de 72 DPI vs. 96 DPI), confirme que toda camada de corte esteja em Linha/Cortar em vez de Preenchimento/Gravar e programe os cortes internos antes da borda externa."
+        ],
+        "bullets": [
+          "Corte as junções internas primeiro enquanto a moldura externa da chapa segura o tabuleiro plano sobre a colmeia.",
+          "Rode o Cartão gratuito de Calibração de Kerf a Laser 2×2 de 60 × 60 mm sempre que trocar de lote de madeira ou fita de mascaramento.",
+          "Mantenha camadas decorativas de gravação ou marcas de registro bloqueadas em grupos separados por cor."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Visualização Point Edit no JigsawDesigner 1.6.0 inspecionando nós e alças Bezier de corte único nas abas",
+          "caption": "Amplie até 3200% no Point Edit para revisar nós Bezier individuais e a largura livre do pescoço."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Quando o SVG de corte único é essencial vs. quando usar peças fechadas",
+      "bestFitTitle": "Use SVGs compartilhados de corte único (JigsawDesigner) para",
+      "bestFitItems": [
+        "Corte a laser CO2, diodo e fibra em compensado, madeira leve, MDF, lâmina nobre, acrílico fundido e papelão cinza",
+        "Plotters de recorte com lâmina de arrasto ou rotativa e preparação de facas para embalagens",
+        "Silhuetas personalizadas e estilos de abas Bezier abertos editados no Mac, iPad ou iPhone"
+      ],
+      "otherFitTitle": "Use formas fechadas separadas por peça apenas quando",
+      "otherFitItems": [
+        "estiver animando peças individuais se espalhando em software de motion graphics ou em um jogo web 2D",
+        "espaçar peças intencionalmente na chapa para cortar marchetaria compensada peça por peça"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Como saber se um arquivo SVG de quebra-cabeça é realmente de corte único?",
+        "answer": "Abra o SVG no JigsawDesigner (ou no seu editor vetorial), entre no Point Edit ou Camadas e clique em uma aba interna. Se ao mover ou ocultar esse caminho surgir espaço limpo em vez de uma segunda linha idêntica por baixo, a costura é de corte único."
+      },
+      {
+        "question": "A função «Remover linhas sobrepostas» do LightBurn resolve curvas Bezier fechadas empilhadas?",
+        "answer": "A remoção de sobreposição do LightBurn funciona muito bem em segmentos retos idênticos, mas curvas Bezier cúbicas opostas com sentido invertido ou mínimas diferenças de arredondamento costumam escapar da filtragem e ainda cortam duas vezes. Começar com geometria SVG nativa de corte único evita o problema por completo."
+      },
+      {
+        "question": "Posso testar gratuitamente um SVG de corte único na minha máquina laser agora?",
+        "answer": "Sim. Acesse nossa página Moldes SVG grátis para baixar o Cartão de Calibração de Kerf a Laser 2×2 de 60 × 60 mm, o hexágono de 36 peças e grades em branco de 12 a 100 peças sem cadastro."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Guia de pescoço de aba e kerf",
+        "description": "Tabelas numéricas de largura de pescoço e tamanho de peça para madeira, acrílico e cartão de 2 a 6 mm."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Fluxo SVG de corte a laser",
+        "description": "Checklist completo do JigsawDesigner para LightBurn, xTool e Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Moldes SVG grátis de corte único",
+        "description": "Baixe 8 SVGs geométricos de corte único e 4 exportações do JigsawDesigner 1.6.0."
+      }
+    ],
+    "labels": {
+      "home": "Início",
+      "help": "Central de Ajuda",
+      "contents": "Nesta página",
+      "breadcrumbs": "Trilha de navegação",
+      "highlights": "Destaques principais",
+      "faq": "Perguntas frequentes",
+      "related": "Continue explorando",
+      "ctaTitle": "Gere SVGs limpos de quebra-cabeça de corte único no Mac, iPad e iPhone",
+      "ctaDescription": "Baixe o JigsawDesigner na App Store. Experimente 5 gerações grátis; assine o Premium para geração ilimitada e exportação SVG.",
+      "ctaLabel": "Ver na App Store"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Criador de Quebra-Cabeças com Silhueta: Animais, Corações, Círculos e Logos",
+    "seoTitle": "Criador de Quebra-Cabeças com Silhueta SVG",
+    "seoDescription": "Crie linhas de corte SVG para quebra-cabeças com formato de animais, corações, círculos, hexágonos e logos no Mac, iPad e iPhone com JigsawDesigner.",
+    "eyebrow": "Design de quebra-cabeças não retangulares",
+    "intro": "A maioria dos scripts online prende todo projeto dentro de um retângulo comum de quatro cantos. O motor nativo em C++ do JigsawDesigner subdivide silhuetas vetoriais fechadas arbitrárias — animais, folhas, corações, hexágonos, mascotes e emblemas — em linhas de corte SVG encaixáveis e editáveis.",
+    "directAnswer": {
+      "label": "Resposta rápida",
+      "text": "Para criar um quebra-cabeça SVG com formato não retangular, desenhe ou importe um único contorno vetorial fechado (como silhueta de animal, coração, círculo ou brasão) no JigsawDesigner 1.6.0 no Mac, iPad ou iPhone. Configure Grid Size, contagem de peças desejada e Minimum Slot Distance para manter extremidades estreitas firmes, gere os cortes e ajuste cantos agudos da borda no Point Edit antes de exportar o SVG."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Espaço de trabalho do JigsawDesigner 1.6.0 exibindo linhas de corte de quebra-cabeça geradas dentro de um contorno irregular de dragão",
+      "caption": "Gere linhas de corte SVG encaixáveis diretamente dentro de silhuetas orgânicas complexas e ajuste cada nó na tela."
+    },
+    "highlights": [
+      "Funciona com qualquer contorno SVG fechado único — círculos, corações, hexágonos, animais, mapas ou marcas",
+      "Desenhe contornos direto com Bezier, Pencil (suporte a Apple Pencil), Círculo, Retângulo ou Polígono",
+      "Retornado como grupo editável em Camadas para refinar interseções na borda em até 3200% de zoom",
+      "Salve silhuetas mestras em pacotes .jigsawproject para derivar edições de 24, 48 ou 100 peças rapidamente"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Como preparar contornos de animais, corações e logos para manter peças de borda resistentes",
+        "paragraphs": [
+          "Silhuetas irregulares trazem dois desafios geométricos que tabuleiros retangulares nunca enfrentam: extremidades estreitas (asas de dragão, orelhas de coelho ou serifas de letras) e curvas diagonais íngremes onde uma linha da grade poderia encontrar a borda externa formando uma cunha frágil de 20 graus.",
+          "Antes de clicar em Gerar, compare a passagem mais estreita do seu contorno com a largura planejada das peças. Suavizar micronós serrilhados de vetorizações automáticas e isolar detalhes internos gravados em uma camada de referência bloqueada garante que o gerador enxergue um único limite externo limpo."
+        ],
+        "specTable": {
+          "caption": "Guia de preparação de silhuetas moldadas e ajuste de parâmetros",
+          "headers": [
+            "Tipo de silhueta",
+            "Principal cuidado geométrico",
+            "Ajuste recomendado de parâmetros",
+            "Conferência Point Edit pós-geração"
+          ],
+          "rows": [
+            [
+              "Círculo / medalhão redondo",
+              "Lascas rasas nos polos superior e inferior",
+              "Grid Size moderado + Min Slot Distance equilibrado",
+              "Confirmar que as costuras externas tocam o arco perto de 75°–90°"
+            ],
+            [
+              "Coração / folha botânica",
+              " Fenda superior e ponta inferior aguda",
+              "Posicionar grade ou peças para a ponta formar uma peça inteira",
+              "Inspecionar a fenda superior com zoom acima de 800%"
+            ],
+            [
+              "Silhueta de animal / mascote",
+              "Orelhas, caudas, patas ou galhadas estreitas",
+              "Manter largura >= 1,2× largura da peça ou expandir contorno",
+              "Remover ou unir pequenas linhas transversais nas pontas finas"
+            ],
+            [
+              "Hexágono / emblema geométrico",
+              "Seis vértices de 120° e lados retos inclinados",
+              "Alinhar Grid Size ao vão entre lados; elevar Min Slot Distance",
+              "Garantir que nenhum pescoço encoste em um vértice do hexágono"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe nossos SVGs de Coração, Círculo de 9 peças, Hexágono de 36 peças e Dragão"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Polindo interseções em bordas curvas no Point Edit",
+        "paragraphs": [
+          "O que separa um quebra-cabeça autoral cortado a laser de uma saída bruta de script é a limpeza com que as linhas internas encontram a silhueta externa esculpida. Como o JigsawDesigner nunca bloqueia os caminhos gerados, trinta segundos no Point Edit permitem deslizar uma interseção alguns milímetros para longe de uma curva apertada ou suavizar uma tangente Bezier."
+        ],
+        "bullets": [
+          "Guarde uma cópia bloqueada da sua silhueta original intocada dentro do arquivo .jigsawproject.",
+          "Combine silhuetas orgânicas com perfis de encaixe abertos personalizados (como a curva Folha) para edições temáticas coesas.",
+          "Teste extremidades finas primeiro em retalhos para confirmar que nada se quebra ao destacar as peças."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner rodando nativamente no iPad editando curvas vetoriais e camadas de quebra-cabeça",
+          "caption": "Esboce ou importe silhuetas próprias no iPad ou Mac, gere as linhas de corte e ajuste os nós do perímetro."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Capacidades em silhuetas personalizadas e limites transparentes",
+      "bestFitTitle": "O JigsawDesigner se destaca em",
+      "bestFitItems": [
+        "Gerar junções SVG encaixáveis editáveis dentro de contornos fechados não retangulares (animais, corações, círculos, brasões)",
+        "Combinar silhuetas sob medida com estilos de abas Bezier em caminho aberto no Mac, iPad e iPhone",
+        "Refinamento manual no Point Edit onde as linhas internas encontram curvas complexas"
+      ],
+      "otherFitTitle": "Limites atuais que vale conhecer",
+      "otherFitItems": [
+        "A inserção automática de peças figurativas Whimsy no meio da grade não é automatizada — desenhe ou posicione contornos internos manualmente",
+        "Contornos com aberturas desconectadas precisam ser fechados em um único caminho externo contínuo antes da geração"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Posso importar um SVG de animal ou logotipo do Illustrator, Affinity ou Inkscape?",
+        "answer": "Sim. Salve a silhueta externa como um único caminho SVG fechado, importe-o no JigsawDesigner 1.6.0 no Mac, iPad ou iPhone, selecione o contorno fechado e gere linhas de corte editáveis dentro dele."
+      },
+      {
+        "question": "Por que minha silhueta importada não gerou linhas de corte?",
+        "answer": "Verifique o painel Camadas e aproxime o zoom nas pontas com Point Edit: a causa mais comum é um contorno aberto formado por segmentos soltos ou um caminho composto com ilhas internas perdidas. Una ou simplifique a borda externa em um único caminho fechado primeiro."
+      },
+      {
+        "question": "Existem exemplos de quebra-cabeças com silhueta para baixar e examinar?",
+        "answer": "Sim. Nossa página Moldes SVG grátis inclui linhas reais de Dragão e Frutas exportadas do JigsawDesigner 1.6.0, além de um Círculo de 9 peças, um Hexágono de 36 peças e um contorno fechado inicial de Coração."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Gerador de quebra-cabeça SVG",
+        "description": "Visão geral da geração nativa em C++ e ajuste de parâmetros."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Modelos de encaixe Bezier",
+        "description": "Combine silhuetas moldadas com perfis orgânicos ou de pescoço largo."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Moldes SVG grátis de formas e grades",
+        "description": "Baixe os SVGs iniciais de Dragão, Frutas, Hexágono, Círculo e Coração."
+      }
+    ],
+    "labels": {
+      "home": "Início",
+      "help": "Central de Ajuda",
+      "contents": "Nesta página",
+      "breadcrumbs": "Trilha de navegação",
+      "highlights": "Principais recursos",
+      "faq": "Perguntas frequentes",
+      "related": "Continue explorando",
+      "ctaTitle": "Transforme qualquer silhueta SVG fechada em um quebra-cabeça exclusivo",
+      "ctaDescription": "Baixe o JigsawDesigner no Mac, iPad ou iPhone. Inclui 5 gerações grátis; o Premium libera geração ilimitada e exportação SVG.",
+      "ctaLabel": "Ver na App Store"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Tabelas de Referência de Pescoço de Aba, Tamanho de Peça e Kerf para Quebra-Cabeças a Laser em Madeira e Acrílico",
+    "seoTitle": "Tabelas de Pescoço de Aba e Kerf: Madeira e Acrílico",
+    "seoDescription": "Tabelas práticas em milímetros para quebra-cabeças a laser em madeira, compensado, MDF, acrílico e cartão: largura de peça, aba, kerf e teste 2×2.",
+    "eyebrow": "Referência de materiais e encaixes",
+    "intro": "Um perfil de aba firme no papel cartão laminado de 2 mm vai quebrar no sentido das fibras em compensado de bétula de 5 mm ou trincar acrílico fundido de 3 mm. Use estas tabelas em milímetros para dimensionar grades de peças e modelos de encaixe antes de cortar chapas inteiras.",
+    "directAnswer": {
+      "label": "Regra prática por espessura",
+      "text": "Mantenha o pescoço mais estreito da aba com pelo menos 1,0× a 1,3× a espessura do material — e nunca abaixo de 2,8–3,5 mm em compensado de 3 mm ou 4,0–5,0 mm em madeira e acrílico fundido de 4–6 mm. O kerf típico de laser CO2/diodo remove 0,08–0,22 mm nas junções compartilhadas de corte único; valide sempre o encaixe em uma amostra 2×2 de 60 × 60 mm com a mesma máscara e adesivo."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Editor de modelos do JigsawDesigner 1.6.0 ajustando alças Bezier abertas para alargar a folga do pescoço da aba",
+      "caption": "Modele perfis de pescoço largo para madeira ou bulbos nítidos para cartão fino no editor de modelos e salve-os como templates SVG reutilizáveis."
+    },
+    "highlights": [
+      "Matriz em milímetros de largura de pescoço e tamanho mínimo de peça em 6 materiais comuns de corte a laser",
+      "Explicação direta de como o kerf compartilhado de corte único afeta a firmeza tátil da montagem",
+      "Protocolo de calibração 2×2 em 60 segundos usando nosso cartão SVG gratuito de 60 × 60 mm",
+      "Perfis Bezier abertos por material portáteis entre Mac, iPad e iPhone"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Tamanho de peça, largura de pescoço e kerf recomendados por material",
+        "paragraphs": [
+          "A direção do veio da madeira e a rigidez do acrílico definem até onde você pode reduzir uma grade com segurança. O compensado e a madeira leve maciça racham com facilidade quando um pescoço estreito corre paralelo à fibra da face, enquanto o acrílico fundido não tem fibras, mas trinca em curvas internas fechadas se o traçado Bezier estrangular de repente.",
+          "Consulte a tabela técnica abaixo para alinhar a espessura da sua chapa com larguras mínimas realistas de peças e pescoços dentro do JigsawDesigner."
+        ],
+        "specTable": {
+          "caption": "Tabela de referência para quebra-cabeças a laser: material, largura de peça e pescoço mínimo seguro",
+          "headers": [
+            "Substrato e espessura",
+            "Kerf típico (corte único)",
+            "Largura recomendada de peça",
+            "Largura mínima segura do pescoço"
+          ],
+          "rows": [
+            [
+              "Papelão cinza / Paraná laminado 1,8–2,2 mm",
+              "0,08–0,14 mm",
+              "18–28 mm (mesa clássico)",
+              "2,4–3,2 mm (18%–22% da borda)"
+            ],
+            [
+              "Compensado laser tília / bétula 3,0 mm",
+              "0,11–0,18 mm",
+              "24–38 mm",
+              "3,2–4,5 mm (20%–25% da borda)"
+            ],
+            [
+              "MDF de alta densidade / chapa dura 3,0 mm",
+              "0,12–0,20 mm",
+              "22–35 mm",
+              "3,0–4,2 mm (isotrópico, sem veio)"
+            ],
+            [
+              "Compensado folheado nobre 4,0–5,0 mm",
+              "0,15–0,24 mm",
+              "32–50 mm",
+              "4,5–6,5 mm (pescoço largo arredondado)"
+            ],
+            [
+              "Madeira grossa infantil 6,0 mm",
+              "0,18–0,28 mm",
+              "45–75 mm (peças robustas)",
+              "6,5–9,0 mm (perfil de pino suave)"
+            ],
+            [
+              "Acrílico fundido 3,0 mm (mascarado)",
+              "0,10–0,18 mm (borda polida fundida)",
+              "28–45 mm",
+              "4,0–5,5 mm (arcos suaves, sem quinas)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Como calibrar o encaixe em 60 segundos com uma amostra de teste 2×2",
+        "paragraphs": [
+          "Em uma junção compartilhada de corte único, ativar uma «compensação externa de kerf» comum no software laser não resolve: deslocar um caminho único para a esquerda deixa a Peça A mais larga na mesma medida em que deixa a Peça B mais estreita! O encaixe firme em corte único vem de manter o feixe estreito (altura focal exata, lente limpa, passada única bem regulada) aliado a um bulbo Bezier bem proporcionado.",
+          "Baixe nosso Cartão SVG gratuito de Calibração de Kerf a Laser 2×2 (`60 × 60 mm`), corte-o em um canto de retalho da mesma chapa mascarada e teste três sinais físicos: queda limpa sem bater, zero mancha marrom de fumaça sob a fita e resistência do pescoço ao flexionar contra o veio."
+        ],
+        "bullets": [
+          "Sempre teste com a máscara de transferência de papel ou laminação UV já aplicada — revestimentos alteram foco e largura de kerf.",
+          "Em acrílico fundido, use ar assistido suave e alças Bezier de raio amplo no editor de modelos para evitar microfissuras de tensão.",
+          "Salve modelos separados com nomes claros (`3mm-Betula-Classico.svg`, `5mm-Infantil-PescocoLargo.svg`, `3mm-Acrilico-Suave.svg`) no JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe grátis o SVG de teste de kerf a laser 2×2 (60 × 60 mm)"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Calcule quantidade de peças e dimensões físicas do tabuleiro"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Quando ajustar geometria no JigsawDesigner vs. no CAM do laser",
+      "bestFitTitle": "Ajuste no JigsawDesigner quando",
+      "bestFitItems": [
+        "pescoços quebrarem no sentido da madeira ou trincarem o acrílico → alargue a curva no editor de modelos ou suba Grid Size",
+        "abas ficarem perto demais dos cantos → aumente Minimum Slot Distance nos Parâmetros do projeto",
+        "quiser formatos táteis diferentes entre bétula de 3 mm e tabuleiros infantis de 6 mm"
+      ],
+      "otherFitTitle": "Ajuste no LightBurn / xTool / Glowforge quando",
+      "otherFitItems": [
+        "as junções saírem largas e muito queimadas → confira o foco da lente, aumente a velocidade, evite multipassadas lentas e cheque o sopro de ar",
+        "o reflexo da mesa colmeia manchar o verso da madeira crua → eleve a chapa em pinos ou aplique fita de papel de baixa aderência"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Devo ativar o Kerf Offset no LightBurn em um quebra-cabeça SVG de corte único?",
+        "answer": "Não — em uma linha interna compartilhada de corte único, deslocar a linha apenas avança sobre uma peça às custas da peça vizinha em vez de compensar ambos os lados. Obtenha encaixe mais firme acertando a altura focal exata e desenhando bulbos com curvatura mais encorpada no editor de modelos do JigsawDesigner."
+      },
+      {
+        "question": "Qual é a melhor madeira para quebra-cabeças cortados a laser?",
+        "answer": "Compensado de tília grau laser de 3 mm, bétula báltica sem vazios internos com cola própria para laser (cola fenólica externa carboniza mais escuro) e MDF de alta densidade cortam com maior regularidade."
+      },
+      {
+        "question": "Por que abas de acrílico trincam com mais facilidade que madeira?",
+        "answer": "Acrílico fundido e extrudado são plásticos sensíveis a entalhes: qualquer quina viva ou pescoço estrangulado concentra tensão ao encaixar as peças. Use alças Bezier cúbicas suaves com largura mínima de pescoço de 4,0 a 5,5 mm em acrílico de 3 mm."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Guia de SVG a laser de corte único",
+        "description": "Por que caminhos Bezier internos compartilhados cortam mais rápido e limpo."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Modelos abertos de encaixe",
+        "description": "Crie e salve perfis Bezier específicos para cada material no Mac, iPad e iPhone."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Teste kerf 2×2 e SVGs em branco grátis",
+        "description": "Baixe o cartão de calibração 60 × 60 mm e moldes de 12 a 100 peças."
+      }
+    ],
+    "labels": {
+      "home": "Início",
+      "help": "Central de Ajuda",
+      "contents": "Nesta página",
+      "breadcrumbs": "Trilha de navegação",
+      "highlights": "Destaques de referência",
+      "faq": "Perguntas frequentes",
+      "related": "Continue explorando",
+      "ctaTitle": "Crie perfis de encaixe sob medida para cada material em dispositivos Apple",
+      "ctaDescription": "Baixe o JigsawDesigner no Mac, iPad ou iPhone. Inclui 5 gerações grátis; o Premium libera geração ilimitada e exportação SVG.",
+      "ctaLabel": "Ver na App Store"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner vs. Geradores de Quebra-Cabeça SVG Online: Comparativo Técnico",
+    "seoTitle": "JigsawDesigner vs Geradores de Quebra-Cabeça SVG Online",
+    "seoDescription": "Compare o JigsawDesigner (app nativo Mac, iPad e iPhone) com geradores de quebra-cabeça SVG online gratuitos e plugins desktop em 7 critérios.",
+    "eyebrow": "Guia comparativo de ferramentas",
+    "intro": "Scripts web gratuitos de página única resolvem bem quando você só precisa de uma grade retangular simples uma vez por ano. Veja uma comparação técnica objetiva mostrando onde param os scripts de navegador — e o que uma bancada vetorial nativa destrava para makers, professores e ateliês.",
+    "directAnswer": {
+      "label": "Resumo da comparação",
+      "text": "Geradores de quebra-cabeça SVG no navegador são ótimos para baixar rapidamente grades retangulares linhas × colunas com curvas matemáticas fixas, mas não oferecem geração em silhuetas não retangulares, criação de encaixes Bezier personalizados, edição de nós pós-geração nem salvamento de projetos. O JigsawDesigner 1.6.0 é um app nativo para Mac, iPad e iPhone que une geração C++ em contornos livres, editor vetorial SVG com zoom de 3200%, Camadas, Point Edit e arquivos .jigsawproject (5 gerações grátis de avaliação; Premium US$ 12,99/mês ou US$ 99,99/ano)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "Área de trabalho nativa no macOS do JigsawDesigner 1.6.0 com Camadas, Inspetor e controles de linhas de corte",
+      "caption": "Ambiente vetorial nativo para macOS, iPadOS e iOS reunindo geração de quebra-cabeças, modelos de encaixe e refinamento Point Edit."
+    },
+    "highlights": [
+      "Silhuetas SVG fechadas arbitrárias (animais, logos, corações, hexágonos) contra formulários web restritos a retângulos",
+      "Editor visual de modelos Bezier em caminho aberto contra controles numéricos fixos de variação",
+      "Camadas + edição de nós Point Edit em 3200% pós-geração no mesmo aplicativo",
+      "Execução nativa offline no Mac, iPad e iPhone com arquivos .jigsawproject reutilizáveis"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Comparativo lado a lado: JigsawDesigner vs. scripts SVG de navegador vs. plugins desktop",
+        "paragraphs": [
+          "Quem avalia ferramentas de corte para quebra-cabeças costuma comparar três opções: scripts web gratuitos (geradores JavaScript retangulares), extensões para programas vetoriais de computador (scripts para Inkscape ou Illustrator) e um editor nativo dedicado como o JigsawDesigner.",
+          "A tabela abaixo compara os três fluxos nos sete recursos que mais pesam no dia a dia de corte a laser e criação de facas."
+        ],
+        "specTable": {
+          "caption": "Comparação em 3 frentes: JigsawDesigner 1.6.0 vs. scripts gratuitos de navegador vs. plugins desktop",
+          "headers": [
+            "Recurso",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Scripts SVG online gratuitos",
+            "Extensões / scripts vetoriais desktop"
+          ],
+          "rows": [
+            [
+              "Formatos de borda externa",
+              "Qualquer silhueta SVG fechada (animais, corações, logos, círculos, polígonos, retângulos)",
+              "Apenas retângulos (e raros círculos fixos)",
+              "Geralmente grade retangular; exige recorte booleano manual para formas"
+            ],
+            [
+              "Formato personalizado de aba",
+              "Editor visual Bezier em caminho aberto com importação/exportação SVG",
+              "Fórmula clássica fixa com controles de variação e tamanho",
+              "Parâmetros fixos no código; senão redesenho manual aresta por aresta"
+            ],
+            [
+              "Edição de nós pós-geração",
+              "Point Edit integrado, Camadas, transformação numérica e zoom 1%–3200%",
+              "Nenhuma — exporta arquivo estático na hora",
+              "Editável no programa desktop (sem fluxo nativo para iPad/iPhone)"
+            ],
+            [
+              "Junções compartilhadas de corte único",
+              "Sim — grupo vetorial de corte limpo e editável",
+              "Varia (alguns geram corte único, outros exportam peças fechadas)",
+              "Varia conforme manutenção do script de terceiros"
+            ],
+            [
+              "Arquivo de revisão do projeto",
+              "Pacotes .jigsawproject autocontidos com camadas e imagens SVG incorporadas",
+              "Sem estado salvo ao fechar a aba do navegador",
+              "Arquivo nativo da suíte desktop"
+            ],
+            [
+              "Dispositivos e uso offline",
+              "Nativo no macOS, iPadOS (Apple Pencil) e iOS totalmente offline",
+              "Navegador web (depende de conexão; voltado a mouse)",
+              "Apenas sistemas de computador"
+            ],
+            [
+              "Preço",
+              "Download grátis com 5 gerações gratuitas; Premium US$ 12,99/mês ou US$ 99,99/ano",
+              "Gratuito",
+              "Plugin gratuito ou assinatura paga da suíte principal"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Por que o Point Edit pós-geração economiza horas em encomendas reais",
+        "paragraphs": [
+          "Mesmo em um quebra-cabeça simples, grades automáticas às vezes colocam uma aba bem sobre o olho de um retrato, invadem a letra de um logotipo ou apertam uma peça lateral junto a uma curva. Com um download estático do navegador, corrigir duas junções obriga a importar o SVG bruto em outro programa, procurar caminhos sem nome e emendar pontas Bezier na mão.",
+          "No JigsawDesigner, geração e edição vetorial ficam na mesma tela: ative sua camada de arte de referência, desloque ou remodele a costura no Point Edit, salve o arquivo `.jigsawproject` e exporte o SVG pronto."
+        ],
+        "bullets": [
+          "Precisa de uma grade retangular ou hexagonal grátis agora mesmo? Baixe nossos 8 SVGs verificados de corte único na central Moldes SVG grátis.",
+          "Teste o motor nativo em C++ do JigsawDesigner nos seus próprios contornos SVG usando as 5 gerações grátis incluídas na App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe SVGs em branco grátis de corte único e o cartão de kerf 2×2"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Conheça o editor vetorial SVG integrado do JigsawDesigner"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Recomendação sincera: escolha a ferramenta certa para o seu projeto",
+      "bestFitTitle": "Escolha o JigsawDesigner quando",
+      "bestFitItems": [
+        "você trabalha no Mac, iPad ou iPhone e produz quebra-cabeças com silhueta, abas exclusivas de marca ou linhas em vários tamanhos",
+        "quer sobrepor arte de referência em Camadas e ajustar nós Bezier específicos antes do corte",
+        "valoriza desempenho nativo offline e arquivos de revisão .jigsawproject autocontidos"
+      ],
+      "otherFitTitle": "Um script gratuito no navegador (ou nossa central SVG grátis) basta quando",
+      "otherFitItems": [
+        "você só precisa hoje de uma grade retangular padrão de 12, 24, 48 ou 100 peças (baixe as nossas grátis sem cadastro)",
+        "você trabalha exclusivamente no Windows ou Linux sem Mac, iPad ou iPhone"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Posso testar o JigsawDesigner na minha própria silhueta SVG antes de assinar?",
+        "answer": "Sim. Baixe o JigsawDesigner na App Store no Mac, iPad ou iPhone — ele traz 5 gerações gratuitas para importar seu próprio contorno SVG fechado, testar modelos de encaixe e conferir as linhas editáveis na tela antes de assinar o Premium para geração ilimitada e exportação SVG."
+      },
+      {
+        "question": "O JigsawDesigner funciona no Windows ou Android?",
+        "answer": "O JigsawDesigner é desenvolvido nativamente para plataformas Apple (Mac, iPad e iPhone). Quem usa Windows ou Linux ainda pode baixar e aproveitar todos os 12 arquivos SVG gratuitos da nossa página Moldes SVG grátis no LightBurn, Inkscape ou qualquer fluxo de corte."
+      },
+      {
+        "question": "O JigsawDesigner abre e edita SVGs criados por geradores online?",
+        "answer": "Sim. Você pode importar arquivos vetoriais SVG padrão no JigsawDesigner 1.6.0, inspecionar os caminhos em Camadas, ajustar nós no Point Edit e exportar a geometria SVG atualizada."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Criador de quebra-cabeças com silhueta",
+        "description": "Veja como contornos de animais, corações e logos viram quebra-cabeças."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Editor SVG nativo para Apple",
+        "description": "Explore Camadas, ferramentas Bezier, Point Edit e zoom de até 3200%."
+      },
+      {
+        "href": "/pricing",
+        "title": "Planos e avaliação grátis do JigsawDesigner",
+        "description": "Confira as 5 gerações grátis e os detalhes da assinatura na App Store."
+      }
+    ],
+    "labels": {
+      "home": "Início",
+      "help": "Central de Ajuda",
+      "contents": "Nesta página",
+      "breadcrumbs": "Trilha de navegação",
+      "highlights": "Destaques do comparativo",
+      "faq": "Perguntas frequentes",
+      "related": "Continue explorando",
+      "ctaTitle": "Experimente 5 gerações grátis de quebra-cabeça no Mac, iPad ou iPhone",
+      "ctaDescription": "Baixe o JigsawDesigner na App Store. Preços e disponibilidade atualizados aparecem conforme a sua loja regional.",
+      "ctaLabel": "Ver na App Store"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Guia de Quantidade de Peças, Grades Linhas × Colunas e Dimensões de Tabuleiro",
+    "seoTitle": "Guia de Peças, Grade e Medidas de Quebra-Cabeça",
+    "seoDescription": "Tabelas de referência ligando quantidade de peças (12 a 500), grades linhas × colunas, medidas em milímetros e largura segura de peças a laser.",
+    "eyebrow": "Referência de medidas e grades",
+    "intro": "Por que tantos quebra-cabeças comerciais vendidos como «100 peças» ou «500 peças» têm na verdade 96, 108 ou 504 peças? Porque grades retangulares limpas se fatoram em linhas × colunas inteiras com células quase quadradas. Use estas tabelas para escolher dimensões exatas e ajustar Grid Size no JigsawDesigner.",
+    "directAnswer": {
+      "label": "Fórmula rápida de dimensionamento",
+      "text": "Para peças bem equilibradas, busque células quase quadradas onde largura da peça = largura do tabuleiro ÷ colunas e altura da peça = altura do tabuleiro ÷ linhas fiquem entre 1:1 e 1,25:1. Mantenha a largura individual >= 40–60 mm em quebra-cabeças infantis de madeira 6 mm, 25–38 mm em presentes a laser de madeira 3 mm e 18–24 mm em edições adultas de 100 a 500 peças em papelão laminado."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Painel Parâmetros do projeto no JigsawDesigner 1.6.0 exibindo controles de Grid Size, Target Piece Count e Minimum/Maximum Slot Distance",
+      "caption": "Ajuste Grid Size, Target Piece Count e Minimum/Maximum Slot Distance no inspetor Parâmetros do projeto do JigsawDesigner."
+    },
+    "highlights": [
+      "Tabela exata de fatoração colunas × linhas desde amostras de kerf de 4 peças até tabuleiros de 504 peças",
+      "Tamanhos finais em milímetros casados com áreas laser A4, 300×300 mm, xTool e Glowforge",
+      "Limites mínimos de largura de peça para manter pescoços resistentes em madeira, acrílico e cartão",
+      "Como Target Piece Count e Grid Size atuam juntos em silhuetas não retangulares"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Quantidades padrão de peças, colunas × linhas e medidas de tabuleiro",
+        "paragraphs": [
+          "Ao projetar para uma foto em proporção 3:2, 4:3 ou 1:1, escolher um par colunas × linhas com a mesma relação evita peças compridas e finas que quebram ao meio. Além disso, conferir largura e altura finais diante das mesas laser mais comuns (`300 × 300 mm`, `320 × 240 mm` ou `490 × 275 mm` na Glowforge) evita reduções de última hora que deixariam os pescoços abaixo do limite seguro."
+        ],
+        "specTable": {
+          "caption": "Matriz de referência de fatoração de grade, tamanho de tabuleiro e dimensão nominal das peças",
+          "headers": [
+            "Faixa da edição e peças exatas",
+            "Grade (Col. × Linhas)",
+            "Tamanho recomendado (mm)",
+            "Célula nominal e público"
+          ],
+          "rows": [
+            [
+              "Amostra calibração kerf (4 pçs)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · Teste de kerf e aba em 60 s"
+            ],
+            [
+              "Infantil / madeira grossa (12 pçs)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (ou 240 × 180 mm)",
+              "50 × 50 mm · Compensado 4–6 mm e pré-escola"
+            ],
+            [
+              "Presente com foto / escola (24 pçs)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (cabe em A4)",
+              "40 × 40 mm · Madeira ou acrílico 3–4 mm"
+            ],
+            [
+              "Mesa laser porte A4 (48 pçs)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Quebra-cabeça familiar em madeira"
+            ],
+            [
+              "Quadrado médio / bandeja (64–81 pçs)",
+              "8 × 8 ou 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Mesas diodo/CO2 300 × 300 mm"
+            ],
+            [
+              "Quadrado clássico 100 peças (100 pçs)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · Bétula/tília 3 mm ou MDF"
+            ],
+            [
+              "Paisagem classe 100 (96 ou 108 pçs)",
+              "12 × 8 (3:2) ou 12 × 9 (4:3)",
+              "360 × 240 mm ou 360 × 270 mm",
+              "30 × 30 mm · Proporção fotográfica 3:2 / 4:3"
+            ],
+            [
+              "Colecionador classe 250 (252 pçs)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Mesa laser larga (Glowforge / CO2)"
+            ],
+            [
+              "Desafio classe 500 (504 pçs)",
+              "24 × 21 (8:7) ou 28 × 18 (14:9)",
+              "520 × 455 mm ou 560 × 360 mm",
+              "20–21,6 mm · Papelão 1,8–2,2 mm / lente CO2 fina"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Baixe SVGs prontos de 2×2, 12, 24, hexágono 36, 48 e 100 peças"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Estimando a quantidade de peças dentro de círculos, corações e silhuetas animais",
+        "paragraphs": [
+          "Uma silhueta personalizada ocupa apenas uma fração — sua **taxa de preenchimento** — do retângulo externo `L × A`. Um círculo ocupa `78,5%` (`π/4`) do quadrado circunscrito, um hexágono regular `86,6%`, um coração cerca de `65%–70%` e um dragão de asas abertas ou cervo com galhada às vezes apenas `35%–50%`.",
+          "No JigsawDesigner você não precisa calcular áreas na mão: defina **Target Piece Count** para o número final desejado e ajuste **Grid Size** para manter a largura das células compatível com a espessura da chapa, comparando as variações geradas em Camadas."
+        ],
+        "bullets": [
+          "Se reduzir um SVG exportado no software da cortadora, divida a largura mínima do pescoço pelo mesmo fator para garantir que continue >= 3,0 mm em madeira de 3 mm.",
+          "Duplique seu arquivo mestre .jigsawproject para manter separadas as edições de 24, 48 e 100 peças."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "Tela do JigsawDesigner 1.6.0 mostrando dimensões de contorno SVG importado e hierarquia vetorial limpa",
+          "caption": "Confira medidas exatas no Inspetor e compare múltiplas densidades de peças dentro de um único .jigsawproject."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Escolhendo a densidade certa de peças para sua mesa laser e seu público",
+      "bestFitTitle": "Fique entre 12 e 100 peças (células de 28–50 mm) quando",
+      "bestFitItems": [
+        "cortar compensado, madeira leve ou acrílico fundido de 3–6 mm em lasers de diodo de bancada ou CO2 de 40W–60W",
+        "produzir livros de assinaturas de casamento, tabuleiros infantis, materiais pedagógicos ou quebra-cabeças moldados",
+        "quiser zero pescoços quebrados e tempo rápido de máquina entre 3 e 12 minutos por unidade"
+      ],
+      "otherFitTitle": "Avance para 150–500+ peças (células de 18–25 mm) quando",
+      "otherFitItems": [
+        "usar papelão cinza laminado de 1,8–2,5 mm, MDF denso ou folheado fino com uma lente CO2 de distância focal curta",
+        "sua área de corte comportar com folga chapas de 450–600 mm com exaustão forte e assistência de ar"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Por que um quebra-cabeça retangular de «500 peças» geralmente tem 504 peças?",
+        "answer": "O número 500 só se fatora perto de células quadradas como 25 × 20, o que força um formato rígido 5:4. Múltiplos próximos como 504 (24 × 21 ou 28 × 18) e 108 (12 × 9) combinam com fotos 4:3 e 3:2 mantendo cada peça quase quadrada."
+      },
+      {
+        "question": "Qual é o menor tamanho seguro de peça para compensado de 3 mm no corte a laser?",
+        "answer": "Em compensado de tília ou bétula de 3 mm, manter a largura nominal da peça acima de 24–30 mm garante um pescoço de aba em torno de 3,2–4,5 mm — firme o suficiente para não rachar contra a fibra da face."
+      },
+      {
+        "question": "Posso baixar grades SVG pré-dimensionadas de 12, 24, 48 e 100 peças para testar na minha mesa?",
+        "answer": "Sim. Baixe gratuitamente todos os 8 moldes geométricos SVG de corte único — incluindo 2×2 (60×60 mm), 12 pçs (200×150 mm), 24 pçs (240×160 mm), hexágono 36 pçs, 48 pçs (320×240 mm) e 100 pçs (300×300 mm) — na nossa página Moldes SVG grátis."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Tabelas de kerf para madeira e acrílico",
+        "description": "Combine a largura de célula escolhida com a espessura mínima segura do pescoço."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Guia passo a passo de quebra-cabeça a laser",
+        "description": "Roteiro completo do contorno fechado ao teste 2×2 e edições em vários tamanhos."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Moldes SVG grátis de corte único",
+        "description": "Baixe os SVGs de corte único de 2×2, 12, 24, hexágono 36, 48 e 100 peças."
+      }
+    ],
+    "labels": {
+      "home": "Início",
+      "help": "Central de Ajuda",
+      "contents": "Nesta página",
+      "breadcrumbs": "Trilha de navegação",
+      "highlights": "Resumo de medidas",
+      "faq": "Perguntas frequentes",
+      "related": "Continue explorando",
+      "ctaTitle": "Ajuste tamanhos exatos de grade e número de peças no Mac, iPad e iPhone",
+      "ctaDescription": "Baixe o JigsawDesigner na App Store. Experimente 5 gerações grátis; o Premium libera geração ilimitada e exportação SVG.",
+      "ctaLabel": "Ver na App Store"
+    }
+  }
+}

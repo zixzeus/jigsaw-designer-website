@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Guía de Plantillas Puzzle Corte Láser SVG de Corte Único: Evita el Doble Quemado",
+    "seoTitle": "Guía Puzzle Corte Láser SVG de Corte Único",
+    "seoDescription": "Descubre por qué las plantillas de puzzle SVG de corte único eliminan el doble quemado láser, holguras de kerf y demoras en LightBurn, xTool y Glowforge.",
+    "eyebrow": "Ingeniería vectorial para corte láser",
+    "intro": "Si las piezas de tu rompecabezas de madera o acrílico salen de la cama de panal con los cuellos de las pestañas ennegrecidos y un encaje suelto que baila, casi siempre se debe a polígonos vectoriales duplicados pieza por pieza. Así es como la geometría SVG compartida de corte único resuelve el problema desde la raíz.",
+    "directAnswer": {
+      "label": "Respuesta rápida",
+      "text": "Un archivo SVG de puzzle de corte único guarda cada borde interior entre dos piezas vecinas como un único trazado Bezier cúbico compartido en lugar de dos contornos cerrados superpuestos. Como el haz láser recorre cada unión interna una sola vez en vez de dos, los SVG de corte único se cortan entre un 40% y un 48% más rápido, eliminan el doble quemado en cuellos delicados y mantienen un ajuste firme de kerf en LightBurn, xTool Creative Space y Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "Lienzo de JigsawDesigner 1.6.0 mostrando trazados interiores de corte único organizados con limpieza en el panel Capas",
+      "caption": "JigsawDesigner genera líneas de corte internas compartidas separadas del contorno exterior cerrado dentro de un grupo SVG editable."
+    },
+    "highlights": [
+      "Un único trazado vectorial compartido por unión interior: cero líneas duplicadas quemando dos veces la misma madera",
+      "Separación limpia de capas entre cortes interiores (primero) y borde exterior del puzzle (al final)",
+      "Inspeccionable hasta 3200% de zoom con Point Edit en JigsawDesigner en Mac, iPad y iPhone",
+      "Tarjeta gratuita de prueba de kerf 2×2 y plantillas SVG de corte único de 12 a 100 piezas listas para descargar"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Por qué los polígonos SVG cerrados por pieza arruinan los puzzles láser",
+        "paragraphs": [
+          "Los bancos de vectores genéricos y exportadores para videojuegos suelen construir los puzzles dibujando cada pieza individual como un objeto cerrado independiente para poder separarlas en pantalla. Visualmente, una cuadrícula de 48 piezas cerradas parece idéntica a un troquel de corte, hasta que la envías a un láser CO2 o de diodo.",
+          "En cada borde interior, el lado derecho de la pieza A ocupa exactamente las mismas coordenadas X/Y que el lado izquierdo de la pieza B. Salvo que el software láser limpie sin fallo curvas cúbicas opuestas, el láser dispara dos veces sobre cada cuello de pestaña: descarga el doble de calor en fibras estrechas, ensancha el ancho de corte (kerf) y deja hollín resinoso bajo el enmascarado."
+        ],
+        "specTable": {
+          "caption": "Impacto medido en taller: SVG compartido de corte único vs polígonos cerrados (tablero de 48 piezas, 320×240 mm)",
+          "headers": [
+            "Factor de producción láser",
+            "SVG interior compartido (corte único)",
+            "SVG de polígonos cerrados apilados",
+            "Por qué importa"
+          ],
+          "rows": [
+            [
+              "Pasadas en uniones internas",
+              "14 trazados continuos compartidos (1 pasada/unión)",
+              "96 bordes de pieza superpuestos (2 pasadas/unión)",
+              "Elimina la doble carga térmica sobre cuellos frágiles"
+            ],
+            [
+              "Holgura de kerf real (tilo 3 mm)",
+              "0,12–0,18 mm de kerf a haz único",
+              "0,22–0,34 mm de surco carbonizado ensanchado",
+              "Mantiene las secciones montadas firmes sin desmoronarse"
+            ],
+            [
+              "Recorrido estimado del cabezal",
+              "~3,6 metros de trazado vectorial total",
+              "~6,4 metros de trazado (+78% de recorrido extra)",
+              "Reduce casi a la mitad el tiempo de máquina en lotes"
+            ],
+            [
+              "Control del orden de corte",
+              "#internal-cutlines primero → #outer-boundary al final",
+              "La caída pieza a pieza mueve la plancha a mitad",
+              "La lámina sigue sujeta y plana frente al aire asistido"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarga plantillas SVG iniciales verificadas de corte único y la tarjeta kerf 2×2"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Cómo comprobar la estructura de corte único y la secuencia antes de disparar el láser",
+        "paragraphs": [
+          "En JigsawDesigner 1.6.0, las líneas de corte generadas vuelven directamente al panel Capas como trazados vectoriales estructurados y editables en vez de un bloque plano opaco. Puedes activar o desactivar por separado el contorno exterior y el grupo interior, acercar el zoom al 3200% para revisar cómo llegan las líneas a bordes curvos y exportar geometría SVG limpia.",
+          "Al importar cualquier plantilla puzzle corte láser SVG en LightBurn, xTool Creative Space o Glowforge, haz tres comprobaciones de 15 segundos: verifica ancho y alto físicos en milímetros (corrigiendo lecturas de 72 DPI frente a 96 DPI), confirma que toda capa de corte esté en Línea/Cortar y no en Relleno/Grabar, y programa los cortes internos antes del borde exterior."
+        ],
+        "bullets": [
+          "Corta primero las uniones interiores mientras el marco sobrante sujeta el tablero plano sobre el panal.",
+          "Ejecuta la tarjeta gratuita de calibración de kerf láser 2×2 de 60 × 60 mm cada vez que cambies de lote de madera o cinta protectora.",
+          "Mantén las capas decorativas de grabado o marcas de registro bloqueadas en grupos de otro color."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Vista Point Edit en JigsawDesigner 1.6.0 revisando nodos y manejadores Bezier de corte único en pestañas de puzzle",
+          "caption": "Amplía hasta 3200% en Point Edit para inspeccionar nodos Bezier individuales y la holgura de cada cuello."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Cuándo es imprescindible el SVG de corte único y cuándo usar piezas cerradas",
+      "bestFitTitle": "Usa SVG compartidos de corte único (JigsawDesigner) para",
+      "bestFitItems": [
+        "Corte láser CO2, diodo y fibra en contrachapado, madera de tilo, MDF, chapa noble, acrílico colado y cartón gris",
+        "Plotters de cuchilla de arrastre o rotativa y preparación de troqueles de empaque",
+        "Siluetas personalizadas y estilos de pestaña Bezier abiertos editados en Mac, iPad o iPhone"
+      ],
+      "otherFitTitle": "Usa formas cerradas independientes por pieza solo cuando",
+      "otherFitItems": [
+        "estés animando piezas individuales separándose en software de motion graphics o en un juego web 2D",
+        "separes deliberadamente cada pieza en la plancha para cortar marquetería con compensación de kerf pieza a pieza"
+      ]
+    },
+    "faq": [
+      {
+        "question": "¿Cómo puedo saber si un archivo SVG de puzzle es realmente de corte único?",
+        "answer": "Abre el SVG en JigsawDesigner (o en tu editor vectorial), entra en Point Edit o Capas y selecciona una pestaña interior. Si al mover u ocultar ese trazado queda espacio limpio en lugar de aparecer una segunda línea idéntica debajo, la unión es de corte único."
+      },
+      {
+        "question": "¿La función «Eliminar líneas superpuestas» de LightBurn corrige curvas Bezier cerradas apiladas?",
+        "answer": "La limpieza de duplicados de LightBurn funciona muy bien en segmentos rectos idénticos, pero dos curvas Bezier cúbicas opuestas con sentido de trazado invertido o mínimas diferencias decimales suelen escapar al filtro y se cortan dos veces. Partir de geometría SVG de corte único evita el problema por completo."
+      },
+      {
+        "question": "¿Puedo probar ahora mismo un SVG de corte único gratis en mi cortadora láser?",
+        "answer": "Sí. Visita nuestra página de Plantillas SVG gratis para descargar la Tarjeta de Calibración de Kerf Láser 2×2 de 60 × 60 mm, el hexágono de 36 piezas y cuadrículas en blanco de 12 a 100 piezas sin registro."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Guía de pestañas y kerf en madera y acrílico",
+        "description": "Tablas numéricas de ancho de cuello y tamaño de pieza para madera, acrílico y cartón de 2 a 6 mm."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Flujo SVG para puzzle de corte láser",
+        "description": "Revisión completa desde JigsawDesigner hacia LightBurn, xTool y Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Plantillas SVG gratis de corte único",
+        "description": "Descarga 8 SVG geométricos de corte único y 4 exportaciones de JigsawDesigner 1.6.0."
+      }
+    ],
+    "labels": {
+      "home": "Inicio",
+      "help": "Centro de ayuda",
+      "contents": "En esta página",
+      "breadcrumbs": "Ruta de navegación",
+      "highlights": "Claves principales",
+      "faq": "Preguntas frecuentes",
+      "related": "Seguir explorando",
+      "ctaTitle": "Genera puzzles SVG limpios de corte único en Mac, iPad y iPhone",
+      "ctaDescription": "Descarga JigsawDesigner en el App Store. Prueba 5 generaciones gratis; pásate a Premium para generación ilimitada y exportación SVG.",
+      "ctaLabel": "Ver en el App Store"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Creador de Puzzles con Silueta Personalizada: Animales, Corazones, Círculos y Logos",
+    "seoTitle": "Creador de Puzzles con Silueta — Contornos SVG",
+    "seoDescription": "Crea líneas de corte SVG para puzzles con forma de animales, corazones, círculos, hexágonos y logotipos en Mac, iPad y iPhone con JigsawDesigner.",
+    "eyebrow": "Diseño de puzzles no rectangulares",
+    "intro": "La mayoría de los generadores online obligan a meter cada proyecto en un rectángulo de cuatro esquinas. El motor nativo en C++ de JigsawDesigner subdivide siluetas vectoriales cerradas arbitrarias —animales, hojas, corazones, hexágonos, mascotas y emblemas de marca— en líneas de corte SVG encajables y editables.",
+    "directAnswer": {
+      "label": "Respuesta rápida",
+      "text": "Para crear un puzzle SVG con forma no rectangular, dibuja o importa un único contorno vectorial cerrado (como una silueta animal, corazón, círculo o emblema) en JigsawDesigner 1.6.0 en Mac, iPad o iPhone. Ajusta Grid Size, el número de piezas objetivo y Minimum Slot Distance para que las extremidades estrechas queden resistentes, genera los cortes y pule cualquier esquina aguda del borde en Point Edit antes de exportar SVG."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Espacio de trabajo de JigsawDesigner 1.6.0 mostrando líneas de corte de puzzle generadas dentro de una silueta irregular de dragón",
+      "caption": "Genera líneas de corte SVG encajables directamente dentro de siluetas orgánicas complejas y ajusta cada nodo en el lienzo."
+    },
+    "highlights": [
+      "Funciona con cualquier contorno SVG cerrado único: círculos, corazones, hexágonos, animales, mapas o logotipos",
+      "Dibuja contornos directamente con Bezier, Pencil (compatible con Apple Pencil), Círculo, Rectángulo o Polígono",
+      "Devuelto como grupo editable en Capas para ajustar intersecciones del borde hasta 3200% de zoom",
+      "Guarda siluetas maestras en paquetes .jigsawproject para producir ediciones de 24, 48 o 100 piezas al instante"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Cómo preparar contornos de animales, corazones y logos para lograr bordes resistentes",
+        "paragraphs": [
+          "Las siluetas irregulares presentan dos retos geométricos que un tablero rectangular nunca sufre: apéndices estrechos (alas de dragón, orejas de conejo o remates tipográficos) y curvas diagonales pronunciadas donde una línea de cuadrícula podría cortar el borde exterior formando una cuña frágil de 20 grados.",
+          "Antes de pulsar Generar, compara el paso más estrecho de tu contorno con el ancho previsto de pieza. Suavizar micronodos irregulares de vectorizaciones automáticas y dejar ojos interiores o detalles de grabado en una capa de referencia bloqueada garantiza que el generador reciba un único límite exterior limpio."
+        ],
+        "specTable": {
+          "caption": "Guía de preparación de contornos con silueta y ajuste de parámetros",
+          "headers": [
+            "Tipo de silueta",
+            "Punto geométrico crítico",
+            "Ajuste recomendado de parámetros",
+            "Revisión posterior en Point Edit"
+          ],
+          "rows": [
+            [
+              "Círculo / medallón redondo",
+              "Astillas rasantes en los polos superior e inferior",
+              "Grid Size moderado + Min Slot Distance equilibrado",
+              "Confirmar que las uniones externas toquen el arco cerca de 75°–90°"
+            ],
+            [
+              "Corazón / hoja botánica",
+              "Hendidura superior y punta inferior aguda",
+              "Ajustar cuadrícula o piezas para que la punta sea una sola pieza sólida",
+              "Revisar el vértice superior a 800%+ de zoom"
+            ],
+            [
+              "Silueta de animal / mascota",
+              "Orejas, colas, patas o astas estrechas",
+              "Mantener ancho >= 1,2× ancho de pieza o ampliar el desplazamiento",
+              "Eliminar o fusionar cortes diminutos en puntas de extremidades"
+            ],
+            [
+              "Hexágono / insignia geométrica",
+              "Seis vértices de 120° y lados planos inclinados",
+              "Ajustar Grid Size al ancho entre caras; subir Min Slot Distance",
+              "Comprobar que ningún cuello quede pegado a un vértice hexagonal"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarga nuestros SVG de Corazón, Círculo de 9 piezas, Hexágono de 36 piezas y Dragón"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Pulir intersecciones en bordes curvos con Point Edit",
+        "paragraphs": [
+          "Lo que distingue un puzzle artesanal con silueta cortado en láser de una salida automática sin pulir es la limpieza con que las líneas internas llegan al borde esculpido. Como JigsawDesigner nunca bloquea los trazados generados, treinta segundos con Point Edit bastan para deslizar una intersección unos milímetros lejos de una curva cerrada o suavizar una tangente Bezier."
+        ],
+        "bullets": [
+          "Conserva un duplicado bloqueado de tu silueta original intacta dentro del archivo .jigsawproject.",
+          "Combina siluetas orgánicas con perfiles de encaje abiertos personalizados (como la curva Hoja) para crear ediciones temáticas coherentes.",
+          "Prueba primero las extremidades estrechas en material de descarte para confirmar que nada se rompa al desmoldar."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner ejecutándose de forma nativa en iPad editando curvas vectoriales y capas de puzzle",
+          "caption": "Boceta o importa siluetas propias en iPad o Mac, genera líneas de corte y afina los nodos del perímetro."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Capacidades en siluetas personalizadas y límites honestos",
+      "bestFitTitle": "JigsawDesigner destaca en",
+      "bestFitItems": [
+        "Generar uniones SVG encajables editables dentro de contornos cerrados no rectangulares (animales, corazones, círculos, escudos)",
+        "Combinar siluetas a medida con estilos de pestaña Bezier abiertos en Mac, iPad y iPhone",
+        "Refinamiento manual con Point Edit allí donde las líneas interiores encuentran curvas complejas"
+      ],
+      "otherFitTitle": "Límites actuales a tener en cuenta",
+      "otherFitItems": [
+        "La inserción automática de piezas figurativas Whimsy dentro de la cuadrícula interior no es automática: dibuja o coloca contornos interiores manualmente",
+        "Los contornos con aberturas desconectadas deben cerrarse en un único trazado exterior continuo antes de generar"
+      ]
+    },
+    "faq": [
+      {
+        "question": "¿Puedo importar un SVG de un animal o logotipo desde Illustrator, Affinity o Inkscape?",
+        "answer": "Sí. Guarda la silueta exterior como un único trazado SVG cerrado, impórtalo en JigsawDesigner 1.6.0 en Mac, iPad o iPhone, selecciona el contorno cerrado y genera líneas de corte editables en su interior."
+      },
+      {
+        "question": "¿Por qué mi silueta importada no generó líneas de corte?",
+        "answer": "Revisa el panel Capas y acerca el zoom a los extremos con Point Edit: la causa más común es un contorno abierto formado por varios segmentos sueltos o un trazado compuesto con islas interiores. Une o simplifica primero el borde exterior en un solo camino cerrado."
+      },
+      {
+        "question": "¿Hay ejemplos de puzzles con silueta disponibles para descargar e inspeccionar?",
+        "answer": "Sí. Nuestra página de Plantillas SVG gratis incluye líneas reales de Dragón y Frutas exportadas desde JigsawDesigner 1.6.0, además de un Círculo de 9 piezas, un Hexágono de 36 piezas y un contorno cerrado de Corazón."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Generador de puzzles SVG",
+        "description": "Resumen del motor nativo en C++ y ajuste de parámetros de corte."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Plantillas de encaje Bezier",
+        "description": "Combina siluetas personalizadas con perfiles orgánicos o de cuello ancho."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Plantillas SVG gratis de formas y cuadrículas",
+        "description": "Descarga los SVG iniciales de Dragón, Frutas, Hexágono, Círculo y Corazón."
+      }
+    ],
+    "labels": {
+      "home": "Inicio",
+      "help": "Centro de ayuda",
+      "contents": "En esta página",
+      "breadcrumbs": "Ruta de navegación",
+      "highlights": "Capacidades clave",
+      "faq": "Preguntas frecuentes",
+      "related": "Seguir explorando",
+      "ctaTitle": "Convierte cualquier silueta SVG cerrada en un puzzle a medida",
+      "ctaDescription": "Descarga JigsawDesigner en Mac, iPad o iPhone. Incluye 5 generaciones gratis; Premium desbloquea generación ilimitada y exportación SVG.",
+      "ctaLabel": "Ver en el App Store"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Tablas de Referencia de Cuello de Pestaña, Tamaño de Pieza y Kerf para Puzzles Láser en Madera y Acrílico",
+    "seoTitle": "Tablas de Pestañas y Kerf: Puzzle Madera y Acrílico",
+    "seoDescription": "Tablas prácticas en milímetros para puzzles láser en madera, contrachapado, MDF, acrílico y cartón: ancho mínimo de pieza, cuello, kerf y prueba 2×2.",
+    "eyebrow": "Referencia de materiales y encajes",
+    "intro": "Un perfil de pestaña que se siente firme en cartulina laminada de 2 mm se partirá siguiendo la veta en contrachapado de abedul de 5 mm o agrietará el acrílico colado de 3 mm. Usa estas tablas en milímetros para dimensionar cuadrículas y plantillas de encaje antes de cortar planchas completas.",
+    "directAnswer": {
+      "label": "Regla práctica según el material",
+      "text": "Mantén el cuello más estrecho de cada pestaña al menos entre 1,0× y 1,3× el espesor del material, y nunca por debajo de 2,8–3,5 mm en contrachapado de 3 mm ni de 4,0–5,0 mm en madera o acrílico colado de 4–6 mm. El kerf típico de un láser CO2/diodo elimina 0,08–0,22 mm en uniones compartidas de corte único; valida siempre el ajuste con una muestra 2×2 de 60 × 60 mm usando idéntico enmascarado y adhesivo."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Editor de plantillas de JigsawDesigner 1.6.0 ajustando manejadores Bezier abiertos para ensanchar el cuello de una pestaña",
+      "caption": "Modela perfiles de cuello ancho para madera o bulbos definidos para cartón fino en el editor de plantillas y guárdalos como SVG reutilizables."
+    },
+    "highlights": [
+      "Matriz en milímetros de ancho de cuello y tamaño mínimo de pieza en 6 materiales habituales de corte láser",
+      "Explicación clara de cómo influye el kerf compartido de corte único en la firmeza al montar el puzzle",
+      "Protocolo de calibración 2×2 en 60 segundos con nuestra tarjeta SVG gratuita de 60 × 60 mm",
+      "Perfiles Bezier abiertos por material portables entre Mac, iPad y iPhone"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Tamaño de pieza, ancho de cuello y kerf láser recomendados según el material",
+        "paragraphs": [
+          "La dirección de la veta en la madera y la fragilidad del acrílico determinan cuánto puedes reducir con seguridad una cuadrícula de puzzle. El contrachapado y el tilo macizo se rajan con facilidad cuando un cuello estrecho queda paralelo a la veta superficial, mientras que el acrílico colado no tiene veta pero se fractura en esquinas interiores cerradas si la curva Bezier se estrecha de golpe.",
+          "Consulta la siguiente tabla técnica para emparejar el grosor de tu plancha con anchos mínimos realistas de pieza y cuello dentro de JigsawDesigner."
+        ],
+        "specTable": {
+          "caption": "Tabla de referencia para puzzles de corte láser: material, ancho de pieza y cuello mínimo seguro",
+          "headers": [
+            "Sustrato y espesor",
+            "Kerf típico en corte único",
+            "Ancho de pieza recomendado",
+            "Ancho mínimo seguro de cuello"
+          ],
+          "rows": [
+            [
+              "Cartón gris laminado 1,8–2,2 mm",
+              "0,08–0,14 mm",
+              "18–28 mm (sobremesa clásico)",
+              "2,4–3,2 mm (18%–22% del borde)"
+            ],
+            [
+              "Contrachapado láser tilo / abedul 3,0 mm",
+              "0,11–0,18 mm",
+              "24–38 mm",
+              "3,2–4,5 mm (20%–25% del borde)"
+            ],
+            [
+              "MDF de alta densidad / tablex 3,0 mm",
+              "0,12–0,20 mm",
+              "22–35 mm",
+              "3,0–4,2 mm (isótropo, sin veta)"
+            ],
+            [
+              "Contrachapado chapado noble 4,0–5,0 mm",
+              "0,15–0,24 mm",
+              "32–50 mm",
+              "4,5–6,5 mm (cuello ancho redondeado)"
+            ],
+            [
+              "Madera gruesa infantil 6,0 mm",
+              "0,18–0,28 mm",
+              "45–75 mm (piezas grandes)",
+              "6,5–9,0 mm (perfil de botón suave)"
+            ],
+            [
+              "Acrílico colado 3,0 mm (enmascarado)",
+              "0,10–0,18 mm (canto pulido fundido)",
+              "28–45 mm",
+              "4,0–5,5 mm (arcos suaves, sin quiebres)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Cómo calibrar el ajuste en 60 segundos con una muestra de prueba 2×2",
+        "paragraphs": [
+          "En una unión compartida de corte único, aplicar una «compensación exterior de kerf» convencional en el software láser no sirve de nada: desplazar un camino compartido hacia la izquierda ensancha la pieza A exactamente lo mismo que estrecha la pieza B. En corte único, la firmeza depende de mantener un kerf estrecho (altura focal exacta, lente limpia, una sola pasada limpia a velocidad y potencia adecuadas) junto con un bulbo Bezier bien proporcionado.",
+          "Descarga gratis nuestra Tarjeta SVG de Calibración de Kerf Láser 2×2 (`60 × 60 mm`), córtala en una esquina sobrante de tu mismo tablero enmascarado y comprueba tres señales físicas: caída limpia sin golpear, cero manchas marrones de humo bajo la cinta y resistencia del cuello al flexionar a contrapelo de la veta."
+        ],
+        "bullets": [
+          "Haz siempre la prueba con el papel transportador o el laminado impreso UV ya aplicado: los recubrimientos cambian el foco y el ancho del kerf.",
+          "En acrílico colado, usa asistencia de aire suave y manejadores Bezier de radio amplio en el editor de plantillas para evitar microfisuras por tensión.",
+          "Guarda plantillas de encaje con nombre propio (`3mm-Abedul-Clasico.svg`, `5mm-Infantil-CuelloAncho.svg`, `3mm-Acrilico-Suave.svg`) en JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarga gratis el SVG de prueba de kerf láser 2×2 (60 × 60 mm)"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Calcula número de piezas y dimensiones físicas del tablero"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Cuándo ajustar la geometría en JigsawDesigner frente al software CAM láser",
+      "bestFitTitle": "Ajusta en JigsawDesigner cuando",
+      "bestFitItems": [
+        "los cuellos se rompan con la veta o agrieten el acrílico → ensancha la curva del cuello en el editor de plantillas o sube Grid Size",
+        "las pestañas queden demasiado pegadas a las esquinas → aumenta Minimum Slot Distance en Parámetros del proyecto",
+        "busques formas táctiles distintas entre abedul de 3 mm y tableros infantiles de 6 mm"
+      ],
+      "otherFitTitle": "Ajusta en LightBurn / xTool / Glowforge cuando",
+      "otherFitItems": [
+        "las uniones salgan anchas y muy carbonizadas → revisa el foco de la lente, sube la velocidad, evita multipasadas lentas innecesarias y comprueba el aire asistido",
+        "el rebote del panal manche el reverso de la madera → eleva la plancha sobre pines o aplica cinta protectora de baja adherencia"
+      ]
+    },
+    "faq": [
+      {
+        "question": "¿Debo activar Kerf Offset en LightBurn sobre un puzzle SVG de corte único?",
+        "answer": "No: en una línea interior compartida de corte único, desplazar la línea la mete dentro de una pieza a costa de restar el mismo ancho a la pieza contigua. Logra un encaje más firme ajustando con exactitud la altura focal y diseñando bulbos con curva más marcada en el editor de plantillas de JigsawDesigner."
+      },
+      {
+        "question": "¿Cuál es la mejor madera para puzzles cortados con láser?",
+        "answer": "El contrachapado de tilo grado láser de 3 mm, el abedul báltico sin huecos interiores con cola apta para láser (la cola fenólica exterior carboniza más oscuro) y el MDF de alta densidad ofrecen el corte más uniforme sin nudos internos que bloqueen el haz."
+      },
+      {
+        "question": "¿Por qué las pestañas de acrílico se agrietan más fácil que las de madera?",
+        "answer": "El acrílico colado y extruido es un plástico sensible a las muescas: cualquier quiebre agudo o cuello estrangulado concentra la tensión al encajar piezas. Usa manejadores Bezier cúbicos amplios y suaves con un cuello mínimo de 4,0–5,5 mm en acrílico de 3 mm."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Guía de SVG láser de corte único",
+        "description": "Por qué los trazados Bezier interiores compartidos cortan más limpio y rápido."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Plantillas abiertas de encaje",
+        "description": "Crea y guarda perfiles Bezier por material en Mac, iPad y iPhone."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Tarjeta kerf 2×2 y SVG gratis",
+        "description": "Descarga la tarjeta de calibración de 60 × 60 mm y plantillas de 12 a 100 piezas."
+      }
+    ],
+    "labels": {
+      "home": "Inicio",
+      "help": "Centro de ayuda",
+      "contents": "En esta página",
+      "breadcrumbs": "Ruta de navegación",
+      "highlights": "Claves de referencia",
+      "faq": "Preguntas frecuentes",
+      "related": "Seguir explorando",
+      "ctaTitle": "Diseña perfiles de encaje adaptados a cada material en dispositivos Apple",
+      "ctaDescription": "Descarga JigsawDesigner en Mac, iPad o iPhone. Incluye 5 generaciones gratis; Premium desbloquea generación ilimitada y exportación SVG.",
+      "ctaLabel": "Ver en el App Store"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner vs Generadores de Puzzles SVG Online: Comparativa Técnica",
+    "seoTitle": "JigsawDesigner vs Generadores de Puzzles SVG Online",
+    "seoDescription": "Compara JigsawDesigner (app nativa para Mac, iPad y iPhone) frente a generadores de puzzles SVG online gratuitos y plugins de escritorio en 7 criterios.",
+    "eyebrow": "Guía comparativa de herramientas",
+    "intro": "Los scripts web gratuitos de una sola página cumplen muy bien cuando solo necesitas una cuadrícula rectangular sencilla una vez al año. Aquí tienes una comparativa técnica objetiva que muestra dónde terminan los scripts de navegador y qué aporta un banco de trabajo vectorial nativo para makers, docentes y talleres.",
+    "directAnswer": {
+      "label": "Resumen comparativo",
+      "text": "Los generadores de puzzles SVG en navegador destacan para descargar al instante rectángulos de filas × columnas con curvas matemáticas fijas, pero carecen de generación en siluetas personalizadas no rectangulares, diseño de encajes Bezier propios, edición de nodos posterior y guardado de proyecto. JigsawDesigner 1.6.0 es una app nativa para Mac, iPad y iPhone que une generación C++ en contornos libres con un editor vectorial SVG a 3200% de zoom, Capas, Point Edit y paquetes .jigsawproject (5 generaciones de prueba gratis; Premium $12.99/mes o $99.99/año)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "Espacio de trabajo nativo en macOS de JigsawDesigner 1.6.0 con Capas, Inspector y controles de líneas de corte",
+      "caption": "Entorno vectorial nativo en macOS, iPadOS e iOS que combina generación de puzzles, plantillas de encaje y edición Point Edit."
+    },
+    "highlights": [
+      "Siluetas SVG cerradas arbitrarias (animales, logos, corazones, hexágonos) frente a formularios web solo rectangulares",
+      "Editor visual de plantillas Bezier de trazado abierto frente a controles numéricos fijos de variación",
+      "Capas + edición de nodos Point Edit a 3200% tras generar dentro de la misma aplicación",
+      "Ejecución nativa sin conexión en Mac, iPad y iPhone con archivos .jigsawproject reutilizables"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Comparativa directa: JigsawDesigner vs scripts SVG en navegador vs plugins de escritorio",
+        "paragraphs": [
+          "Quienes evalúan herramientas de corte para puzzles suelen comparar tres caminos: páginas web gratuitas con scripts SVG (generadores JavaScript rectangulares), extensiones para suites vectoriales de escritorio (scripts para Inkscape o Illustrator) y un editor nativo especializado como JigsawDesigner.",
+          "La siguiente tabla compara los tres flujos de trabajo en las siete capacidades que más pesan en el corte láser diario y la preparación de troqueles."
+        ],
+        "specTable": {
+          "caption": "Comparativa a 3 bandas: JigsawDesigner 1.6.0 vs scripts web gratuitos vs plugins de escritorio",
+          "headers": [
+            "Capacidad",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Scripts SVG online gratuitos",
+            "Plugins / scripts vectoriales de escritorio"
+          ],
+          "rows": [
+            [
+              "Formas del contorno exterior",
+              "Cualquier silueta SVG cerrada (animales, corazones, logos, círculos, polígonos, rectángulos)",
+              "Solo rectángulos (y algún círculo fijo ocasional)",
+              "Casi siempre cuadrícula rectangular; recorte booleano manual para formas"
+            ],
+            [
+              "Forma personalizada de pestaña",
+              "Editor visual Bezier de trazado abierto con importación/exportación SVG",
+              "Fórmula clásica fija con controles de variación y tamaño",
+              "Parámetros fijos por código; si no, redibujo manual borde a borde"
+            ],
+            [
+              "Edición de nodos tras generar",
+              "Point Edit integrado, Capas, transformación numérica y zoom 1%–3200%",
+              "Ninguna: descarga un archivo estático de inmediato",
+              "Editable en la app anfitriona (sin flujo nativo en iPad/iPhone)"
+            ],
+            [
+              "Uniones compartidas de corte único",
+              "Sí: grupo vectorial limpio y editable",
+              "Variable (algunos en corte único, otros exportan piezas cerradas)",
+              "Variable según el mantenimiento del script de terceros"
+            ],
+            [
+              "Archivo de revisiones de proyecto",
+              "Paquetes .jigsawproject autocontenidos con capas e imágenes SVG incrustadas",
+              "Sin estado guardado al cerrar la pestaña del navegador",
+              "Archivo propio de la suite de escritorio"
+            ],
+            [
+              "Dispositivos y uso sin conexión",
+              "Nativo en macOS, iPadOS (Apple Pencil) e iOS sin internet",
+              "Navegador web (requiere cargar página; pensado para ratón)",
+              "Solo sistemas operativos de escritorio"
+            ],
+            [
+              "Precios",
+              "Descarga gratis con 5 generaciones incluidas; Premium $12.99/mes o $99.99/año",
+              "Gratis",
+              "Plugin gratuito o suscripción de pago a la suite anfitriona"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Por qué Point Edit tras la generación ahorra horas en encargos reales",
+        "paragraphs": [
+          "Incluso en un puzzle sencillo, una cuadrícula automática coloca a veces una pestaña justo sobre el ojo de un retrato, invade la letra de un logotipo o estrecha demasiado una pieza lateral junto a un borde curvo. Con un archivo estático bajado del navegador, corregir dos uniones obliga a abrir el SVG en otro programa vectorial, rastrear trazados sin nombre y empalmar extremos Bezier a mano.",
+          "En JigsawDesigner, generación y edición vectorial conviven en el mismo lienzo: muestras tu capa de arte de referencia, desplazas o remodelas la unión molesta en Point Edit, guardas el archivo `.jigsawproject` y exportas el SVG definitivo."
+        ],
+        "bullets": [
+          "¿Necesitas ya mismo una cuadrícula rectangular o hexagonal gratuita? Descarga nuestros 8 SVG verificados de corte único en la biblioteca de Plantillas SVG gratis.",
+          "Prueba el motor nativo en C++ de JigsawDesigner con tus propios contornos SVG usando las 5 generaciones gratuitas incluidas en el App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Consigue gratis plantillas SVG de corte único y la tarjeta kerf 2×2"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Explora el editor vectorial SVG integrado de JigsawDesigner"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Recomendación honesta: elige la herramienta adecuada para tu proyecto",
+      "bestFitTitle": "Elige JigsawDesigner cuando",
+      "bestFitItems": [
+        "trabajes en Mac, iPad o iPhone y crees puzzles con silueta propia, estilos de pestaña de marca o líneas en varios tamaños",
+        "quieras superponer ilustraciones de referencia en Capas y afinar nodos Bezier concretos antes de cortar",
+        "valores el rendimiento nativo sin conexión y archivos de revisión .jigsawproject autocontenidos"
+      ],
+      "otherFitTitle": "Un script gratuito en navegador (o nuestra biblioteca SVG gratis) basta cuando",
+      "otherFitItems": [
+        "solo necesites hoy una cuadrícula rectangular estándar de 12, 24, 48 o 100 piezas (descarga las nuestras gratis sin registro)",
+        "trabajes exclusivamente en Windows o Linux sin Mac, iPad ni iPhone"
+      ]
+    },
+    "faq": [
+      {
+        "question": "¿Puedo probar JigsawDesigner con mi propia silueta SVG antes de pagar?",
+        "answer": "Sí. Descarga JigsawDesigner en el App Store en Mac, iPad o iPhone: incluye 5 generaciones gratuitas para importar tu propio contorno SVG cerrado, probar plantillas de encaje y revisar las líneas editables en el lienzo antes de suscribirte a Premium para generación ilimitada y exportación SVG."
+      },
+      {
+        "question": "¿Funciona JigsawDesigner en Windows o Android?",
+        "answer": "JigsawDesigner está desarrollado de forma nativa para plataformas Apple (Mac, iPad y iPhone). Quienes trabajen en Windows o Linux pueden descargar y usar igualmente los 12 archivos SVG gratuitos de nuestra página de Plantillas SVG gratis en LightBurn, Inkscape o cualquier flujo de corte."
+      },
+      {
+        "question": "¿Puede JigsawDesigner abrir y editar archivos SVG creados por generadores online?",
+        "answer": "Sí. Puedes importar archivos vectoriales SVG estándar en JigsawDesigner 1.6.0, revisar sus caminos en Capas, ajustar nodos con Point Edit y exportar la geometría SVG actualizada."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Creador de puzzles con silueta",
+        "description": "Mira cómo contornos de animales, corazones y logos se convierten en puzzles."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Editor de puzzles SVG nativo Apple",
+        "description": "Descubre Capas, herramientas Bezier, Point Edit y zoom hasta 3200%."
+      },
+      {
+        "href": "/pricing",
+        "title": "Planes y prueba gratis de JigsawDesigner",
+        "description": "Consulta las 5 generaciones gratis y los detalles de suscripción en el App Store."
+      }
+    ],
+    "labels": {
+      "home": "Inicio",
+      "help": "Centro de ayuda",
+      "contents": "En esta página",
+      "breadcrumbs": "Ruta de navegación",
+      "highlights": "Claves de la comparativa",
+      "faq": "Preguntas frecuentes",
+      "related": "Seguir explorando",
+      "ctaTitle": "Prueba 5 generaciones gratis de puzzles en Mac, iPad o iPhone",
+      "ctaDescription": "Descarga JigsawDesigner en el App Store. El precio y la disponibilidad vigentes se muestran según tu tienda regional.",
+      "ctaLabel": "Ver en el App Store"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Guía de Número de Piezas, Cuadrículas Filas × Columnas y Medidas de Tablero de Puzzle",
+    "seoTitle": "Guía de Piezas, Cuadrícula y Medidas de Puzzles",
+    "seoDescription": "Tablas de referencia que relacionan número de piezas (12 a 500), cuadrículas filas × columnas, medidas de tablero en milímetros y ancho seguro de pieza.",
+    "eyebrow": "Referencia de medidas y cuadrículas",
+    "intro": "¿Por qué tantos puzzles comerciales de «100 piezas» o «500 piezas» traen en realidad 96, 108 o 504 piezas? Porque una cuadrícula rectangular limpia se factoriza en filas × columnas enteras con celdas casi cuadradas. Usa estas tablas para elegir dimensiones exactas y configurar Grid Size en JigsawDesigner.",
+    "directAnswer": {
+      "label": "Fórmula rápida de dimensionado",
+      "text": "Para lograr piezas equilibradas, busca celdas casi cuadradas donde ancho de pieza = ancho del tablero ÷ columnas y alto de pieza = alto del tablero ÷ filas mantengan una proporción de 1:1 a 1,25:1. Mantén un ancho individual >= 40–60 mm en puzzles infantiles de madera de 6 mm, 25–38 mm en regalos láser de madera de 3 mm y 18–24 mm en puzzles adultos de 100 a 500 piezas en cartón laminado."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Panel Parámetros del proyecto en JigsawDesigner 1.6.0 mostrando controles de Grid Size, Target Piece Count y Minimum/Maximum Slot Distance",
+      "caption": "Ajusta Grid Size, Target Piece Count y Minimum/Maximum Slot Distance en el inspector de Parámetros del proyecto de JigsawDesigner."
+    },
+    "highlights": [
+      "Tabla exacta de factorización columnas × filas desde muestras de kerf de 4 piezas hasta tableros de 504 piezas",
+      "Medidas finales en milímetros adaptadas a camas láser A4, 300×300 mm, xTool y Glowforge",
+      "Límites seguros de ancho de pieza para que los cuellos aguanten en madera, acrílico y cartón",
+      "Cómo actúan juntos Target Piece Count y Grid Size sobre siluetas no rectangulares"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Cantidades estándar de piezas, columnas × filas y medidas de tablero",
+        "paragraphs": [
+          "Al diseñar sobre una fotografía en proporción 3:2, 4:3 o 1:1, elegir un par de columnas por filas con esa misma relación evita piezas alargadas y estrechas que se parten por la mitad. Además, comprobar de entrada tus medidas frente a las áreas habituales de corte láser (`300 × 300 mm`, `320 × 240 mm` o `490 × 275 mm` en Glowforge) evita reducciones de última hora que dejarían los cuellos por debajo del mínimo seguro."
+        ],
+        "specTable": {
+          "caption": "Matriz de referencia de cuadrículas de puzzle, tamaño de tablero y dimensión nominal de pieza",
+          "headers": [
+            "Nivel de edición y piezas exactas",
+            "Cuadrícula (Col. × Filas)",
+            "Medida recomendada (mm)",
+            "Celda nominal y público"
+          ],
+          "rows": [
+            [
+              "Muestra calibración kerf (4 pzs)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · Prueba kerf y pestaña en 60 s"
+            ],
+            [
+              "Infantil / madera gruesa (12 pzs)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (o 240 × 180 mm)",
+              "50 × 50 mm · Contrachapado 4–6 mm e infantil"
+            ],
+            [
+              "Regalo foto / aula (24 pzs)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (cabe en A4)",
+              "40 × 40 mm · Madera o acrílico de 3–4 mm"
+            ],
+            [
+              "Sobremesa láser A4 (48 pzs)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Puzzle familiar de madera"
+            ],
+            [
+              "Cuadrado medio / bandeja (64–81 pzs)",
+              "8 × 8 o 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Camas diodo/CO2 de 300 × 300 mm"
+            ],
+            [
+              "Cuadrado clásico 100 piezas (100 pzs)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · Abedul/tilo 3 mm o MDF"
+            ],
+            [
+              "Apaisado clase 100 (96 o 108 pzs)",
+              "12 × 8 (3:2) o 12 × 9 (4:3)",
+              "360 × 240 mm o 360 × 270 mm",
+              "30 × 30 mm · Proporción fotográfica 3:2 / 4:3"
+            ],
+            [
+              "Colección clase 250 (252 pzs)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Cama láser ancha (Glowforge / CO2)"
+            ],
+            [
+              "Reto clase 500 (504 pzs)",
+              "24 × 21 (8:7) o 28 × 18 (14:9)",
+              "520 × 455 mm o 560 × 360 mm",
+              "20–21,6 mm · Cartón 1,8–2,2 mm / lente CO2 fina"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Descarga SVG listos para cortar de 2×2, 12, 24, hexágono 36, 48 y 100 piezas"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Cómo estimar el número de piezas dentro de círculos, corazones y siluetas animales",
+        "paragraphs": [
+          "Una silueta personalizada ocupa solo una fracción —su **factor de relleno**— del rectángulo delimitador `Ancho × Alto`. Un círculo llena el `78,5%` (`π/4`) de su caja cuadrada, un hexágono regular el `86,6%`, un corazón cerca del `65%–70%` y un dragón con alas abiertas o un ciervo con cornamenta apenas entre el `35%–50%`.",
+          "En JigsawDesigner no necesitas calcular áreas a mano: indica tu cantidad deseada en **Target Piece Count** y ajusta **Grid Size** para mantener un ancho de celda interior acorde al espesor del material, revisando después el grupo resultante en Capas."
+        ],
+        "bullets": [
+          "Si reduces la escala de un SVG exportado dentro de tu software láser, divide el ancho mínimo del cuello por ese mismo factor para garantizar que siga siendo >= 3,0 mm en madera de 3 mm.",
+          "Duplica tu archivo maestro .jigsawproject para mantener limpias y separadas las ediciones de 24, 48 y 100 piezas."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "Lienzo de JigsawDesigner 1.6.0 mostrando dimensiones exactas de un contorno SVG importado y su jerarquía vectorial",
+          "caption": "Consulta las medidas exactas en el Inspector y compara distintas densidades de piezas dentro de un mismo .jigsawproject."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Cómo elegir la densidad de piezas ideal para tu cama láser y tu público",
+      "bestFitTitle": "Mantente en 12–100 piezas (celdas de 28–50 mm) cuando",
+      "bestFitItems": [
+        "cortes contrachapado, madera de tilo o acrílico colado de 3–6 mm en láseres de diodo de escritorio o CO2 de 40W–60W",
+        "fabriques libros de firmas de boda, tableros infantiles, material didáctico o puzzles de animales con silueta",
+        "busques cero cuellos rotos y tiempos de máquina ágiles de 3 a 12 minutos por tablero"
+      ],
+      "otherFitTitle": "Sube a 150–500+ piezas (celdas de 18–25 mm) cuando",
+      "otherFitItems": [
+        "uses cartón gris laminado de 1,8–2,5 mm, MDF denso o chapa noble fina con una lente CO2 de distancia focal corta",
+        "tu área de trabajo láser admita con holgura planchas de 450–600 mm con buena extracción de humos y aire asistido"
+      ]
+    },
+    "faq": [
+      {
+        "question": "¿Por qué un puzzle rectangular de «500 piezas» suele tener 504 piezas?",
+        "answer": "El número 500 solo se factoriza cerca de celdas cuadradas como 25 × 20, lo que impone un formato fijo 5:4. Compuestos cercanos como 504 (24 × 21 o 28 × 18) y 108 (12 × 9) encajan con proporciones fotográficas 4:3 y 3:2 manteniendo piezas casi cuadradas."
+      },
+      {
+        "question": "¿Cuál es el tamaño mínimo seguro de pieza para contrachapado de 3 mm en corte láser?",
+        "answer": "En contrachapado de tilo o abedul de 3 mm, mantener un ancho nominal de pieza de al menos 24–30 mm asegura que el cuello de la pestaña quede en torno a 3,2–4,5 mm, suficiente para resistir roturas transversales a la veta."
+      },
+      {
+        "question": "¿Puedo descargar cuadrículas SVG predimensionadas de 12, 24, 48 y 100 piezas para probar en mi máquina?",
+        "answer": "Sí. Descarga gratis las 8 plantillas geométricas SVG de corte único —incluidas 2×2 (60×60 mm), 12 pzs (200×150 mm), 24 pzs (240×160 mm), hexágono de 36 pzs, 48 pzs (320×240 mm) y 100 pzs (300×300 mm)— en nuestra página de Plantillas SVG gratis."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Tablas de kerf en madera y acrílico",
+        "description": "Relaciona el ancho de celda elegido con el espesor mínimo seguro del cuello según material."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Guía paso a paso de puzzle láser",
+        "description": "Recorrido completo desde el contorno cerrado hasta la prueba 2×2 y ediciones multitamaño."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Plantillas SVG gratis de corte único",
+        "description": "Descarga los SVG de corte único de 2×2, 12, 24, hexágono 36, 48 y 100 piezas."
+      }
+    ],
+    "labels": {
+      "home": "Inicio",
+      "help": "Centro de ayuda",
+      "contents": "En esta página",
+      "breadcrumbs": "Ruta de navegación",
+      "highlights": "Claves de dimensionado",
+      "faq": "Preguntas frecuentes",
+      "related": "Seguir explorando",
+      "ctaTitle": "Ajusta tamaños de cuadrícula y cantidad de piezas en Mac, iPad y iPhone",
+      "ctaDescription": "Descarga JigsawDesigner en el App Store. Prueba 5 generaciones gratis; Premium desbloquea generación ilimitada y exportación SVG.",
+      "ctaLabel": "Ver en el App Store"
+    }
+  }
+}

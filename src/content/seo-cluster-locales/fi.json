@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Yksileikkaus-palapeli-SVG-opas: estä laserreunojen tuplapalaminen",
+    "seoTitle": "Yksileikkaus-palapeli SVG -opas Laserleikkureille",
+    "seoDescription": "Opi miksi jaetut yksileikkaus-Bezier-palapeli-SVG:t estävät tuplavedon hiiltymisen, väljän kerfin ja hitaat leikkausajat LightBurnissa, xToolissa ja Glowforgessa.",
+    "eyebrow": "Laserin vektoriopas",
+    "intro": "Jos laserleikatut puu- tai akryylipalapelin palat nousevat kennopöydältä mustunein liitoskauloin ja helisevällä sovituksella, syynä ovat lähes aina palakohtaiset päällekkäiset vektorimonikulmiot. Näin jaettu yksileikkaus-SVG-geometria korjaa ongelman juurestaan.",
+    "directAnswer": {
+      "label": "Lyhyt vastaus",
+      "text": "Yksileikkaus-palapeli-SVG tallentaa jokaisen kahden vierekkäisen palan välisen sisärajan yhtenä jaettuna kuutiollisena Bezier-polkuna kahden päällekkäisen suljetun palaääriviivan sijaan. Koska lasersäde kulkee jokaisen sisäsauman yli kerran kahden sijaan, yksileikkaus-SVG:t leikkaavat noin 40%–48% nopeammin, poistavat tuplapolton savun ohuista liitoskauloista ja säilyttävät napakan yhden kerfin istuvuuden LightBurnissa, xTool Creative Spacessa ja Glowforgessa."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "JigsawDesigner 1.6.0 -piirtoalue, jossa generoidut yksileikkaus-sisäpolut ovat siististi Tasot-paneelissa",
+      "caption": "JigsawDesigner luo jaetut sisäiset leikkauspolut erillään suljetusta ulkorajasta muokattavan SVG-ryhmän sisään."
+    },
+    "highlights": [
+      "Yksi jaettu vektoripolku per sisäsauma — ei päällekkäisiä kaksoisviivoja polttamassa samaa puuta kahdesti",
+      "Selkeä tasojako sisäisten leikkausviivojen (leikataan ensin) ja ulkoreunan (leikataan viimeisenä) välillä",
+      "Tarkasteltavissa jopa 3200% zoomilla Pisteiden muokkauksella JigsawDesignerissa Macilla, iPadilla ja iPhonella",
+      "Ilmainen ladattava 2×2 kerf-testikortti & 12–100 palan yksileikkaus-SVG:t valmiina välittömään testiin"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Miksi palakohtaiset suljetut SVG-monikulmiot pilaavat laserleikatut palapelit",
+        "paragraphs": [
+          "Kuvapankit ja peligrafiikkatyökalut piirtävät yleensä jokaisen palapelin palan omana suljettuna muotonaan, jotta paloja voi siirrellä erilleen ruudulla. Näytöllä 48 suljetun palan ruudukko näyttää täysin samalta kuin oikea leikkauskaava — kunnes lähetät sen CO2- tai diodilaserille.",
+          "Jokaisella sisäreunalla palan A oikea reuna sijaitsee täsmälleen samoissa X/Y-koordinaateissa kuin palan B vasen reuna. Ellei leikkausohjelma poista vastakkaisia kuutiollisia käyriä virheettömästi, laser ampuu kahdesti jokaiseen sisäiseen liitoskaulaan: kaksinkertainen lämpöenergia polttaa kapeat puukuidut, leventää leikkausrakoa ja jättää tahmean pihkasavun suojateipatun kuvan päälle."
+        ],
+        "specTable": {
+          "caption": "Mitattu työpajavaikutus: jaettu yksileikkaus-SVG vs. palakohtaiset suljetut monikulmiot (48 palaa, 320×240 mm levy)",
+          "headers": [
+            "Lasertuotannon tekijä",
+            "Jaettu yksileikkaus-sisä-SVG",
+            "Päällekkäiset suljetut monikulmiot",
+            "Miksi sillä on merkitystä"
+          ],
+          "rows": [
+            [
+              "Sisäsauman ajokerrat",
+              "14 yhtenäistä jaettua polkua (1 ajo/sauma)",
+              "96 päällekkäistä palareunaa (2 ajoa/sauma)",
+              "Poistaa ylimääräisen lämpökuorman haurailta kauloilta"
+            ],
+            [
+              "Todellinen kerf-rako (3 mm lehmusvaneri)",
+              "0.12–0.18 mm yhden säteen kerf",
+              "0.22–0.34 mm leventynyt paloura",
+              "Pitää kootut osiot napakoina ilman murenevia kauloja"
+            ],
+            [
+              "Arvioitu laserpään kulkumatka",
+              "~3.6 metriä kokonaispolkua",
+              "~6.4 metriä kokonaispolkua (+78% lisämatkaa)",
+              "Lähes puolittaa koneajan sarjatilauksissa"
+            ],
+            [
+              "Leikkausjärjestyksen hallinta",
+              "#internal-cutlines ensin → #outer-boundary viimeisenä",
+              "Pala kerrallaan putoaminen siirtää levyä kesken ajon",
+              "Levy pysyy suorassa ilmapuhalluksen alla"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Lataa varmennetut yksileikkaus-aloitus-SVG:t & 2×2 kerf-kortti"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Yksileikkausrakenteen ja leikkausjärjestyksen varmistus ennen laserin käynnistystä",
+        "paragraphs": [
+          "JigsawDesigner 1.6.0:ssa generoidut palapelin leikkausviivat palautuvat suoraan Tasot-paneeliin jäsenneltyinä, muokattavina vektoripolkuina läpinäkymättömän lukitun lohkon sijaan. Voit piilottaa ja näyttää ulkorajan sekä sisäisten leikkausviivojen ryhmän erikseen, zoomata jopa 3200%:iin tarkastaaksesi saumojen liittymisen kaareviin reunoihin ja viedä siistin SVG-geometrian.",
+          "Kun tuot palapeli-SVG:n LightBurniin, xTool Creative Spaceen tai Glowforgeen, tee kolme 15 sekunnin tarkistusta: varmista fyysinen leveys ja korkeus millimetreinä (korjaten mahdollisen 72 DPI vs. 96 DPI -oletuksen), tarkista että jokainen leikkaustaso on Line/Cut eikä Fill/Engrave, ja aseta sisäiset leikkausviivat ennen ulkokehää."
+        ],
+        "bullets": [
+          "Leikkaa sisäsaumat ensin, kun ympäröivä raakalevy pitää työkappaleen litteänä kennopöydällä.",
+          "Aja ilmainen 60 × 60 mm 2×2 laserin kerf-kalibrointikortti aina vaihtaessasi vanerierää tai suojateippiä.",
+          "Pidä koristekaiverrukset tai painon kohdistusmerkit lukittuina erillisissä värikoodatuissa ryhmissä."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "JigsawDesigner 1.6.0:n Pisteiden muokkaus -näkymä tarkastelemassa yksileikkaus-Bezier-ankkureita ja kahvoja",
+          "caption": "Zoomaa jopa 3200%:iin Pisteiden muokkauksessa tarkastaaksesi yksittäiset Bezier-ankkurit ja liitoskaulan varan."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Milloin yksileikkaus-SVG on välttämätön ja milloin tarvitaan erilliset palat",
+      "bestFitTitle": "Käytä jaettuja yksileikkaus-SVG-tiedostoja (JigsawDesigner)",
+      "bestFitItems": [
+        "CO2-, diodi- ja kuitulaserleikkaukseen vanerille, lehmukselle, MDF:lle, jalopuuviilulle, valoakryylille ja pahville",
+        "Veitsi- ja pyöröteräleikkureille sekä pakkausten stanssikaavojen valmisteluun",
+        "Muotoiltuihin siluetteihin ja omiin avoimiin Bezier-liitosmalleihin Macilla, iPadilla tai iPhonella"
+      ],
+      "otherFitTitle": "Käytä erillisiä suljettuja palamuotoja vain, kun",
+      "otherFitItems": [
+        "Animoit yksittäisiä irtoavia palapelin paloja liikeanimaatio-ohjelmassa tai 2D-verkkopelissä",
+        "Levität palat tarkoituksella erilleen levylle leikataksesi kerf-kompensoidun intarsian pala kerrallaan"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Mistä tiedän, onko palapelin SVG-tiedosto aidosti yksileikkaava?",
+        "answer": "Avaa SVG JigsawDesignerissa (tai vektorieditorissasi), vaihda Pisteiden muokkaukseen tai Tasot-näkymään ja napsauta yhtä sisätappia. Jos polun siirtäminen tai piilottaminen paljastaa tyhjän taustan eikä toista identtistä viivaa sen alla, sauma on yksileikkaava."
+      },
+      {
+        "question": "Korjaako LightBurnin 'Remove Overlapping Lines' päällekkäiset suljettujen palojen Bezier-käyrät?",
+        "answer": "LightBurnin päällekkäisyyksien poisto toimii luotettavasti identtisillä suorilla janoilla, mutta vastakkaissuuntaiset kuutiolliset Bezier-käyrät tai pienet liukulukujen pyöristyserot pääsevät usein suodatuksen läpi ja leikkautuvat silti kahdesti. Aidolla yksileikkaus-SVG-geometrialla ongelmaa ei synny lainkaan."
+      },
+      {
+        "question": "Voinko testata yksileikkaus-SVG:tä laserillani ilmaiseksi heti?",
+        "answer": "Kyllä. Lataa Ilmaiset SVG-mallit -sivultamme 60 × 60 mm 2×2 laserin kerf-kalibrointikortti, 36 palan kuusikulmio ja 12–100 palan tyhjät yksileikkaus-SVG:t ilman rekisteröitymistä."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Puun & akryylin kaula- ja kerf-opas",
+        "description": "Millimetritaulukot liitoskaulan leveydelle ja palakoolle 2–6 mm puulle, akryylille ja kartongille."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Laserleikatun palapelin SVG-työnkulku",
+        "description": "Kattava esitarkistus JigsawDesignerista LightBurniin, xTooliin ja Glowforgeen."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Ilmaiset yksileikkaus-SVG-mallit",
+        "description": "Lataa 8 geometrista yksileikkaus-SVG:tä ja 4 JigsawDesigner 1.6.0 -vientiä."
+      }
+    ],
+    "labels": {
+      "home": "Etusivu",
+      "help": "Ohjekeskus",
+      "contents": "Tällä sivulla",
+      "breadcrumbs": "Murupolku",
+      "highlights": "Keskeiset huomiot",
+      "faq": "Usein kysytyt kysymykset",
+      "related": "Jatka tutustumista",
+      "ctaTitle": "Generoi siistit yksileikkaus-palapeli-SVG:t Macilla, iPadilla & iPhonella",
+      "ctaDescription": "Lataa JigsawDesigner App Storesta. Kokeile 5 ilmaista generointia; päivitä Premiumiin rajatonta generointia ja SVG-vientiä varten.",
+      "ctaLabel": "Katso App Storessa"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Muotoiltujen siluettipalapelien tekijä: eläimet, sydämet, ympyrät & logot",
+    "seoTitle": "Muotopalapeli & Siluettipalapeli — Omat SVG-rajat",
+    "seoDescription": "Luo muotoiltuja palapelin SVG-leikkausviivoja eläin-, sydän-, ympyrä-, kuusikulmio- ja logosiluettien sisään Macilla, iPadilla & iPhonella JigsawDesignerilla.",
+    "eyebrow": "Ei-suorakulmainen palapelisuunnittelu",
+    "intro": "Useimmat verkon palapeliskriptit pakottavat jokaisen työn tavalliseen nelikulmaiseen kehykseen. JigsawDesignerin natiivi C++-moottori jakaa mielivaltaiset suljetut vektorisiluetit — eläimet, kasvit, sydämet, kuusikulmiot, maskotit ja bränditunnukset — muokattaviksi toisiinsa lukittuviksi SVG-leikkausviivoiksi.",
+    "directAnswer": {
+      "label": "Lyhyt vastaus",
+      "text": "Ei-suorakulmaisen muotopalapelin SVG:n luomiseksi piirrä tai tuo yksi suljettu vektoriääriviiva (kuten eläinsiluetti, sydän, ympyrä tai tunnus) JigsawDesigner 1.6.0:aan Macilla, iPadilla tai iPhonella. Aseta Grid Size, Tavoiteltu palamäärä ja liitosten minimietäisyys niin, että kapeat ulokkeet pysyvät kestävinä, generoi leikkausviivat ja hienosäädä terävät reunakulmat Pisteiden muokkauksessa ennen SVG-vientiä."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "JigsawDesigner 1.6.0 -työtila, jossa lukittuvat leikkausviivat on generoitu epäsäännöllisen lohikäärmesiluetin sisään",
+      "caption": "Generoi lukittuvat SVG-leikkausviivat suoraan monimutkaisten orgaanisten siluettien sisään ja hienosäädä jokainen ankkuri piirtoalueella."
+    },
+    "highlights": [
+      "Toimii minkä tahansa yksittäisen suljetun SVG-ääriviivan kanssa — ympyrät, sydämet, kuusikulmiot, eläimet, kartat tai logot",
+      "Piirrä ääriviivat suoraan Bezier-, Kynä (Apple Pencil -tuki)-, Ympyrä-, Suorakulmio- tai Monikulmio-työkaluilla",
+      "Palautuu muokattavana Tasot-ryhmänä, jotta reunaliitoksia voi säätää jopa 3200% zoomilla",
+      "Tallenna pääsiluetit .jigsawproject-paketteihin ja tuota 24, 48 tai 100 palan versiot nopeasti"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Eläin-, sydän- ja logoääriviivojen valmistelu kestäviä reunapaloja varten",
+        "paragraphs": [
+          "Epäsäännölliset siluetit tuovat kaksi geometrista haastetta, joita suorakulmaisissa laudoissa ei esiinny: kapeat ulokkeet (kuten lohikäärmeen siivet, kanin korvat tai kirjainten ohuet varret) sekä jyrkät viistot kaaret, joissa sisäinen ruudukkoviiva voi kohdata ulkoreunan hauraassa 20 asteen kiilassa.",
+          "Ennen kuin napsautat Generoi, vertaa ääriviivan kapeinta kohtaa tavoiteltuun palaleveyteen. Kun tasoitat automaattisen jäljityksen rosoiset mikropisteet ja pidät sisäiset silmä- tai kaiverrusyksityiskohdat lukitulla viitetasolla, generaattori näkee yhden siistin suljetun ulkorajan."
+        ],
+        "specTable": {
+          "caption": "Muotoiltujen siluettiääriviivojen valmistelu- ja parametriopas",
+          "headers": [
+            "Siluettityyppi",
+            "Tärkein geometrinen huomio",
+            "Suositeltu parametrisäätö",
+            "Tarkistus Pisteiden muokkauksessa"
+          ],
+          "rows": [
+            [
+              "Ympyrä / pyöreä medaljonki",
+              "Matalat reunaviipaleet ylä- jaetanapojen lähellä",
+              "Maltillinen Grid Size + tasapainoinen min. liitosetäisyys",
+              "Varmista että uloimmat saumat kohtaavat kaaren 75°–90° kulmassa"
+            ],
+            [
+              "Sydän / kasvinlehti",
+              "Yläosan lovi & terävä alakärki",
+              "Sijoita ruudukko tai säädä palamäärä niin että kärki on yksi ehjä pala",
+              "Tarkista loven liittymä yli 800% zoomilla"
+            ],
+            [
+              "Eläin- / maskottisiluetti",
+              "Kapeat korvat, hännät, jalat tai sarvet",
+              "Varmista ulokkeen leveys >= 1.2× palaleveys tai levennä ulkorajaa",
+              "Poista tai yhdistä ohuen raajan poikki osuva pikkusauma"
+            ],
+            [
+              "Kuusikulmio / geometrinen merkki",
+              "Kuusi 120° kulmaa & viistot suorat sivut",
+              "Sovita Grid Size vastakkaisten sivujen väliin; kasvata min. liitosetäisyyttä",
+              "Varmista ettei mikään liitoskaula ahtaudu kuusikulmion kärkeen"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Lataa Sydän-ääriviiva, 9 palan Ympyrä, 36 palan Kuusikulmio & Lohikäärme-SVG:t"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Kaarevien reunaristeysten viimeistely Pisteiden muokkauksessa",
+        "paragraphs": [
+          "Huolella viimeistellyn laserleikatun muotopalapelin erottaa raa'asta automaattiajosta se, kuinka siististi sisäsaumat asettuvat muotoillulle ulkoreunalle. Koska JigsawDesigner ei koskaan lukitse generoituja polkuja, kolmekymmentä sekuntia Pisteiden muokkauksessa riittää siirtämään reunaliitosta muutaman millimetrin sivuun tiukasta mutkasta tai loiventamaan Bezier-tangenttia niin, että jokainen reunapala tuntuu harkitulta ja kestävältä."
+        ],
+        "bullets": [
+          "Säilytä lukittu kopio alkuperäisestä koskemattomasta siluettitasosta .jigsawproject-tiedoston sisällä.",
+          "Yhdistä orgaaniset siluetit omiin avoimiin liitosprofiileihin (kuten Lehti-käyrään) yhtenäisiä teemajulkaisuja varten.",
+          "Koeleikkaa kapeat siluettiulokkeet ensin hukkapalaan varmistaaksesi, ettei mikään katkea paloja irrotettaessa."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner toiminnassa natiivisti iPadilla vektoripalapelin käyrien ja tasojen muokkauksessa",
+          "caption": "Luonnostele tai tuo omat siluetit iPadilla tai Macilla, generoi leikkausviivat ja hienosäädä reuna-ankkurit."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Muotosiluettien ominaisuudet & rehelliset rajat",
+      "bestFitTitle": "JigsawDesigner on parhaimmillaan",
+      "bestFitItems": [
+        "Muokattavien lukittuvien SVG-saumojen luonnissa suljettujen ei-suorakulmaisten ääriviivojen sisään (eläimet, sydämet, ympyrät, merkit)",
+        "Omien siluettien ja omien avointen Bezier-liitostyylien yhdistämisessä Macilla, iPadilla ja iPhonella",
+        "Generoinnin jälkeisessä Pisteiden muokkauksessa kohdissa, joissa sisäviivat kohtaavat monimutkaisia kaaria"
+      ],
+      "otherFitTitle": "Nykyiset rajaukset, jotka on hyvä tietää",
+      "otherFitItems": [
+        "Kuviomaisten Whimsy-palojen automaattista sijoittelua sisäruudukkoon ei automatisoida — piirrä tai sijoita omat sisäkuviot käsin",
+        "Avoimia rakoja sisältävät ääriviivat on suljettava yhdeksi yhtenäiseksi ulkopoluksi ennen generointia"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Voinko tuoda eläin- tai logo-SVG:n Illustratorista, Affinitystä tai Inkscapesta?",
+        "answer": "Kyllä. Vie tai tallenna ulkosiluetti yhtenä suljettuna SVG-polkuna, tuo se JigsawDesigner 1.6.0:aan Macilla, iPadilla tai iPhonella, valitse suljettu ääriviiva ja generoi muokattavat leikkausviivat sen sisään."
+      },
+      {
+        "question": "Miksi tuomani siluetti ei generoinut leikkausviivoja?",
+        "answer": "Tarkista Tasot-paneeli ja zoomaa päätepisteisiin Pisteiden muokkauksella: yleisin syy on useista irrallisista janoista koostuva avoin ääriviiva tai yhdistelmäpolku, jossa on ylimääräisiä sisäsaarekkeita. Yhdistä tai yksinkertaista ulkoreuna ensin yhdeksi suljetuksi poluksi."
+      },
+      {
+        "question": "Onko muotoiltuja palapeliesimerkkejä ladattavissa ja tutkittavissa?",
+        "answer": "Kyllä. Ilmaiset SVG-mallit -sivullamme on aidot JigsawDesigner 1.6.0:sta viedyt Lohikäärme- ja Hedelmä-leikkausviivat sekä 9 palan Ympyrä, 36 palan Kuusikulmio ja suljettu Sydän-aloitusääriviiva."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Palapeligeneraattori",
+        "description": "Yleiskatsaus natiiviin C++-leikkausviivagenerointiin ja parametrien säätöön."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Omat Bezier-liitosmallit",
+        "description": "Yhdistä muotosiluetit orgaanisiin tai leveäkaulaisiin tappiprofiileihin."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Ilmaiset muoto- & ruudukko-SVG-mallit",
+        "description": "Lataa Lohikäärme-, Hedelmä-, Kuusikulmio-, Ympyrä- ja Sydän-SVG:t."
+      }
+    ],
+    "labels": {
+      "home": "Etusivu",
+      "help": "Ohjekeskus",
+      "contents": "Tällä sivulla",
+      "breadcrumbs": "Murupolku",
+      "highlights": "Keskeiset ominaisuudet",
+      "faq": "Usein kysytyt kysymykset",
+      "related": "Jatka tutustumista",
+      "ctaTitle": "Muuta mikä tahansa suljettu SVG-siluetti omaksi palapeliksi",
+      "ctaDescription": "Lataa JigsawDesigner Macille, iPadille tai iPhonelle. Sisältää 5 ilmaista generointia; Premium avaa rajattoman generoinnin ja SVG-viennin.",
+      "ctaLabel": "Katso App Storessa"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Puu- ja akryylipalapelien liitoskaulan, palakoon & leikkausraon (kerf) viitetaulukot",
+    "seoTitle": "Puu- & Akryylipalapelin Liitoskaula- & Kerf-taulukot",
+    "seoDescription": "Käytännön millimetritaulukot laserleikatuille puu-, vaneri-, MDF-, akryyli- ja kartonkipalapeleille: minimi palaleveys, kaulasuhde, kerf ja 2×2-testit.",
+    "eyebrow": "Materiaali- & liitosopas",
+    "intro": "Tappiprofiili, joka tuntuu napakalta 2 mm laminoidussa kartongissa, halkeaa syiden suuntaisesti 5 mm koivuvanerissa tai murtuu hauraassa 3 mm valoakryylissä. Mitoita palaruudukot ja omat liitosmallit näillä millimetritaulukoilla ennen kokonaisten levyjen leikkaamista.",
+    "directAnswer": {
+      "label": "Materiaalimitoituksen nyrkkisääntö",
+      "text": "Pidä palapelin kapein liitoskaula vähintään 1.0×–1.3× materiaalin paksuisena — eikä koskaan alle 2.8–3.5 mm 3 mm vanerilla tai alle 4.0–5.0 mm 4–6 mm puulla ja valoakryylillä. Tyypillinen CO2-/diodilaserin kerf poistaa 0.08–0.22 mm jaetuilta yksileikkaussaumoilta; varmista istuvuus aina 60 × 60 mm 2×2-testipalalla identtisellä suojateipillä ja liimalla ennen koko laudan ajoa."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "JigsawDesigner 1.6.0:n Mallieditori säätämässä avoimia Bezier-kahvoja leveämpää liitoskaulaa varten",
+      "caption": "Muotoile leveäkaulaiset puuprofiilit tai terävät ohuen levyn nupit JigsawDesignerin Mallieditorissa ja tallenna ne uudelleenkäytettäviksi SVG-malleiksi."
+    },
+    "highlights": [
+      "Millimetritaulukko liitoskaulan leveydelle ja pienimmälle palakoolle 6 yleiselle lasermateriaalille",
+      "Selkeä kuvaus siitä, miten jaettu yksileikkaus-kerf vaikuttaa palojen kokoamistuntumaan",
+      "60 sekunnin 2×2-kalibrointirutiini ilmaisella 60 × 60 mm testikortillamme",
+      "Materiaalikohtaiset avoimet Bezier-liitosprofiilit jaettavissa Macin, iPadin ja iPhonen välillä"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Suositeltu palakoko, liitoskaulan leveys ja laserin kerf materiaaleittain",
+        "paragraphs": [
+          "Puun syysuunta ja akryylin hauraus määräävät, kuinka pieneksi palapeliruudukon voi turvallisesti viedä. Vaneri ja massiivilehmus halkeavat herkästi, kun kapea liitoskaula kulkee pintaviilun syiden suuntaisesti, kun taas valoakryyli ei halkea syiden mukaan mutta murtuu terävissä sisänurkissa, jos Bezier-käyrät kapenevat liian jyrkästi.",
+          "Käytä alla olevaa mitoitustaulukkoa sovittaaksesi levypaksuutesi realistisiin minimipalaleveyksiin ja liitoskaulan mittoihin JigsawDesignerissa."
+        ],
+        "specTable": {
+          "caption": "Laserleikatun palapelin materiaalin, palaleveyden ja pienimmän liitoskaulan viitetaulukko",
+          "headers": [
+            "Materiaali & paksuus",
+            "Tyypillinen yksileikkaus-kerf",
+            "Suositeltu palaleveys",
+            "Pienin turvallinen kaulaleveys"
+          ],
+          "rows": [
+            [
+              "1.8–2.2 mm laminoitu pahvi / harmaapahvi",
+              "0.08–0.14 mm",
+              "18–28 mm (klassinen pöytäpalapeli)",
+              "2.4–3.2 mm (18%–22% sivusta)"
+            ],
+            [
+              "3.0 mm lehmus- / koivulaser-vaneri",
+              "0.11–0.18 mm",
+              "24–38 mm",
+              "3.2–4.5 mm (20%–25% sivusta)"
+            ],
+            [
+              "3.0 mm tiheä MDF / kovalevy",
+              "0.12–0.20 mm",
+              "22–35 mm",
+              "3.0–4.2 mm (tasalaatuinen, ei syyhalkeamaa)"
+            ],
+            [
+              "4.0–5.0 mm jalopuuviilutettu vaneri",
+              "0.15–0.24 mm",
+              "32–50 mm",
+              "4.5–6.5 mm (leveä pyöristetty kaula)"
+            ],
+            [
+              "6.0 mm paksu taapero- / lahjapuu",
+              "0.18–0.28 mm",
+              "45–75 mm (reilut tukevat palat)",
+              "6.5–9.0 mm (loiva nuppiprofiili)"
+            ],
+            [
+              "3.0 mm valoakryyli (suojateipattu)",
+              "0.10–0.18 mm (sulanut kiiltävä reuna)",
+              "28–45 mm",
+              "4.0–5.5 mm (pehmeät kaaret, ei teräviä taitteita)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Kalibroi istuvuus 60 sekunnissa 2×2-testipalalla",
+        "paragraphs": [
+          "Jaetulla yksileikkaussaumalla laserohjelman tavallinen ulospäin suuntautuva 'kerf offset' ei auta — yhden yhteisen viivan siirto vasemmalle tekee palasta A leveämmän ja samalla palasta B täsmälleen yhtä paljon kapeamman! Sen sijaan yksileikkauspalapelin istuvuus perustuu kapeaan säteen leikkausrakoon (tarkka polttovälikorkeus, puhdas linssi, yksi siisti veto oikealla nopeudella/teholla) ja sopusuhtaiseen Bezier-nupin levennykseen.",
+          "Lataa ilmainen `60 × 60 mm` 2×2 laserin kerf-kalibrointikortti SVG:nä (tai rajaa 4 palan kulma `.jigsawproject`-tiedostostasi), leikkaa se suojateipatun levysi hukkanurkasta ja tarkista kolme fyysistä merkkiä: siisti irtoaminen ilman naputtelua, ei ruskeaa savuvuotoa teipin alle ja poikkisyinen kaulan taivutuskestävyys."
+        ],
+        "bullets": [
+          "Testaa aina siirtopaperi tai UV-tulostettu laminaatti valmiiksi kiinnitettynä — pintakerrokset muuttavat laserin fokusta ja kerf-leveyttä.",
+          "Käytä valoakryylille matalapaineista ilmapuhallusta ja laajasäteisiä Bezier-kahvoja Mallieditorissa jännityssäröjen estämiseksi.",
+          "Tallenna erikseen nimetyt liitosmallit (`3mm-Koivu-Klassinen.svg`, `5mm-Lapset-LeveaKaula.svg`, `3mm-Akryyli-Pehmea.svg`) JigsawDesigneriin."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Lataa ilmainen 60 × 60 mm 2×2 laserin kerf-testi-SVG"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Laske palamäärä & fyysiset levymitat"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Milloin geometriaa säädetään JigsawDesignerissa vs. laser-CAM:ssa",
+      "bestFitTitle": "Säädä JigsawDesignerissa, kun",
+      "bestFitItems": [
+        "Liitoskaulat murtuvat puunsyiden suuntaisesti tai halkovat akryyliä → levennä kaulakäyrää Mallieditorissa tai kasvata Grid Size -arvoa",
+        "Tapit ahtautuvat liian lähelle kulmia → nosta liitosten minimietäisyyttä Projektiparametreissa",
+        "Haluat selvästi erilaisen tappimuodon 3 mm koivulle kuin 6 mm lasten laudoille"
+      ],
+      "otherFitTitle": "Säädä LightBurnissa / xToolissa / Glowforgessa, kun",
+      "otherFitItems": [
+        "Saumat ovat leveitä ja pahasti hiiltyneitä → tarkista linssin fokus, nosta ajonopeutta, vältä hitaita tuplavetoja ja tarkista ilmapuhallus",
+        "Kennopöydän heijastus tahraa raakapuun taustan → nosta levy nastoille tai käytä kevyesti tarttuvaa suojateippiä"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Pitäisikö LightBurnin Kerf Offset ottaa käyttöön yksileikkaus-palapeli-SVG:ssä?",
+        "answer": "Ei — jaetulla sisäisellä yksileikkausviivalla poikkeama siirtää viivaa toisen viereisen palan sisään vastapalan kustannuksella sen sijaan, että se kompensoisi molempia puolia. Tiukemman yksileikkaussovituksen saat kohdistamalla tarkan polttovälikorkeuden, käyttämällä hienompaa linssiä ja muotoilemalla syvemmän nuppikaaren JigsawDesignerin Mallieditorissa."
+      },
+      {
+        "question": "Mikä puu sopii parhaiten laserleikattuihin palapeleihin?",
+        "answer": "3 mm laserlaatuinen lehmusvaneri, onteloton koivuvaneri laserystävällisellä sisäliimalla (fenoli-/ulkoliima hiiltyy tummemmaksi) sekä tiheä MDF/kovalevy leikkautuvat tasaisimmin ilman säteen pysäyttäviä liimataskuja."
+      },
+      {
+        "question": "Miksi akryylipalapelin tapit halkeavat helpommin kuin puu?",
+        "answer": "Valettu ja suulakepuristettu akryyli ovat loviherkkiä muoveja: mikä tahansa terävä taite tai kapea kaula keskittää taivutusjännityksen paloja yhteen painettaessa. Käytä pehmeitä, laajasäteisiä kuutiollisia Bezier-kahvoja ja vähintään 4.0–5.5 mm kaulaleveyttä 3 mm akryylillä."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Yksileikkaus-laser-SVG-opas",
+        "description": "Miksi jaetut sisäiset Bezier-polut leikkaavat siistimmin ja nopeammin kuin suljetut palamonikulmiot."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Omat avoimet liitosmallit",
+        "description": "Rakenna ja tallenna materiaalikohtaiset Bezier-tappiprofiilit Macilla, iPadilla ja iPhonella."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Ilmainen 2×2 kerf-testi & tyhjät SVG:t",
+        "description": "Lataa 60 × 60 mm 2×2-kalibrointikortti ja 12–100 palan mallit."
+      }
+    ],
+    "labels": {
+      "home": "Etusivu",
+      "help": "Ohjekeskus",
+      "contents": "Tällä sivulla",
+      "breadcrumbs": "Murupolku",
+      "highlights": "Tärkeimmät suositukset",
+      "faq": "Usein kysytyt kysymykset",
+      "related": "Jatka tutustumista",
+      "ctaTitle": "Suunnittele materiaalille mitoitetut liitosprofiilit Apple-laitteilla",
+      "ctaDescription": "Lataa JigsawDesigner Macille, iPadille tai iPhonelle. Sisältää 5 ilmaista generointia; Premium avaa rajattoman generoinnin ja SVG-viennin.",
+      "ctaLabel": "Katso App Storessa"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner vs. selaimen palapeli-SVG-generaattorit: tekninen vertailu",
+    "seoTitle": "JigsawDesigner vs. Online Palapeli-SVG-generaattorit",
+    "seoDescription": "Vertaa JigsawDesigneria (natiivi Mac-, iPad- & iPhone-sovellus) ilmaisiin selaimen palapeli-SVG-generaattoreihin ja CAD-lisäosiin 7 käytännön kriteerillä.",
+    "eyebrow": "Työkaluvertailu",
+    "intro": "Ilmaiset yhden sivun verkkoskriptit riittävät mainiosti, kun tarvitset perussuorakulmion kerran vuodessa. Tässä on objektiivinen tekninen vertailu siitä, mihin ilmaiset selainskriptit pysähtyvät — ja mitä natiivi vektorityöpöytä avaa tekijöille, opettajille ja käsityöverstaille.",
+    "directAnswer": {
+      "label": "Vertailun yhteenveto",
+      "text": "Selainpohjaiset palapeli-SVG-generaattorit toimivat nopeasti suorakulmaisissa rivit × sarakkeet -latauksissa kiinteillä matemaattisilla tappikäyrillä, mutta niistä puuttuvat ei-suorakulmaiset siluetit, omat Bezier-liitosmallit, generoinnin jälkeinen pistemuokkaus ja projektitallennus. JigsawDesigner 1.6.0 on natiivi Mac-, iPad- ja iPhone-sovellus, joka yhdistää C++-monimuotogeneroinnin, 3200% zoomin SVG-vektorieditorin, Tasot, Pisteiden muokkauksen ja .jigsawproject-paketit (5 ilmaista kokeilugenerointia; Premium $12.99/kk tai $99.99/v)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "JigsawDesigner 1.6.0:n natiivi macOS-palapelityötila, jossa näkyvät Tasot, Tarkastaja ja leikkausviivasäätimet",
+      "caption": "Natiivi macOS-, iPadOS- ja iOS-vektorityötila, joka yhdistää palapeligeneroinnin, omat liitosmallit ja Pisteiden muokkauksen."
+    },
+    "highlights": [
+      "Vapaat suljetut SVG-siluetit (eläimet, logot, sydämet, kuusikulmiot) vs. pelkkiin suorakulmioihin rajatut verkkolomakkeet",
+      "Avoimen polun Bezier-liitosmallieditori vs. kiinteät matemaattiset satunnaissäätimet",
+      "Generoinnin jälkeiset Tasot + 3200% Pisteiden muokkaus samassa sovelluksessa",
+      "Offline-käyttö natiivisti Macilla, iPadilla ja iPhonella uudelleenkäytettävillä .jigsawproject-arkistoilla"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Rinnakkaisvertailu: JigsawDesigner vs. selainskriptit vs. työpöytäohjelmien lisäosat",
+        "paragraphs": [
+          "Palapelin leikkausviivatyökaluja vertailevat tekijät punnitsevat yleensä kolmea vaihtoehtoa: ilmaisia verkkosivujen SVG-skriptejä (kuten Draradech-tyylisiä suorakulmaisia JavaScript-generaattoreita), yleiskäyttöisten vektoriohjelmien laajennuksia (kuten Inkscape- tai Illustrator-skriptejä) sekä erikoistunutta natiivia palapelieditoria kuten JigsawDesigner.",
+          "Alla oleva taulukko vertaa kaikkia kolmea työnkulkua seitsemällä ominaisuudella, jotka ratkaisevat päivittäisessä laserleikkauksessa ja kaavatyössä."
+        ],
+        "specTable": {
+          "caption": "Kolmen työnkulun vertailu: JigsawDesigner 1.6.0 vs. ilmaiset selainskriptit vs. työpöytälisäosat",
+          "headers": [
+            "Ominaisuus",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Ilmaiset selaimen SVG-skriptit",
+            "Työpöydän vektorilaajennukset / skriptit"
+          ],
+          "rows": [
+            [
+              "Ulkorajan muodot",
+              "Mikä tahansa suljettu SVG-siluetti (eläimet, sydämet, logot, ympyrät, monikulmiot, suorakulmiot)",
+              "Vain suorakulmiot (ja satunnaiset kiinteät ympyrät)",
+              "Yleensä suorakulmainen ruudukko; vaatii käsityönä Boolen leikkauksen muodoille"
+            ],
+            [
+              "Oma tappi- / liitosmuoto",
+              "Visuaalinen avoin Bezier-mallieditori SVG-tuonnilla ja -viennillä",
+              "Kiinteä nuppikaava numeerisilla satunnais- ja kokosäätimillä",
+              "Kovakoodatut skriptiarvot; muutoin käsin piirto jokaiselle reunalle"
+            ],
+            [
+              "Pistemuokkaus generoinnin jälkeen",
+              "Sisäänrakennettu Pisteiden muokkaus, Tasot, numeeriset muunnokset & 1%–3200% zoom",
+              "Ei mitään — vie staattisen tiedoston suoraan",
+              "Muokattavissa isäntäohjelmassa tietokoneella (ei natiivia iPad/iPhone-työnkulkua)"
+            ],
+            [
+              "Jaetut yksileikkaussaumat",
+              "Kyllä — siisti muokattava vektorileikkausryhmä",
+              "Vaihtelee (osa tuottaa yksileikkauksen, osa suljetut palasilmukat)",
+              "Vaihtelee kolmannen osapuolen skriptin ylläpidon mukaan"
+            ],
+            [
+              "Projektien versioarkisto",
+              "Itsenäiset .jigsawproject-tiedostot, jotka säilyttävät tasot & upotetut SVG-kuvat",
+              "Ei tallennettua projektitilaa selainvälilehden sulkeuduttua",
+              "Isäntäsovelluksen oma dokumenttitiedosto"
+            ],
+            [
+              "Tuetut laitteet & offline-käyttö",
+              "Natiivi macOS, iPadOS (Apple Pencil) ja iOS ilman verkkoyhteyttä",
+              "Mikä tahansa selain (vaatii sivulatauksen; hiirikeskeinen)",
+              "Vain tietokoneiden käyttöjärjestelmät"
+            ],
+            [
+              "Hinnoittelu",
+              "Ilmainen lataus ja 5 ilmaista generointia; Premium $12.99/kk tai $99.99/v",
+              "Ilmainen",
+              "Ilmainen lisäosa tai maksullinen isäntäohjelmiston tilaus"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Miksi generoinnin jälkeinen Pisteiden muokkaus säästää tunteja asiakastöissä",
+        "paragraphs": [
+          "Yksinkertaisessakin palapelissä automaattiruudukko sijoittaa toisinaan tapin suoraan muotokuvan silmän kohdalle, ahtautuu logon kirjaimeen tai kaventaa reunapalan kaarevalla rajalla. Staattisessa selainlatauksessa kahden sauman korjaaminen tarkoittaa raaka-SVG:n tuontia toiseen vektoriohjelmaan, nimeämättömien polkujen etsimistä ja Bezier-päätepisteiden liittämistä käsin.",
+          "JigsawDesignerissa generointi ja vektorimuokkaus tapahtuvat samalla piirtoalueella: näytä viitekuvataso, siirrä tai muotoile häiritsevä sauma Pisteiden muokkauksessa, tallenna `.jigsawproject`-arkisto ja vie valmis SVG."
+        ],
+        "bullets": [
+          "Tarvitsetko ilmaisen suorakulmaisen tai kuusikulmaisen ruudukon heti? Lataa 8 varmennettua yksileikkaus-SVG-malliamme Ilmaiset SVG-mallit -sivulta.",
+          "Kokeile JigsawDesignerin natiivia C++-moottoria omilla SVG-ääriviivoillasi App Storen lataukseen sisältyvillä 5 ilmaisella generoinnilla."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Hae ilmaiset tyhjät yksileikkaus-SVG:t & 2×2 kerf-testikortti"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Tutustu JigsawDesignerin sisäänrakennettuun SVG-vektorieditoriin"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Rehellinen suositus: valitse oikea työkalu projektiisi",
+      "bestFitTitle": "Valitse JigsawDesigner, kun",
+      "bestFitItems": [
+        "Työskentelet Macilla, iPadilla tai iPhonella ja teet muotopalapelejä, omia liitostyylejä tai usean koon tuotesarjoja",
+        "Haluat asettaa viitekuvan Tasot-paneeliin ja hienosäätää yksittäisiä Bezier-ankkureita ennen leikkausta",
+        "Arvostat natiivia offline-suorituskykyä ja itsenäisiä .jigsawproject-versioarkistoja"
+      ],
+      "otherFitTitle": "Ilmainen selainskripti (tai ilmainen SVG-kirjastomme) riittää, kun",
+      "otherFitItems": [
+        "Tarvitset tänään vain yhden tavallisen 12, 24, 48 tai 100 palan suorakulmaisen ruudukon (lataa omamme ilmaiseksi ilman kirjautumista)",
+        "Työskentelet pelkästään Windowsilla tai Linuxilla ilman Macia, iPadia tai iPhonea"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Voinko kokeilla JigsawDesigneria omalla SVG-muodollani ennen maksamista?",
+        "answer": "Kyllä. Lataa JigsawDesigner App Storesta Macille, iPadille tai iPhonelle — se sisältää 5 ilmaista palapeligenerointia, jotta voit tuoda oman suljetun SVG-ääriviivasi, kokeilla omia liitosmalleja ja tutkia muokattavia leikkausviivoja piirtoalueella ennen Premium-tilausta rajattomaan generointiin ja SVG-vientiin."
+      },
+      {
+        "question": "Toimiiko JigsawDesigner Windowsilla tai Androidilla?",
+        "answer": "JigsawDesigner on rakennettu natiivisti Applen alustoille (Mac, iPad ja iPhone). Windows- ja Linux-tekijät voivat silti ladata ja käyttää kaikkia 12 ilmaista SVG-tiedostoa Ilmaiset SVG-mallit -sivullamme LightBurnissa, Inkscapessa tai missä tahansa leikkaustyönkulussa."
+      },
+      {
+        "question": "Voiko JigsawDesigner avata ja muokata selaimen palapeligeneraattorien luomia SVG-tiedostoja?",
+        "answer": "Kyllä. Voit tuoda tavallisia vektori-SVG-tiedostoja JigsawDesigner 1.6.0:aan, tarkastella polkuja Tasot-paneelissa, säätää ankkureita Pisteiden muokkauksella ja viedä päivitetyn SVG-geometrian."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Muotoiltujen siluettipalapelien tekijä",
+        "description": "Katso miten eläin-, sydän- ja logoääriviivoista syntyy lukittuvia palapelejä."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Natiivi Applen SVG-palapelieditori",
+        "description": "Tutustu Tasoihin, Bezier-työkaluihin, Pisteiden muokkaukseen ja 3200% zoomiin."
+      },
+      {
+        "href": "/pricing",
+        "title": "JigsawDesigner-tilaukset & ilmainen kokeilu",
+        "description": "Lue lisätiedot 5 ilmaisesta generoinnista ja App Storen Premium-tilauksesta."
+      }
+    ],
+    "labels": {
+      "home": "Etusivu",
+      "help": "Ohjekeskus",
+      "contents": "Tällä sivulla",
+      "breadcrumbs": "Murupolku",
+      "highlights": "Vertailun kohokohdat",
+      "faq": "Usein kysytyt kysymykset",
+      "related": "Jatka tutustumista",
+      "ctaTitle": "Kokeile 5 ilmaista palapeligenerointia Macilla, iPadilla tai iPhonella",
+      "ctaDescription": "Lataa JigsawDesigner App Storesta. Ajantasainen hinta ja saatavuus näkyvät oman alueesi App Storessa.",
+      "ctaLabel": "Katso App Storessa"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Palapelin palamäärän, rivit × sarakkeet -ruudukon & levykoon viiteopas",
+    "seoTitle": "Palapelin Palamäärä, Ruudukko & Kokotaulukko-opas",
+    "seoDescription": "Viitetaulukot, jotka yhdistävät palapelin palamäärät (12–500 palaa) rivit × sarakkeet -ruudukoihin, valmiisiin millimetrimittoihin ja turvallisiin palaleveyksiin.",
+    "eyebrow": "Mitoitus- & ruudukko-opas",
+    "intro": "Miksi niin monessa kaupallisessa '100 palan' tai '500 palan' palapelissä on todellisuudessa 96, 108 tai 504 palaa? Koska siistit suorakulmaiset ruudukot jakautuvat kokonaisiin riveihin × sarakkeisiin lähes neliömäisillä palasoluilla. Valitse tarkat mitat ja JigsawDesignerin Grid Size näiden taulukoiden avulla.",
+    "directAnswer": {
+      "label": "Nopea mitoituskaava",
+      "text": "Tasapainoisia paloja varten tähtää lähes neliömäisiin ruudukkosoihin, joissa palaleveys = levyn leveys ÷ sarakkeet ja palakorkeus = levyn korkeus ÷ rivit pysyvät kuvasuhteessa 1:1–1.25:1. Pidä yksittäisen palan leveys >= 40–60 mm taapero- ja 6 mm puupalapeleissä, 25–38 mm tavallisissa 3 mm laserleikatuissa puulahjoissa ja 18–24 mm aikuisten 100–500 palan laminoiduissa pahvipalapeleissä."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "JigsawDesigner 1.6.0:n Projektiparametrit-paneeli, jossa näkyvät Grid Size, Target Piece Count ja Min/Max Slot Distance -liukusäätimet",
+      "caption": "Säädä Grid Size, Tavoiteltu palamäärä sekä liitosten minimi- ja maksimietäisyys JigsawDesignerin Projektiparametreissa."
+    },
+    "highlights": [
+      "Tarkka rivit × sarakkeet -jakotaulukko 4 palan kerf-testipaloista aina 504 palan levyihin",
+      "Valmiit millimetrimitat sovitettuna yleisille A4-, 300×300 mm-, xTool- ja Glowforge-laserpöydille",
+      "Palaleveyden turvarajat, jotta liitoskaulat kestävät puussa, akryylissä ja kartongissa",
+      "Miten Tavoiteltu palamäärä ja Grid Size toimivat yhdessä ei-suorakulmaisissa silueteissa"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Yleiset palamäärät, rivit × sarakkeet ja valmiit levymitat",
+        "paragraphs": [
+          "Kun suunnittelet 3:2-, 4:3- tai 1:1-kuvasuhteen valokuvalle, levyn mittasuhteita vastaava rivi-sarakepari estää venyneet kapeat palat, jotka katkeavat keskeltä. Kun tarkistat lisäksi valmiin leveyden ja korkeuden yleisiä pöytälasereita vasten (kuten `300 × 300 mm`, `320 × 240 mm` tai Glowforgen `490 × 275 mm` työalue), vältät viime hetken pienentämisen, joka kutistaisi liitoskaulat alle turvarajan."
+        ],
+        "specTable": {
+          "caption": "Palapeliruudukon jaon, levykoon ja yksittäisen palan mittojen viitematriisi",
+          "headers": [
+            "Kokoluokka & tarkka palamäärä",
+            "Ruudukko (Sar × Riv)",
+            "Suositeltu levykoko (mm)",
+            "Nimellinen solukoko & kohderyhmä"
+          ],
+          "rows": [
+            [
+              "Kerf-kalibrointipala (4 palaa)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · 60 sek laserin kerf- & tappitesti"
+            ],
+            [
+              "Taapero / paksu puu (12 palaa)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (tai 240 × 180 mm)",
+              "50 × 50 mm · 4–6 mm vaneri & pienet lapset"
+            ],
+            [
+              "Kuvalahja / luokkahuone (24 palaa)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (mahtuu A4-aihioon)",
+              "40 × 40 mm · 3–4 mm puu- tai akryylilahjat"
+            ],
+            [
+              "A4-laserin pöytäpalapeli (48 palaa)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Tasapainoinen perheen puupalapeli"
+            ],
+            [
+              "Keskikokoinen neliö / tarjotin (64–81 palaa)",
+              "8 × 8 tai 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Mahtuu 300 × 300 mm diodi-/CO2-pöydille"
+            ],
+            [
+              "Klassinen 100 palan neliö (100 palaa)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · 3 mm koivu-/lehmusvaneri tai MDF"
+            ],
+            [
+              "Vaakakuva 100-luokka (96 tai 108 palaa)",
+              "12 × 8 (3:2) tai 12 × 9 (4:3)",
+              "360 × 240 mm tai 360 × 270 mm",
+              "30 × 30 mm · Vastaa 3:2 / 4:3 -valokuvia"
+            ],
+            [
+              "Keräily 250-luokka (252 palaa)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Leveä laserpöytä (Glowforge / CO2)"
+            ],
+            [
+              "Haaste 500-luokka (504 palaa)",
+              "24 × 21 (8:7) tai 28 × 18 (14:9)",
+              "520 × 455 mm tai 560 × 360 mm",
+              "20–21.6 mm · Ohut 1.8–2.2 mm pahvi / tarkka CO2-linssi"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Lataa valmiit 2×2, 12, 24, 36-hex, 48 & 100 palan SVG:t"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Palamäärän arviointi ympyrä-, sydän- ja eläinsiluettien sisällä",
+        "paragraphs": [
+          "Muotoiltu siluetti peittää vain osan — **täyttöasteensa** — ulommasta `L × K` -rajausnelikulmiostaan. Ympyrä täyttää `78.5%` (`π/4`) neliömäisestä rajauslaatikostaan, säännöllinen kuusikulmio `86.6%`, sydän noin `65%–70%`, ja siivekäs lohikäärme tai sarvipäinen peura saattaa täyttää vain `35%–50%` ulkorajastaan.",
+          "JigsawDesignerissa täyttöastetta ei tarvitse laskea käsin: aseta **Target Piece Count** haluamaasi loppumäärään ja säädä **Grid Size** pitämään sisäsolujen leveys materiaalipaksuudelle sopivana, tarkista sitten ryhmä Tasot-paneelissa ja kokeile muita tiheyksiä hetkessä."
+        ],
+        "bullets": [
+          "Kun pienennät vietyä SVG-tiedostoa leikkausohjelmassa, jaa pienin liitoskaulan leveys samalla skaalauskertoimella, jotta kaulat pysyvät >= 3.0 mm 3 mm puulla.",
+          "Monista master-.jigsawproject-tiedostosi pitääksesi 24, 48 ja 100 palan tuoteversiot siististi erillään."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "JigsawDesigner 1.6.0 -piirtoalue, jossa näkyvät tuodun SVG-ääriviivan mitat ja selkeä muokattava vektorihierarkia",
+          "caption": "Tarkista objektin tarkat mitat Tarkastajassa ja vertaa useita palatiheyksiä samassa .jigsawproject-tiedostossa."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Oikean palatiheyden valinta laserpöydällesi ja kohderyhmällesi",
+      "bestFitTitle": "Pysy 12–100 palassa (28–50 mm solut), kun",
+      "bestFitItems": [
+        "Leikkaat 3–6 mm vaneria, lehmusta tai valoakryyliä pöytädiodilla tai 40W–60W CO2-laserilla",
+        "Valmistat häävieraskirjoja, taaperolautoja, oppimispelejä tai muotoiltuja eläinpalapelejä",
+        "Haluat nolla katkennutta liitoskaulaa ja nopeat 3–12 minuutin leikkausajat per levy"
+      ],
+      "otherFitTitle": "Nosta 150–500+ palaan (18–25 mm solut), kun",
+      "otherFitItems": [
+        "Käytät 1.8–2.5 mm laminoitua harmaapahvia, tiheää MDF:ää tai ohutta jalopuuviilua lyhytpolttovälisellä CO2-linssillä",
+        "Laserisi työalueelle mahtuvat 450–600 mm levyt tehokkaalla savunpoistolla ja ilmapuhalluksella"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Miksi suorakulmaisessa '500 palan' palapelissä on yleensä 504 palaa?",
+        "answer": "Luku 500 jakautuu lähes neliömäisiin suhteisiin vain muodossa 25 × 20, mikä pakottaa laudan 5:4-muotoon. Läheiset tulot kuten 504 (24 × 21 tai 28 × 18) ja 108 (12 × 9) sopivat yleisiin 4:3- ja 3:2-valokuviin pitäen yksittäiset palat lähes neliömäisinä."
+      },
+      {
+        "question": "Mikä on pienin turvallinen palakoko 3 mm vanerille laserleikkurilla?",
+        "answer": "3 mm lehmus- tai koivuvanerilla nimellisen palaleveyden pitäminen vähintään 24–30 millimetrissä varmistaa, että liitoskaula pysyy noin 3.2–4.5 mm leveänä — kestäen murtumatta pintaviilun syiden poikki."
+      },
+      {
+        "question": "Voinko ladata valmiiksi mitoitetut 12, 24, 48 ja 100 palan SVG-ruudukot testattavaksi omalla laserillani?",
+        "answer": "Kyllä. Lataa kaikki 8 geometrista yksileikkaus-SVG-mallia — mukaan lukien 2×2 (60×60 mm), 12 palaa (200×150 mm), 24 palaa (240×160 mm), 36 palan kuusikulmio, 48 palaa (320×240 mm) ja 100 palaa (300×300 mm) — ilmaiseksi Ilmaiset SVG-mallit -sivultamme."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Puun & akryylin kaula- ja kerf-taulukot",
+        "description": "Sovita valitsemasi soluleveys pienimpään turvalliseen kaulapaksuuteen materiaaleittain."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Vaiheittainen laserpalapeliopas",
+        "description": "Kokonaisopas suljetusta ääriviivasta 2×2-hukkapalatestiin ja erikokoisiin versioihin."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Ilmaiset yksileikkaus-SVG-mallit",
+        "description": "Lataa 2×2, 12, 24, 36-hex, 48 ja 100 palan yksileikkaus-SVG:t."
+      }
+    ],
+    "labels": {
+      "home": "Etusivu",
+      "help": "Ohjekeskus",
+      "contents": "Tällä sivulla",
+      "breadcrumbs": "Murupolku",
+      "highlights": "Mitoituksen ydinkohdat",
+      "faq": "Usein kysytyt kysymykset",
+      "related": "Jatka tutustumista",
+      "ctaTitle": "Säädä tarkat ruudukkokoot & palamäärät Macilla, iPadilla & iPhonella",
+      "ctaDescription": "Lataa JigsawDesigner App Storesta. Kokeile 5 ilmaista generointia; Premium avaa rajattoman generoinnin ja SVG-viennin.",
+      "ctaLabel": "Katso App Storessa"
+    }
+  }
+}

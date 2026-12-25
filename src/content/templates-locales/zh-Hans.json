@@ -2,14 +2,14 @@
   "navLabel": "免费 SVG 模板库",
   "homeCardEyebrow": "免费矢量模板资源",
   "homeCardTitle": "免费拼图 SVG 模板下载",
-  "homeCardDescription": "免费下载 12、24、48、100 片单线切割空白拼图 SVG、圆形与心形轮廓，以及 JigsawDesigner 1.6.0 真实导出示例与卡槽轮廓。",
-  "seoTitle": "免费拼图 SVG 模板下载（12–100 片与异形轮廓）",
-  "seoDescription": "免费下载可编辑空白拼图 SVG 模板（12、24、48、100 片、圆形、心形外框）及 JigsawDesigner 1.6.0 真实导出的切割线与卡槽路径。",
+  "homeCardDescription": "免费下载 2×2 激光刀缝测试卡、36 片六边形、12–100 片单线共边空白拼图 SVG、圆形与心形轮廓，以及 JigsawDesigner 1.6.0 导出示例。",
+  "seoTitle": "免费单线拼图 SVG 模板与 2×2 激光刀缝测试卡",
+  "seoDescription": "免费下载 8 款单线共边一刀切拼图 SVG 模板（2×2 激光刀缝测试卡、36 片六边形、12–100 片网格、圆形、心形外框）及 JigsawDesigner 1.6.0 导出切割线与卡槽路径。",
   "eyebrow": "免费 SVG 模板库",
   "title": "免费可编辑拼图 SVG 模板下载",
-  "intro": "免费获取结构清晰的单线切割空白拼图模板、闭合异形起始外框，以及来自 JigsawDesigner 1.6.0 的真实导出 SVG。你可以直接在矢量软件中检查路径，或导入到 Mac、iPad、iPhone 版 JigsawDesigner 中重新生成任意片数与卡槽风格。",
+  "intro": "免费获取结构清晰的单线共边一刀切几何拼图模板（含 60 × 60 mm 2×2 激光刀缝校准测试卡与 36 片正六边形网格）、闭合异形起始外框，以及来自 JigsawDesigner 1.6.0 的真实导出 SVG。你可在任意矢量软件中检查路径，或将外框与卡槽轮廓导入 Mac、iPad、iPhone 版 JigsawDesigner 生成自定义片数。",
   "starterHeading": "空白几何拼图 SVG 模板与闭合外框",
-  "starterIntro": "矩形与圆形模板将外边界（#111827）与内部共享单线 Bezier 切割路径（#1A66CC）分图层组织，避免相邻拼片重复切割；心形模板提供干净的闭合外框，便于直接导入生成自定义片数。",
+  "starterIntro": "每款矩形、六边形与圆形文件均将外边界（#111827）与内部共享单线 Bezier 互锁切割路径（#1A66CC）分层组织，使相邻拼片共边仅切割一次而非重复两次；心形模板则提供干净的闭合外框，便于导入后按任意片数密度细分。",
   "exportedHeading": "JigsawDesigner 1.6.0 真实导出示例与卡槽轮廓",
   "exportedIntro": "查看 JigsawDesigner 1.6.0 在不规则轮廓上真实生成的切割线 SVG，并下载两个可直接导入模板编辑器的开放路径卡槽轮廓。",
   "guideHeading": "如何自定义并预检这些拼图 SVG 模板",
@@ -26,13 +26,31 @@
     "structure": "图层结构",
     "source": "来源",
     "usageNoteTitle": "矢量几何使用说明",
-    "usageNoteBody": "本页所有模板仅提供可编辑的 SVG 矢量切割线几何，不包含特定机器的功率、速度或切缝参数。正式切割材料前，请务必在下游切割软件中核对单位、物理尺寸、描边规则，并用余料做小样测试。",
+    "usageNoteBody": "本页所有模板仅提供可编辑的 SVG 矢量切割线几何，不包含特定机器的功率、速度或刀缝参数。正式切割整张板材前，请务必在下游切割软件中核对单位、物理尺寸与描边规则，并用边角料运行 2×2 测试卡试切。",
     "ctaTitle": "需要自定义片数、异形外框或专属卡槽形状？",
     "ctaDescription": "在 Mac、iPad 或 iPhone 上使用 JigsawDesigner 1.6.0 导入任意闭合 SVG 外框，绘制或导入开放式 Bezier 卡槽模板，并在生成后继续做节点微调。内置 5 次免费生成，Premium 解锁无限生成与 SVG 导出。",
     "ctaLabel": "前往 App Store 下载 JigsawDesigner",
-    "ctaAria": "前往 App Store 下载 JigsawDesigner"
+    "ctaAria": "前往 App Store 下载 JigsawDesigner",
+    "shareHeading": "分享或引用这些单线共边 SVG 模板",
+    "shareIntro": "在 Instructables、Reddit 或创客社区分享你的激光切割拼图作品？一键复制下方 Markdown 署名链接：",
+    "copyShareBtn": "复制 Markdown 链接",
+    "copiedLabel": "已复制到剪贴板",
+    "copyFailedLabel": "复制失败"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "2×2 激光刀缝校准测试卡 SVG",
+      "summary": "紧凑型 60 × 60 mm 4 片单线共边试切样卡，用于在正式切割整板前，以木板或亚克力余料快速校准激光刀缝（Kerf）、烟熏焦痕与卡扣颈部松紧度。",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "60×60 毫米正方形内的 4 片 2×2 激光刀缝校准测试拼图 SVG，含蓝色单线共边内部接缝",
+      "sourceLabel": "单线切割起始 SVG 模板",
+      "piecesLabel": "4 片（2×2 试切样卡）",
+      "dimensionsLabel": "60 × 60 mm 有效区",
+      "structureLabel": "outer-boundary 与 internal-cutlines 分组"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
@@ -58,6 +76,19 @@
       "piecesLabel": "24 片（6×4 网格）",
       "dimensionsLabel": "240 × 160 mm 有效区",
       "structureLabel": "outer-boundary 与 internal-cutlines 分组"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "36 片正六边形拼图 SVG 模板",
+      "summary": "平顶正六边形闭合外轮廓，内部填充整齐裁剪至六条斜边的单线共边 Bezier 互锁切割线。",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "正六边形单线共边拼图 SVG 模板，内部 Bezier 互锁切割线干净收尾于六条外边框",
+      "sourceLabel": "单线切割起始 SVG 模板",
+      "piecesLabel": "六边形内 36 片",
+      "dimensionsLabel": "208 × 180 mm 六边形",
+      "structureLabel": "六边形外框 + 裁剪内部切割线"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. 为什么单线共享路径对切割至关重要",
       "body": "许多普通图形会把每一片拼图导出为独立的闭合多边形，导致相邻接缝处存在两条完全重合的线条。激光或刻字刀会在同一位置重复走刀两次，造成切缝偏宽、边缘烧焦或细颈断裂。",
       "bullets": [
-        "本页矩形与圆形起始模板均将内部切割线整理为连续单线路径（#internal-cutlines）。",
+        "本页矩形、六边形与圆形起始模板均将内部切割线整理为连续单线共边路径（#internal-cutlines）。",
         "外框单独放在 #outer-boundary 分组中，方便在下游切割软件里先切内部再切外轮廓。"
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. 下游切割前的单位、尺寸与试切预检",
+      "title": "3. 先切 2×2 刀缝测试卡并核对物理单位",
       "body": "不同矢量与激光软件对无单位 SVG 的默认换算不同（96 DPI、72 DPI 或 1 单位 = 1 mm），正式加工前务必先做尺寸校验。",
       "bullets": [
         "导入下游切割软件后第一时间核对整体宽高，若软件按像素 DPI 解释请按目标毫米尺寸等比缩放。",
-        "先在同材质边角料上截取 2×2 局部测试卡扣松紧与颈部强度，再切整张板材。"
+        "先在同材质边角料上试切 60 × 60 mm 的 2×2 激光刀缝校准测试卡，验证实际夹板、MDF、亚克力或灰板厚度下的拼片松紧与颈部强度，再切割整张板材。"
       ]
     }
   ],
   "faq": [
     {
       "question": "这些空白拼图 SVG 模板可以免费下载吗？",
-      "answer": "可以。本页 6 个几何起始模板和 4 个 JigsawDesigner 1.6.0 导出示例均可直接免费下载，无需注册账号。"
+      "answer": "可以。本页全部 8 个几何起始 SVG 模板和 4 个 JigsawDesigner 1.6.0 导出示例均可直接免费下载，无需注册账号。"
     },
     {
       "question": "缩放这些 SVG 模板会影响曲线平滑度吗？",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "单线共边激光拼图 SVG 指南",
+      "description": "了解为什么单线共享内部路径能在 LightBurn、xTool 与 Glowforge 中避免二次灼烧。"
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "木质与亚克力卡扣刀缝参数表",
+      "description": "按板材查阅推荐卡扣颈宽比例、最小单块尺寸与 2×2 试切校准参考。"
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "异形轮廓拼图生成器",
+      "description": "在动物剪影、心形、圆形与品牌徽标闭合轮廓内生成互锁切割线。"
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "自定义卡槽模板",
       "description": "在模板编辑器中绘制、导入并复用开放路径 Bezier 连接轮廓。"
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "拼图刀模生成器",
-      "description": "深入了解外轮廓、共享切割线、凸榫凹口结构与矢量细修流程。"
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "激光切割拼图 SVG 工作流",
-      "description": "将导出的 SVG 交给下游激光切割软件前的完整预检清单。"
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "激光切割拼图分步指南",
-      "description": "从准备闭合边界到生成、点编辑和下游验证的完整步骤。"
     }
   ]
 }

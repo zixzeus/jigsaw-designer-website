@@ -295,6 +295,115 @@ summary::-webkit-details-marker {
 }
 @media (max-width: 359px) {
   .site-shell { width: calc(100% - 2.5rem); }
-  .home-title { font-size: 2.125rem; }
   .section-title { font-size: 1.875rem; }
+  .home-title { font-size: 2.125rem; }
+}
+
+/* Accessible container-responsive engineering spec tables & copy feedback widget */
+.jd-table-region {
+  container-type: inline-size;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 0.9rem;
+  background: var(--background);
+}
+.jd-responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  text-align: start;
+}
+.jd-responsive-table caption {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--background-secondary);
+  font-weight: 600;
+  text-align: start;
+  color: var(--foreground);
+}
+.jd-responsive-table th,
+.jd-responsive-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: top;
+}
+.jd-responsive-table thead th {
+  background: var(--background-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.jd-responsive-table tbody tr:last-child th,
+.jd-responsive-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.jd-responsive-table tbody th[scope="row"] {
+  font-weight: 600;
+  color: var(--foreground);
+}
+@container (width < 560px) {
+  .jd-responsive-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .jd-responsive-table,
+  .jd-responsive-table tbody,
+  .jd-responsive-table tr,
+  .jd-responsive-table th,
+  .jd-responsive-table td {
+    display: block;
+    width: 100%;
+  }
+  .jd-responsive-table tbody tr {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .jd-responsive-table tbody th[scope="row"] {
+    padding: 0 0 0.45rem;
+    border-bottom: 0;
+    font-size: 0.9375rem;
+  }
+  .jd-responsive-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 42%) minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.35rem 0;
+    border-bottom: 0;
+  }
+  .jd-responsive-table tbody td:nth-child(2)::before { content: var(--col-2, ""); font-weight: 600; color: var(--muted-foreground); }
+  .jd-responsive-table tbody td:nth-child(3)::before { content: var(--col-3, ""); font-weight: 600; color: var(--muted-foreground); }
+  .jd-responsive-table tbody td:nth-child(4)::before { content: var(--col-4, ""); font-weight: 600; color: var(--muted-foreground); }
+  .jd-responsive-table tbody td:nth-child(5)::before { content: var(--col-5, ""); font-weight: 600; color: var(--muted-foreground); }
+}
+
+.jd-copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.jd-copy-tip {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 0.45rem);
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.jd-copy-btn[data-copied] + .jd-copy-tip,
+.jd-copy-btn[data-failed] + .jd-copy-tip {
+  opacity: 1;
 }

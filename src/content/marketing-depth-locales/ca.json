@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "Generador de Trencaclosques i Línies de Tall SVG",
     "seoDescription": "Genera línies de tall de trencaclosques SVG editables des de qualsevol contorn tancat al Mac, iPad i iPhone. Ajusta peces, plantilles d’encaix i nodes.",
+    "directAnswer": {
+      "label": "Resposta ràpida",
+      "text": "JigsawDesigner 1.6.0 és un generador natiu de trencaclosques per a Mac, iPad i iPhone que construeix línies de tall SVG editables de tall únic dins de qualsevol contorn vectorial tancat — no només rectangles. Pots ajustar el Nombre de peces desitjat, la Quadrícula de generació, la distància mín./màx. d’encaix i plantilles d’encaix Bezier obertes reutilitzables, i polir cada àncora fins al 3200% de zoom abans d’exportar l’SVG (inclou 5 generacions gratuïtes; Premium desbloqueja generació il·limitada i exportació SVG)."
+    },
+    "fitGuidance": {
+      "heading": "Quan convé JigsawDesigner i quan s’adapta millor una altra eina",
+      "bestFitTitle": "Tria JigsawDesigner quan necessitis",
+      "bestFitItems": [
+        "Línies de tall de trencaclosques SVG editables generades dins de siluetes personalitzades no rectangulars (animals, logotips, cercles, ornaments) i també rectangles",
+        "Perfils d’encaix Bezier de traçat obert, Capes i ajust de nodes amb Edició de nodes en una sola app nativa per a Mac, iPad i iPhone",
+        "Arxius .jigsawproject autònoms per retocar la densitat de peces o cantonades concretes al llarg de diverses revisions"
+      ],
+      "otherFitTitle": "Fes servir una altra eina quan requereixis",
+      "otherFitItems": [
+        "Un joc interactiu de navegador on els usuaris resolen trencaclosques digitals en pantalla en comptes d’exportar vectors de tall",
+        "Codi G directe de màquina, controladors de potència/velocitat làser o formats de document diferents d’SVG"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -16,14 +34,49 @@
           "Comprova els elements estrets (com orelles, cues o tiges fines) respecte a la Quadrícula de generació perquè les peces siguin resistents en tallar-les.",
           "Aïlla il·lustracions decoratives o capes de referència bloquejant-les o ocultant-les abans d’executar el generador trencaclosques."
         ],
+        "specTable": {
+          "caption": "Matriu de control dels paràmetres de generació a JigsawDesigner",
+          "headers": [
+            "Paràmetre del generador",
+            "Efecte geomètric en les línies de tall",
+            "Quan augmentar-lo",
+            "Quan reduir-lo"
+          ],
+          "rows": [
+            [
+              "Nombre de peces desitjat",
+              "Fixa la densitat global de subdivisió dins del contorn tancat",
+              "Taulers físics grans o edicions de repte per a adults",
+              "Trencaclosques infantils, fusta massissa gruixuda o extremitats estretes"
+            ],
+            [
+              "Quadrícula de generació (Grid Size)",
+              "Controla l’espaiat base de les cel·les sobre contorns irregulars",
+              "Contraxapat o acrílic de 4–6 mm que exigeix colls amples",
+              "Cartolina de kerf fi o taulers compactes de 100+ peces"
+            ],
+            [
+              "Distància mín. / màx. d’encaix",
+              "Protegeix el marge entre pestanyes i cantonades veïnes",
+              "Evitar colls escanyats prop de corbes tancades de la silueta",
+              "Permetre encaixos al llarg d’arestes internes més curtes"
+            ],
+            [
+              "Plantilla d’encaix oberta",
+              "Substitueix trams interns rectes per la teva corba Bezier",
+              "Perfil de coll ample per a fusta i jocs infantils",
+              "Fulla orgànica o bulb clàssic per a trencaclosques d’exposició"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Descarrega contorns d’inici i plantilles SVG en blanc gratuïtes"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "Consulta la referència completa de paràmetres de generació"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "Explora els fluxos de trencaclosques amb silueta personalitzada"
           }
         ]
       },
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "Generador de Troquel de Trencaclosques SVG",
     "seoDescription": "Dissenya troquels de trencaclosques amb línies de tall SVG editables, perfils d’encaix Bezier reutilitzables, Capes i Edició de nodes al Mac, iPad i iPhone.",
+    "directAnswer": {
+      "label": "Resposta ràpida",
+      "text": "Un troquel de trencaclosques net separa el perímetre exterior tancat de les juntes interiors compartides de tall únic perquè el feix làser, el troquel rotatiu o la ganiveta d’arrossegament recorrin cada vora de peça una sola vegada en lloc de tallar dos cops polígons superposats. JigsawDesigner 1.6.0 genera grups vectorials editables al Mac, l’iPad i l’iPhone amb plantilles Bezier obertes i inspecció de nodes al 3200%."
+    },
+    "fitGuidance": {
+      "heading": "Abast del troquel i lliurament a producció posterior",
+      "bestFitTitle": "Utilitza JigsawDesigner per produir",
+      "bestFitItems": [
+        "Geometria de troquel SVG compartida de tall únic dins de contorns rectangulars, circulars, de cor o de marca",
+        "Colls de pestanya Bezier coherents i reutilitzables adaptats a cartró, til·ler, contraxapat o acrílic",
+        "Capes de tall SVG verificades a punt per alinear sobre el sagnat gràfic al teu programari de maquetació o CAM"
+      ],
+      "otherFitTitle": "Completa posteriorment al teu programari de maquetació / CAM",
+      "otherFitItems": [
+        "Separacions de color CMYK d’impremta, marques de tall/sagnat i ponts de subjecció per a fleixos d’acer",
+        "Velocitat, potència làser, assistència d’aire i compensació de kerf específiques de la màquina"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -76,14 +147,44 @@
           "Revisa els encreuaments ajustats al llarg de vores exteriors corbades amb Edició de nodes abans d’exportar l’SVG.",
           "Mantén les marques de registre o les capes d’impressió estrictament separades dels traçats de tall en projectes combinats d’impressió i tall."
         ],
+        "specTable": {
+          "caption": "Comparativa de troquel: traçats compartits de tall únic vs. polígons tancats apilats",
+          "headers": [
+            "Mètrica de producció",
+            "Juntes internes compartides (tall únic)",
+            "Polígons tancats apilats per peça"
+          ],
+          "rows": [
+            [
+              "Passades per junta interna",
+              "1 passada per vora compartida",
+              "2 passades superposades a cada junta interior"
+            ],
+            [
+              "Kerf làser i carbonització",
+              "Kerf net d’un sol feix (0,08–0,22 mm habitual)",
+              "Ajust folgat eixamplat + marques intenses de fum als colls"
+            ],
+            [
+              "Temps de cicle de màquina",
+              "Temps de tall de referència",
+              "Durada de tall aproximadament d’1,7× a 1,9× més llarga"
+            ],
+            [
+              "Ganiveta d’arrossegament / plòter",
+              "Una sola passada contínua per les pestanyes Bezier",
+              "La segona passada aixeca i esquinça les fibres del paper laminat"
+            ]
+          ]
+        },
         "links": [
+          {
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "Llegeix a fons la Guia SVG làser de tall únic"
+          },
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Inspecciona i descarrega exemples de troquel de tall únic en SVG"
-          },
-          {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "Revisa la verificació prèvia del tall làser trencaclosques SVG"
           }
         ]
       },
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "Tall Làser Trencaclosques SVG — Flux i Verificació",
     "seoDescription": "Prepara línies de tall de trencaclosques SVG netes a JigsawDesigner i verifica unitats, escala, ordre de tall, kerf i proves en LightBurn, xTool o Glowforge.",
+    "directAnswer": {
+      "label": "Resum de verificació làser",
+      "text": "Per obtenir trencaclosques tallats amb làser nets a LightBurn, xTool Creative Space o Glowforge, exporta línies SVG de tall únic des de JigsawDesigner, comprova immediatament les mides físiques en mil·límetres en importar (evitant desviacions de 72/96 DPI), assigna les juntes internes abans de la vora exterior i valida l’ajust del kerf amb una mostra 2×2 de 60 × 60 mm en la mateixa fusta o acrílic emmascarat."
+    },
+    "fitGuidance": {
+      "heading": "Com es combina JigsawDesigner amb el teu programari làser",
+      "bestFitTitle": "Prepara a JigsawDesigner (Mac, iPad, iPhone)",
+      "bestFitItems": [
+        "Silueta tancada a mida o marc rectangular + línies internes Bezier compartides de tall únic",
+        "Amplades de coll adequades al material mitjançant plantilles obertes pròpies i poliment amb Edició de nodes",
+        "Exportació vectorial SVG neta sense vores de tall duplicades superposades"
+      ],
+      "otherFitTitle": "Configura a LightBurn / xTool / Glowforge",
+      "otherFitItems": [
+        "Comprovació del quadre delimitador en mil·límetres i prioritat de tall per color (juntes internes primer, vora exterior al final)",
+        "Potència, velocitat, alçada focal, assistència d’aire i compensació opcional de kerf després de la prova 2×2 en retall"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -133,14 +252,43 @@
           "Revisa el nombre de nodes i elimina formes de referència ocultes o capes no destinades a tall abans d’iniciar el treball.",
           "Desactiva el gravat de farciment involuntari a les capes de tall perquè cada traçat s’executi estrictament com a tall de línia."
         ],
+        "specTable": {
+          "caption": "Llista de control d’escala SVG i ordre de tall en el programari làser més habitual",
+          "headers": [
+            "Programari de control làser",
+            "Unitat SVG assumida per defecte",
+            "Seqüència de tall recomanada",
+            "Primera comprovació en importar"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (ajustable a 72 DPI a Configuració)",
+              "Capa 01 Blava (#1A66CC) interior primer → Capa 02 Negra (#111827) exterior al final",
+              "Confirmar Amplada × Alçada en mm a la barra superior amb el cadenat actiu"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / unitats viewBox SVG",
+              "Tallar primer el grup interior → passada perimetral exterior al final",
+              "Verificar l’amplada en mm i definir el mode a Tallar (no pas Gravar)"
+            ],
+            [
+              "Glowforge App",
+              "Espai de treball SVG estàndard a 96 DPI",
+              "Ordenar la barra esquerra: línies internes per sobre de la vora exterior",
+              "Comprovar els regles respecte al tauler físic emmascarat"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Posa a prova la teva talladora amb els nostres SVG inicials gratuïts de tall únic"
+            "label": "Descarrega gratuïtament la Targeta SVG de Calibratge de Kerf Làser 2×2"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "Segueix la guia completa en 6 passos per a trencaclosques tallats amb làser"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "Consulta les taules de colls de pestanya i kerf per a fusta i acrílic"
           }
         ]
       },
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "Plantilla Trencaclosques Personalitzada i Encaixos SVG",
     "seoDescription": "Crea, importa i reutilitza plantilles d’encaix Bezier obertes a JigsawDesigner, o descarrega plantilles trencaclosques SVG gratuïtes per a Mac, iPad i iPhone.",
+    "directAnswer": {
+      "label": "Resposta ràpida",
+      "text": "A JigsawDesigner 1.6.0, una plantilla de trencaclosques personalitzada actua en dos nivells: (1) qualsevol contorn exterior SVG tancat (rectangle, cercle, cor, animal, logotip) defineix la vora del trencaclosques, i (2) una corba Bezier cúbica de traçat obert a l’Editor de plantilles defineix el perfil reutilitzable de pestanya/encaix aplicat a les arestes internes — exportable com a fitxer SVG autònom entre Mac, iPad i iPhone."
+    },
+    "fitGuidance": {
+      "heading": "Triar entre SVG inicials gratuïts i plantilles d’encaix pròpies",
+      "bestFitTitle": "Fes servir plantilles obertes personalitzades a JigsawDesigner quan",
+      "bestFitItems": [
+        "vulguis una forma d’encaix distintiva de marca (fulla, ona, pestanya ampla per a fusta o pom arrodonit infantil)",
+        "necessitis eixamplar la proporció del coll per a acrílic colat fràgil o contraxapat de 5–6 mm sense redibuixar cada junta",
+        "produeixis edicions en diverses mides (24, 48, 100+ peces) que hagin de compartir idèntic estil d’encaix"
+      ],
+      "otherFitTitle": "Descarrega els nostres SVG inicials en blanc gratuïts quan",
+      "otherFitItems": [
+        "vulguis ara mateix una targeta de prova de kerf 2×2, un hexàgon de 36 peces o una quadrícula clàssica de 12/24/48/100 peces",
+        "vulguis estudiar fitxers SVG oberts funcionals de Fulla i Arrodonit abans de dibuixar els teus"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -190,6 +356,35 @@
           "Evita bucles massa fins o traços que s’encreuin dins de la corba d’encaix, ja que podrien tallar peces en dues parts.",
           "Prova cada nou perfil personalitzat amb pocs i molts nombres de peces per comprovar com s’escala en segments curts de la vora."
         ],
+        "specTable": {
+          "caption": "Pautes de disseny de perfils d’encaix Bezier de traçat obert segons l’estil",
+          "headers": [
+            "Estil del perfil",
+            "Àncores Bezier recomanades",
+            "Proporció coll / aresta",
+            "Material més adient"
+          ],
+          "rows": [
+            [
+              "Pom arrodonit de coll ample",
+              "5–7 àncores simètriques suaus",
+              "22%–28% de la longitud d’aresta",
+              "Til·ler i bedoll 4–6 mm, taulers infantils"
+            ],
+            [
+              "Bulb clàssic de sobretaula",
+              "6–8 àncores cúbiques equilibrades",
+              "17%–22% de la longitud d’aresta",
+              "Cartró compacte 2–3 mm, MDF i cartolina laminada"
+            ],
+            [
+              "Fulla orgànica / ona asimètrica",
+              "6–9 àncores Bezier direccionals",
+              "20%–26% amb radis interns suaus",
+              "Xapa de fusta noble 3–4 mm i sets d’acrílic"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
@@ -233,6 +428,24 @@
   "svg-puzzle-editor": {
     "seoTitle": "Editor de Trencaclosques SVG i Dibuix Vectorial Apple",
     "seoDescription": "Dibuixa, importa i edita línies de tall de trencaclosques SVG amb eines Bezier, Edició de nodes, Capes, zoom 1%–3200% i .jigsawproject al Mac, iPad i iPhone.",
+    "directAnswer": {
+      "label": "Resposta ràpida",
+      "text": "JigsawDesigner 1.6.0 combina un generador de línies de tall amb un editor vectorial SVG natiu d’Apple al Mac, l’iPad i l’iPhone. En comptes d’exportar traçats bloquejats que obliguen a passar per programari CAD d’escriptori extern, cada trencaclosques generat arriba directament a Capes amb zoom de l’1% al 3200%, Edició de nodes per a àncores Bezier, transformacions numèriques i paquets .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "On destaca l’editor SVG de JigsawDesigner enfront de suites d’escriptori",
+      "bestFitTitle": "Idoni per a creadors de trencaclosques que volen",
+      "bestFitItems": [
+        "Cap pas intermedi extern: dibuixar o importar un contorn SVG, generar línies de tall i corregir àncores de vora al mateix llenç",
+        "Edició vectorial nativa amb Apple Pencil, trackpad i control tàctil al Mac, l’iPad i l’iPhone amb zoom 1%–3200%",
+        "Importació/exportació SVG neta i arxius .jigsawproject que conserven imatges de mapa de bits incrustades, degradats i màscares"
+      ],
+      "otherFitTitle": "Combina’l amb una app d’impressió / tall quan necessitis",
+      "otherFitItems": [
+        "Maquetació tipogràfica multipàgina, preimpressió CMYK o retoc fotogràfic de píxels",
+        "Control directe de maquinari sobre talladores làser, plòters de vinil o fresadores CNC"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -247,14 +460,44 @@
           "Bloqueja els gràfics de referència i alterna la visibilitat dels grups a Capes per revisar els traçats de tall completament aïllats.",
           "Treballa amb historial complet de desfer/refer mentre proves edicions de selecció múltiple o unions de contorns."
         ],
+        "specTable": {
+          "caption": "Resum d’eines d’edició vectorial a JigsawDesigner 1.6.0",
+          "headers": [
+            "Capacitat de l’editor",
+            "Controls admesos",
+            "Ús principal en el disseny de trencaclosques"
+          ],
+          "rows": [
+            [
+              "Primitives de dibuix",
+              "Bezier, Llapis (Pencil), Línia, Rectangle, Cercle, Polígon",
+              "Crear siluetes tancades a mida o corbes obertes d’encaix"
+            ],
+            [
+              "Edició de nodes i nanses",
+              "Moure àncores, tangents Bezier cúbiques, neteja de nodes",
+              "Suavitzar angles aguts al llarg de vores corbes d’animals o logos"
+            ],
+            [
+              "Zoom i Inspector",
+              "Zoom 1%–3200% + camps numèrics X/Y, Amplada/Alçada i rotació",
+              "Inspecció submil·limètrica de juntes i dimensionat exacte"
+            ],
+            [
+              "Capes i .jigsawproject",
+              "Visibilitat, bloqueig, jerarquia de grups, imatges SVG incrustades",
+              "Mantenir ordenats l’art de referència, el contorn mestre i les passades"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Descarrega SVG d’exemple per obrir-los i editar-los a JigsawDesigner"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "Llegeix la referència d’eines d’edició vectorial"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "Compara JigsawDesigner amb els generadors de trencaclosques online"
           }
         ]
       },
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "Com Fer un Trencaclosques amb Tall Làser — Guia SVG",
     "seoDescription": "Guia pas a pas per crear un trencaclosques personalitzat en SVG per a làser: contorn tancat, plantilles d’encaix, Edició de nodes, proves de kerf i revisions.",
+    "directAnswer": {
+      "label": "Resum del flux en 6 passos",
+      "text": "Per fer un trencaclosques net amb tall làser: (1) prepara un únic contorn exterior SVG tancat, (2) tria o dibuixa una plantilla d’encaix oberta adaptada al material, (3) genera juntes internes de tall únic a JigsawDesigner, (4) revisa les unions del perímetre a gran zoom amb Edició de nodes, (5) talla una mostra 2×2 de 60 × 60 mm a LightBurn/xTool/Glowforge (juntes internes abans de la vora) i (6) versiona edicions dins de .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Llista de verificació abans de tallar una planxa sencera de fusta o acrílic",
+      "bestFitTitle": "A punt per tallar la planxa completa quan",
+      "bestFitItems": [
+        "la prova 2×2 en material sobrant es desprèn netament sense forçar les peces i es manté unida en aixecar-la suaument per dues cantonades",
+        "les línies internes de tall estan assignades a una passada làser anterior al contorn perimetral exterior",
+        "l’amplada i l’alçada físiques en mil·límetres coincideixen amb la impressió muntada o el tauler en brut després d’importar l’SVG"
+      ],
+      "otherFitTitle": "Atura’t i ajusta primer a JigsawDesigner quan",
+      "otherFitItems": [
+        "els colls dels encaixos es cremen o s’esquerden seguint la veta del contraxapat (eixampla el coll a l’Editor de plantilles o puja la Quadrícula)",
+        "apareixen petites estelles punxegudes en orelles o racons estrets d’una silueta (desplaça les àncores amb Edició de nodes)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -303,14 +564,44 @@
           "Anota als registres del taller la velocitat, la potència, el nombre de passades i el gruix de material validats.",
           "Conserva la plantilla d’encaix guanyadora exportada en SVG perquè els trencaclosques futurs mantinguin el mateix ajust provat."
         ],
+        "specTable": {
+          "caption": "Guia de diagnòstic i ajust a partir de la prova de tall 2×2",
+          "headers": [
+            "Observació a la prova 2×2",
+            "Causa probable",
+            "Solució recomanada"
+          ],
+          "rows": [
+            [
+              "Els colls es trenquen o es cremen marró fosc",
+              "Coll massa estret per al gruix o junta amb passada doble",
+              "Fes servir SVG de tall únic + eixampla el coll o augmenta la Quadrícula"
+            ],
+            [
+              "Les peces ballen folgades i se separen",
+              "Kerf làser ample (lent desenfocada o passada lenta massa potent)",
+              "Revisa l’alçada focal, apuja velocitat / baixa potència o ajusta el kerf"
+            ],
+            [
+              "La fila exterior es desplaça a mig treball",
+              "La vora exterior s’ha tallat abans d’acabar les juntes internes",
+              "Situa #internal-cutlines abans d’#outer-boundary a l’ordre de tall"
+            ],
+            [
+              "Petita estella en falca en una vora corba",
+              "L’extrem de la junta talla una corba pronunciada en angle agut",
+              "Acosta l’àncora final cap a 90° perpendicular amb Edició de nodes"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Descarrega plantilles inicials gratuïtes i perfils d’encaix per practicar"
+            "label": "Descarrega la Targeta SVG de Calibratge de Kerf Làser 2×2 i quadrícules inicials"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "Aprèn a dissenyar perfils d’encaix personalitzats més resistents"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Consulta les taules de nombre de peces i dimensions de tauler"
           }
         ]
       },

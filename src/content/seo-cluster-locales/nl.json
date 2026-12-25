@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Gids voor Enkelvoudige Puzzel-SVG's: Voorkom Dubbel Inbranden bij Lasersnijden",
+    "seoTitle": "Gids Enkelvoudige Puzzel-SVG voor Lasersnijders",
+    "seoDescription": "Ontdek waarom gedeelde enkelvoudige puzzel-SVG's dubbel inbranden, ruime kerf-speling en lange snijtijden voorkomen in LightBurn, xTool en Glowforge.",
+    "eyebrow": "Vectorgeometrie voor lasersnijders",
+    "intro": "Komen je lasergesneden houten of acrylpuzzelstukjes van het honingraatbed met zwart verkoolde verbindingshalzen en een rammelende pasvorm? Dan zijn dubbele gesloten veelhoeken per stukje bijna altijd de boosdoener. Zo lost gedeelde enkelvoudige SVG-geometrie dit direct bij de bron op.",
+    "directAnswer": {
+      "label": "Kort antwoord",
+      "text": "Een puzzel-SVG met enkelvoudige snijlijnen slaat elke binnengrens tussen twee aangrenzende stukjes op als één gedeeld kubisch Bezier-pad in plaats van twee overlappende gesloten contouren. Doordat de laserstraal elke binnennaad één keer in plaats van twee keer volgt, snijden enkelvoudige SVG's circa 40%–48% sneller, verdwijnt dubbele rookaanslag op smalle halzen en blijft een strakke zaagsnede-pasvorm (kerf) behouden in LightBurn, xTool Creative Space en Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "Tekengebied in JigsawDesigner 1.6.0 met gegenereerde enkelvoudige puzzelsnijlijnen overzichtelijk in het paneel Lagen",
+      "caption": "JigsawDesigner genereert gedeelde binnensnijlijnen gescheiden van de gesloten buitenrand in een bewerkbare SVG-groep."
+    },
+    "highlights": [
+      "Eén gedeeld vectorpad per binnennaad — nul gestapelde dubbele lijnen die hetzelfde hout twee keer verbranden",
+      "Duidelijke laagscheiding tussen binnensnijlijnen (eerst snijden) en buitenste puzzelrand (als laatste snijden)",
+      "Tot 3200% zoom te controleren met Punten bewerken in JigsawDesigner op Mac, iPad en iPhone",
+      "Gratis downloadbare 2×2 kerf-testkaart & enkelvoudige SVG's voor 12–100 stukjes direct beschikbaar"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Waarom gesloten SVG-veelhoeken per stukje lasergesneden puzzels bederven",
+        "paragraphs": [
+          "Clip-artwebsites en game-exporters tekenen meestal elk puzzelstukje als een eigen gesloten vorm zodat stukjes op het scherm uit elkaar geschoven kunnen worden. Op het oog lijkt een raster van 48 gesloten stukjes identiek aan een stansvorm — totdat je het naar een CO2- of diodelaser stuurt.",
+          "Langs elke binnenrand ligt de rechterzijde van Stukje A op exact dezelfde X/Y-coördinaten als de linkerzijde van Stukje B. Tenzij je lasersoftware tegengestelde kubische curves foutloos ontdubbelt, vuurt de laser twee keer langs elke verbindingshals: dubbele hitte in smalle houtvezels, een bredere zaagsnede (kerf) en kleverig roet onder je afplaktape."
+        ],
+        "specTable": {
+          "caption": "Gemeten werkplaatseffect: gedeelde enkelvoudige SVG vs. gesloten veelhoeken (48 stukjes, 320×240 mm bord)",
+          "headers": [
+            "Productiefactor laser",
+            "Gedeelde enkelvoudige binnen-SVG",
+            "Gestapelde gesloten-veelhoek SVG",
+            "Waarom het telt"
+          ],
+          "rows": [
+            [
+              "Snijgangen op binnennaden",
+              "14 doorlopende gedeelde paden (1 gang/naad)",
+              "96 overlappende stukjesranden (2 gangen/naad)",
+              "Voorkomt dubbele hittebelasting op kwetsbare halzen"
+            ],
+            [
+              "Effectieve kerf-speling (3 mm lindehout)",
+              "0,12–0,18 mm enkelvoudige kerf",
+              "0,22–0,34 mm verwijde brandgroef",
+              "Houdt gelegde delen stevig bij elkaar zonder afbrokkelen"
+            ],
+            [
+              "Geschatte afstandsroute laserkop",
+              "~3,6 meter totale vectorlengte",
+              "~6,4 meter vectorlengte (+78% extra weg)",
+              "Halveert bijna de machinetijd bij serieproductie"
+            ],
+            [
+              "Controle over snijvolgorde",
+              "#internal-cutlines eerst → #outer-boundary laatst",
+              "Stukje-voor-stukje losvallen verschuift de plaat",
+              "Plaat blijft vlak verankerd tegen luchtondersteuning"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download gecontroleerde enkelvoudige start-SVG's & de 2×2 kerf-kaart"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Enkelvoudige opbouw en snijvolgorde controleren vóór de laserstart",
+        "paragraphs": [
+          "In JigsawDesigner 1.6.0 komen gegenereerde puzzelsnijlijnen rechtstreeks in het paneel Lagen terug als gestructureerde, bewerkbare vectorpaden in plaats van een ondoorzichtige platte groep. Je schakelt de buitencontour en binnensnijgroep los van elkaar in of uit, zoomt tot 3200% in om randaansluitingen te bekijken en exporteert schone SVG-geometrie.",
+          "Voer bij import in LightBurn, xTool Creative Space of Glowforge drie snelle controles van 15 seconden uit: controleer de fysieke breedte en hoogte in millimeters (om 72 DPI vs. 96 DPI-verschillen op te vangen), bevestig dat elke snijlaag op Lijn/Snijden staat in plaats van Vullen/Graveren en plan binnensnijlijnen vóór de buitenrand."
+        ],
+        "bullets": [
+          "Snijd eerst de binnennaden terwijl het omliggende plaatmateriaal het bord vlak op het honingraatbed houdt.",
+          "Gebruik de gratis 60 × 60 mm 2×2 Laser-Kerf Kalibratie Testkaart bij elke nieuwe partij hout of afplaktape.",
+          "Houd graveerillustraties of pasmarkeringen vergrendeld in afzonderlijk gekleurde groepen."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Weergave Punten bewerken in JigsawDesigner 1.6.0 bij controle van vloeiende enkelvoudige Bezier-ankers langs puzzelnoppen",
+          "caption": "Zoom tot 3200% in met Punten bewerken om afzonderlijke Bezier-ankers en halsruimte te inspecteren."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Wanneer enkelvoudige SVG's onmisbaar zijn vs. wanneer losse gesloten stukjes nodig zijn",
+      "bestFitTitle": "Gebruik gedeelde enkelvoudige SVG's (JigsawDesigner) voor",
+      "bestFitItems": [
+        "CO2-, diode- en fiberlasersnijden op multiplex, lindehout, MDF, edelfineer, gegoten acryl en grijskarton",
+        "Sleepmes- en rolmesplotters en de voorbereiding van stansvormen voor verpakkingen",
+        "Eigen silhouetten en open Bezier-verbindingsstijlen bewerkt op Mac, iPad of iPhone"
+      ],
+      "otherFitTitle": "Gebruik losse gesloten vormen per stukje uitsluitend wanneer",
+      "otherFitItems": [
+        "je losse uiteenvliegende puzzelstukjes animeert in motion-graphics-software of een 2D-webgame",
+        "je stukjes bewust met tussenruimte op een plaat legt om kerf-gecompenseerd inlegwerk stuk voor stuk te snijden"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Hoe zie ik of een puzzel-SVG echt enkelvoudige snijlijnen heeft?",
+        "answer": "Open de SVG in JigsawDesigner (of je vectorprogramma), kies Punten bewerken of Lagen en klik op één interne nop. Als het verplaatsen of verbergen van dat pad lege ruimte toont in plaats van een tweede identieke lijn eronder, is de naad enkelvoudig."
+      },
+      {
+        "question": "Lost 'Overlappende lijnen verwijderen' in LightBurn gestapelde Bezier-curves op?",
+        "answer": "De overlapverwijdering van LightBurn werkt betrouwbaar op rechte lijnstukken, maar tegengestelde kubische Bezier-curves met omgekeerde tekenrichting of minimale afrondingsverschillen glippen vaak door de controle en worden alsnog dubbel gesneden. Direct starten met zuivere enkelvoudige SVG-geometrie voorkomt dit volledig."
+      },
+      {
+        "question": "Kan ik nu meteen gratis een enkelvoudige SVG op mijn laser testen?",
+        "answer": "Ja. Ga naar onze pagina Gratis SVG-sjablonen om de 60 × 60 mm 2×2 Laser-Kerf Kalibratie Testkaart, de zeshoek van 36 stukjes en blanco enkelvoudige SVG's voor 12–100 stukjes zonder account te downloaden."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Halsbreedte & kerf-gids hout en acryl",
+        "description": "Millimetertabellen voor halsbreedte en stukjesformaat bij 2–6 mm hout, acryl en karton."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Lasergesneden puzzel SVG-workflow",
+        "description": "Volledige voorcontrole vanuit JigsawDesigner naar LightBurn, xTool en Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis enkelvoudige SVG-sjablonen",
+        "description": "Download 8 geometrische enkelvoudige SVG's en 4 JigsawDesigner 1.6.0-exports."
+      }
+    ],
+    "labels": {
+      "home": "Home",
+      "help": "Helpcentrum",
+      "contents": "Op deze pagina",
+      "breadcrumbs": "Kruimelpad",
+      "highlights": "Belangrijkste punten",
+      "faq": "Veelgestelde vragen",
+      "related": "Verder ontdekken",
+      "ctaTitle": "Genereer schone enkelvoudige puzzel-SVG's op Mac, iPad & iPhone",
+      "ctaDescription": "Download JigsawDesigner in de App Store. Probeer 5 gratis generaties; neem Premium voor onbeperkt genereren en SVG-export.",
+      "ctaLabel": "Bekijk in de App Store"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Vormpuzzels & Silhouetten Maken: Dieren, Harten, Cirkels & Logo's",
+    "seoTitle": "Vormpuzzels Maken — Eigen Silhouet & SVG-Contour",
+    "seoDescription": "Maak eigen vormpuzzel SVG-snijlijnen binnen dier-, hart-, cirkel-, zeshoek- en logocontouren op Mac, iPad en iPhone met JigsawDesigner.",
+    "eyebrow": "Niet-rechthoekig puzzelontwerp",
+    "intro": "De meeste online puzzelscripts dwingen elk ontwerp in een standaard rechthoek. De native C++-engine van JigsawDesigner verdeelt willekeurige gesloten vectorsilhouetten — dieren, bladeren, harten, zeshoeken, mascottes en merktekens — in bewerkbare, in elkaar grijpende SVG-snijlijnen.",
+    "directAnswer": {
+      "label": "Kort antwoord",
+      "text": "Om een niet-rechthoekige vormpuzzel als SVG te maken, teken of importeer je één gesloten vectorcontour (zoals een diersilhouet, hart, cirkel of embleem) in JigsawDesigner 1.6.0 op Mac, iPad of iPhone. Stel Generatieraster, Gewenst aantal stukjes en minimale verbindingsafstand zo in dat smalle uiteinden stevig blijven, genereer de snijlijnen en werk scherpe randhoeken bij met Punten bewerken vóór SVG-export."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Werkruimte van JigsawDesigner 1.6.0 met in elkaar grijpende puzzelsnijlijnen gegenereerd binnen een drakencontour",
+      "caption": "Genereer in elkaar grijpende SVG-snijlijnen rechtstreeks binnen complexe organische silhouetten en verfijn elk anker op het canvas."
+    },
+    "highlights": [
+      "Werkt met elke enkelvoudige gesloten SVG-contour — cirkels, harten, zeshoeken, dieren, landkaarten of logo's",
+      "Teken contouren direct met Bezier, Potlood (ondersteunt Apple Pencil), Cirkel, Rechthoek of Veelhoek",
+      "Teruggegeven als bewerkbare groep in Lagen zodat randaansluitingen tot 3200% zoom zijn bij te sturen",
+      "Bewaar mastersilhouetten in .jigsawproject-pakketten om snel edities van 24, 48 of 100 stukjes te maken"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Dier-, hart- en logocontouren voorbereiden zodat randstukjes stevig blijven",
+        "paragraphs": [
+          "Onregelmatige silhouetten brengen twee geometrische uitdagingen mee die rechthoekige borden niet kennen: smalle uitsteeksels (zoals drakenvleugels, konijnenoren of schreefletters) en steile schuine bochten waar een binnenlijn de buitenrand onder een kwetsbare hoek van 20 graden kan raken.",
+          "Vergelijk vóór het klikken op Genereren de smalste doorgang van je contour met je beoogde stukjesbreedte. Door rafelige micro-knooppunten uit automatische overtrekfuncties glad te maken en losse binnenogen of graveerdetails op een vergrendelde referentielaag te zetten, ziet de generator één strakke gesloten buitenrand."
+        ],
+        "specTable": {
+          "caption": "Voorbereiding & parameteradvies voor vormpuzzel-silhouetten",
+          "headers": [
+            "Type silhouet",
+            "Belangrijkste aandachtspunt",
+            "Aanbevolen parameterkeuze",
+            "Controle met Punten bewerken achteraf"
+          ],
+          "rows": [
+            [
+              "Cirkel / rond medaillon",
+              "Smalle boogsplinters bij boven- en onderpool",
+              "Gemiddeld Generatieraster + gebalanceerde min. afstand",
+              "Controleer of buitenste naden de boog rond 75°–90° raken"
+            ],
+            [
+              "Hart / botanisch blad",
+              "Inkeping bovenaan & scherpe punt onderaan",
+              "Kies raster of stukjesaantal zodat de punt één heel stuk vormt",
+              "Inspecteer de bovenste inkeping op 800%+ zoom"
+            ],
+            [
+              "Dier- / mascottesilhouet",
+              "Smalle oren, staarten, poten of geweien",
+              "Houd uitsteeksel >= 1,2× stukjesbreedte of verbreed contour",
+              "Verwijder of combineer kleine dwarsnaden op dunne uiteinden"
+            ],
+            [
+              "Zeshoek / geometrisch schild",
+              "Zes hoeken van 120° & schuine rechte zijden",
+              "Stem raster af op sleutelwijdte; verhoog min. verbindingsafstand",
+              "Controleer dat geen enkele hals vlak naast een hoekpunt valt"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download onze Hartcontour, 9-stukjes Cirkel, 36-stukjes Zeshoek & Draak-SVG's"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Aansluitingen op gebogen buitenranden verfijnen met Punten bewerken",
+        "paragraphs": [
+          "Het verschil tussen een ambachtelijke lasergesneden vormpuzzel en een ruwe scriptdump zit in de manier waarop binnennaden op het gevormde buitensilhouet landen. Omdat JigsawDesigner gegenereerde paden nooit vergrendelt, schuif je in dertig seconden met Punten bewerken een randaansluiting een paar millimeter weg van een krappe bocht of verzacht je een Bezier-raaklijn."
+        ],
+        "bullets": [
+          "Bewaar een vergrendelde kopie van je onbewerkte originele silhouetlaag in het .jigsawproject-bestand.",
+          "Combineer organische silhouetten met eigen open verbindingsprofielen (zoals de Blad-curve) voor samenhangende thema-edities.",
+          "Test smalle uiteinden van een silhouet eerst op restmateriaal om zeker te weten dat niets breekt bij het uitdrukken."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner native op iPad bij het bewerken van eigen vectorcurves en puzzellagen",
+          "caption": "Schets of importeer eigen silhouetten op iPad of Mac, genereer snijlijnen en werk randankers nauwkeurig bij."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Mogelijkheden voor vormsilhouetten & eerlijke grenzen",
+      "bestFitTitle": "JigsawDesigner blinkt uit in",
+      "bestFitItems": [
+        "Het genereren van bewerkbare SVG-verbindingsnaden binnen enkelvoudige gesloten niet-rechthoekige contouren (dieren, harten, cirkels, badges)",
+        "Het combineren van eigen silhouetten met eigen open Bezier-verbindingsstijlen op Mac, iPad en iPhone",
+        "Handmatige nabewerking met Punten bewerken waar binnensnijlijnen complexe buitenbochten ontmoeten"
+      ],
+      "otherFitTitle": "Huidige afbakening om te kennen",
+      "otherFitItems": [
+        "Automatisch plaatsen van figuratieve Whimsy-stukjes midden in het binnenraster gebeurt niet automatisch — teken of plaats eigen binnencontouren handmatig",
+        "Contouren met losse open onderbrekingen moeten vóór het genereren tot één doorlopend buitenpad worden gesloten"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Kan ik een dier- of logo-SVG importeren vanuit Illustrator, Affinity of Inkscape?",
+        "answer": "Ja. Sla het buitensilhouet op als één gesloten SVG-pad, importeer het in JigsawDesigner 1.6.0 op Mac, iPad of iPhone, selecteer de gesloten contour en genereer er bewerkbare puzzelsnijlijnen in."
+      },
+      {
+        "question": "Waarom genereerde mijn geïmporteerde silhouet geen snijlijnen?",
+        "answer": "Controleer het paneel Lagen en zoom met Punten bewerken in op de uiteinden: meestal bestaat de contour uit losse niet-verbonden lijnstukken of een samengesteld pad met zwevende binneneilandjes. Verbind of vereenvoudig de buitenrand eerst tot één gesloten pad."
+      },
+      {
+        "question": "Zijn er voorbeelden van vormpuzzels te downloaden en bekijken?",
+        "answer": "Ja. Onze pagina Gratis SVG-sjablonen bevat echte Draak- en Fruit-snijlijnen geëxporteerd uit JigsawDesigner 1.6.0, plus een Cirkel van 9 stukjes, een Zeshoek van 36 stukjes en een gesloten Hart-startcontour."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Puzzel generator overzicht",
+        "description": "Overzicht van de native C++-snijlijnengeneratie en parameterafstemming."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Eigen Bezier-verbindingssjablonen",
+        "description": "Combineer vormsilhouetten met organische profielen of brede halzen."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis vorm- & raster-SVG's",
+        "description": "Download de Draak-, Fruit-, Zeshoek-, Cirkel- en Hart-startbestanden."
+      }
+    ],
+    "labels": {
+      "home": "Home",
+      "help": "Helpcentrum",
+      "contents": "Op deze pagina",
+      "breadcrumbs": "Kruimelpad",
+      "highlights": "Kernmogelijkheden",
+      "faq": "Veelgestelde vragen",
+      "related": "Verder ontdekken",
+      "ctaTitle": "Maak van elk gesloten SVG-silhouet een eigen legpuzzel",
+      "ctaDescription": "Download JigsawDesigner op Mac, iPad of iPhone. Inclusief 5 keer gratis genereren; Premium ontgrendelt onbeperkt genereren en SVG-export.",
+      "ctaLabel": "Bekijk in de App Store"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Hout & Acryl Laserpuzzel Referentietabellen: Verbindingshals, Stukjesgrootte & Kerf",
+    "seoTitle": "Hout & Acryl Laserpuzzel: Halsbreedte & Kerf-Tabel",
+    "seoDescription": "Praktische millimetertabellen voor lasergesneden puzzels in hout, multiplex, MDF, acryl en karton: minimale stukjesbreedte, hals, kerf & 2×2 test.",
+    "eyebrow": "Materiaal- & verbindingsreferentie",
+    "intro": "Een verbindingsprofiel dat strak aanvoelt in 2 mm gelamineerd karton breekt langs de houtnerf af in 5 mm berkenmultiplex of laat bros 3 mm gegoten acryl barsten. Gebruik deze millimetertabellen om je puzzelrasters en eigen verbindingssjablonen af te stemmen voordat je hele platen snijdt.",
+    "directAnswer": {
+      "label": "Vuistregel per materiaaldikte",
+      "text": "Houd de smalste verbindingshals op minimaal 1,0× tot 1,3× je materiaaldikte — en nooit smaller dan 2,8–3,5 mm bij 3 mm multiplex of 4,0–5,0 mm bij 4–6 mm hout en gegoten acryl. Een gangbare CO2-/diodelaser verwijdert 0,08–0,22 mm zaagsnede (kerf) langs gedeelde enkelvoudige naden; controleer de pasvorm altijd eerst op een 60 × 60 mm 2×2 proefstuk met identieke afplaktape en lijmlaag."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Sjablooneditor van JigsawDesigner 1.6.0 tijdens het aanpassen van open Bezier-handgrepen voor een bredere verbindingshals",
+      "caption": "Vorm houtprofielen met brede hals of strakke noppen voor dun karton in de Sjablooneditor en bewaar ze als herbruikbare SVG-sjablonen."
+    },
+    "highlights": [
+      "Millimetertabel voor halsbreedte en minimale stukjesgrootte voor 6 veelgebruikte lasermaterialen",
+      "Heldere uitleg over het effect van gedeelde enkelvoudige kerf op de voelbare klemming",
+      "2×2 kalibratiemethode van 60 seconden met onze gratis 60 × 60 mm testkaart-SVG",
+      "Herbruikbare open Bezier-verbindingsprofielen per materiaal, uitwisselbaar tussen Mac, iPad en iPhone"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Aanbevolen stukjesgrootte, halsbreedte en laser-kerf per materiaal",
+        "paragraphs": [
+          "De vezelrichting van hout en de kerfgevoeligheid van acryl bepalen hoe fijn je een puzzelraster veilig kunt maken. Multiplex en massief lindehout splijten snel wanneer een smalle hals evenwijdig loopt aan de nerf van het dekfineer, terwijl gegoten acryl geen nerf heeft maar breekt bij scherpe binnenbochten als Bezier-curves te plotseling knijpen.",
+          "Gebruik onderstaande referentietabel om je plaatdikte in JigsawDesigner te koppelen aan realistische minimale stukjesbreedtes en halsafmetingen."
+        ],
+        "specTable": {
+          "caption": "Referentietabel lasergesneden puzzels: materiaal, stukjesbreedte & minimale veilige halsbreedte",
+          "headers": [
+            "Materiaal & dikte",
+            "Gebruikelijke enkelvoudige kerf",
+            "Aanbevolen stukjesbreedte",
+            "Minimale veilige halsbreedte"
+          ],
+          "rows": [
+            [
+              "1,8–2,2 mm gelamineerd grijskarton / bordkarton",
+              "0,08–0,14 mm",
+              "18–28 mm (klassieke tafelpuzzel)",
+              "2,4–3,2 mm (18%–22% van rand)"
+            ],
+            [
+              "3,0 mm linde- / berken-lasermultiplex",
+              "0,11–0,18 mm",
+              "24–38 mm",
+              "3,2–4,5 mm (20%–25% van rand)"
+            ],
+            [
+              "3,0 mm hoge-dichtheid MDF / hardboard",
+              "0,12–0,20 mm",
+              "22–35 mm",
+              "3,0–4,2 mm (isotroop, geen nerfsplijting)"
+            ],
+            [
+              "4,0–5,0 mm edelfineer multiplex",
+              "0,15–0,24 mm",
+              "32–50 mm",
+              "4,5–6,5 mm (brede afgeronde hals)"
+            ],
+            [
+              "6,0 mm dik kinder- / massief hout",
+              "0,18–0,28 mm",
+              "45–75 mm (grote stevige stukken)",
+              "6,5–9,0 mm (vloeiend knopprofiel)"
+            ],
+            [
+              "3,0 mm gegoten acryl (met folie)",
+              "0,10–0,18 mm (glad gesmolten rand)",
+              "28–45 mm",
+              "4,0–5,5 mm (ruime bogen, geen scherpe knikken)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Pasvorm in 60 seconden afstellen met een 2×2 proefstuk",
+        "paragraphs": [
+          "Op een gedeelde enkelvoudige puzzelnaad heeft een standaard 'buitenwaartse kerf-offset' in lasersoftware geen zin — verschuif je één gedeelde lijn naar links, dan wordt Stukje A precies evenveel breder als Stukje B smaller wordt! Bij enkelvoudige snijlijnen komt een goede klemming voort uit een smalle laserbundel (juiste focushoogte, schone lens, één vlotte snijgang) in combinatie met een mooi gevormde Bezier-nop.",
+          "Download onze gratis `60 × 60 mm` 2×2 Laser-Kerf Kalibratie Testkaart SVG, snijd hem uit een resthoekje van exact dezelfde afgeplakte plaat en let op drie signalen: schoon uitvallen zonder tikken, geen bruine rookrand onder de tape en buigsterkte van de hals dwars op de houtnerf."
+        ],
+        "bullets": [
+          "Test altijd met papier-applicatietape of UV-geprint laminaat al aangebracht — toplagen veranderen laserfocus en kerf-breedte.",
+          "Gebruik bij gegoten acryl lage luchtdruk en ruime Bezier-handgrepen in de Sjablooneditor om spanningshaarscheurtjes te vermijden.",
+          "Sla aparte duidelijk benoemde verbindingssjablonen op (`3mm-Berk-Klassiek.svg`, `5mm-Kinder-BredeHals.svg`, `3mm-Acryl-Vloeiend.svg`) in JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download de gratis 60 × 60 mm 2×2 Laser-Kerf Test-SVG"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Bereken aantal stukjes & fysieke bordafmetingen"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Wanneer pas je geometrie aan in JigsawDesigner vs. in je laser-CAM?",
+      "bestFitTitle": "Pas aan in JigsawDesigner wanneer",
+      "bestFitItems": [
+        "verbindingshalzen splijten langs de houtnerf of acryl doen barsten → verbreed de hals in de Sjablooneditor of verhoog Generatieraster",
+        "noppen te dicht op hoekpunten zitten → verhoog minimale verbindingsafstand in de Projectparameters",
+        "je een duidelijk andere verbindingsvorm wilt voor 3 mm berk tegenover 6 mm kinderborden"
+      ],
+      "otherFitTitle": "Pas aan in LightBurn / xTool / Glowforge wanneer",
+      "otherFitItems": [
+        "naden breed en zwaar verkoold zijn → controleer lensfocus opnieuw, verhoog snijsnelheid, vermijd trage dubbele gangen en controleer luchtondersteuning",
+        "terugslag van het honingraatbed de achterkant verkleurt → leg de plaat op pinnen of breng licht klevend afplakpapier aan"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Moet ik Kerf Offset inschakelen in LightBurn bij een enkelvoudige puzzel-SVG?",
+        "answer": "Nee — bij een gedeelde enkelvoudige binnenlijn verschuift een offset de lijn simpelweg het ene stukje in ten koste van het aangrenzende stukje, zonder beide kanten te compenseren. Bereik een strakkere enkelvoudige pasvorm met een nauwkeurige focushoogte en een iets bredere nopwelving in de Sjablooneditor van JigsawDesigner."
+      },
+      {
+        "question": "Welk hout werkt het best voor lasergesneden legpuzzels?",
+        "answer": "3 mm laserkwaliteit lindemultiplex, foutvrij Baltisch berkenmultiplex met laserbestendige binnenverlijming (watervaste fenollijm verkoolt donkerder) en MDF met hoge dichtheid snijden het meest gelijkmatig zonder lijmholtes."
+      },
+      {
+        "question": "Waarom barsten puzzelnoppen in acryl sneller dan in hout?",
+        "answer": "Gegoten en geëxtrudeerd acryl zijn kerfgevoelige kunststoffen: elke scherpe knik of ingesnoerde hals bundelt buigspanning bij het in elkaar drukken. Gebruik vloeiende kubische Bezier-handgrepen met minstens 4,0–5,5 mm halsbreedte bij 3 mm acryl."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Gids voor enkelvoudige laser-SVG's",
+        "description": "Waarom gedeelde Bezier-binnenpaden schoner en sneller snijden dan gesloten veelhoeken."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Eigen open verbindingssjablonen",
+        "description": "Ontwerp en bewaar materiaalspecifieke Bezier-profielen op Mac, iPad en iPhone."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis 2×2 kerf-test & blanco SVG's",
+        "description": "Download de 60 × 60 mm 2×2 kalibratiekaart en sjablonen voor 12–100 stukjes."
+      }
+    ],
+    "labels": {
+      "home": "Home",
+      "help": "Helpcentrum",
+      "contents": "Op deze pagina",
+      "breadcrumbs": "Kruimelpad",
+      "highlights": "Referentiepunten",
+      "faq": "Veelgestelde vragen",
+      "related": "Verder ontdekken",
+      "ctaTitle": "Ontwerp op elk materiaal afgestemde verbindingsprofielen op Apple-apparaten",
+      "ctaDescription": "Download JigsawDesigner op Mac, iPad of iPhone. Inclusief 5 keer gratis genereren; Premium ontgrendelt onbeperkt genereren en SVG-export.",
+      "ctaLabel": "Bekijk in de App Store"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner vs. Online Browser Puzzel-SVG-Generators: Technische Vergelijking",
+    "seoTitle": "JigsawDesigner vs Online Puzzel SVG-Generators",
+    "seoDescription": "Vergelijk JigsawDesigner (native Mac, iPad & iPhone-app) met gratis online browser puzzel-SVG-generators en desktopplugins op 7 technische punten.",
+    "eyebrow": "Gids voor gereedschapskeuze",
+    "intro": "Gratis webscripts van één pagina zijn prima wanneer je één keer per jaar een simpel rechthoekig raster nodig hebt. Hier zie je een eerlijke technische vergelijking van waar gratis browserscripts ophouden — en wat een native vector-puzzelwerkbank mogelijk maakt voor makers, docenten en ontwerpstudio's.",
+    "directAnswer": {
+      "label": "Samenvatting vergelijking",
+      "text": "Browsergebaseerde puzzel-SVG-generators zijn handig voor directe rechthoekige rijen × kolommen-downloads met vaste wiskundige curves, maar missen generatie in niet-rechthoekige silhouetten, eigen Bezier-verbindingsprofielen, knooppuntbewerking achteraf en projectopslag. JigsawDesigner 1.6.0 is een native app voor Mac, iPad en iPhone die C++-generatie op vrije contouren combineert met een 3200%-zoom SVG-vectoreditor, Lagen, Punten bewerken en .jigsawproject-pakketten (5 gratis proefgeneraties; Premium $12.99/mnd of $99.99/jr)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "Native macOS SVG-puzzelwerkruimte van JigsawDesigner 1.6.0 met Lagen, Infovenster en snijlijninstellingen",
+      "caption": "Native vectorwerkruimte op macOS, iPadOS en iOS waarin puzzelgeneratie, verbindingssjablonen en Punten bewerken samenkomen."
+    },
+    "highlights": [
+      "Willekeurige gesloten SVG-silhouetten (dieren, logo's, harten, zeshoeken) tegenover alleen-rechthoekige webformulieren",
+      "Visuele open Bezier-Sjablooneditor tegenover vastgeprogrammeerde schuifregelaars",
+      "Lagen + 3200% Punten bewerken direct na het genereren in dezelfde app",
+      "Volledig offline native op Mac, iPad en iPhone met herbruikbare .jigsawproject-archieven"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Vergelijkingsmatrix: JigsawDesigner vs. browserscripts vs. desktop-illustratieplugins",
+        "paragraphs": [
+          "Makers die software voor puzzelsnijlijnen vergelijken, kijken meestal naar drie opties: gratis webpagina-SVG-scripts (rechthoekige JavaScript-generators), extensies voor algemene desktop-vectorpakketten (zoals Inkscape- of Illustrator-scripts) en een gespecialiseerde native puzzel-editor zoals JigsawDesigner.",
+          "De tabel hieronder zet alle drie de workflows naast elkaar op de zeven onderdelen die bij dagelijks lasersnijden en stansvormontwerp het zwaarst wegen."
+        ],
+        "specTable": {
+          "caption": "3-weg workflowvergelijking: JigsawDesigner 1.6.0 vs. gratis browserscripts vs. desktopplugins",
+          "headers": [
+            "Onderdeel",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Gratis online browser-SVG-scripts",
+            "Desktop vector-extensies / scripts"
+          ],
+          "rows": [
+            [
+              "Vormen buitencontour",
+              "Elk gesloten SVG-silhouet (dieren, harten, logo's, cirkels, veelhoeken, rechthoeken)",
+              "Uitsluitend rechthoeken (soms een vaste cirkel)",
+              "Meestal rechthoekig raster; handmatig bijsnijden nodig voor vormen"
+            ],
+            [
+              "Eigen nop- / verbindingsvorm",
+              "Visuele open Bezier-Sjablooneditor met SVG-import/export",
+              "Vaste standaardformule met schuifjes voor variatie/grootte",
+              "Vaste scriptparameters; anders elke rand handmatig overtekenen"
+            ],
+            [
+              "Knooppuntbewerking achteraf",
+              "Ingebouwd Punten bewerken, Lagen, numerieke transformatie & 1%–3200% zoom",
+              "Geen — exporteert direct een statisch bestand",
+              "Bewerkbaar in desktoppakket (geen native iPad-/iPhone-workflow)"
+            ],
+            [
+              "Gedeelde enkelvoudige naden",
+              "Ja — schone bewerkbare vectorsnijlijnengroep",
+              "Wisselend (soms enkelvoudig, soms losse gesloten stukjes)",
+              "Wisselend per extern script en onderhoudsstatus"
+            ],
+            [
+              "Project- & revisiearchief",
+              "Zelfstandige .jigsawproject-bestanden met behoud van lagen & ingesloten SVG-beelden",
+              "Geen opgeslagen projectstatus zodra het tabblad sluit",
+              "Eigen documentbestand van het desktoppakket"
+            ],
+            [
+              "Apparaten & offline werken",
+              "Native op macOS, iPadOS (Apple Pencil) en iOS zonder internet",
+              "Webbrowser (vereist internet; gericht op muisbediening)",
+              "Alleen desktopbesturingssystemen"
+            ],
+            [
+              "Prijsmodel",
+              "Gratis download met 5 gratis generaties; Premium $12.99/mnd of $99.99/jr",
+              "Gratis",
+              "Gratis plugin of betaald abonnement op het hoofdpakket"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Waarom Punten bewerken na het genereren uren bespaart bij echte opdrachten",
+        "paragraphs": [
+          "Zelfs bij een eenvoudige puzzel plaatst een automatisch raster soms een nop midden door het oog van een portret, snijdt het onhandig door een logoletter of knijpt het een randstukje af langs een gebogen rand. Bij een statische browserdownload betekent twee naden aanpassen: de ruwe SVG in een ander programma importeren, onbenoemde paden uitpluizen en Bezier-eindpunten met de hand aan elkaar lassen.",
+          "In JigsawDesigner zitten genereren en vectorbewerking op hetzelfde tekengebied: zet je referentielaag aan, verschuif of vervorm de storende naad met Punten bewerken, bewaar het `.jigsawproject`-archief en exporteer de definitieve SVG."
+        ],
+        "bullets": [
+          "Direct een gratis rechthoekig of zeshoekig raster nodig? Download onze 8 gecontroleerde enkelvoudige SVG's op de pagina Gratis SVG-sjablonen.",
+          "Test de native C++-engine van JigsawDesigner op je eigen SVG-contouren met de 5 gratis generaties in de App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download gratis enkelvoudige blanco SVG's & de 2×2 kerf-testkaart"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Ontdek de ingebouwde SVG-vectoreditor van JigsawDesigner"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Eerlijk advies: kies het juiste gereedschap voor jouw project",
+      "bestFitTitle": "Kies JigsawDesigner wanneer",
+      "bestFitItems": [
+        "je op Mac, iPad of iPhone werkt en vormpuzzels, eigen merkverbindingen of productlijnen in meerdere formaten bouwt",
+        "je referentiebeelden in Lagen wilt onderleggen en losse Bezier-ankers vóór het snijden wilt bijwerken",
+        "je waarde hecht aan snelle offline prestaties en zelfstandige .jigsawproject-revisiearchieven"
+      ],
+      "otherFitTitle": "Een gratis browserscript (of onze gratis SVG-bibliotheek) volstaat wanneer",
+      "otherFitItems": [
+        "je vandaag alleen één standaard rechthoekig raster van 12, 24, 48 of 100 stukjes nodig hebt (download de onze gratis zonder registratie)",
+        "je uitsluitend op Windows of Linux werkt zonder Mac, iPad of iPhone"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Kan ik JigsawDesigner eerst gratis op mijn eigen SVG-vorm uitproberen?",
+        "answer": "Ja. Download JigsawDesigner in de App Store op Mac, iPad of iPhone — je krijgt 5 gratis puzzelgeneraties om je eigen gesloten SVG-contour te importeren, verbindingssjablonen te testen en de bewerkbare snijlijnen op het canvas te bekijken voordat je Premium neemt voor onbeperkt genereren en SVG-export."
+      },
+      {
+        "question": "Werkt JigsawDesigner op Windows of Android?",
+        "answer": "JigsawDesigner is native gebouwd voor Apple-platformen (Mac, iPad en iPhone). Makers op Windows en Linux kunnen wel alle 12 gratis SVG-bestanden van onze pagina Gratis SVG-sjablonen downloaden en gebruiken in LightBurn, Inkscape of elke andere snijworkflow."
+      },
+      {
+        "question": "Kan JigsawDesigner SVG's openen en bewerken die met online generators zijn gemaakt?",
+        "answer": "Ja. Je kunt standaard vector-SVG-bestanden importeren in JigsawDesigner 1.6.0, de paden bekijken in Lagen, ankers verfijnen met Punten bewerken en bijgewerkte SVG-geometrie exporteren."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Vormpuzzels & silhouetten maken",
+        "description": "Zie hoe dier-, hart- en logocontouren veranderen in legpuzzels."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Native Apple SVG-puzzeleditor",
+        "description": "Bekijk Lagen, Bezier-gereedschap, Punten bewerken en 3200% zoom."
+      },
+      {
+        "href": "/pricing",
+        "title": "JigsawDesigner-abonnementen & proefversie",
+        "description": "Bekijk de 5 gratis generaties en de App Store Premium-details."
+      }
+    ],
+    "labels": {
+      "home": "Home",
+      "help": "Helpcentrum",
+      "contents": "Op deze pagina",
+      "breadcrumbs": "Kruimelpad",
+      "highlights": "Vergelijkingspunten",
+      "faq": "Veelgestelde vragen",
+      "related": "Verder ontdekken",
+      "ctaTitle": "Probeer 5 gratis puzzelgeneraties op Mac, iPad of iPhone",
+      "ctaDescription": "Download JigsawDesigner in de App Store. Actuele prijzen en beschikbaarheid worden getoond voor jouw regionale store.",
+      "ctaLabel": "Bekijk in de App Store"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Referentiegids Aantal Puzzelstukjes, Rijen × Kolommen & Bordafmetingen",
+    "seoTitle": "Aantal Stukjes, Rastergrootte & Puzzelafmetingen",
+    "seoDescription": "Referentietabellen voor aantallen puzzelstukjes (12 tot 500), rijen × kolommen, bordformaten in millimeters en veilige stukjesbreedtes.",
+    "eyebrow": "Maatvoering & rasterreferentie",
+    "intro": "Waarom bevatten zoveel commerciële puzzels van '100 stukjes' of '500 stukjes' in werkelijkheid 96, 108 of 504 stukjes? Omdat een strak rechthoekig raster moet uitkomen op hele rijen × kolommen met vrijwel vierkante cellen. Gebruik deze maattabellen om exacte afmetingen en Generatieraster-instellingen in JigsawDesigner te kiezen.",
+    "directAnswer": {
+      "label": "Snelle maatformule",
+      "text": "Streef voor evenwichtige puzzelstukjes naar bijna vierkante rastercellen waarbij stukjesbreedte = bordbreedte ÷ kolommen en stukjeshoogte = bordhoogte ÷ rijen binnen een verhouding van 1:1 tot 1,25:1 blijven. Houd de individuele stukjesbreedte >= 40–60 mm voor peuter-/6 mm houten puzzels, 25–38 mm voor lasergesneden geschenken uit 3 mm hout en 18–24 mm voor puzzels van 100–500 stukjes uit gelamineerd karton."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Paneel Projectparameters in JigsawDesigner 1.6.0 met instellingen voor Generatieraster, Gewenst aantal stukjes en verbindingsafstand",
+      "caption": "Stel Generatieraster, Gewenst aantal stukjes en min./max. verbindingsafstand nauwkeurig in via de Projectparameters van JigsawDesigner."
+    },
+    "highlights": [
+      "Exacte kolommen × rijen-tabel vanaf 4-stukjes kerf-proefkaarten tot borden van 504 stukjes",
+      "Bordformaten in millimeters afgestemd op A4-, 300×300 mm-, xTool- en Glowforge-laserbedden",
+      "Ondergrenzen voor stukjesbreedte zodat verbindingshalzen heel blijven in hout, acryl en karton",
+      "Hoe Gewenst aantal stukjes en Generatieraster samenwerken bij niet-rechthoekige silhouetten"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Standaard aantallen stukjes, kolommen × rijen en bordafmetingen",
+        "paragraphs": [
+          "Ontwerp je voor een fotoverhouding van 3:2, 4:3 of 1:1, kies dan een kolommen-bij-rijen-combinatie met dezelfde beeldverhouding om smalle uitgerekte stukjes te voorkomen die doormidden breken. Door je eindformaat meteen te toetsen aan gangbare laserwerkvelden (zoals `300 × 300 mm`, `320 × 240 mm` of `490 × 275 mm` op Glowforge) voorkom je bovendien dat je op het laatste moment moet verkleinen waardoor halzen te dun worden."
+        ],
+        "specTable": {
+          "caption": "Referentiematrix voor puzzelrasters, bordformaat & nominale stukjesafmeting",
+          "headers": [
+            "Editie & exact aantal stukjes",
+            "Raster (Kol. × Rijen)",
+            "Aanbevolen bordformaat (mm)",
+            "Celgrootte & doelgroep"
+          ],
+          "rows": [
+            [
+              "Kerf-kalibratiekaart (4 st.)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · 60-sec laser-kerf & halstest"
+            ],
+            [
+              "Peuter / dik hout (12 st.)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (of 240 × 180 mm)",
+              "50 × 50 mm · 4–6 mm multiplex & kleuters"
+            ],
+            [
+              "Fotocadeau / klaslokaal (24 st.)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (past op A4)",
+              "40 × 40 mm · 3–4 mm hout- of acrylcadeau"
+            ],
+            [
+              "A4-laser tafelformaat (48 st.)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Evenwichtige houten gezinspuzzel"
+            ],
+            [
+              "Middelgroot vierkant (64–81 st.)",
+              "8 × 8 of 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Past op 300 × 300 mm laserbedden"
+            ],
+            [
+              "Klassiek 100-stukjes vierkant (100 st.)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · 3 mm berk/linde of MDF"
+            ],
+            [
+              "Liggend 100-klasse (96 of 108 st.)",
+              "12 × 8 (3:2) of 12 × 9 (4:3)",
+              "360 × 240 mm of 360 × 270 mm",
+              "30 × 30 mm · Sluit aan op 3:2 / 4:3 fotografie"
+            ],
+            [
+              "Verzamelaar 250-klasse (252 st.)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Breed laserbed (Glowforge / CO2)"
+            ],
+            [
+              "Uitdaging 500-klasse (504 st.)",
+              "24 × 21 (8:7) of 28 × 18 (14:9)",
+              "520 × 455 mm of 560 × 360 mm",
+              "20–21,6 mm · Dun 1,8–2,2 mm karton / fijne CO2-lens"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Download kant-en-klare 2×2, 12, 24, 36-zeshoek, 48 & 100-stukjes SVG's"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Aantal stukjes inschatten binnen cirkel-, hart- en diersilhouetten",
+        "paragraphs": [
+          "Een vrij silhouet beslaat slechts een deel — de **vulgraad** — van zijn omringende `B × H`-rechthoek. Een cirkel vult `78,5%` (`π/4`) van zijn vierkante kader, een regelmatige zeshoek `86,6%`, een hart ruwweg `65%–70%` en een uitgestrekte draak of hert met gewei soms maar `35%–50%`.",
+          "In JigsawDesigner hoef je die vulgraad niet zelf uit te rekenen: zet **Gewenst aantal stukjes** op je beoogde eindtotaal en pas **Generatieraster** aan zodat de celbreedte past bij je materiaaldikte. Bekijk daarna de gegenereerde groep in Lagen en vergelijk snel alternatieve dichtheden."
+        ],
+        "bullets": [
+          "Verklein je een geëxporteerde SVG later in je snijsoftware, deel dan de minimale halsbreedte door dezelfde schaalfactor zodat halzen >= 3,0 mm blijven op 3 mm hout.",
+          "Dupliceer je master-.jigsawproject-bestand om edities van 24, 48 en 100 stukjes overzichtelijk gescheiden te houden."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "Canvas van JigsawDesigner 1.6.0 met afmetingen van een geïmporteerde SVG-contour en schone vectoropbouw",
+          "caption": "Controleer exacte objectafmetingen in het Infovenster en vergelijk meerdere stukjesdichtheden binnen één .jigsawproject."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "De juiste stukjesdichtheid kiezen voor jouw laserbed en doelgroep",
+      "bestFitTitle": "Blijf bij 12–100 stukjes (cellen van 28–50 mm) wanneer",
+      "bestFitItems": [
+        "je 3–6 mm multiplex, lindehout of gegoten acryl snijdt op een desktop-diodelaser of 40W–60W CO2-laser",
+        "je bruiloft-gastenboeken, peuterpuzzels, lesmateriaal of ambachtelijke dierenpuzzels maakt",
+        "je nul afgebroken halzen en vlotte snijtijden van 3–12 minuten per bord wilt"
+      ],
+      "otherFitTitle": "Schakel door naar 150–500+ stukjes (cellen van 18–25 mm) wanneer",
+      "otherFitItems": [
+        "je werkt met 1,8–2,5 mm gelamineerd grijskarton, dicht MDF of fijn edelfineer met een CO2-lens met korte brandpuntsafstand",
+        "je laserwerkveld ruim plaats biedt aan platen van 450–600 mm met krachtige rookafzuiging en luchtondersteuning"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Waarom heeft een rechthoekige puzzel van '500 stukjes' meestal 504 stukjes?",
+        "answer": "Het getal 500 is rond een vierkante celvorm alleen deelbaar als 25 × 20, wat een vast 5:4-formaat afdwingt. Nabijgelegen aantallen zoals 504 (24 × 21 of 28 × 18) en 108 (12 × 9) sluiten netjes aan op 4:3- en 3:2-fotoverhoudingen met bijna vierkante stukjes."
+      },
+      {
+        "question": "Wat is het kleinste veilige stukjesformaat voor 3 mm multiplex op een lasersnijder?",
+        "answer": "Op 3 mm linde- of berkenmultiplex houdt een nominale stukjesbreedte vanaf 24–30 mm de verbindingshals rond 3,2–4,5 mm breed — stevig genoeg om niet dwars op het dekfineer af te breken."
+      },
+      {
+        "question": "Kan ik kant-en-klare SVG-rasters van 12, 24, 48 en 100 stukjes downloaden om op mijn laserbed te testen?",
+        "answer": "Ja. Download alle 8 geometrische enkelvoudige SVG-sjablonen — waaronder 2×2 (60×60 mm), 12 st. (200×150 mm), 24 st. (240×160 mm), 36-stukjes zeshoek, 48 st. (320×240 mm) en 100 st. (300×300 mm) — gratis op onze pagina Gratis SVG-sjablonen."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Hals- & kerf-tabellen hout en acryl",
+        "description": "Koppel je gekozen celbreedte aan de minimale veilige halsdikte per materiaal."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Stappenplan lasergesneden puzzel",
+        "description": "Volledig traject van gesloten contour tot 2×2 proefsnede en meerdere formaten."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis enkelvoudige SVG-sjablonen",
+        "description": "Download enkelvoudige SVG's voor 2×2, 12, 24, 36-zeshoek, 48 en 100 stukjes."
+      }
+    ],
+    "labels": {
+      "home": "Home",
+      "help": "Helpcentrum",
+      "contents": "Op deze pagina",
+      "breadcrumbs": "Kruimelpad",
+      "highlights": "Maatvoering in het kort",
+      "faq": "Veelgestelde vragen",
+      "related": "Verder ontdekken",
+      "ctaTitle": "Stel exacte rastergroottes & aantallen stukjes in op Mac, iPad & iPhone",
+      "ctaDescription": "Download JigsawDesigner in de App Store. Probeer 5 gratis generaties; Premium ontgrendelt onbeperkt genereren en SVG-export.",
+      "ctaLabel": "Bekijk in de App Store"
+    }
+  }
+}

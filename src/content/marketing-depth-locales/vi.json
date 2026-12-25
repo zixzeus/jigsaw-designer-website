@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "Phần Mềm Tạo Tranh Ghép Hình & Đường Cắt Puzzle SVG",
     "seoDescription": "Tạo đường cắt tranh ghép hình SVG chỉnh sửa được từ mọi đường bao khép kín trên Mac, iPad và iPhone. Tùy chỉnh số mảnh, mẫu khớp nối và tinh chỉnh điểm.",
+    "directAnswer": {
+      "label": "Trả lời nhanh",
+      "text": "JigsawDesigner 1.6.0 là ứng dụng tạo tranh ghép hình gốc trên Mac, iPad và iPhone giúp xây dựng đường cắt SVG một nét (cắt đơn) chỉnh sửa được bên trong mọi đường bao vector khép kín — không chỉ hình chữ nhật. Nhà thiết kế kiểm soát Số mảnh mục tiêu, Kích thước lưới, Khoảng cách khớp tối thiểu/tối đa và mẫu khớp nối Bezier đường mở tái sử dụng, rồi tinh chỉnh điểm neo ở mức phóng tới 3200% trước khi xuất SVG (tặng kèm 5 lượt tạo miễn phí; Premium mở khóa tạo không giới hạn và xuất SVG)."
+    },
+    "fitGuidance": {
+      "heading": "Khi nào nên chọn JigsawDesigner và khi nào nên dùng công cụ khác",
+      "bestFitTitle": "Chọn JigsawDesigner khi bạn cần",
+      "bestFitItems": [
+        "Đường cắt puzzle SVG chỉnh sửa được tạo bên trong hình bóng tùy chỉnh không phải chữ nhật (động vật, logo, hình tròn, đồ trang trí) cũng như hình chữ nhật",
+        "Biên dạng khớp nối Bezier đường mở tùy chỉnh, quản lý Layers và tinh chỉnh điểm Point Edit ngay trong một ứng dụng gốc trên Mac, iPad, iPhone",
+        "Gói dự án .jigsawproject khép kín để dễ dàng điều chỉnh mật độ mảnh hoặc góc cạnh qua từng lần sửa đổi"
+      ],
+      "otherFitTitle": "Dùng công cụ khác khi bạn cần",
+      "otherFitItems": [
+        "Trò chơi ghép ảnh kỹ thuật số tương tác trực tiếp trên trình duyệt web thay vì xuất đường cắt vector",
+        "Xuất trực tiếp mã G-code điều khiển máy, trình điều khiển công suất/tốc độ laser hoặc định dạng tài liệu ngoài SVG"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -22,10 +40,45 @@
             "label": "Tải miễn phí đường bao khởi đầu & mẫu puzzle SVG trống"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "Đọc hướng dẫn đầy đủ các tham số tạo tranh ghép"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "Khám phá quy trình tạo tranh ghép theo hình bóng tùy chỉnh"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Bảng Ma Trận Tham Số Điều Khiển Tạo Tranh Ghép JigsawDesigner",
+          "headers": [
+            "Tham số điều khiển",
+            "Tác động hình học lên đường cắt",
+            "Khi nào nên tăng",
+            "Khi nào nên giảm"
+          ],
+          "rows": [
+            [
+              "Số mảnh mục tiêu (Target Piece Count)",
+              "Thiết lập mật độ chia mảnh tổng thể trong đường bao khép kín",
+              "Bảng ghép kích thước lớn hoặc phiên bản thử thách người lớn",
+              "Tranh ghép trẻ nhỏ, gỗ cứng dày hoặc chi tiết hẹp dài"
+            ],
+            [
+              "Kích thước lưới (Grid Size)",
+              "Kiểm soát khoảng cách ô cơ sở trên các đường bao bất quy tắc",
+              "Ván ép hoặc mica dày 4–6 mm cần cổ tai khớp rộng",
+              "Giấy bìa cứng kerf mảnh hoặc bảng 100+ mảnh nhỏ gọn"
+            ],
+            [
+              "Khoảng cách khớp tối thiểu / tối đa",
+              "Giữ khoảng hở an toàn giữa tai khớp và góc lân cận",
+              "Ngăn cổ tai bị ép mỏng dễ gãy sát góc uốn gắt của hình bóng",
+              "Cho phép đặt khớp nối trên các cạnh mảnh ngắn bên trong"
+            ],
+            [
+              "Mẫu khớp nối đường mở",
+              "Thay đoạn thẳng bên trong bằng đường cong tai khớp Bezier của bạn",
+              "Biên dạng cổ rộng cho bộ ghép gỗ & trẻ em",
+              "Kiểu chiếc lá tự nhiên hoặc đầu tròn cổ điển cho bộ trưng bày"
+            ]
+          ]
+        }
       },
       {
         "id": "parameter-tuning-playbook",
@@ -41,7 +94,7 @@
           "Khi dùng mẫu khớp nối đường mở tùy chỉnh, hãy thử mật độ thấp hơn một chút trước để các tai cong có không gian thoáng.",
           "Giữ lại một lớp đường bao nguyên bản trong tệp .jigsawproject để tạo nhanh các phiên bản kích thước khác."
         ],
-        "note": "Cần hình học khởi đầu để thử ngay? Tải mẫu SVG trống 12, 24, 48 hoặc 100 mảnh hay đường bao trái tim khép kín từ thư viện Mẫu SVG miễn phí và thử biến thiên tham số ngay trong JigsawDesigner."
+        "note": "Cần hình học khởi đầu ngay? Tải thẻ kiểm tra kerf laser 2×2, lục giác 36 mảnh hoặc mẫu SVG trống 12–100 mảnh từ thư viện Mẫu SVG miễn phí và thử biến thiên tham số trong JigsawDesigner."
       }
     ],
     "extraFaq": [
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "Trình Tạo Khuôn Bế Tranh Ghép Hình — Đường Cắt SVG",
     "seoDescription": "Thiết kế khuôn bế tranh ghép hình với file vector mảnh ghép puzzle SVG chỉnh sửa được, mẫu khớp nối Bezier, Layers & Point Edit trên Mac, iPad, iPhone.",
+    "directAnswer": {
+      "label": "Trả lời nhanh",
+      "text": "Một bộ khuôn bế tranh ghép chuẩn tách riêng đường viền ngoài khép kín khỏi các đường rãnh cắt đơn dùng chung bên trong để tia laser, khuôn bế quay và dao cắt kéo chỉ đi qua mỗi ranh giới mảnh đúng một lần thay vì cắt đúp các đa giác chồng nhau. JigsawDesigner 1.6.0 tạo nhóm khuôn bế vector chỉnh sửa được trên Mac, iPad và iPhone kèm mẫu khớp nối Bezier đường mở và kiểm tra điểm neo phóng đại 3200%."
+    },
+    "fitGuidance": {
+      "heading": "Phạm vi thiết kế khuôn bế & bàn giao sản xuất",
+      "bestFitTitle": "Dùng JigsawDesigner để tạo",
+      "bestFitItems": [
+        "Hình học khuôn bế SVG cắt đơn dùng chung bên trong khung chữ nhật, tròn, trái tim hoặc đường bao thương hiệu riêng",
+        "Cổ tai khớp Bezier đường mở đồng nhất, tái sử dụng được theo độ dày bìa cứng, gỗ đoạn, ván ép hoặc mica",
+        "Lớp đường cắt SVG đã kiểm tra kỹ để căn khớp lên lớp tràn lề bản in trong phần mềm dàn trang hoặc điều khiển máy cắt"
+      ],
+      "otherFitTitle": "Hoàn thiện ở phần mềm dàn trang / CAM tiếp theo",
+      "otherFitItems": [
+        "Tách màu in CMYK, dấu xén/tràn lề (bleed) và điểm nối giữ khuôn bế dao thép (bridge nicks)",
+        "Cài đặt tốc độ, công suất laser, khí thổi (air assist) và bù kerf riêng theo từng máy"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -78,14 +149,44 @@
         ],
         "links": [
           {
-            "href": "/free-puzzle-svg-templates",
-            "label": "Xem & tải các mẫu khuôn bế SVG cắt đơn mẫu"
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "Đọc chuyên sâu Hướng Dẫn SVG Cắt Đơn Cho Máy Laser"
           },
           {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "Xem quy trình kiểm tra SVG trước khi cắt laser"
+            "href": "/free-puzzle-svg-templates",
+            "label": "Xem & tải các mẫu khuôn bế SVG cắt đơn mẫu"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "So Sánh Hình Học Khuôn Bế: Đường Cắt Đơn Dùng Chung vs Đa Giác Khép Kín Từng Mảnh",
+          "headers": [
+            "Chỉ số sản xuất",
+            "Rãnh Trong Cắt Đơn Dùng Chung",
+            "Đa Giác Khép Kín Xếp Chồng Từng Mảnh"
+          ],
+          "rows": [
+            [
+              "Số lượt cắt mỗi rãnh trong",
+              "1 lượt duy nhất cho mỗi cạnh chung",
+              "2 lượt chồng khít lên nhau trên mọi cạnh trong"
+            ],
+            [
+              "Khe cắt Kerf & Vết cháy laser",
+              "Khe cắt đơn gọn sạch (thường 0.08–0.22 mm)",
+              "Mối ghép lỏng lẻo + ám khói cháy đen nặng ở cổ tai"
+            ],
+            [
+              "Thời gian chạy máy",
+              "Thời gian cắt chuẩn tối ưu",
+              "Thời gian cắt kéo dài gấp khoảng 1.7×–1.9×"
+            ],
+            [
+              "Hành vi trên máy cắt dao kéo",
+              "Một đường lướt dao mượt dọc tai khớp Bezier",
+              "Lượt cắt thứ hai làm bong và rách sợi giấy bồi"
+            ]
+          ]
+        }
       },
       {
         "id": "interlock-geometry-engineering",
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "Quy Trình File Cắt Laser Tranh Ghép Hình SVG & Kiểm Tra",
     "seoDescription": "Tạo file cắt laser tranh ghép hình SVG sạch trong JigsawDesigner, rồi kiểm tra đơn vị, tỷ lệ, thứ tự cắt, kerf & mẫu thử trên LightBurn, xTool, Glowforge.",
+    "directAnswer": {
+      "label": "Tóm tắt kiểm tra trước khi cắt laser",
+      "text": "Để cắt laser tranh ghép hình sạch đẹp trong LightBurn, xTool Creative Space hoặc Glowforge, hãy xuất đường cắt SVG một nét từ JigsawDesigner, kiểm tra ngay kích thước milimét vật lý khi vừa nhập (tránh lệch tỷ lệ 72/96 DPI), gán các đường rãnh bên trong cắt trước đường viền ngoài cùng, và kiểm chứng độ khít kerf trên mẫu thử 2×2 kích thước 60 × 60 mm bằng đúng tấm gỗ hoặc mica đã dán băng keo bảo vệ."
+    },
+    "fitGuidance": {
+      "heading": "Cách JigsawDesigner phối hợp với phần mềm điều khiển laser",
+      "bestFitTitle": "Chuẩn bị trong JigsawDesigner (Mac, iPad, iPhone)",
+      "bestFitItems": [
+        "Đường bao hình bóng tùy chỉnh hoặc khung chữ nhật khép kín + đường cắt Bezier cắt đơn dùng chung bên trong",
+        "Độ rộng cổ tai khớp phù hợp vật liệu nhờ mẫu khớp nối đường mở tùy chỉnh và tinh chỉnh Point Edit",
+        "Xuất file vector SVG sạch không có cạnh cắt kép xếp chồng"
+      ],
+      "otherFitTitle": "Cấu hình trong LightBurn / xTool / Glowforge",
+      "otherFitItems": [
+        "Kiểm tra khung bao theo milimét thực tế, đặt thứ tự ưu tiên màu lớp cắt (rãnh trong cắt trước, viền ngoài cắt cuối)",
+        "Công suất, tốc độ laser, cao độ tiêu cự, khí thổi và bù kerf tùy chọn sau khi cắt thử mẫu 2×2"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -136,13 +255,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Thử máy cắt laser với các mẫu SVG cắt đơn miễn phí"
+            "label": "Tải miễn phí file SVG Thẻ Kiểm Tra Kerf Laser 2×2"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "Xem hướng dẫn 6 bước làm tranh ghép hình cắt laser"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "Xem bảng thông số cổ tai & kerf cho gỗ và mica"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Danh Sách Kiểm Tra Tỷ Lệ Nhập SVG & Thứ Tự Cắt Trên Phần Mềm Laser Phổ Biến",
+          "headers": [
+            "Phần mềm điều khiển laser",
+            "Giả định đơn vị SVG mặc định",
+            "Thứ tự cắt khuyến nghị",
+            "Kiểm tra đầu tiên sau khi nhập"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (có thể đổi sang 72 DPI trong Cài đặt)",
+              "Lớp 01 Xanh (#1A66CC) rãnh trong trước → Lớp 02 Đen (#111827) viền ngoài cuối",
+              "Xác nhận Rộng × Cao (mm) trên thanh số phía trên khi bật khóa tỷ lệ"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / đơn vị viewBox SVG",
+              "Cắt nhóm bên trong trước → lượt cắt chu vi ngoài cùng sau cuối",
+              "Kiểm tra chiều rộng theo mm và đặt chế độ sang Cắt (Cut) thay vì Khắc"
+            ],
+            [
+              "Glowforge App",
+              "Không gian SVG chuẩn 96 DPI",
+              "Sắp thứ tự cột trái: đưa đường cắt trong lên trên đường viền ngoài",
+              "Đối chiếu thước đo với tấm ván thực tế đã dán băng keo che mặt"
+            ]
+          ]
+        }
       },
       {
         "id": "kerf-and-material-test-grid",
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "Mẫu Tranh Ghép Hình Tùy Chỉnh & Khớp Nối SVG Riêng",
     "seoDescription": "Tự tạo, nhập và tái sử dụng mẫu khớp nối Bezier đường mở trong JigsawDesigner, hoặc tải mẫu xếp hình puzzle SVG miễn phí cho Mac, iPad & iPhone.",
+    "directAnswer": {
+      "label": "Trả lời nhanh",
+      "text": "Trong JigsawDesigner 1.6.0, mẫu mảnh ghép tùy chỉnh hoạt động ở hai cấp độ: (1) bất kỳ đường bao ngoài SVG khép kín nào (chữ nhật, tròn, trái tim, động vật, logo) định hình biên tranh ghép, và (2) một đường cong Bezier bậc ba dạng mở trong Template Editor định hình biên dạng tai lồi/hốc lõm tái sử dụng trên các cạnh trong — có thể xuất và mang theo dưới dạng tệp SVG độc lập giữa Mac, iPad và iPhone."
+    },
+    "fitGuidance": {
+      "heading": "Chọn giữa Mẫu SVG Khởi Đầu Miễn Phí và Mẫu Khớp Nối Tùy Chỉnh",
+      "bestFitTitle": "Dùng Mẫu Đường Mở Tùy Chỉnh Trong JigsawDesigner Khi",
+      "bestFitItems": [
+        "Bạn muốn tạo hình khớp nối mang dấu ấn thương hiệu riêng (chiếc lá, làn sóng, tai gỗ cổ rộng hoặc núm tròn cho trẻ nhỏ)",
+        "Bạn cần mở rộng tỷ lệ cổ tai cho mica đúc giòn hoặc ván ép 5–6 mm mà không phải vẽ lại thủ công từng cạnh",
+        "Bạn sản xuất nhiều kích cỡ (24, 48, 100+ mảnh) cần giữ đồng nhất một phong cách khớp nối"
+      ],
+      "otherFitTitle": "Tải Ngay Bộ Mẫu SVG Trống Miễn Phí Khi",
+      "otherFitItems": [
+        "Bạn chỉ cần ngay thẻ test kerf 2×2, lục giác 36 mảnh hoặc lưới chuẩn 12/24/48/100 mảnh để cắt liền",
+        "Bạn muốn xem trước hai file SVG đường mở Hình Lá và Đầu Tròn mẫu trước khi tự vẽ biên dạng riêng"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -193,13 +359,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Tải mẫu khớp nối SVG Hình Lá & Đầu Tròn để tham khảo"
+            "label": "Tải file SVG mẫu khớp nối Hình Lá & Đầu Tròn để nghiên cứu"
           },
           {
             "href": "/help/templates",
             "label": "Mở hướng dẫn đầy đủ về Template Editor"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Hướng Dẫn Thiết Kế Biên Dạng Khớp Nối Bezier Đường Mở Theo Phong Cách",
+          "headers": [
+            "Phong cách khớp nối",
+            "Số điểm neo Bezier khuyến nghị",
+            "Tỷ lệ cổ tai / chiều dài cạnh",
+            "Vật liệu phù hợp nhất"
+          ],
+          "rows": [
+            [
+              "Đầu Tròn Cổ Rộng (Wide-Neck)",
+              "5–7 điểm neo đối xứng mượt",
+              "22%–28% nhịp cạnh mảnh",
+              "Gỗ đoạn 4–6 mm, ván ép bạch dương & bảng ghép trẻ em"
+            ],
+            [
+              "Đầu Tròn Bàn Cổ Điển",
+              "6–8 điểm neo bậc ba cân đối",
+              "17%–22% nhịp cạnh mảnh",
+              "Bìa carton lạnh 2–3 mm, MDF & giấy bìa bồi"
+            ],
+            [
+              "Chiếc Lá Tự Nhiên / Sóng Bất Đối Xứng",
+              "6–9 điểm neo Bezier có hướng",
+              "20%–26% kèm cung lượn trong êm",
+              "Gỗ lạng veneer 3–4 mm & bộ sưu tầm mica"
+            ]
+          ]
+        }
       },
       {
         "id": "template-library-portability",
@@ -233,6 +428,24 @@
   "svg-puzzle-editor": {
     "seoTitle": "Trình Chỉnh Sửa Puzzle SVG & Công Cụ Vẽ Vector Apple",
     "seoDescription": "Vẽ, nhập & sửa đường cắt puzzle SVG bằng Bezier, Point Edit, Layers, thu phóng 1%–3200% và lưu .jigsawproject mượt mà trên Mac, iPad & iPhone.",
+    "directAnswer": {
+      "label": "Trả lời nhanh",
+      "text": "JigsawDesigner 1.6.0 kết hợp bộ tạo đường cắt tranh ghép với trình chỉnh sửa vector SVG gốc của Apple trên Mac, iPad và iPhone. Thay vì xuất ra các đường khóa cứng buộc phải mở phần mềm CAD máy tính khác để sửa, mọi bộ tranh ghép vừa tạo đều nằm ngay trong Layers để bạn thu phóng 1%–3200%, chỉnh điểm neo Bezier bằng Point Edit, biến đổi theo thông số chính xác và lưu gói .jigsawproject khép kín."
+    },
+    "fitGuidance": {
+      "heading": "Điểm mạnh của Trình sửa SVG trong JigsawDesigner so với Bộ phần mềm máy tính",
+      "bestFitTitle": "Lý tưởng cho người làm puzzle muốn",
+      "bestFitItems": [
+        "Không phải chuyển qua lại nhiều ứng dụng: vẽ hoặc nhập đường bao SVG, tạo đường cắt và sửa điểm neo sát viền ngay trên cùng khung vẽ",
+        "Chỉnh sửa vector mượt mà bằng Apple Pencil, bàn di chuột và cảm ứng trên Mac, iPad, iPhone với thu phóng 1%–3200%",
+        "Nhập/xuất SVG gọn sạch kèm lưu trữ .jigsawproject bảo toàn ảnh bitmap nhúng, dải chuyển sắc và đường cắt khung"
+      ],
+      "otherFitTitle": "Kết hợp thêm phần mềm In ấn / Máy cắt khi cần",
+      "otherFitItems": [
+        "Dàn trang sách nhiều trang, kiểm tra chế bản in CMYK hoặc chỉnh sửa ảnh chụp raster",
+        "Điều khiển phần cứng trực tiếp cho máy cắt laser, máy cắt decal hoặc máy phay CNC"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -250,13 +463,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Tải file SVG mẫu để mở và chỉnh sửa trong JigsawDesigner"
+            "label": "Tải file SVG mẫu để mở và sửa trong JigsawDesigner"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "Đọc tài liệu tham khảo các công cụ chỉnh sửa vector"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "So sánh JigsawDesigner với công cụ tạo puzzle trên trình duyệt"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Tổng Quan Bộ Công Cụ Chỉnh Sửa Vector JigsawDesigner 1.6.0",
+          "headers": [
+            "Khả năng trình sửa",
+            "Công cụ điều khiển hỗ trợ",
+            "Ứng dụng chính trong thiết kế puzzle"
+          ],
+          "rows": [
+            [
+              "Hình vẽ cơ bản",
+              "Bezier, Pencil, Đường thẳng, Chữ nhật, Hình tròn, Đa giác",
+              "Vẽ hình bóng tranh ghép khép kín hoặc đường cong khớp nối mở"
+            ],
+            [
+              "Point Edit & Tay nắm",
+              "Di chuyển điểm neo, tay nắm tiếp tuyến Bezier bậc ba, dọn điểm thừa",
+              "Làm dịu các góc cắt nhọn dọc theo viền cong hình thú hoặc logo"
+            ],
+            [
+              "Thu phóng & Inspector",
+              "Thu phóng 1%–3200% + ô nhập số X/Y, Rộng/Cao và góc xoay",
+              "Kiểm tra khe nối dưới mức milimét và định cỡ bảng chính xác"
+            ],
+            [
+              "Layers & .jigsawproject",
+              "Ẩn/hiện, khóa, phân cấp nhóm, lưu ảnh SVG nhúng",
+              "Giữ gọn ảnh tham chiếu, đường bao gốc và các phương án đường cắt"
+            ]
+          ]
+        }
       },
       {
         "id": "project-packages-and-svg-fidelity",
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "Hướng Dẫn Cách Làm Tranh Ghép Hình Cắt Laser SVG",
     "seoDescription": "Hướng dẫn từng bước tạo file cắt laser tranh ghép hình SVG: chuẩn bị đường bao, mẫu khớp nối, chỉnh sửa Point Edit, cắt thử kerf và nâng cấp phiên bản.",
+    "directAnswer": {
+      "label": "Tổng quan quy trình 6 bước",
+      "text": "Để làm bộ tranh ghép hình cắt laser gọn sạch: (1) chuẩn bị một đường bao ngoài SVG khép kín, (2) chọn hoặc vẽ mẫu khớp nối đường mở hợp độ dày vật liệu, (3) tạo rãnh cắt đơn bên trong bằng JigsawDesigner, (4) phóng lớn kiểm tra nút giao viền bằng Point Edit, (5) cắt thử mẫu 2×2 kích thước 60 × 60 mm trên LightBurn/xTool/Glowforge với rãnh trong cắt trước viền ngoài, và (6) lưu quản lý nhiều kích cỡ trong .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Danh sách kiểm tra trước khi cắt tấm gỗ hoặc mica nguyên khổ",
+      "bestFitTitle": "Sẵn sàng cắt cả tấm khi",
+      "bestFitItems": [
+        "Mẫu cắt thử 2×2 trên vật liệu thừa rơi ra gọn gàng không cần bẻ mạnh và giữ liên kết khi nhấc nhẹ hai góc",
+        "Đường cắt bên trong đã được xếp lượt cắt trước đường biên chu vi ngoài",
+        "Chiều rộng và chiều cao milimét thực tế khớp đúng khổ bản in bồi hoặc tấm phôi sau khi nhập SVG"
+      ],
+      "otherFitTitle": "Dừng lại & chỉnh trong JigsawDesigner trước khi",
+      "otherFitItems": [
+        "Cổ tai khớp bị cháy đứt hoặc tét dọc thớ gỗ ép (hãy mở rộng cổ mẫu khớp nối hoặc tăng Kích thước lưới)",
+        "Xuất hiện mảnh vụn nhọn tí hon dọc tai hẹp hoặc góc uốn của hình bóng (dịch nhẹ điểm neo trong Point Edit)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -306,13 +567,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Tải mẫu khởi đầu & biên dạng khớp nối miễn phí để thực hành"
+            "label": "Tải Thẻ Kiểm Tra Kerf Laser 2×2 SVG & lưới khởi đầu"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "Học cách thiết kế biên dạng khớp nối tùy chỉnh bền chắc hơn"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Tra cứu bảng tính số mảnh & kích thước bảng ghép"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Bảng Chẩn Đoán & Hiệu Chỉnh Từ Mẫu Cắt Thử 2×2",
+          "headers": [
+            "Hiện tượng trên mẫu thử 2×2",
+            "Nguyên nhân gốc thường gặp",
+            "Cách khắc phục khuyến nghị"
+          ],
+          "rows": [
+            [
+              "Cổ tai bị gãy hoặc cháy sẫm màu",
+              "Cổ tai quá hẹp so với độ dày gỗ/mica hoặc đường cắt bị trùng hai lượt",
+              "Dùng SVG cắt đơn + mở rộng cổ trong Template Editor hoặc tăng Kích thước lưới"
+            ],
+            [
+              "Mảnh ghép lỏng lẻo & tự rời ra",
+              "Khe cắt kerf laser rộng (lệch tiêu cự hoặc chạy quá chậm công suất cao)",
+              "Kiểm tra lại tiêu cự, tăng tốc / giảm công suất trong phần mềm cắt"
+            ],
+            [
+              "Hàng mảnh ngoài cùng bị lệch giữa chừng",
+              "Đường viền ngoài bị cắt đứt trước khi cắt xong các rãnh bên trong",
+              "Đưa #internal-cutlines lên trước #outer-boundary trong thứ tự cắt laser"
+            ],
+            [
+              "Mảnh nêm nhọn siêu nhỏ sát viền cong",
+              "Điểm cuối đường rãnh gặp đường bao dốc ở góc nhọn hẹp",
+              "Dịch điểm neo cuối về gần góc vuông 90° bằng Point Edit"
+            ]
+          ]
+        }
       },
       {
         "id": "scale-multi-size-editions",

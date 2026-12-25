@@ -2,14 +2,14 @@
   "navLabel": "免費 SVG 範本庫",
   "homeCardEyebrow": "免費向量範本資源",
   "homeCardTitle": "免費拼圖 SVG 範本下載",
-  "homeCardDescription": "免費下載 12、24、48、100 片單線切割空白拼圖 SVG、圓形與心形輪廓，以及 JigsawDesigner 1.6.0 真實匯出範例與卡槽輪廓。",
-  "seoTitle": "免費拼圖 SVG 範本下載（12–100 片與異形輪廓）",
-  "seoDescription": "免費下載可編輯空白拼圖 SVG 範本（12、24、48、100 片、圓形、心形外框）及 JigsawDesigner 1.6.0 真實匯出的切割線與卡槽路徑。",
+  "homeCardDescription": "免費下載 2×2 雷射切縫測試卡、36 片六邊形、12–100 片單線共邊空白拼圖 SVG、圓形與心形輪廓，以及 JigsawDesigner 1.6.0 匯出範例。",
+  "seoTitle": "免費單線拼圖 SVG 範本與 2×2 雷射切縫測試卡",
+  "seoDescription": "免費下載 8 款單線共邊一刀切拼圖 SVG 範本（2×2 雷射切縫測試卡、36 片六邊形、12–100 片網格、圓形、心形外框）及 JigsawDesigner 1.6.0 匯出切割線與卡槽路徑。",
   "eyebrow": "免費 SVG 範本庫",
   "title": "免費可編輯拼圖 SVG 範本下載",
-  "intro": "免費取得結構清晰的單線切割空白拼圖範本、封閉異形起始外框，以及來自 JigsawDesigner 1.6.0 的真實匯出 SVG。你可以直接在向量軟體中檢查路徑，或匯入到 Mac、iPad、iPhone 版 JigsawDesigner 中重新產生任意片數與卡槽風格。",
+  "intro": "免費取得結構清晰的單線共邊一刀切幾何拼圖範本（含 60 × 60 mm 2×2 雷射切縫校準測試卡與 36 片正六邊形網格）、封閉異形起始外框，以及來自 JigsawDesigner 1.6.0 的真實匯出 SVG。你可在任何向量軟體中檢查路徑，或將外框與卡槽輪廓匯入 Mac、iPad、iPhone 版 JigsawDesigner 產生自訂片數。",
   "starterHeading": "空白幾何拼圖 SVG 範本與封閉外框",
-  "starterIntro": "矩形與圓形範本將外邊界（#111827）與內部共享單線 Bezier 切割路徑（#1A66CC）分群組整理，避免相鄰拼片重複切割；心形範本提供乾淨的封閉外框，便於直接匯入產生自訂片數。",
+  "starterIntro": "每款矩形、六邊形與圓形檔案皆將外邊界（#111827）與內部共享單線 Bezier 互鎖切割路徑（#1A66CC）分群組整理，讓相鄰拼片共邊只切割一次而非重複兩次；心形範本則提供乾淨的封閉外框，方便匯入後依任意片數密度細分。",
   "exportedHeading": "JigsawDesigner 1.6.0 真實匯出範例與卡槽輪廓",
   "exportedIntro": "檢視 JigsawDesigner 1.6.0 在不規則輪廓上真實產生的切割線 SVG，並下載兩個可直接匯入範本編輯器的開放路徑卡槽輪廓。",
   "guideHeading": "如何自訂並預檢這些拼圖 SVG 範本",
@@ -26,13 +26,31 @@
     "structure": "圖層結構",
     "source": "來源",
     "usageNoteTitle": "向量幾何使用說明",
-    "usageNoteBody": "本頁所有範本僅提供可編輯的 SVG 向量切割線幾何，不包含特定機器的功率、速度或切縫參數。正式切割材料前，請務必在下游切割軟體中核對單位、實際尺寸、描邊規則，並先用餘料做小樣測試。",
+    "usageNoteBody": "本頁所有範本僅提供可編輯的 SVG 向量切割線幾何，不包含特定機器的功率、速度或切縫參數。正式切割整張板材前，請務必在下游切割軟體中核對單位、實際尺寸與描邊規則，並先用餘料執行 2×2 測試卡試切。",
     "ctaTitle": "需要自訂片數、異形外框或專屬卡槽形狀？",
     "ctaDescription": "在 Mac、iPad 或 iPhone 上使用 JigsawDesigner 1.6.0 匯入任意封閉 SVG 外框，繪製或匯入開放式 Bezier 卡槽範本，並在產生後繼續做節點微調。內建 5 次免費產生，Premium 解鎖無限產生與 SVG 匯出。",
     "ctaLabel": "前往 App Store 下載 JigsawDesigner",
-    "ctaAria": "前往 App Store 下載 JigsawDesigner"
+    "ctaAria": "前往 App Store 下載 JigsawDesigner",
+    "shareHeading": "分享或標註這些單線共邊 SVG 範本",
+    "shareIntro": "在 Instructables、Reddit 或創客論壇分享你的雷射切割拼圖作品？一鍵複製下方 Markdown 標註連結：",
+    "copyShareBtn": "複製 Markdown 連結",
+    "copiedLabel": "已複製到剪貼簿",
+    "copyFailedLabel": "複製失敗"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "2×2 雷射切縫校準測試卡 SVG",
+      "summary": "緊湊型 60 × 60 mm 4 片單線共邊試切樣卡，用於正式切割整板前，以木板或壓克力餘料快速校準雷射切縫（Kerf）、煙燻焦痕與卡扣頸部鬆緊度。",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "60×60 毫米正方形內的 4 片 2×2 雷射切縫校準測試拼圖 SVG，含藍色單線共邊內部接縫",
+      "sourceLabel": "單線切割起始 SVG 範本",
+      "piecesLabel": "4 片（2×2 試切樣卡）",
+      "dimensionsLabel": "60 × 60 mm 有效區",
+      "structureLabel": "outer-boundary 與 internal-cutlines 群組"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
@@ -58,6 +76,19 @@
       "piecesLabel": "24 片（6×4 網格）",
       "dimensionsLabel": "240 × 160 mm 有效區",
       "structureLabel": "outer-boundary 與 internal-cutlines 群組"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "36 片正六邊形拼圖 SVG 範本",
+      "summary": "平頂正六邊形封閉外輪廓，內部填充精準裁剪至六條斜邊的單線共邊 Bezier 互鎖切割線。",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "正六邊形單線共邊拼圖 SVG 範本，內部 Bezier 互鎖切割線乾淨收尾於六條外邊框",
+      "sourceLabel": "單線切割起始 SVG 範本",
+      "piecesLabel": "六邊形內 36 片",
+      "dimensionsLabel": "208 × 180 mm 六邊形",
+      "structureLabel": "六邊形外框 + 裁剪內部切割線"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. 為什麼單線共享路徑對切割至關重要",
       "body": "許多一般圖形會將每一片拼圖匯出為獨立的封閉多邊形，導致相鄰接縫處存在兩條完全重疊的線條。雷射或割字刀會在同一位置重複走刀兩次，造成切縫偏寬、邊緣燒焦或細頸斷裂。",
       "bullets": [
-        "本頁矩形與圓形起始範本皆將內部切割線整理為連續單線路徑（#internal-cutlines）。",
+        "本頁矩形、六邊形與圓形起始範本皆將內部切割線整理為連續單線共邊路徑（#internal-cutlines）。",
         "外框獨立放在 #outer-boundary 群組中，方便在下游切割軟體裡先切內部再切外輪廓。"
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. 下游切割前的單位、尺寸與試切預檢",
+      "title": "3. 先切 2×2 切縫測試卡並核對實體單位",
       "body": "不同向量與雷射軟體對無單位 SVG 的預設換算不同（96 DPI、72 DPI 或 1 單位 = 1 mm），正式加工前務必先做尺寸校核。",
       "bullets": [
         "匯入下游切割軟體後第一時間核對整體寬高，若軟體按像素 DPI 解讀請依目標毫米尺寸等比縮放。",
-        "先在同材質餘料上截取 2×2 局部測試卡扣鬆緊與頸部強度，再切整張板材。"
+        "先在同材質餘料上試切 60 × 60 mm 的 2×2 雷射切縫校準測試卡，確認實際合板、MDF、壓克力或灰紙板厚度下的拼片鬆緊度與頸部強度，再切割整張板材。"
       ]
     }
   ],
   "faq": [
     {
       "question": "這些空白拼圖 SVG 範本可以免費下載嗎？",
-      "answer": "可以。本頁 6 個幾何起始範本和 4 個 JigsawDesigner 1.6.0 匯出範例皆可直接免費下載，無需註冊帳號。"
+      "answer": "可以。本頁全部 8 個幾何起始 SVG 範本和 4 個 JigsawDesigner 1.6.0 匯出範例皆可直接免費下載，無需註冊帳號。"
     },
     {
       "question": "縮放這些 SVG 範本會影響曲線平滑度嗎？",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "單線共邊雷射拼圖 SVG 指南",
+      "description": "瞭解為何單線共享內部路徑能在 LightBurn、xTool 與 Glowforge 中避免二次灼燒。"
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "木質與壓克力卡扣切縫參數表",
+      "description": "依板材查閱建議卡扣頸寬比例、最小單片尺寸與 2×2 試切校準參考。"
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "異形輪廓拼圖產生器",
+      "description": "在動物剪影、心形、圓形與品牌徽標封閉輪廓內產生互鎖切割線。"
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "自訂卡槽範本",
       "description": "在範本編輯器中繪製、匯入並重複使用開放路徑 Bezier 連接輪廓。"
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "拼圖刀模產生器",
-      "description": "深入瞭解外輪廓、共享切割線、凸榫凹口結構與向量細修流程。"
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "雷射切割拼圖 SVG 工作流程",
-      "description": "將匯出的 SVG 交給下游雷射切割軟體前的完整預檢清單。"
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "雷射切割拼圖分步指南",
-      "description": "從準備封閉邊界到產生、節點編輯與下游驗證的完整步驟。"
     }
   ]
 }

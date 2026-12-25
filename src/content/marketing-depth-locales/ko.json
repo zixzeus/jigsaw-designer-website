@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "직소퍼즐 만들기 & 퍼즐 SVG 칼선 생성기",
     "seoDescription": "Mac, iPad, iPhone에서 원하는 닫힌 외곽선으로 편집 가능한 직소퍼즐 SVG 칼선을 생성하세요. 조각 수, 슬롯 템플릿, Point Edit까지 한 번에 지원합니다.",
+    "directAnswer": {
+      "label": "핵심 요약",
+      "text": "JigsawDesigner 1.6.0은 사각형뿐 아니라 모든 닫힌 벡터 외곽선 내부에 편집 가능한 단일 칼선(싱글컷) SVG 퍼즐 칼선을 생성하는 Mac, iPad, iPhone 네이티브 직소퍼즐 생성기입니다. 목표 조각 수, 그리드 크기, 최소/최대 슬롯 거리 및 재사용 가능한 오픈 경로 Bezier 슬롯 템플릿을 세밀하게 제어하고 최대 3200% 확대에서 앵커를 다듬은 뒤 SVG로 내보낼 수 있습니다(무료 생성 5회 제공, Premium에서 무제한 생성 및 SVG 내보내기 지원)."
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner가 적합한 경우 vs 다른 도구가 적합한 경우",
+      "bestFitTitle": "이럴 때 JigsawDesigner를 선택하세요",
+      "bestFitItems": [
+        "동물, 로고, 원형, 오너먼트 등 비정형 커스텀 실루엣과 사각형 내부에 편집 가능한 SVG 퍼즐 칼선을 생성해야 할 때",
+        "커스텀 오픈 경로 Bezier 슬롯 설계, Layers 관리, Point Edit 노드 보정을 하나의 Mac, iPad, iPhone 앱에서 처리하고 싶을 때",
+        "독립형 .jigsawproject 아카이브로 저장해 수정 버전마다 조각 밀도나 모서리 형태를 빠르게 다시 조정하고 싶을 때"
+      ],
+      "otherFitTitle": "이럴 때는 다른 도구가 더 적합합니다",
+      "otherFitItems": [
+        "벡터 재단선을 내보내는 대신 웹 브라우저에서 사용자가 디지털 사진 퍼즐을 직접 맞추는 온라인 게임이 필요할 때",
+        "장비 직접 제어용 G-code 생성, 레이저 출력/속도 하드웨어 드라이버 또는 비-SVG 문서 내보내기가 필요할 때"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -22,10 +40,45 @@
             "label": "무료 시작 외곽선 및 빈 퍼즐 SVG 도안 다운로드"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "전체 퍼즐 생성 매개변수 가이드 읽기"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "커스텀 모양 실루엣 퍼즐 제작 워크플로 살펴보기"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "JigsawDesigner 퍼즐 생성 매개변수 제어 매트릭스",
+          "headers": [
+            "생성기 제어 항목",
+            "칼선 지오메트리에 미치는 영향",
+            "값을 높여야 할 때",
+            "값을 낮춰야 할 때"
+          ],
+          "rows": [
+            [
+              "목표 조각 수 (Target Piece Count)",
+              "닫힌 외곽선 내부의 전체 분할 밀도 설정",
+              "대형 퍼즐 보드 또는 성인용 고난도 에디션",
+              "유아용 퍼즐, 두꺼운 원목 또는 좁은 돌출부가 있는 실루엣"
+            ],
+            [
+              "그리드 크기 (Grid Size)",
+              "비정형 윤곽선을 가로지르는 기본 셀 간격 제어",
+              "넓은 탭 목이 필요한 4–6 mm 합판 또는 아크릴",
+              "미세 커프 보드지 또는 촘촘한 100조각 이상 보드"
+            ],
+            [
+              "최소 / 최대 슬롯 거리",
+              "탭과 인접 모서리 사이의 안전 여유 간격 확보",
+              "급격한 실루엣 곡선 근처에서 약한 잘록 목을 방지할 때",
+              "짧은 내부 조각 변에도 맞물림 탭을 배치하고 싶을 때"
+            ],
+            [
+              "오픈 경로 슬롯 템플릿",
+              "직선 내부 구간을 사용자 Bezier 탭 곡선으로 치환",
+              "목재 및 아동용 세트에 광폭 목 프로파일을 적용할 때",
+              "전시용 퍼즐에 나뭇잎형 또는 클래식 벌브 탭을 쓸 때"
+            ]
+          ]
+        }
       },
       {
         "id": "parameter-tuning-playbook",
@@ -41,7 +94,7 @@
           "커스텀 오픈 경로 슬롯 템플릿을 쓸 때는 유기적 탭이 여유롭게 자리 잡도록 약간 낮은 밀도부터 테스트하세요.",
           ".jigsawproject 파일에 원본 외곽선 레이어를 그대로 보관해 두면 다른 크기 변형을 금방 다시 생성할 수 있습니다."
         ],
-        "note": "바로 테스트할 기본 도형이 필요하신가요? 무료 SVG 도안 라이브러리에서 12, 24, 48, 100조각 빈 퍼즐 SVG나 닫힌 하트 외곽선을 받아 JigsawDesigner 안에서 매개변수 변화를 실험해 보세요."
+        "note": "바로 테스트할 기본 도형이 필요하신가요? 무료 SVG 도안 라이브러리에서 2×2 레이저 커프 테스트 카드, 36조각 육각형 또는 12–100조각 빈 퍼즐 SVG를 받아 JigsawDesigner 안에서 매개변수 변화를 실험해 보세요."
       }
     ],
     "extraFaq": [
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "퍼즐 칼선 생성기 — 맞춤 직소퍼즐 SVG 재단선",
     "seoDescription": "Mac, iPad, iPhone에서 편집 가능한 SVG 칼선, 재사용 가능한 Bezier 슬롯 프로파일, Layers, Point Edit로 맞춤 퍼즐 재단선을 설계하세요.",
+    "directAnswer": {
+      "label": "핵심 요약",
+      "text": "깔끔한 퍼즐 칼선(다이라인)은 닫힌 외곽 테두리와 단일 칼선 공유 내부 이음선 경로를 분리해 레이저 빔, 로터리 목형, 드래그 나이프가 겹친 다각형을 두 번 자르지 않고 모든 조각 경계를 한 번씩만 통과하게 합니다. JigsawDesigner 1.6.0은 Mac, iPad, iPhone에서 커스텀 오픈 경로 Bezier 슬롯 템플릿과 3200% 확대 노드 점검을 갖춘 편집 가능한 벡터 다이라인 그룹을 생성합니다."
+    },
+    "fitGuidance": {
+      "heading": "다이라인 설계 범위 및 후공정 생산 인계",
+      "bestFitTitle": "JigsawDesigner로 제작하는 항목",
+      "bestFitItems": [
+        "사각형, 원형, 하트 또는 브랜드 커스텀 윤곽선 내부의 단일 칼선 공유 SVG 다이라인 지오메트리",
+        "판지, 피나무, 자작나무 합판, 아크릴 두께에 맞춘 일관되고 재사용 가능한 오픈 경로 Bezier 탭 목 구조",
+        "후공정 레이아웃 및 커팅 도구에서 인쇄 도련 레이어 위에 바로 정렬할 수 있는 검증된 SVG 컷 레이어"
+      ],
+      "otherFitTitle": "후공정 레이아웃 / CAM 도구에서 마무리할 항목",
+      "otherFitItems": [
+        "CMYK 인쇄 분판, 재단선/도련 마크 및 톰슨 목형 브리지 닉(nick) 설계",
+        "장비별 레이저 속도, 출력, 에어 어시스트 및 커프 오프셋 보정"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -78,14 +149,44 @@
         ],
         "links": [
           {
-            "href": "/free-puzzle-svg-templates",
-            "label": "단일 공유 칼선 SVG 샘플 확인 및 다운로드"
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "단일 칼선 레이저 SVG 심층 가이드 읽기"
           },
           {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "레이저 커팅 SVG 사전 점검 워크플로 살펴보기"
+            "href": "/free-puzzle-svg-templates",
+            "label": "단일 칼선 다이라인 SVG 샘플 확인 및 다운로드"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "다이라인 구조 비교: 단일 칼선 공유 내부 경로 vs 조각별 닫힌 다각형 중첩",
+          "headers": [
+            "생산 지표",
+            "단일 칼선 공유 내부 이음선",
+            "조각별 닫힌 다각형 중첩"
+          ],
+          "rows": [
+            [
+              "내부 이음선 통과 횟수",
+              "공유 경계선당 1회 통과",
+              "모든 내부 이음선마다 2회 중복 통과"
+            ],
+            [
+              "레이저 커프 및 그을음",
+              "깔끔한 단일 빔 커프 (일반 0.08–0.22 mm)",
+              "간격 확대로 인한 헐거운 결합 + 탭 목의 심한 그을음"
+            ],
+            [
+              "장비 가공 시간",
+              "기준 정상 절단 시간",
+              "약 1.7×–1.9× 더 길어지는 절단 시간"
+            ],
+            [
+              "드래그 나이프 / 플로터 동작",
+              "Bezier 탭을 따라 매끄럽게 1회 칼날 주행",
+              "두 번째 패스가 합지 종이 섬유를 들뜨게 하고 찢음"
+            ]
+          ]
+        }
       },
       {
         "id": "interlock-geometry-engineering",
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "레이저 커팅 퍼즐 SVG 도안 워크플로 및 사전 점검",
     "seoDescription": "JigsawDesigner에서 깔끔한 퍼즐 SVG 칼선을 준비하고 LightBurn, xTool, Glowforge 환경의 단위, 크기, 커팅 순서, 커프 테스트를 검증하세요.",
+    "directAnswer": {
+      "label": "레이저 사전 점검 요약",
+      "text": "LightBurn, xTool Creative Space, Glowforge에서 깨끗한 레이저 커팅 직소퍼즐을 만들려면 JigsawDesigner에서 단일 칼선 SVG를 내보내고, 가져온 직후 밀리미터 실측 크기를 확인(72/96 DPI 배율 오차 방지)하며, 내부 이음선을 외곽 테두리보다 먼저 자르도록 지정한 뒤 동일한 마스킹 목재·아크릴 자투리에 60 × 60 mm 2×2 테스트 시편으로 커프 결합감을 검증하세요."
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner와 레이저 소프트웨어의 협업 구조",
+      "bestFitTitle": "JigsawDesigner (Mac, iPad, iPhone)에서 준비",
+      "bestFitItems": [
+        "닫힌 커스텀 실루엣 또는 사각형 테두리 + 단일 칼선 공유 내부 Bezier 칼선",
+        "커스텀 오픈 경로 슬롯 템플릿과 Point Edit 정리를 통한 자재별 적정 탭 목 폭 확보",
+        "중복 중첩 절단선이 없는 깔끔한 SVG 벡터 내보내기"
+      ],
+      "otherFitTitle": "LightBurn / xTool / Glowforge에서 설정",
+      "otherFitItems": [
+        "밀리미터 바운딩 박스 치수 확인 및 레이어 색상별 커팅 우선순위 지정 (내부 먼저, 외곽 마지막)",
+        "2×2 자투리 테스트 후 레이저 출력, 속도, 초점 높이, 에어 어시스트 및 선택적 커프 보정 적용"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -136,13 +255,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "무료 단일 칼선 스타터 SVG로 레이저 커터 테스트하기"
+            "label": "무료 2×2 레이저 커프 보정 테스트 SVG 다운로드"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "6단계 레이저 커팅 퍼즐 제작 가이드 보기"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "목재·아크릴 탭 목 폭 및 커프 기준표 보기"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "주요 레이저 소프트웨어별 SVG 가져오기 배율 및 커팅 순서 체크리스트",
+          "headers": [
+            "레이저 제어 앱",
+            "기본 SVG 단위 가정",
+            "권장 커팅 순서",
+            "가져오기 직후 첫 점검 항목"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (설정에서 72 DPI 전환 가능)",
+              "레이어 01 파랑(#1A66CC) 내부 먼저 → 레이어 02 검정(#111827) 외곽 마지막",
+              "비율 잠금 아이콘을 켠 뒤 상단 수치 툴바에서 mm 단위 가로×세로 확인"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / SVG viewBox 단위",
+              "내부 그룹 먼저 절단 → 외곽 테두리 마지막 패스 절단",
+              "mm 폭을 확인하고 가공 모드를 각인(Engrave)이 아닌 절단(Cut)으로 설정"
+            ],
+            [
+              "Glowforge App",
+              "96 DPI 표준 SVG 작업 공간",
+              "왼쪽 사이드바 순서를 내부 칼선이 외곽 테두리보다 위에 오도록 배치",
+              "마스킹된 실제 판재 치수와 화면 눈금자 크기를 대조"
+            ]
+          ]
+        }
       },
       {
         "id": "kerf-and-material-test-grid",
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "맞춤 퍼즐 도안 & 커스텀 직소퍼즐 SVG 슬롯 템플릿",
     "seoDescription": "JigsawDesigner에서 오픈 경로 Bezier 퍼즐 슬롯 템플릿을 직접 만들고 가져와 재사용하세요. Mac, iPad, iPhone용 무료 스타터 SVG 도안도 제공합니다.",
+    "directAnswer": {
+      "label": "핵심 요약",
+      "text": "JigsawDesigner 1.6.0에서 맞춤 퍼즐 조각 템플릿은 두 단계로 작동합니다. (1) 닫힌 SVG 외곽 윤곽선(사각형, 원, 하트, 동물, 로고)이 퍼즐 테두리를 정의하고, (2) Template Editor의 오픈 경로 3차 Bezier 곡선이 내부 경계 전반에 반복 적용되는 맞물림 탭/슬롯 프로파일을 정의하며 독립 SVG 파일로 Mac, iPad, iPhone 간에 휴대·공유할 수 있습니다."
+    },
+    "fitGuidance": {
+      "heading": "무료 스타터 SVG와 커스텀 슬롯 템플릿 선택 기준",
+      "bestFitTitle": "JigsawDesigner 커스텀 오픈 경로 템플릿이 적합할 때",
+      "bestFitItems": [
+        "브랜드 고유의 시그니처 맞물림 모양(나뭇잎, 물결, 두꺼운 목재용 광폭 탭, 유아용 둥근 노브)을 만들고 싶을 때",
+        "깨지기 쉬운 캐스트 아크릴이나 5–6 mm 합판용으로 모든 이음선을 다시 그리지 않고 목 비율을 넓히고 싶을 때",
+        "동일한 결합 스타일을 공유하는 다중 크기 에디션(24, 48, 100+조각)을 제작할 때"
+      ],
+      "otherFitTitle": "무료 빈 스타터 SVG 도안이 적합할 때",
+      "otherFitItems": [
+        "당장 사용할 2×2 커프 테스트 카드, 36조각 육각형 또는 12/24/48/100조각 클래식 그리드가 필요할 때",
+        "직접 그리기 전에 실제 작동하는 오픈 경로 나뭇잎 및 라운드 노브 SVG 구조를 먼저 살펴보고 싶을 때"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -193,13 +359,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "나뭇잎·라운드 슬롯 프로파일 SVG 다운로드하여 구조 살펴보기"
+            "label": "학습용 나뭇잎 & 라운드 슬롯 프로파일 SVG 다운로드"
           },
           {
             "href": "/help/templates",
             "label": "Template Editor 전체 가이드 열기"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "스타일별 오픈 경로 Bezier 슬롯 프로파일 설계 가이드라인",
+          "headers": [
+            "슬롯 프로파일 스타일",
+            "권장 Bezier 앵커 수",
+            "권장 목 폭 대 변 길이 비율",
+            "최적 매칭 자재"
+          ],
+          "rows": [
+            [
+              "광폭 목 라운드 노브",
+              "매끄러운 대칭 앵커 5–7개",
+              "조각 변 길이의 22%–28%",
+              "4–6 mm 피나무, 자작나무 합판 및 유아용 보드"
+            ],
+            [
+              "클래식 테이블탑 벌브",
+              "균형 잡힌 3차 앵커 6–8개",
+              "조각 변 길이의 17%–22%",
+              "2–3 mm 칩보드, MDF 및 합지 보드지"
+            ],
+            [
+              "유기적 나뭇잎 / 비대칭 물결",
+              "방향성 Bezier 앵커 6–9개",
+              "완만한 내측 곡률을 갖춘 20%–26%",
+              "3–4 mm 원목 무늬목 합판 및 수집용 아크릴 세트"
+            ]
+          ]
+        }
       },
       {
         "id": "template-library-portability",
@@ -233,6 +428,24 @@
   "svg-puzzle-editor": {
     "seoTitle": "퍼즐 SVG 편집기 & Apple용 벡터 드로잉 도구",
     "seoDescription": "Mac, iPad, iPhone에서 Bezier 도구, Point Edit, Layers, 1%–3200% 확대 및 .jigsawproject 저장으로 SVG 퍼즐 칼선을 정교하게 편집하세요.",
+    "directAnswer": {
+      "label": "핵심 요약",
+      "text": "JigsawDesigner 1.6.0은 퍼즐 칼선 생성기와 Mac, iPad, iPhone 네이티브 Apple SVG 벡터 편집기를 하나로 결합했습니다. 외부 데스크톱 CAD 소프트웨어로 가져가야만 고칠 수 있는 잠긴 경로 대신, 생성된 모든 퍼즐이 Layers에 바로 배치되어 1%–3200% 확대, Point Edit Bezier 앵커 수정, 수치 변형 및 독립형 .jigsawproject 패키지 저장을 한 화면에서 지원합니다."
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner SVG 편집기의 강점 vs 대형 데스크톱 스위트",
+      "bestFitTitle": "이런 퍼즐 메이커에게 이상적입니다",
+      "bestFitItems": [
+        "프로그램 간 왕복 제로: 같은 캔버스에서 SVG 외곽선을 그리거나 가져와 칼선을 생성하고 좁은 테두리 앵커를 즉시 수정",
+        "Mac, iPad(Apple Pencil 지원), iPhone 전반에서 1%–3200% 확대를 지원하는 네이티브 벡터 편집",
+        "깔끔한 SVG 가져오기/내보내기와 내장 비트맵, 그라데이션, 클립 경로를 보존하는 .jigsawproject 아카이브"
+      ],
+      "otherFitTitle": "인쇄 / 커팅 전용 앱과 함께 사용해야 할 때",
+      "otherFitItems": [
+        "다중 페이지 북 타이포그래피, CMYK 인쇄 프리플라이트 또는 래스터 사진 리터칭 작업",
+        "레이저 커터, 비닐 플로터 또는 CNC 라우터 하드웨어 직접 구동"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -250,13 +463,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "샘플 SVG 다운로드 후 JigsawDesigner에서 바로 열어보기"
+            "label": "샘플 SVG 다운로드 후 JigsawDesigner에서 열어 편집하기"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "벡터 편집 도구 레퍼런스 읽기"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "JigsawDesigner vs 웹 브라우저 퍼즐 생성 스크립트 비교"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "JigsawDesigner 1.6.0 벡터 편집 도구 세트 개요",
+          "headers": [
+            "편집기 기능",
+            "지원 컨트롤",
+            "주요 퍼즐 디자인 활용 사례"
+          ],
+          "rows": [
+            [
+              "기본 드로잉 도형",
+              "Bezier, Pencil, 직선, 사각형, 원, 다각형",
+              "닫힌 커스텀 퍼즐 실루엣 또는 오픈 경로 슬롯 곡선 제작"
+            ],
+            [
+              "Point Edit & 핸들",
+              "앵커 이동, 3차 Bezier 접선 핸들, 불필요 노드 정리",
+              "동물이나 로고 곡선 테두리를 따라 생긴 예각 칼선 모서리 완화"
+            ],
+            [
+              "캔버스 확대 & Inspector",
+              "1%–3200% 확대 + 수치 X/Y, 가로/세로, 회전 입력 필드",
+              "서브밀리미터 이음선 점검 및 정확한 보드 치수 맞춤"
+            ],
+            [
+              "Layers & .jigsawproject",
+              "표시 전환, 잠금, 그룹 계층, 내장 SVG 이미지 보존",
+              "참고 아트워크, 마스터 외곽선, 여러 칼선 버전을 체계적으로 관리"
+            ]
+          ]
+        }
       },
       {
         "id": "project-packages-and-svg-fidelity",
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "레이저 커팅 직소퍼즐 SVG 만들기 단계별 가이드",
     "seoDescription": "닫힌 외곽선 준비, 커스텀 슬롯 템플릿, Point Edit 정리, 커프 테스트와 .jigsawproject 수정까지 레이저 커팅 퍼즐 SVG 제작 과정을 안내합니다.",
+    "directAnswer": {
+      "label": "6단계 워크플로 요약",
+      "text": "깨끗한 레이저 커팅 직소퍼즐 제작 6단계: (1) 하나의 닫힌 외부 SVG 윤곽선 준비, (2) 자재 두께에 맞는 오픈 경로 슬롯 템플릿 선택 또는 드로잉, (3) JigsawDesigner에서 단일 칼선 내부 이음선 생성, (4) 고배율 Point Edit로 외곽 교차점 점검, (5) LightBurn/xTool/Glowforge에서 내부 먼저·외곽 마지막 순서로 60 × 60 mm 2×2 테스트 커팅 실행, (6) .jigsawproject로 다중 크기 에디션 버전 관리."
+    },
+    "fitGuidance": {
+      "heading": "목재·아크릴 본판 커팅 전 최종 체크리스트",
+      "bestFitTitle": "전체 판재 커팅을 시작해도 좋은 상태",
+      "bestFitItems": [
+        "2×2 자투리 테스트 조각이 억지로 밀지 않아도 깔끔히 빠지고 두 모서리를 살짝 들었을 때 결합이 유지될 때",
+        "레이저 커팅 순서에서 내부 칼선이 외곽 테두리보다 앞선 패스로 지정되어 있을 때",
+        "SVG 가져오기 후 밀리미터 가로·세로 치수가 합지 인쇄물 또는 원판 자재 크기와 정확히 일치할 때"
+      ],
+      "otherFitTitle": "먼저 JigsawDesigner에서 수정해야 하는 상태",
+      "otherFitItems": [
+        "탭 목이 까맣게 타서 끊어지거나 합판 결을 따라 부러질 때 (슬롯 템플릿 목을 넓히거나 Grid Size 상향)",
+        "조형 실루엣의 좁은 귀나 모서리에 아주 작은 예각 파편 조각이 생길 때 (Point Edit에서 앵커 위치 보정)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -306,13 +567,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "무료 스타터 템플릿 및 슬롯 프로파일로 연습하기"
+            "label": "2×2 레이저 커프 보정 SVG 및 스타터 그리드 다운로드"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "더 튼튼한 커스텀 슬롯 프로파일 설계 방법 배우기"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "조각 수 및 보드 치수 규격표 확인하기"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "2×2 자투리 테스트 커팅 진단 및 조정 가이드",
+          "headers": [
+            "2×2 테스트 커팅 관찰 증상",
+            "가능성이 높은 원인",
+            "권장 해결 방법"
+          ],
+          "rows": [
+            [
+              "탭 목이 부러지거나 짙은 갈색으로 탄화됨",
+              "목재/아크릴 두께 대비 탭 목이 너무 좁거나 이중선 중복 패스 발생",
+              "단일 칼선 SVG를 사용하고 Template Editor에서 목 폭을 넓히거나 Grid Size 상향"
+            ],
+            [
+              "조각이 덜거덕거리며 쉽게 분리됨",
+              "넓은 레이저 커프 (초점 불량 또는 느리고 과도한 출력 패스)",
+              "초점 높이를 재점검하고 속도를 높이거나 출력을 낮춤"
+            ],
+            [
+              "작업 도중 바깥쪽 줄 정렬이 틀어짐",
+              "내부 이음선이 끝나기 전에 퍼즐 외곽 테두리가 먼저 절단됨",
+              "레이저 커팅 순서에서 #internal-cutlines를 #outer-boundary 앞으로 이동"
+            ],
+            [
+              "곡선 테두리에 생기는 미세한 쐐기형 조각",
+              "이음선 끝점이 가파른 실루엣 곡선과 예각으로 만남",
+              "Point Edit에서 끝점 앵커를 90° 수직에 가깝게 이동"
+            ]
+          ]
+        }
       },
       {
         "id": "scale-multi-size-editions",

@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "ジグソーパズル 作成 ソフト・SVGカットライン生成",
     "seoDescription": "Mac・iPad・iPhoneで任意の閉じた外形から編集可能なジグソーパズルSVGカットラインを生成。ピース数やスロット調整、点編集まで対応。",
+    "directAnswer": {
+      "label": "クイック回答",
+      "text": "JigsawDesigner 1.6.0は、長方形だけでなく任意の閉じたベクター外形内にシングルカット（単線共有）の編集可能なSVGカットラインを生成できる、Mac・iPad・iPhone対応のネイティブジグソーパズル作成アプリです。目標ピース数、グリッドサイズ、最小／最大スロット距離、再利用可能なオープンパスBezierスロットテンプレートを制御でき、SVG書き出し前に最大3200%ズームでアンカーを微調整できます（無料生成5回付き。Premiumで無制限の生成とSVG書き出しを解放）。"
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesignerが向く用途と他ツールが向く用途",
+      "bestFitTitle": "JigsawDesignerが適しているケース",
+      "bestFitItems": [
+        "動物、ロゴ、円形、オーナメントなどの非長方形シルエットや長方形の中に編集可能なSVGパズルカットラインを生成したい",
+        "オープンパスBezierスロット設計、Layers管理、Point Editでのノード微調整をMac・iPad・iPhoneのネイティブアプリ1つで完結したい",
+        "自己完結型の .jigsawproject で版管理し、後からピース密度や端の角を素早く再調整したい"
+      ],
+      "otherFitTitle": "他のツールが適しているケース",
+      "otherFitItems": [
+        "ベクターカットラインの書き出しではなく、Webブラウザ上で写真を並べて遊ぶデジタルパズルゲームを作りたい",
+        "工作機械の直接Gコード出力、レーザー出力・速度のハードウェア制御、またはSVG以外の文書書き出しが必要"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -19,13 +37,48 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "無料のスターター外形・白紙パズルSVGをダウンロード"
+            "label": "無料のスターター外形＆白紙パズルSVGをダウンロード"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "生成パラメーターの詳細リファレンスを読む"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "変形シルエットパズルの制作ワークフローを見る"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "JigsawDesigner 生成パラメーター制御マトリクス",
+          "headers": [
+            "生成パラメーター",
+            "カットラインへの幾何学的効果",
+            "値を増やす場面",
+            "値を減らす場面"
+          ],
+          "rows": [
+            [
+              "目標ピース数（Target Piece Count）",
+              "閉じた外形内部の全体分割密度を設定",
+              "大型ボードや大人向け高難度エディション",
+              "幼児向けパズル、厚手広葉樹、細長い部位がある外形"
+            ],
+            [
+              "グリッドサイズ（Grid Size）",
+              "不規則シルエットを横切る基準セル間隔を制御",
+              "広いタブ首幅が必要な4〜6 mm合板やアクリル",
+              "細カーフの厚紙やコンパクトな100ピース以上の盤面"
+            ],
+            [
+              "最小／最大スロット距離",
+              "タブと隣接コーナー間の安全クリアランスを確保",
+              "急カーブ外周近くで首が細く潰れるのを防ぐとき",
+              "短い内部ピース辺にもかみ合わせを配置したいとき"
+            ],
+            [
+              "オープンパス・スロットテンプレート",
+              "内部の直線区間を自作Bezierタブ曲線へ置換",
+              "木製・キッズ向けに首幅の広い形状を使うとき",
+              "展示用パズルに有機的リーフ型や定番バルブ型を使うとき"
+            ]
+          ]
+        }
       },
       {
         "id": "parameter-tuning-playbook",
@@ -41,7 +94,7 @@
           "有機的なカスタム・オープンパススロットを使う際は、まず控えめな密度で試して形状の余裕を確認する。",
           "未加工の外形レイヤーを .jigsawproject 内に残しておき、別サイズ展開を素早く再生成できるようにする。"
         ],
-        "note": "すぐに試せるベース形状が必要ですか？無料SVGテンプレートライブラリから12・24・48・100ピースの白紙SVGや閉じたハート外形をダウンロードし、JigsawDesigner内でパラメーターの違いを検証できます。"
+        "note": "すぐに試せるベース形状が必要ですか？無料SVGテンプレートライブラリから2×2レーザーカーフテストカード、36ピース六角形、または12〜100ピースの白紙SVGをダウンロードし、JigsawDesigner内でパラメーターの違いを検証できます。"
       }
     ],
     "extraFaq": [
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "ジグソーパズル抜き型ジェネレーター・SVGダイライン設計",
     "seoDescription": "編集可能なSVGカットライン、再利用できるBezierスロット形状、LayersとPoint EditでMac・iPad・iPhone上にオリジナルパズル抜き型を設計。",
+    "directAnswer": {
+      "label": "クイック回答",
+      "text": "高品質なジグソーパズル抜き型（ダイライン）は、閉じた外周枠とシングルカット共有の内部境界パスを分離することで、レーザービームやトムソン刃、ドラッグナイフが各ピース境界を二重切りせず1回だけ通過するように設計されます。JigsawDesigner 1.6.0はMac・iPad・iPhone上でカスタムBezierスロットテンプレートと最大3200%ズーム検査を備えた編集可能なベクターダイラインを生成します。"
+    },
+    "fitGuidance": {
+      "heading": "ダイライン設計の範囲と後工程への引き渡し",
+      "bestFitTitle": "JigsawDesignerで作成するもの",
+      "bestFitItems": [
+        "長方形・円形・ハート・独自ブランド外形内のシングルカット共有SVGダイライン形状",
+        "厚紙・バスウッド・合板・アクリルの厚みに合わせた再利用可能なオープンパスBezierタブ形状",
+        "後工程のレイアウトソフトやレーザーソフトで塗り足し絵柄へ正確に重ねられる検証済みSVGカットレイヤー"
+      ],
+      "otherFitTitle": "後工程のDTP／CAMソフト側で行うもの",
+      "otherFitItems": [
+        "CMYK印刷分版、トンボ・塗り足し指定、トムソン木型のニック（つなぎ止め）設定",
+        "加工機固有のレーザー速度・出力・エアアシストおよびカーフオフセット補正"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -78,14 +149,44 @@
         ],
         "links": [
           {
-            "href": "/free-puzzle-svg-templates",
-            "label": "単線共有ダイラインSVGサンプルを確認・ダウンロード"
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "シングルカット・レーザーSVG徹底ガイドを読む"
           },
           {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "レーザー加工向けSVGプリフライト手順を見る"
+            "href": "/free-puzzle-svg-templates",
+            "label": "シングルカット抜き型SVGサンプルを確認・ダウンロード"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "ダイライン構造比較：シングルカット共有パス vs ピース別閉多角形の重ね合わせ",
+          "headers": [
+            "加工指標",
+            "シングルカット共有内部パス",
+            "ピース別閉多角形の重複配置"
+          ],
+          "rows": [
+            [
+              "内部境界の走査回数",
+              "共有辺ごとに1パスのみ",
+              "すべての内部境界で2パス重複切断"
+            ],
+            [
+              "レーザーカーフと焦げ",
+              "クリーンな単一ビーム幅（代表値 0.08〜0.22 mm）",
+              "切り代拡大による緩み＋タブ首部の強いヤニ焦げ"
+            ],
+            [
+              "加工サイクル時間",
+              "基準の最短カット時間",
+              "約1.7〜1.9倍のカット時間増加"
+            ],
+            [
+              "カッティングプロッター挙動",
+              "Bezierタブに沿った滑らかな1回切り",
+              "2周目の刃がラミネート紙繊維を捲り上げて破断"
+            ]
+          ]
+        }
       },
       {
         "id": "interlock-geometry-engineering",
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "レーザー加工ジグソーパズルSVGワークフロー＆事前確認",
     "seoDescription": "JigsawDesignerで単線パズルSVGを作成し、LightBurn・xTool・Glowforge等での単位・縮尺・カット順・カーフ・端材テストを確実に実施。",
+    "directAnswer": {
+      "label": "加工前チェック要約",
+      "text": "LightBurn、xTool Creative Space、Glowforgeで綺麗なレーザーカットパズルを仕上げるには、JigsawDesignerからシングルカットSVGを書き出し、読み込み直後にミリ実寸を確認（72/96 DPI換算ズレを防止）し、外周より先に内部カットラインを切る順序に設定したうえで、本番と同じマスキング済み木材・アクリル端材で60 × 60 mmの2×2テストカードを試し切りします。"
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesignerとレーザー制御ソフトの役割分担",
+      "bestFitTitle": "JigsawDesigner（Mac・iPad・iPhone）で準備",
+      "bestFitItems": [
+        "閉じたカスタムシルエットまたは長方形外枠＋シングルカット共有Bezier内部カットライン",
+        "オープンパス・スロットテンプレートとPoint Editによる素材厚に適したタブ首幅設計",
+        "重複ストロークを含まないクリーンなSVGベクター書き出し"
+      ],
+      "otherFitTitle": "LightBurn / xTool / Glowforge側で設定",
+      "otherFitItems": [
+        "ミリ単位のバウンディングボックス確認、レイヤー色によるカット優先順（内部が先、外周が最後）",
+        "2×2端材テストに基づくレーザー出力・速度・フォーカス高・エアアシスト調整"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -136,13 +255,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "無料の単線スターターSVGで加工機をテストする"
+            "label": "無料の2×2レーザーカーフ調整テストSVGをダウンロード"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "6ステップのレーザーパズル制作ガイドを見る"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "木製・アクリル別のタブ首幅＆カーフ基準表を見る"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "主要レーザーソフト別 SVG読み込み縮尺＆カット順チェックリスト",
+          "headers": [
+            "レーザー制御アプリ",
+            "既定のSVG単位解釈",
+            "推奨カット順序",
+            "読み込み直後の最初の確認"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI（設定で72 DPIへ変更可）",
+              "レイヤー01 青（#1A66CC）内部が先 → レイヤー02 黒（#111827）外周が最後",
+              "比率ロックを有効にし上部数値バーで幅×高さ（mm）を確認"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / SVG viewBox単位",
+              "内部グループを先にカット → 外周カットを最終パスに配置",
+              "ミリ幅を確認し加工モードを彫刻ではなく切断（Cut）に設定"
+            ],
+            [
+              "Glowforge App",
+              "96 DPI 標準SVGワークスペース",
+              "左サイドバーの工程順で内部カットラインを外枠より上へ移動",
+              "マスキング済み板材に対してルーラー寸法を照合"
+            ]
+          ]
+        }
       },
       {
         "id": "kerf-and-material-test-grid",
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "カスタムジグソーパズルテンプレート＆SVGスロット設計",
     "seoDescription": "JigsawDesignerでオープンパスBezierスロットテンプレートを作成・読み込み・再利用。Mac・iPad・iPhone向けの無料スターターSVGも公開。",
+    "directAnswer": {
+      "label": "クイック回答",
+      "text": "JigsawDesigner 1.6.0のカスタムパズルテンプレートは2階層で機能します。（1）任意の閉じたSVG外形（長方形・円・ハート・動物・ロゴ）がパズルの外枠を定義し、（2）Template Editorのオープンパス3次Bezier曲線が内部境界に繰り返し適用されるかみ合わせタブ形状を定義します。スロット形状は単体SVGとしてMac・iPad・iPhone間で持ち運び可能です。"
+    },
+    "fitGuidance": {
+      "heading": "無料スターターSVGと自作カスタムスロットの使い分け",
+      "bestFitTitle": "JigsawDesignerのカスタムオープンパスが向く場面",
+      "bestFitItems": [
+        "ブランド独自のシグネチャーかみ合わせ形状（リーフ、波型、厚木用ワイドネック、幼児向け丸ノブ）を作りたい",
+        "割れやすいキャスト板アクリルや5〜6 mm合板向けに、全線を書き直さず首幅比率を一括で広げたい",
+        "24・48・100+ピースの複数サイズ展開で同じかみ合わせスタイルを統一したい"
+      ],
+      "otherFitTitle": "無料スターターSVGのダウンロードが向く場面",
+      "otherFitItems": [
+        "今すぐ使える2×2カーフテストカード、36ピース六角形、12/24/48/100ピースの定番グリッドが欲しい",
+        "自作する前に、実際に機能するリーフ型・ラウンドノブ型のオープンパスSVG構造を手元で確認したい"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -193,13 +359,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "リーフ型・ラウンド型スロットSVGをダウンロードして研究"
+            "label": "学習用にリーフ型＆ラウンド型スロットSVGをダウンロード"
           },
           {
             "href": "/help/templates",
-            "label": "Template Editorの完全ガイドを開く"
+            "label": "Template Editor完全ガイドを開く"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "スタイル別 オープンパスBezierスロット形状の設計目安",
+          "headers": [
+            "スロット形状スタイル",
+            "推奨Bezierアンカー数",
+            "推奨タブ首幅／辺長比",
+            "最適な素材マッチ"
+          ],
+          "rows": [
+            [
+              "ワイドネック丸ノブ型",
+              "滑らかな対称アンカー 5〜7点",
+              "ピース辺スパンの 22%〜28%",
+              "4〜6 mm バスウッド・バーチ合板・キッズボード"
+            ],
+            [
+              "定番テーブルトップ・バルブ型",
+              "均整の取れた3次アンカー 6〜8点",
+              "ピース辺スパンの 17%〜22%",
+              "2〜3 mm チップボード・MDF・ラミネート厚紙"
+            ],
+            [
+              "有機的リーフ／非対称ウェーブ",
+              "方向制御アンカー 6〜9点",
+              "緩やかな内R付きの 20%〜26%",
+              "3〜4 mm 天然木突板合板・コレクター向けアクリル"
+            ]
+          ]
+        }
       },
       {
         "id": "template-library-portability",
@@ -233,6 +428,24 @@
   "svg-puzzle-editor": {
     "seoTitle": "パズル デザイン & SVGエディター（Apple向け）",
     "seoDescription": "Bezierツール、Point Edit、Layers、1%〜3200%ズーム、.jigsawproject保存でSVGパズルカットラインをMac・iPad・iPhone上で自在に編集。",
+    "directAnswer": {
+      "label": "クイック回答",
+      "text": "JigsawDesigner 1.6.0は、パズルカットライン生成エンジンとMac・iPad・iPhoneネイティブのSVGベクターエディターを統合しています。生成されたパズルは外部CADソフトへ持ち出さないと直せない固定データではなく、そのままLayersパネルへ配置され、1%〜3200%ズーム、Point EditによるBezierアンカー調整、数値変形、自己完結型 .jigsawproject 保存まで一貫して行えます。"
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner内蔵エディターの強みと外部ソフトとの連携",
+      "bestFitTitle": "次のようなパズル制作者に最適",
+      "bestFitItems": [
+        "アプリ間の往復ゼロ：SVG外形の描画・読み込みからカットライン生成、端アンカーの手直しまで同一キャンバスで完結",
+        "Mac・iPad（Apple Pencil対応）・iPhoneでのネイティブ操作と1%〜3200%ズーム点検",
+        "クリーンなSVG入出力に加え、埋め込み画像・グラデーション・クリップパスを保持する .jigsawproject 保管"
+      ],
+      "otherFitTitle": "印刷・加工アプリと併用すべき領域",
+      "otherFitItems": [
+        "複数ページの冊子組版、CMYK商業印刷プリフライト、またはラスター写真レタッチ",
+        "レーザー加工機、カッティングプロッター、CNCルーターの直接ハードウェア駆動"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -250,13 +463,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "サンプルSVGをダウンロードしてJigsawDesignerで開いてみる"
+            "label": "サンプルSVGをダウンロードしてJigsawDesignerで編集する"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "ベクター編集ツールのリファレンスを読む"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "JigsawDesignerとWebブラウザ型パズル生成ツールを比較"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "JigsawDesigner 1.6.0 ベクター編集ツールセット概要",
+          "headers": [
+            "編集機能",
+            "対応コントロール",
+            "主なパズル設計ユースケース"
+          ],
+          "rows": [
+            [
+              "描画プリミティブ",
+              "Bezier、Pencil、直線、長方形、円、多角形",
+              "閉じたカスタムパズル外形やオープンパススロット曲線の作成"
+            ],
+            [
+              "Point Edit＆ハンドル",
+              "アンカー移動、3次Bezier接線ハンドル調整、不要ノード整理",
+              "動物やロゴの曲線外周にぶつかる鋭角カットラインの緩和"
+            ],
+            [
+              "ズーム＆Inspector",
+              "1%〜3200%ズーム＋数値X/Y・幅/高さ・回転入力",
+              "サブミリ単位の継ぎ目点検と正確な仕上がり盤面サイズ指定"
+            ],
+            [
+              "Layers＆.jigsawproject",
+              "表示切替、ロック、グループ階層、埋め込みSVG画像保持",
+              "下絵リファレンス・マスター外形・複数カットライン案の整理"
+            ]
+          ]
+        }
       },
       {
         "id": "project-packages-and-svg-fidelity",
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "レーザーカット・ジグソーパズルSVGの作り方完全ガイド",
     "seoDescription": "閉じた外形の準備、カスタムスロット、Point Edit仕上げ、カーフ試切、.jigsawprojectでの改訂まで、レーザー加工パズルSVG制作を段階解説。",
+    "directAnswer": {
+      "label": "6ステップ制作フロー概要",
+      "text": "クリーンなレーザーカットパズルを作る手順：（1）閉じた単一のSVG外形を用意する、（2）素材厚に合ったオープンパス・スロットテンプレートを選ぶ、（3）JigsawDesignerでシングルカット内部線を生成する、（4）高倍率のPoint Editで外周交点を点検する、（5）LightBurn/xTool/Glowforgeで内部先・外周後の順で60 × 60 mm 2×2テスト切りを行う、（6）.jigsawproject で複数サイズ展開を管理する。"
+    },
+    "fitGuidance": {
+      "heading": "木材・アクリル本板を切る前の最終チェック",
+      "bestFitTitle": "本番シートのカットへ進める状態",
+      "bestFitItems": [
+        "2×2端材テストのピースが無理なく抜け、2つの角をそっと持ち上げたときにかみ合わせが保持される",
+        "レーザーカット順序で内部カットラインが外周枠より先のパスに設定されている",
+        "SVG読み込み後のミリ実寸（幅・高さ）がプリント貼り付け板または素材寸法と一致している"
+      ],
+      "otherFitTitle": "先にJigsawDesignerへ戻って調整すべき状態",
+      "otherFitItems": [
+        "タブ首部が焦げ落ちる、または合板の木目に沿って折れる（Template Editorで首幅を広げるかGrid Sizeを上げる）",
+        "変形シルエットの細い耳や角に極小の鋭角破片ができる（Point Editで終端アンカー位置を微調整する）"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -306,13 +567,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "無料のスターターテンプレート＆スロット形状で練習する"
+            "label": "2×2レーザーカーフ調整テストSVG＆スターター格子を入手"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "折れにくいカスタムスロット形状の設計方法を学ぶ"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "ピース数・グリッド行列・盤面サイズ早見表を見る"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "2×2端材テストカットの診断＆調整リファレンス",
+          "headers": [
+            "2×2テストカットの症状",
+            "考えられる主な原因",
+            "推奨される対処法"
+          ],
+          "rows": [
+            [
+              "タブ首部が折れる・濃茶色に炭化する",
+              "板厚に対してタブ首幅が細すぎる、または二重線データの重複カット",
+              "シングルカットSVGを使用し、Template Editorで首幅を広げるかGrid Sizeを増やす"
+            ],
+            [
+              "ピースがガタついて緩くすぐ外れる",
+              "レーザーカーフが広い（焦点ズレ、または低速・高出力すぎ）",
+              "フォーカス高を再確認し、速度アップ／出力調整を行う"
+            ],
+            [
+              "加工途中で外周列のピース位置がズレる",
+              "内部カットが終わる前に外周ボーダーを先に切り抜いた",
+              "レーザー順序で #internal-cutlines を #outer-boundary より先へ移動する"
+            ],
+            [
+              "曲線外周沿いに極小のくさび状破片が出る",
+              "急な外形カーブに対して内部線終端が鋭角に交差している",
+              "Point Editで終端アンカーを90°垂直に近い角度へ寄せる"
+            ]
+          ]
+        }
       },
       {
         "id": "scale-multi-size-editions",

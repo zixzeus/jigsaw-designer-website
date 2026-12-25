@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "Generator Puzzle SVG & Aplikasi Desain Pola Potong",
     "seoDescription": "Buat pola puzzle SVG yang dapat diedit dari kontur tertutup apa pun di Mac, iPad & iPhone. Atur jumlah keping, template slot, dan Point Edit sebelum ekspor.",
+    "directAnswer": {
+      "label": "Jawaban Singkat",
+      "text": "JigsawDesigner 1.6.0 adalah generator puzzle native untuk Mac, iPad, dan iPhone yang membangun garis potong SVG sekali potong (single-cut) yang dapat diedit di dalam kontur vektor tertutup apa pun — tidak terbatas pada persegi panjang. Desainer dapat mengatur Target Jumlah Keping, Ukuran Kisi, Jarak Slot Minimum/Maksimum, serta template slot Bezier jalur terbuka pakai ulang, lalu merapikan titik jangkar hingga zoom 3200% sebelum ekspor SVG (termasuk 5 pembuatan gratis; Premium membuka pembuatan tanpa batas dan ekspor SVG)."
+    },
+    "fitGuidance": {
+      "heading": "Kapan JigsawDesigner Cocok vs Kapan Alat Lain Lebih Tepat",
+      "bestFitTitle": "Pilih JigsawDesigner Saat Anda Membutuhkan",
+      "bestFitItems": [
+        "Garis potong puzzle SVG yang dapat diedit di dalam siluet kustom non-persegi panjang (hewan, logo, lingkaran, ornamen) maupun persegi panjang",
+        "Profil slot Bezier jalur terbuka kustom, pengelolaan Layers, dan perapian simpul Point Edit dalam satu aplikasi native Mac, iPad, dan iPhone",
+        "Arsip mandiri .jigsawproject agar Anda mudah menyesuaikan kepadatan keping atau sudut tertentu di setiap revisi"
+      ],
+      "otherFitTitle": "Gunakan Alat Lain Saat Anda Memerlukan",
+      "otherFitItems": [
+        "Permainan puzzle foto digital interaktif di browser tempat pemain menyusun gambar secara daring, bukan mengekspor garis potong vektor",
+        "Keluaran G-code mesin langsung, driver daya/kecepatan perangkat keras laser, atau format ekspor dokumen selain SVG"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -22,10 +40,45 @@
             "label": "Unduh kontur awal & template puzzle SVG kosong gratis"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "Baca referensi lengkap parameter pembuatan puzzle"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "Pelajari alur kerja pembuat puzzle siluet bentuk kustom"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Matriks Kontrol Parameter Pembuatan Puzzle JigsawDesigner",
+          "headers": [
+            "Kontrol Generator",
+            "Efek Geometris pada Garis Potong",
+            "Kapan Dinaikkan",
+            "Kapan Diturunkan"
+          ],
+          "rows": [
+            [
+              "Target Jumlah Keping",
+              "Menetapkan kepadatan pembagian keseluruhan di dalam kontur tertutup",
+              "Papan fisik berukuran besar atau edisi tantangan dewasa",
+              "Puzzle balita, kayu keras tebal, atau bagian siluet yang ramping"
+            ],
+            [
+              "Ukuran Kisi (Grid Size)",
+              "Mengatur jarak sel dasar melintasi kontur tak beraturan",
+              "Tripleks atau akrilik tebal 4–6 mm yang butuh leher tab lebar",
+              "Karton kerf halus atau papan ringkas 100+ keping"
+            ],
+            [
+              "Jarak Slot Min / Maks",
+              "Menjaga ruang aman antara tab dan sudut di sebelahnya",
+              "Mencegah leher tab terjepit rapuh di dekat lekukan tajam siluet",
+              "Memungkinkan sambungan tetap terbentuk di sisi keping internal pendek"
+            ],
+            [
+              "Template Slot Jalur Terbuka",
+              "Mengganti bentang lurus internal dengan kurva tab Bezier Anda",
+              "Profil leher lebar untuk set kayu & anak-anak",
+              "Daun organik atau kenop klasik untuk puzzle pajangan"
+            ]
+          ]
+        }
       },
       {
         "id": "parameter-tuning-playbook",
@@ -41,7 +94,7 @@
           "Padukan template slot jalur terbuka kustom dengan kepadatan sedikit lebih longgar lebih dulu agar tab organik punya ruang lega.",
           "Simpan satu lapisan kontur asli yang tidak diubah di file .jigsawproject agar variasi ukuran lain cepat dibuat ulang."
         ],
-        "note": "Butuh geometri awal untuk dicoba sekarang? Ambil template SVG kosong 12, 24, 48, atau 100 keping maupun kontur hati tertutup dari pustaka Template SVG Gratis lalu uji variasi parameter langsung di JigsawDesigner."
+        "note": "Butuh geometri awal sekarang juga? Ambil kartu uji kerf laser 2×2, heksagon 36 keping, atau SVG kosong 12–100 keping dari pustaka Template SVG Gratis dan uji variasi parameter di dalam JigsawDesigner."
       }
     ],
     "extraFaq": [
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "Pembuat Pola Potong Puzzle — Desain Potongan SVG",
     "seoDescription": "Rancang pola potong puzzle dengan garis potong SVG yang dapat diedit, profil slot Bezier pakai ulang, Layers & Point Edit di Mac, iPad, dan iPhone.",
+    "directAnswer": {
+      "label": "Jawaban Singkat",
+      "text": "Pola potong (dieline) puzzle yang bersih memisahkan batas luar tertutup dari jalur sambungan internal sekali potong bersama sehingga sinar laser, pisau cetak rotari, dan pisau plotter melintasi setiap tepi keping satu kali saja tanpa memotong ganda poligon bertumpuk. JigsawDesigner 1.6.0 menghasilkan grup dieline vektor yang dapat diedit di Mac, iPad, dan iPhone dengan template slot Bezier terbuka kustom dan inspeksi simpul zoom 3200%."
+    },
+    "fitGuidance": {
+      "heading": "Cakupan Dieline & Serah Terima Produksi Lanjutan",
+      "bestFitTitle": "Gunakan JigsawDesigner Untuk Menghasilkan",
+      "bestFitItems": [
+        "Geometri dieline SVG sekali potong bersama di dalam kontur persegi panjang, lingkaran, hati, atau bentuk merek khusus",
+        "Leher tab Bezier jalur terbuka yang konsisten dan dapat dipakai ulang sesuai ketebalan karton, basswood, tripleks, atau akrilik",
+        "Lapisan potong SVG bersih terinspeksi yang siap disejajarkan di atas lapisan bleed gambar cetak pada aplikasi tata letak atau pemotong"
+      ],
+      "otherFitTitle": "Selesaikan di Aplikasi Tata Letak / CAM Lanjutan",
+      "otherFitItems": [
+        "Separasi warna cetak CMYK, tanda potong/bleed, dan celah jembatan pisau pons baja (bridge nicks)",
+        "Pengaturan kecepatan laser, daya, air assist, dan kompensasi offset kerf khusus mesin"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -78,14 +149,44 @@
         ],
         "links": [
           {
-            "href": "/free-puzzle-svg-templates",
-            "label": "Periksa & unduh contoh pola potong SVG sekali jalan"
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "Baca panduan mendalam SVG Laser Sekali Potong"
           },
           {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "Tinjau alur pemeriksaan SVG potong laser"
+            "href": "/free-puzzle-svg-templates",
+            "label": "Periksa & unduh contoh SVG dieline sekali potong"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Perbandingan Geometri Dieline: Jalur Bersama Sekali Potong vs Poligon Keping Tertutup Bertumpuk",
+          "headers": [
+            "Metrik Produksi",
+            "Sambungan Internal Bersama Sekali Potong",
+            "Poligon Tertutup Bertumpuk per Keping"
+          ],
+          "rows": [
+            [
+              "Jumlah Lintasan Sambungan Dalam",
+              "1 lintasan per tepi bersama",
+              "2 lintasan tumpang tindih pada setiap sambungan dalam"
+            ],
+            [
+              "Kerf Laser & Gosong Tepi",
+              "Kerf sinar tunggal bersih (umumnya 0.08–0.22 mm)",
+              "Sambungan longgar melebar + noda asap pekat di leher tab"
+            ],
+            [
+              "Waktu Siklus Mesin",
+              "Durasi pemotongan dasar paling efisien",
+              "Waktu potong sekitar 1.7×–1.9× lebih lama"
+            ],
+            [
+              "Perilaku Pisau Plotter",
+              "Satu sapuan pisau mulus mengikuti tab Bezier",
+              "Lintasan kedua mengangkat dan merobek serat kertas laminasi"
+            ]
+          ]
+        }
       },
       {
         "id": "interlock-geometry-engineering",
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "Desain Puzzle Laser Cutting SVG & Daftar Pemeriksaan",
     "seoDescription": "Siapkan file laser cutting puzzle SVG bersih di JigsawDesigner, lalu cek satuan, skala, urutan potong, kerf & uji bahan di LightBurn, xTool, atau Glowforge.",
+    "directAnswer": {
+      "label": "Ringkasan Pemeriksaan Laser",
+      "text": "Untuk hasil potong laser puzzle yang bersih di LightBurn, xTool Creative Space, atau Glowforge, ekspor garis potong SVG sekali potong dari JigsawDesigner, verifikasi dimensi fisik milimeter segera saat impor (mencegah pergeseran 72/96 DPI), atur sambungan internal dipotong sebelum batas tepi luar, dan validasi kerapatan kerf memakai kartu uji 2×2 berukuran 60 × 60 mm pada sisa kayu atau akrilik bermasking identik."
+    },
+    "fitGuidance": {
+      "heading": "Cara JigsawDesigner Berpasangan dengan Perangkat Lunak Laser Anda",
+      "bestFitTitle": "Siapkan di JigsawDesigner (Mac, iPad, iPhone)",
+      "bestFitItems": [
+        "Siluet kustom tertutup atau bingkai persegi panjang + garis potong Bezier internal bersama sekali potong",
+        "Lebar leher tab sesuai bahan lewat template slot jalur terbuka kustom dan perapian Point Edit",
+        "Ekspor vektor SVG bersih tanpa garis tepi ganda yang bertumpuk"
+      ],
+      "otherFitTitle": "Konfigurasikan di LightBurn / xTool / Glowforge",
+      "otherFitItems": [
+        "Pemeriksaan kotak pembatas milimeter fisik, prioritas potong warna lapisan (sambungan dalam dulu, tepi luar terakhir)",
+        "Daya laser, kecepatan, tinggi fokus, air assist, dan offset kerf opsional setelah uji bahan sisa 2×2"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -136,13 +255,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Uji mesin potong Anda dengan template SVG sekali potong gratis"
+            "label": "Unduh gratis SVG Kartu Uji Kalibrasi Kerf Laser 2×2"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "Ikuti panduan lengkap 6 langkah puzzle potong laser"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "Lihat tabel leher tab & kerf untuk kayu dan akrilik"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Daftar Periksa Skala Impor SVG & Urutan Potong di Perangkat Lunak Laser Populer",
+          "headers": [
+            "Aplikasi Kontrol Laser",
+            "Asumsi Satuan SVG Bawaan",
+            "Urutan Potong yang Disarankan",
+            "Pemeriksaan Pertama Setelah Impor"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (dapat diubah ke 72 DPI di Pengaturan)",
+              "Lapisan 01 Biru (#1A66CC) dalam dulu → Lapisan 02 Hitam (#111827) luar terakhir",
+              "Pastikan L × T dalam mm pada bilah angka atas dengan ikon kunci rasio aktif"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / satuan viewBox SVG",
+              "Potong grup internal lebih dulu → lintasan batas luar paling akhir",
+              "Cek lebar dalam mm dan atur mode proses ke Cut (bukan Engrave)"
+            ],
+            [
+              "Glowforge App",
+              "Ruang kerja SVG standar 96 DPI",
+              "Urutkan langkah bilah kiri: garis potong dalam di atas batas luar",
+              "Cocokkan ukuran penggaris layar dengan papan bahan bermasking fisik"
+            ]
+          ]
+        }
       },
       {
         "id": "kerf-and-material-test-grid",
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "Pola Puzzle & Template Puzzle Kustom SVG",
     "seoDescription": "Buat, impor & gunakan ulang template slot Bezier jalur terbuka di JigsawDesigner, atau unduh template puzzle SVG gratis untuk Mac, iPad & iPhone.",
+    "directAnswer": {
+      "label": "Jawaban Singkat",
+      "text": "Di JigsawDesigner 1.6.0, template keping puzzle kustom bekerja pada dua tingkat: (1) kontur luar SVG tertutup apa pun (persegi panjang, lingkaran, hati, hewan, logo) menentukan batas papan puzzle, dan (2) kurva Bezier kubik jalur terbuka di Template Editor menentukan profil tab/slot pengunci pakai ulang di sepanjang tepi internal — dapat diekspor dan dipindahkan sebagai file SVG mandiri lintas Mac, iPad, dan iPhone."
+    },
+    "fitGuidance": {
+      "heading": "Memilih Antara SVG Awal Gratis dan Template Slot Kustom",
+      "bestFitTitle": "Gunakan Template Jalur Terbuka Kustom di JigsawDesigner Saat",
+      "bestFitItems": [
+        "Anda menginginkan bentuk sambungan khas merek (daun, ombak, tab kayu leher lebar, atau kenop bulat balita)",
+        "Anda perlu memperlebar rasio leher untuk akrilik cor getas atau tripleks 5–6 mm tanpa menggambar ulang tiap garis secara manual",
+        "Anda memproduksi edisi multi-ukuran (24, 48, 100+ keping) yang wajib berbagi gaya sambungan seragam"
+      ],
+      "otherFitTitle": "Unduh Template SVG Kosong Gratis Kami Saat",
+      "otherFitItems": [
+        "Anda hanya membutuhkan kartu uji kerf 2×2, heksagon 36 keping, atau kisi klasik 12/24/48/100 keping siap pakai sekarang",
+        "Anda ingin mempelajari contoh file SVG jalur terbuka Daun dan Kenop Bulat yang berfungsi sebelum menggambar sendiri"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -193,13 +359,42 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Unduh profil slot SVG Daun & Kenop Bulat untuk dipelajari"
+            "label": "Unduh SVG profil slot Daun & Kenop Bulat untuk dipelajari"
           },
           {
             "href": "/help/templates",
             "label": "Buka panduan lengkap Template Editor"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Panduan Desain Profil Slot Bezier Jalur Terbuka Berdasarkan Gaya",
+          "headers": [
+            "Gaya Profil Slot",
+            "Jumlah Titik Jangkar Bezier",
+            "Rasio Leher terhadap Panjang Tepi",
+            "Kecocokan Bahan Terbaik"
+          ],
+          "rows": [
+            [
+              "Kenop Bulat Leher Lebar",
+              "5–7 titik simetris halus",
+              "22%–28% dari bentang tepi keping",
+              "Basswood 4–6 mm, tripleks birch & papan anak"
+            ],
+            [
+              "Kenop Meja Klasik",
+              "6–8 titik kubik seimbang",
+              "17%–22% dari bentang tepi keping",
+              "Chipboard 2–3 mm, MDF & karton laminasi"
+            ],
+            [
+              "Daun Organik / Gelombang Asimetris",
+              "6–9 titik Bezier terarah",
+              "20%–26% dengan radius dalam landai",
+              "Veneer kayu keras 3–4 mm & set akrilik koleksi"
+            ]
+          ]
+        }
       },
       {
         "id": "template-library-portability",
@@ -233,6 +428,24 @@
   "svg-puzzle-editor": {
     "seoTitle": "Editor Puzzle SVG & Alat Gambar Vektor untuk Apple",
     "seoDescription": "Gambar, impor & edit garis potong puzzle SVG dengan alat Bezier, Point Edit, Layers, zoom 1%–3200%, dan penyimpanan .jigsawproject di Mac, iPad & iPhone.",
+    "directAnswer": {
+      "label": "Jawaban Singkat",
+      "text": "JigsawDesigner 1.6.0 memadukan generator garis potong puzzle dengan editor vektor SVG native Apple di Mac, iPad, dan iPhone. Alih-alih mengekspor jalur terkunci yang butuh perangkat lunak CAD desktop eksternal untuk diperbaiki, setiap hasil puzzle langsung masuk ke Layers tempat Anda bisa memperbesar 1%–3200%, mengedit titik jangkar Bezier dengan Point Edit, menerapkan transformasi numerik, dan menyimpan paket mandiri .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Keunggulan Editor SVG JigsawDesigner vs Paket Desain Desktop Penuh",
+      "bestFitTitle": "Ideal Bagi Pembuat Puzzle yang Menginginkan",
+      "bestFitItems": [
+        "Tanpa pindah-pindah aplikasi: gambar atau impor kontur SVG, buat garis potong, dan rapikan titik tepi sempit di kanvas yang sama",
+        "Pengeditan vektor native dengan Apple Pencil, trackpad, dan sentuhan di Mac, iPad, dan iPhone dengan zoom 1%–3200%",
+        "Impor/ekspor SVG bersih plus arsip .jigsawproject yang menjaga gambar bitmap tertanam, gradien, dan jalur kliping"
+      ],
+      "otherFitTitle": "Padukan dengan Aplikasi Cetak / Pemotong Saat Butuh",
+      "otherFitItems": [
+        "Tipografi buku multi-halaman, preflight cetak CMYK, atau retouching foto raster",
+        "Kendali perangkat keras langsung atas mesin potong laser, plotter vinil, atau router CNC"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -253,10 +466,40 @@
             "label": "Unduh contoh SVG untuk dibuka dan diedit di JigsawDesigner"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "Baca referensi alat Pengeditan Vektor"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "Bandingkan JigsawDesigner vs skrip puzzle berbasis browser"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Ringkasan Perangkat Pengeditan Vektor JigsawDesigner 1.6.0",
+          "headers": [
+            "Kemampuan Editor",
+            "Kontrol yang Didukung",
+            "Kegunaan Utama Desain Puzzle"
+          ],
+          "rows": [
+            [
+              "Bentuk Gambar Dasar",
+              "Bezier, Pencil, Garis, Persegi Panjang, Lingkaran, Poligon",
+              "Membuat siluet puzzle kustom tertutup atau kurva slot jalur terbuka"
+            ],
+            [
+              "Point Edit & Pegangan",
+              "Geser titik jangkar, pegangan singgung Bezier kubik, perapian simpul",
+              "Melonggarkan sudut garis potong lancip di sepanjang tepi hewan atau logo"
+            ],
+            [
+              "Zoom Kanvas & Inspector",
+              "Zoom 1%–3200% + kolom angka X/Y, L/T, dan rotasi",
+              "Inspeksi sambungan sub-milimeter dan penentuan ukuran papan akurat"
+            ],
+            [
+              "Layers & .jigsawproject",
+              "Visibilitas, kunci, hierarki grup, gambar SVG tertanam",
+              "Menjaga gambar referensi, kontur master, dan variasi garis potong tetap rapi"
+            ]
+          ]
+        }
       },
       {
         "id": "project-packages-and-svg-fidelity",
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "Cara Membuat Pola Puzzle Potong Laser SVG Lengkap",
     "seoDescription": "Panduan langkah demi langkah membuat desain puzzle laser cutting SVG: kontur tertutup, template slot, perapian Point Edit, uji kerf & revisi proyek.",
+    "directAnswer": {
+      "label": "Ringkasan Alur Kerja 6 Langkah",
+      "text": "Cara membuat puzzle potong laser yang bersih: (1) siapkan satu kontur luar SVG tertutup, (2) pilih atau gambar template slot jalur terbuka sesuai ketebalan bahan, (3) buat sambungan internal sekali potong di JigsawDesigner, (4) periksa pertemuan tepi luar pada zoom tinggi memakai Point Edit, (5) jalankan uji potong 2×2 berukuran 60 × 60 mm di LightBurn/xTool/Glowforge dengan garis dalam dipotong sebelum tepi luar, dan (6) kelola edisi multi-ukuran dalam .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Daftar Periksa Sebelum Memotong Lembaran Kayu atau Akrilik Penuh",
+      "bestFitTitle": "Siap Memotong Lembaran Utuh Saat",
+      "bestFitItems": [
+        "Sampel uji 2×2 pada bahan sisa lepas bersih tanpa dipaksa dan tetap saling mengunci saat diangkat perlahan dari dua sudut",
+        "Garis potong internal sudah dijadwalkan pada lintasan laser lebih awal daripada batas keliling luar",
+        "Lebar dan tinggi fisik milimeter cocok dengan cetakan tempel atau ukuran papan bahan setelah impor SVG"
+      ],
+      "otherFitTitle": "Berhenti & Sesuaikan di JigsawDesigner Dulu Saat",
+      "otherFitItems": [
+        "Leher tab hangus putus atau patah mengikuti serat tripleks (perlebar leher template slot atau naikkan Ukuran Kisi)",
+        "Muncul serpihan lancip mungil di sepanjang telinga sempit atau sudut siluet (geser titik jangkar di Point Edit)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -306,13 +567,43 @@
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Unduh template awal & profil slot gratis untuk latihan"
+            "label": "Unduh SVG Kalibrasi Kerf Laser 2×2 & kisi awal"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "Pelajari cara merancang profil slot kustom yang lebih kuat"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Lihat tabel perhitungan jumlah keping & ukuran papan"
           }
-        ]
+        ],
+        "specTable": {
+          "caption": "Referensi Diagnostik & Penyesuaian Uji Potong Bahan Sisa 2×2",
+          "headers": [
+            "Temuan Uji Potong 2×2",
+            "Kemungkinan Penyebab Utama",
+            "Perbaikan yang Disarankan"
+          ],
+          "rows": [
+            [
+              "Leher tab patah atau gosong cokelat tua",
+              "Leher tab terlalu sempit untuk tebal kayu/akrilik atau garis ganda terpotong dua kali",
+              "Gunakan SVG sekali potong + perlebar leher di Template Editor atau naikkan Ukuran Kisi"
+            ],
+            [
+              "Keping goyang longgar & mudah lepas",
+              "Kerf laser lebar (lensa kurang fokus atau kecepatan terlalu lambat daya tinggi)",
+              "Cek ulang tinggi fokus, naikkan kecepatan / turunkan daya di aplikasi pemotong"
+            ],
+            [
+              "Baris keping luar bergeser di tengah proses",
+              "Batas luar puzzle terpotong putus sebelum sambungan dalam selesai",
+              "Pindahkan #internal-cutlines mendahului #outer-boundary pada urutan potong laser"
+            ],
+            [
+              "Serpihan baji mungil di tepi melengkung",
+              "Ujung garis sambungan bertemu kurva siluet curam pada sudut lancip",
+              "Geser titik jangkar ujung mendekati 90° tegak lurus memakai Point Edit"
+            ]
+          ]
+        }
       },
       {
         "id": "scale-multi-size-editions",

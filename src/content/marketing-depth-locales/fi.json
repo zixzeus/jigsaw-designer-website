@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "Palapeligeneraattori & SVG-leikkausviivaohjelma",
     "seoDescription": "Generoi muokattavia palapelin SVG-leikkausviivoja suljetusta ääriviivasta Macilla, iPadilla & iPhonella. Säädä palamäärä, liitosmallit ja pisteet.",
+    "directAnswer": {
+      "label": "Lyhyt vastaus",
+      "text": "JigsawDesigner 1.6.0 on natiivi Mac-, iPad- ja iPhone-palapeligeneraattori, joka luo muokattavat yksileikkaus-SVG-leikkausviivat minkä tahansa suljetun vektoriääriviivan sisään — ei pelkästään suorakulmioihin. Suunnittelija hallitsee tavoiteltua palamäärää, luonnin ruudukkoa, liitosten minimi- ja maksimietäisyyttä sekä uudelleenkäytettäviä avoimia Bezier-liitosmalleja ja viimeistelee ankkuripisteet jopa 3200% zoomilla ennen SVG-vientiä (sisältää 5 ilmaista generointia; Premium avaa rajattoman generoinnin ja SVG-viennin)."
+    },
+    "fitGuidance": {
+      "heading": "Milloin JigsawDesigner sopii parhaiten ja milloin toinen työkalu",
+      "bestFitTitle": "Valitse JigsawDesigner, kun tarvitset",
+      "bestFitItems": [
+        "Muokattavat palapelin SVG-leikkausviivat ei-suorakulmaisten siluettien (eläimet, logot, ympyrät, koristeet) sekä suorakulmioiden sisään",
+        "Omat avoimen polun Bezier-liitosprofiilit, Tasot ja Pisteiden muokkauksen yhdessä natiivissa Mac-, iPad- ja iPhone-sovelluksessa",
+        "Itsenäiset .jigsawproject-arkistot, jotta voit säätää palatiheyttä tai yksittäisiä kulmia eri versioiden välillä"
+      ],
+      "otherFitTitle": "Valitse toinen työkalu, kun tarvitset",
+      "otherFitItems": [
+        "Vuorovaikutteisen selainpelin, jossa pelaajat kokoavat digitaalisia kuvapalapelejä verkossa vektorileikkausviivojen viennin sijaan",
+        "Suoraa koneen G-koodia, laserin teho- ja nopeusajureita tai muita kuin SVG-muotoisia asiakirjavientejä"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -16,14 +34,49 @@
           "Vertaa kapeita kohtia (kuten korvia, häntiä tai ohuita varsia) Luonnin ruudukkoon, jotta palat kestävät leikattuina.",
           "Erota koristekuvat ja viitetasot lukitsemalla tai piilottamalla ne ennen generointia."
         ],
+        "specTable": {
+          "caption": "JigsawDesignerin generointiparametrien ohjaustaulukko",
+          "headers": [
+            "Generaattorin säätö",
+            "Geometrinen vaikutus leikkausviivoihin",
+            "Milloin kasvattaa",
+            "Milloin pienentää"
+          ],
+          "rows": [
+            [
+              "Tavoiteltu palamäärä",
+              "Asettaa kokonaisjaon tiheyden suljetun ääriviivan sisällä",
+              "Suuremmat fyysiset levyt tai haastavat aikuisten painokset",
+              "Taaperopalapelit, paksu jalopuu tai kapeat ulokkeet"
+            ],
+            [
+              "Luonnin ruudukko (Grid Size)",
+              "Ohjaa taustalla olevaa soluväliä epäsäännöllisissä muodoissa",
+              "Paksu 4–6 mm vaneri tai akryyli, joka vaatii leveät liitoskaulat",
+              "Ohut hienon kerfin kartonki tai kompaktit yli 100 palan laudat"
+            ],
+            [
+              "Min / Max liitosetäisyys",
+              "Suojaa tapin ja viereisten kulmien välisen varoetäisyyden",
+              "Estää hauraat kapeat kaulat jyrkkien siluettimutkien lähellä",
+              "Mahdollistaa lukitukset lyhyemmilläkin sisäreunoilla"
+            ],
+            [
+              "Avoin liitosmalli",
+              "Korvaa suorat sisäosuudet omalla Bezier-liitoskäyrälläsi",
+              "Leveäkaulainen profiili puulle ja lasten palapeleihin",
+              "Ilmeikäs lehti tai klassinen nuppi näyttelypalapeleihin"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Lataa ilmaisia aloitusääriviivoja ja tyhjiä palapeli-SVG-malleja"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "Lue generointiparametrien kattava ohje"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "Tutustu muotoiltujen siluettipalapelien työnkulkuihin"
           }
         ]
       },
@@ -41,7 +94,7 @@
           "Kokeile omia avoimia liitosmalleja aluksi hieman pienemmällä palatiheydellä, jotta orgaaniset muodot saavat tilaa.",
           "Säilytä yksi koskematon ääriviivataso .jigsawproject-tiedostossasi, jotta vaihtoehtoisten kokojen luonti käy nopeasti."
         ],
-        "note": "Tarvitsetko valmiin lähtögeometrian heti? Lataa tyhjä 12, 24, 48 tai 100 palan palapelimalli SVG tai suljettu sydänääriviiva ilmaisesta SVG-mallikirjastostamme ja testaa parametrivaihtoehtoja JigsawDesignerissa."
+        "note": "Tarvitsetko valmiin lähtögeometrian heti? Lataa 2×2 laserin kerf-testikortti, 36 palan kuusikulmio tai 12–100 palan tyhjät SVG-mallit ilmaisesta SVG-mallikirjastostamme ja testaa parametrivaihtoehtoja JigsawDesignerissa."
       }
     ],
     "extraFaq": [
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "Palapelin Kaava & Leikkausviiva Generaattori SVG",
     "seoDescription": "Suunnittele palapelin kaavoja muokattavilla SVG-leikkausviivoilla, Bezier-liitosprofiileilla, Tasoilla ja Pisteiden muokkauksella Macilla, iPadilla ja iPhonella.",
+    "directAnswer": {
+      "label": "Lyhyt vastaus",
+      "text": "Siisti palapelin leikkauskaava erottaa suljetun ulkokehän jaetuista yksileikkaus-sisäsaumoista, jotta lasersäde, stanssiterä tai leikkurin veitsi kulkee jokaisen palan rajan yli vain kerran päällekkäisten monikulmioiden tuplaleikkauksen sijaan. JigsawDesigner 1.6.0 luo muokattavat vektorikaavaryhmät Macilla, iPadilla ja iPhonella omilla avoimilla Bezier-liitosmalleilla ja 3200% zoomin pistetarkastelulla."
+    },
+    "fitGuidance": {
+      "heading": "Kaavan laajuus ja siirto tuotantoon",
+      "bestFitTitle": "Käytä JigsawDesigneria tuottamaan",
+      "bestFitItems": [
+        "Jaettu yksileikkaus-SVG-kaavageometria suorakulmaisten, pyöreiden, sydämenmuotoisten tai brändikohtaisten ääriviivojen sisään",
+        "Yhtenäiset, uudelleenkäytettävät avoimet Bezier-liitoskaulat pahville, lehmukselle, vanerille tai akryylille",
+        "Tarkistetut SVG-leikkaustasot valmiina kohdistettavaksi painokuvan leikkuuvarojen päälle taitto- tai leikkausohjelmassa"
+      ],
+      "otherFitTitle": "Viimeistele taitto- tai CAM-ohjelmassa",
+      "otherFitItems": [
+        "CMYK-painovärierottelut, leikkaus- ja kohdistusmerkit sekä terässtanssin pitokannakkeet (nicks)",
+        "Konekohtainen laserin nopeus, teho, ilmapuhallus ja kerf-kompensaatio"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -76,14 +147,44 @@
           "Tarkista kaarevien ulkoreunojen ahtaat liittymäkohdat Pisteiden muokkaus -tilassa ennen SVG-vientiä.",
           "Pidä painografiikka ja kohdistusmerkit tiukasti erillään leikkauspoluista yhdistetyissä paino- ja leikkaustöissä."
         ],
+        "specTable": {
+          "caption": "Leikkauskaavan geometrian vertailu: jaetut yksileikkauspolut vs. päällekkäiset suljetut palamonikulmiot",
+          "headers": [
+            "Tuotantomittari",
+            "Jaetut yksileikkaus-sisäsaumat",
+            "Palakohtaiset suljetut monikulmiot"
+          ],
+          "rows": [
+            [
+              "Sisäsauman ajokerrat",
+              "1 ajokerta per yhteinen reuna",
+              "2 päällekkäistä ajoa jokaisella sisäsaumalla"
+            ],
+            [
+              "Laserin kerf & reunan hiiltyminen",
+              "Siisti yhden säteen kerf (0.08–0.22 mm tyypillisesti)",
+              "Leventynyt väljä sovitus + tumma savujälki liitoskauloissa"
+            ],
+            [
+              "Koneen ajoaika",
+              "Perustason leikkausaika",
+              "Noin 1.7×–1.9× pidempi leikkausaika"
+            ],
+            [
+              "Veitsileikkurin / plotterin käytös",
+              "Yksi tasainen terän veto Bezier-tappien ympäri",
+              "Toinen veto nostaa ja repii laminoidun paperin kuituja"
+            ]
+          ]
+        },
         "links": [
+          {
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "Lue syventävä Yksileikkaus-laser-SVG-opas"
+          },
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Tutki ja lataa yksileikkaus-palapelin kaava -esimerkkejä SVG:nä"
-          },
-          {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "Tutustu laserleikatun palapelin SVG-esitarkistusohjeeseen"
           }
         ]
       },
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "Laserleikattu Palapeli SVG — Työnkulku & Tarkistus",
     "seoDescription": "Valmistele siistit palapelin SVG-leikkausviivat JigsawDesignerissa ja tarkista yksiköt, kerf ja koepalat LightBurn-, xTool- tai Glowforge-käyttöön.",
+    "directAnswer": {
+      "label": "Laser-esitarkistuksen yhteenveto",
+      "text": "Siistiä laserleikattua palapeliä varten LightBurnissa, xTool Creative Spacessa tai Glowforgessa vie yksileikkaus-SVG-leikkausviivat JigsawDesignerista, tarkista fyysiset millimetrimitat heti tuonnin yhteydessä (välttäen 72/96 DPI -mittavirheen), määritä sisäsaumat leikattaviksi ennen ulkoreunaa ja varmista kerf-istuvuus 60 × 60 mm 2×2-testipalalla täsmälleen samalla suojateipatulla puu- tai akryylilevyllä."
+    },
+    "fitGuidance": {
+      "heading": "Miten JigsawDesigner toimii yhteen laserohjelmistosi kanssa",
+      "bestFitTitle": "Valmistele JigsawDesignerissa (Mac, iPad, iPhone)",
+      "bestFitItems": [
+        "Suljettu oma siluetti tai suorakulmainen kehys + jaetut yksileikkaus-Bezier-sisäviivat",
+        "Materiaalille mitoitetut liitoskaulojen leveydet omilla avoimilla liitosmalleilla ja Pisteiden muokkauksella",
+        "Siisti SVG-vektorivienti ilman päällekkäisiä tuplaleikkausviivoja"
+      ],
+      "otherFitTitle": "Määritä LightBurnissa / xToolissa / Glowforgessa",
+      "otherFitItems": [
+        "Fyysisten millimetrimittojen tarkistus ja tasovärien leikkausjärjestys (sisäsaumat ensin, ulkoreuna viimeisenä)",
+        "Laserin teho, nopeus, tarkennuskorkeus, ilmapuhallus ja mahdollinen kerf-poikkeama 2×2-hukkapalatestin jälkeen"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -133,14 +252,43 @@
           "Tarkista pisteiden määrä ja poista piilotetut viitemuodot tai ei-leikattavat grafiikkatasot ennen ajoa.",
           "Poista tahaton täyttökaiverrus leikkaustasoilta, jotta jokainen polku ajetaan pelkkänä viivaleikkauksena."
         ],
+        "specTable": {
+          "caption": "SVG-tuontimittakaavan ja leikkausjärjestyksen tarkistuslista suosituissa laserohjelmissa",
+          "headers": [
+            "Laserohjelmisto",
+            "SVG-oletusyksikkö",
+            "Suositeltu leikkausjärjestys",
+            "Ensimmäinen tarkistus tuonnin jälkeen"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (vaihdettavissa 72 DPI:ksi asetuksista)",
+              "Taso 01 Sininen (#1A66CC) sisäosat ensin → Taso 02 Musta (#111827) ulkoreuna viimeisenä",
+              "Varmista L × K millimetreinä yläpalkista kuvasuhdelukko päällä"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / SVG viewBox -yksiköt",
+              "Leikkaa sisäryhmä ensin → ulkokehän leikkaus viimeisenä",
+              "Tarkista leveys millimetreinä ja valitse tilaksi Cut (Leikkaus), ei Engrave"
+            ],
+            [
+              "Glowforge App",
+              "96 DPI vakio-SVG-työtila",
+              "Järjestä vasemman paneelin vaiheet: sisäviivat ulkoreunan yläpuolelle",
+              "Tarkista viivaimen mitat suojateipattua fyysistä levyä vasten"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Testaa leikkuriasi ilmaisilla yksileikkaus-aloitus-SVG-malleillamme"
+            "label": "Lataa ilmainen 2×2 laserin kerf-kalibrointi-SVG"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "Seuraa kattavaa 6-vaiheista laserpalapeliopasta"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "Katso puun ja akryylin liitoskaula- ja kerf-taulukot"
           }
         ]
       },
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "Oma Palapelimalli & Avoimet SVG-liitosprofiilit",
     "seoDescription": "Luo, tuo ja käytä uudelleen omia avoimia Bezier-liitosmalleja JigsawDesignerissa tai lataa ilmaisia palapelimalleja SVG-muodossa Macille, iPadille ja iPhonelle.",
+    "directAnswer": {
+      "label": "Lyhyt vastaus",
+      "text": "JigsawDesigner 1.6.0:ssa oma palapelimalli toimii kahdella tasolla: (1) mikä tahansa suljettu SVG-ulkoraja (suorakulmio, ympyrä, sydän, eläin, logo) määrittää palapelin ulkoreunan, ja (2) Mallieditorin avoin kuutiollinen Bezier-käyrä määrittää sisäreunoille sijoitettavan uudelleenkäytettävän tappi-/liitosprofiilin — vietävissä ja siirrettävissä erillisinä SVG-tiedostoina Macin, iPadin ja iPhonen välillä."
+    },
+    "fitGuidance": {
+      "heading": "Valinta ilmaisten aloitus-SVG-mallien ja omien liitosmallien välillä",
+      "bestFitTitle": "Käytä omia avoimia malleja JigsawDesignerissa, kun",
+      "bestFitItems": [
+        "Haluat tunnistettavan oman liitosmuodon (lehti, aalto, leveäkaulainen puutappi tai pyöristetty lasten nuppi)",
+        "Sinun täytyy leventää kaulasuhdetta hauraalle valoakryylille tai 5–6 mm vanerille piirtämättä jokaista saumaa käsin",
+        "Tuotat usean kokoluokan sarjoja (24, 48, 100+ palaa), joissa on oltava identtinen liitosmuotoilu"
+      ],
+      "otherFitTitle": "Lataa ilmaiset tyhjät aloitus-SVG-mallimme, kun",
+      "otherFitItems": [
+        "Tarvitset heti valmiin 2×2 kerf-testikortin, 36 palan kuusikulmion tai perinteisen 12/24/48/100 palan ruudukon",
+        "Haluat tutkia toimivia avoimen polun Lehti- ja Pyöristetty nuppi -SVG-tiedostoja ennen oman käyrän piirtämistä"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -190,6 +356,35 @@
           "Vältä liitoskäyrän sisällä veitsenteräviä silmukoita tai itseään leikkaavia viivoja, jotka voivat katkaista paloja leikattaessa.",
           "Testaa jokainen uusi oma profiili sekä pienellä että suurella palamäärällä nähdäksesi, miten se skaalautuu lyhyillä reunaosuuksilla."
         ],
+        "specTable": {
+          "caption": "Avoimen polun Bezier-liitosprofiilien suunnitteluohjeet tyyleittäin",
+          "headers": [
+            "Liitosprofiilin tyyli",
+            "Suositeltu Bezier-ankkurimäärä",
+            "Suositeltu kaulan suhde sivuun",
+            "Paras materiaalisovitus"
+          ],
+          "rows": [
+            [
+              "Leveäkaulainen pyöristetty nuppi",
+              "5–7 pehmeää symmetristä ankkuria",
+              "22%–28% palan sivun pituudesta",
+              "4–6 mm lehmus, koivuvaneri & lasten palapelit"
+            ],
+            [
+              "Klassinen pöytäpalapelin nuppi",
+              "6–8 tasapainoista kuutiollista ankkuria",
+              "17%–22% palan sivun pituudesta",
+              "2–3 mm pahvi, MDF & laminoitu kartonki"
+            ],
+            [
+              "Orgaaninen lehti / epäsymmetrinen aalto",
+              "6–9 suunnattua Bezier-ankkuria",
+              "20%–26% loivilla sisäsäteillä",
+              "3–4 mm jalopuuviilu & keräilyakryylisarjat"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
@@ -226,13 +421,31 @@
       },
       {
         "question": "Mistä voin ladata esimerkkiliitosprofiileja SVG-muodossa tutkittavaksi?",
-        "answer": "Siirry Ilmaiset SVG-mallit -sivulle ladataksesi sekä lehdenmuotoisen että pyöristetyn avoimen liitosprofiilin JigsawDesigner 1.6.0:sta yhdessä 12–100 palan tyhjien aloitusmallien kanssa."
+        "answer": "Siirry Ilmaiset SVG-mallit -sivulle ladataksesi sekä lehdenmuotoisen että pyöristetyn avoimen liitosprofiilin JigsawDesigner 1.6.0:sta yhdessä 8 geometrisen yksileikkaus-aloitusmallin kanssa."
       }
     ]
   },
   "svg-puzzle-editor": {
     "seoTitle": "SVG-palapelieditori & Vektorityökalu Applelle",
     "seoDescription": "Piirrä, tuo ja muokkaa palapelin SVG-leikkausviivoja Bezier-työkaluilla, Pisteiden muokkauksella, Tasoilla, 1%–3200% zoomilla ja .jigsawproject-tallennuksella.",
+    "directAnswer": {
+      "label": "Lyhyt vastaus",
+      "text": "JigsawDesigner 1.6.0 yhdistää palapelin leikkausviivageneraattorin ja natiivin Applen SVG-vektorieditorin Macilla, iPadilla ja iPhonella. Sen sijaan että veisit lukittuja polkuja ulkoiseen CAD-ohjelmaan korjattavaksi, jokainen generoitu palapeli avautuu suoraan Tasot-paneeliin, jossa voit zoomata 1%–3200%, muokata Bezier-ankkureita Pisteiden muokkauksella, käyttää numeerisia muunnoksia ja tallentaa itsenäisiä .jigsawproject-paketteja."
+    },
+    "fitGuidance": {
+      "heading": "Missä JigsawDesignerin SVG-editori loistaa verrattuna raskaisiin työpöytäohjelmiin",
+      "bestFitTitle": "Ihanteellinen palapelintekijöille, jotka haluavat",
+      "bestFitItems": [
+        "Ei ohjelmien välillä pomppimista: piirrä tai tuo SVG-ääriviiva, generoi leikkausviivat ja korjaa tiukat reuna-ankkurit samalla piirtoalueella",
+        "Natiivin Apple Pencil-, ohjauslevy- ja kosketusmuokkauksen Macilla, iPadilla ja iPhonella 1%–3200% zoomilla",
+        "Siistin SVG-tuonnin ja -viennin sekä .jigsawproject-arkistot, jotka säilyttävät upotetut bittikarttakuvat, liukuvärit ja rajauspolut"
+      ],
+      "otherFitTitle": "Yhdistä taitto- tai leikkausohjelmaan, kun tarvitset",
+      "otherFitItems": [
+        "Monisivuista kirjatypografiaa, CMYK-painotarkistusta tai valokuvien pikselikuvankäsittelyä",
+        "Laserleikkurien, tarraleikkurien tai CNC-jyrsinten suoraa laiteohjausta"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -247,14 +460,44 @@
           "Lukitse viitegrafiikka ja vaihda ryhmien näkyvyyttä Tasot-paneelissa tarkastaaksesi leikkauspolut täysin erillään.",
           "Hyödynnä kattavaa kumoa/tee uudelleen -historiaa kokeillessasi monivalintamuokkauksia tai polkujen yhdistämistä."
         ],
+        "specTable": {
+          "caption": "JigsawDesigner 1.6.0:n vektorimuokkaustyökalujen yleiskatsaus",
+          "headers": [
+            "Editorin ominaisuus",
+            "Tuetut työkalut",
+            "Tärkein käyttökohde palapelisuunnittelussa"
+          ],
+          "rows": [
+            [
+              "Piirtotyökalut",
+              "Bezier, Kynä (Pencil), Viiva, Suorakulmio, Ympyrä, Monikulmio",
+              "Luo suljettuja omia palapelisiluetteja tai avoimia liitoskäyriä"
+            ],
+            [
+              "Pisteiden muokkaus & kahvat",
+              "Ankkurien siirto, kuutiolliset Bezier-tangenttikahvat, pisteiden siistiminen",
+              "Loivenna teräviä leikkauskulmia kaarevilla eläin- tai logoreunoilla"
+            ],
+            [
+              "Piirtoalueen zoom & Tarkastaja",
+              "1%–3200% zoom + numeeriset X/Y-, L/K- ja kiertokentät",
+              "Alle millimetrin saumatarkastus ja tarkka levymitoitus"
+            ],
+            [
+              "Tasot & .jigsawproject",
+              "Näkyvyys, lukitus, ryhmähierarkia, upotetut SVG-kuvat",
+              "Pidä viitekuva, pääääriviiva ja leikkausviivaversiot järjestyksessä"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Lataa esimerkki-SVG-tiedostoja avattavaksi ja muokattavaksi JigsawDesignerissa"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "Lue vektorimuokkauksen työkaluohje"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "Vertaa JigsawDesigneria selainpohjaisiin palapeliskripteihin"
           }
         ]
       },
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "Näin Teet Laserleikatun Palapelin — SVG-opas",
     "seoDescription": "Vaiheittainen opas laserleikatun palapelin SVG:n tekoon: suljettu ääriviiva, omat liitosmallit, Pisteiden muokkaus, kerf-testi ja projektiversiot.",
+    "directAnswer": {
+      "label": "6-vaiheisen työnkulun yleiskatsaus",
+      "text": "Siistin laserleikatun palapelin valmistus: (1) valmistele yksi suljettu SVG-ulkoraja, (2) valitse tai piirrä materiaalille sopiva avoin liitosmalli, (3) generoi yksileikkaus-sisäsaumat JigsawDesignerissa, (4) tarkista reunaliitokset suurella zoomilla Pisteiden muokkauksella, (5) aja 60 × 60 mm 2×2-testileikkaus LightBurnissa/xToolissa/Glowforgessa sisäsaumat ennen ulkoreunaa, ja (6) versioi eri kokoluokat .jigsawproject-tiedostossa."
+    },
+    "fitGuidance": {
+      "heading": "Tarkistuslista ennen kokonaisen puu- tai akryylilevyn leikkaamista",
+      "bestFitTitle": "Valmis koko levyn leikkaukseen, kun",
+      "bestFitItems": [
+        "2×2-hukkapalatesti irtoaa siististi pakottamatta ja pysyy koossa, kun sitä nostaa varovasti kahdesta kulmasta",
+        "Sisäiset leikkausviivat on asetettu aiemmalle laserkierrokselle kuin ulkokehän raja",
+        "Fyysinen millimetrileveys ja -korkeus vastaavat kiinnitettyä tulostetta tai raakalevyä SVG-tuonnin jälkeen"
+      ],
+      "otherFitTitle": "Pysähdy ja säädä ensin JigsawDesignerissa, kun",
+      "otherFitItems": [
+        "Liitoskaulat palavat puhki tai halkeavat vanerin syiden suuntaisesti (levennä liitosmallin kaulaa tai kasvata Luonnin ruudukkoa)",
+        "Muotoillun siluetin kapeisiin korviin tai kulmiin syntyy pieniä teräviä suikaleita (siirrä ankkureita Pisteiden muokkauksessa)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -303,14 +564,44 @@
           "Kirjaa varmennetut leikkausnopeudet, tehot, kierrosmäärät ja materiaalipaksuudet työpajamuistiinpanoihin.",
           "Säilytä toimivin liitosmallisi vienti-SVG-tiedostona, jotta tulevien palapelien istuvuus vastaa testattua tulosta."
         ],
+        "specTable": {
+          "caption": "2×2-koeleikkauksen vianmääritys ja säätöohje",
+          "headers": [
+            "Havainto 2×2-koeleikkauksessa",
+            "Todennäköinen syy",
+            "Suositeltu korjaus"
+          ],
+          "rows": [
+            [
+              "Liitoskaulat katkeavat tai hiiltyvät tummanruskeiksi",
+              "Liitoskaula liian kapea puun/akryylin paksuudelle tai tuplaleikattu sauma",
+              "Käytä yksileikkaus-SVG:tä + levennä kaulaa Mallieditorissa tai kasvata Grid Size -arvoa"
+            ],
+            [
+              "Palat helisevät väljästi ja irtoavat",
+              "Leveä laserin kerf (epätarkka fokus tai hidas ylitehoinen veto)",
+              "Tarkista tarkennuskorkeus, nosta nopeutta / laske tehoa tai käytä pientä kerf-poikkeamaa leikkausohjelmassa"
+            ],
+            [
+              "Ulkorivi siirtyy vinoon kesken ajon",
+              "Palapelin ulkoraja leikattiin ennen sisäsaumojen valmistumista",
+              "Siirrä #internal-cutlines ennen #outer-boundary-ryhmää laserin leikkausjärjestyksessä"
+            ],
+            [
+              "Pieni kiilamainen siru kaarevalla ulkoreunalla",
+              "Sauman päätepiste kohtaa jyrkän siluettikäyrän terävässä kulmassa",
+              "Siirrä pääteankkuria lähemmäs 90° kohtisuoraa kulmaa Pisteiden muokkauksessa"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Lataa ilmaisia aloitusmalleja ja liitosprofiileja harjoitteluun"
+            "label": "Lataa 2×2 laserin kerf-kalibrointi-SVG ja aloitusruudukot"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "Opi suunnittelemaan kestävämpiä omia liitosprofiileja"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Tarkista palamäärän ja levymittojen mitoitusopas"
           }
         ]
       },
@@ -330,7 +621,7 @@
     "extraFaq": [
       {
         "question": "Kuinka monesta palasta ensimmäinen laserleikattu palapeli kannattaa aloittaa?",
-        "answer": "Aloita 12–24 palasta hallittavassa 150–240 mm koossa. Suuremmista paloista on paljon helpompi arvioida leikkausraon istuvuus, nokeentuminen, suojateipin poisto ja kaulan kestävyys ennen siirtymistä 48 tai yli 100 palaan."
+        "answer": "Aloita ensin 4 palan 2×2 kerf-testipalallamme ja sitten 12–24 palan laudasta 150–240 mm koossa. Suuremmista paloista on paljon helpompi arvioida leikkausraon istuvuus, nokeentuminen, suojateipin poisto ja kaulan kestävyys ennen siirtymistä 48 tai yli 100 palaan."
       },
       {
         "question": "Tarvitsenko erillisen työpöydän vektoriohjelman generoitujen leikkausviivojen säätämiseen?",
@@ -338,7 +629,7 @@
       },
       {
         "question": "Mistä saan heti testattavia tyhjiä palapeli-SVG-tiedostoja ennen oman ääriviivan piirtämistä?",
-        "answer": "Siirry Ilmaiset SVG-mallit -sivulle ladataksesi 12, 24, 48 ja 100 palan yksileikkaus-SVG-malleja sekä pyöreän ja sydämenmuotoisen aloitusääriviivan."
+        "answer": "Siirry Ilmaiset SVG-mallit -sivulle ladataksesi 2×2 kerf-testikortin, 36 palan kuusikulmion, 12/24/48/100 palan yksileikkaus-SVG-malleja sekä pyöreän ja sydämenmuotoisen aloitusääriviivan."
       }
     ]
   }

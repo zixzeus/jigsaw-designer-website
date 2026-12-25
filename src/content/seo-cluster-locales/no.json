@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Guide til enkeltsnitt puslespill-SVG: unngå dobbeltbrente laserkanter",
+    "seoTitle": "Enkeltsnitt Puslespill SVG Guide for Laserskjærere",
+    "seoDescription": "Lær hvorfor enkeltsnitt puslespill-SVG-er med delte Bezier-baner stopper dobbeltsoting, slakk kerf og lange skjæretider i LightBurn, xTool og Glowforge.",
+    "eyebrow": "Vektorteknikk for laserskjæring",
+    "intro": "Hvis dine laserskårne tre- eller akrylbrikker kommer av bikubebordet med svidde svarte tapphalser og skranglete passform, skyldes det nesten alltid doble lukkede vektorpolygoner per brikke. Her ser du hvordan delt enkeltsnitt SVG-geometri løser problemet ved kilden.",
+    "directAnswer": {
+      "label": "Kort svar",
+      "text": "En enkeltsnitt puslespill-SVG lagrer hver indre grense mellom to nabobrikker som én felles kubisk Bezier-bane i stedet for to overlappende lukkede brikkekonturer. Fordi laserstrålen passerer hver indre skjøt én gang fremfor to, skjærer enkeltsnitt-SVG-er omtrent 40%–48% raskere, fjerner dobbeltbrent sot på smale tapphalser og bevarer stram enkelt-kerf passform i LightBurn, xTool Creative Space og Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "JigsawDesigner 1.6.0-lerret med genererte indre enkeltsnitt-puslespillbaner ryddig organisert i panelet Lag",
+      "caption": "JigsawDesigner genererer delte indre skjærelinjer atskilt fra den lukkede ytterkonturen i en redigerbar SVG-gruppe."
+    },
+    "highlights": [
+      "Én delt vektorbane per indre skjøt — null stablede dublettlinjer som brenner samme treverk to ganger",
+      "Tydelig lagdeling mellom indre skjærelinjer (skjæres først) og puslespillets ytterkant (skjæres sist)",
+      "Kan inspiseres ved opptil 3200% zoom med Punktredigering i JigsawDesigner på Mac, iPad og iPhone",
+      "Gratis nedlastbart 2×2 kerf-testkort & enkeltsnitt-SVG-er på 12–100 brikker klare til umiddelbar test"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Hvorfor lukkede SVG-polygoner per brikke ødelegger laserskårne puslespill",
+        "paragraphs": [
+          "Clipart-sider og spillgrafikkverktøy bygger vanligvis puslespillgrafikk ved å tegne hver enkelt brikke som sin egen lukkede form slik at brikkene kan dras fra hverandre på skjermen. Visuelt ser et rutenett med 48 lukkede brikker helt likt ut som en stanselinje — helt til du sender filen til en CO2- eller diodelaser.",
+          "Langs hver indre kant ligger høyre side av brikke A på nøyaktig samme X/Y-koordinater som venstre side av brikke B. Med mindre skjæreprogramvaren fjerner motsatt rettede kubiske kurver uten feil, skyter laseren to ganger langs hver indre tapphals: dobbel varmeenergi svir smale trefibre, utvider skjærespalten og legger igjen klebrig sot over maskert trykk."
+        ],
+        "specTable": {
+          "caption": "Målt verkstedeffekt: delt enkeltsnitt-SVG mot lukkede polygoner per brikke (48 brikker, 320×240 mm plate)",
+          "headers": [
+            "Laserfaktor",
+            "Delt indre enkeltsnitt-SVG",
+            "Stablede lukkede polygoner i SVG",
+            "Hvorfor det betyr noe"
+          ],
+          "rows": [
+            [
+              "Indre skjøtepass",
+              "14 sammenhengende delte baner (1 pass/skjøt)",
+              "96 overlappende brikkekanter (2 pass/skjøt)",
+              "Fjerner unødig varmebelastning på skjøre halser"
+            ],
+            [
+              "Effektiv kerf-spalte (3 mm lindetre)",
+              "0.12–0.18 mm skjærespalte fra én stråle",
+              "0.22–0.34 mm utvidet brennspor",
+              "Holder sammensatte deler faste uten sprø halser"
+            ],
+            [
+              "Estimert laservandring",
+              "~3.6 meter samlet vektorbane",
+              "~6.4 meter samlet vektorbane (+78% ekstra vandring)",
+              "Halverer nesten maskintiden på seriebestillinger"
+            ],
+            [
+              "Kontroll på skjærerekkefølge",
+              "#internal-cutlines først → #outer-boundary sist",
+              "Brikke-for-brikke-utfall flytter platen midt i jobben",
+              "Platen holdes flatt forankret mot luftassistansen"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Last ned verifiserte enkeltsnitt start-SVG-er & 2×2 kerf-kortet"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Slik bekrefter du enkeltsnitt-struktur og skjærerekkefølge før laserstart",
+        "paragraphs": [
+          "I JigsawDesigner 1.6.0 returneres genererte puslespillskjærelinjer direkte til panelet Lag som strukturerte, redigerbare vektorbaner i stedet for en låst blokk. Du kan slå ytterkonturen og gruppen med indre skjærelinjer av og på hver for seg, zoome opptil 3200% for å se hvor skjøter møter buede kanter, og eksportere ren SVG-geometri.",
+          "Når du importerer en puslespill-SVG i LightBurn, xTool Creative Space eller Glowforge, gjør du tre 15-sekunders sjekker: bekreft fysisk bredde og høyde i millimeter (og korriger eventuelle 72 DPI kontra 96 DPI-antakelser), kontroller at hvert skjærelag står til Line/Cut fremfor Fill/Engrave, og sett indre skjærelinjer foran ytterkonturen."
+        ],
+        "bullets": [
+          "Skjær indre skjøter først mens den omkringliggende råplaten holder emnet flatt på bikubebordet.",
+          "Kjør det gratis 60 × 60 mm 2×2 kalibreringskortet for kerf hver gang du bytter treparti eller maskeringstape.",
+          "Hold dekorative graveringslag eller passmerker for trykk låst i egne fargekodede grupper."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Punktredigering i JigsawDesigner 1.6.0 som kontrollerer enkeltsnitt Bezier-ankre og håndtak langs tapper",
+          "caption": "Zoom opptil 3200% i Punktredigering for å sjekke enkelte Bezier-ankre og tapphalsklaring."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Når enkeltsnitt-SVG er nødvendig kontra separate lukkede brikker",
+      "bestFitTitle": "Bruk delte enkeltsnitt-SVG-er (JigsawDesigner) til",
+      "bestFitItems": [
+        "CO2-, diode- og fiberlaserskjæring i kryssfiner, lindetre, MDF, edeltrefiner, støpt akryl og papp",
+        "Skjæreplottere med slepe- eller rullekniv samt klargjøring av stanselinjer til emballasje",
+        "Egne figurformede silhuetter og egne åpne Bezier-skjøtestiler redigert på Mac, iPad eller iPhone"
+      ],
+      "otherFitTitle": "Bruk kun separate lukkede brikkeformer når",
+      "otherFitItems": [
+        "Du animerer frittflyvende puslespillbrikker i bevegelsesgrafikk eller i et digitalt 2D-nettspill",
+        "Du bevisst sprer brikker utover en plate for å skjære kerf-kompensert intarsia én brikke om gangen"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Hvordan kan jeg se om en puslespill-SVG virkelig er enkeltsnitt?",
+        "answer": "Åpne SVG-filen i JigsawDesigner (eller vektorredigereren din), bytt til Punktredigering eller Lag, og klikk på én indre tapp. Hvis det å flytte eller skjule banen viser tomt rom i stedet for en identisk linje under, er skjøten enkeltsnitt."
+      },
+      {
+        "question": "Fikser LightBurns 'Remove Overlapping Lines' stablede Bezier-kurver fra lukkede brikker?",
+        "answer": "Overlappsfjerningen i LightBurn fungerer pålitelig på identiske rette linjestykker, men motsatt rettede kubiske Bezier-kurver med omvendt start/slutt-retning eller små avrundingsforskjeller slipper ofte gjennom og dobbeltskjæres likevel. Ved å starte med ekte enkeltsnitt SVG-geometri unngår du problemet helt."
+      },
+      {
+        "question": "Kan jeg teste en enkeltsnitt-SVG på laseren min gratis akkurat nå?",
+        "answer": "Ja. Besøk siden Gratis SVG-maler for å laste ned det 60 × 60 mm store 2×2 kerf-kalibreringskortet, 36-brikkers sekskanten og blanke 12–100 brikkers enkeltsnitt-SVG-er uten konto."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Kerf- & tapphals-guide for tre og akryl",
+        "description": "Numeriske tabeller for tapphalsbredde og brikkestørrelse i 2–6 mm tre, akryl og kartong."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Laserskåret puslespill SVG-arbeidsflyt",
+        "description": "Komplett preflight-arbeidsflyt fra JigsawDesigner til LightBurn, xTool og Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis enkeltsnitt SVG-maler",
+        "description": "Last ned 8 geometriske enkeltsnitt-SVG-er og 4 eksporter fra JigsawDesigner 1.6.0."
+      }
+    ],
+    "labels": {
+      "home": "Hjem",
+      "help": "Hjelpesenter",
+      "contents": "På denne siden",
+      "breadcrumbs": "Brødsmulesti",
+      "highlights": "Viktigste punkter",
+      "faq": "Ofte stilte spørsmål",
+      "related": "Utforsk videre",
+      "ctaTitle": "Generer rene enkeltsnitt puslespill-SVG-er på Mac, iPad & iPhone",
+      "ctaDescription": "Last ned JigsawDesigner i App Store. Prøv 5 gratis puslespillgenereringer; oppgrader til Premium for ubegrenset generering og SVG-eksport.",
+      "ctaLabel": "Vis i App Store"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Figurformet silhuett-puslespill: dyr, hjerter, sirkler & logoer",
+    "seoTitle": "Figurpuslespill & Silhuett Puslespill — Egne SVG-er",
+    "seoDescription": "Lag figurformede puslespill SVG-skjærelinjer inne i dyre-, hjerte-, sirkel-, sekskant- og logosilhuetter på Mac, iPad & iPhone med JigsawDesigner.",
+    "eyebrow": "Ikke-rektangulært puslespilldesign",
+    "intro": "De fleste puslespillskript på nettet tvinger hvert prosjekt inn i en vanlig firkantet ramme. JigsawDesigners innebygde C++-motor deler opp vilkårlige lukkede vektorsilhuetter — dyr, planter, hjerter, sekskanter, maskoter og merkevareemblemer — i redigerbare sammenlåsende SVG-skjærelinjer.",
+    "directAnswer": {
+      "label": "Kort svar",
+      "text": "For å lage et ikke-rektangulært figurpuslespill i SVG tegner eller importerer du én lukket vektorkontur (som en dyresilhuett, et hjerte, en sirkel eller et emblem) i JigsawDesigner 1.6.0 på Mac, iPad eller iPhone. Still inn Grid Size, Ønsket antall brikker og minste skjøteavstand slik at smale ytterpunkter holder seg solide, generer skjærelinjene, og finjuster eventuelle spisse kanthjørner i Punktredigering før SVG-eksport."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Arbeidsflate i JigsawDesigner 1.6.0 med sammenlåsende puslespillskjærelinjer generert inne i en uregelmessig dragekontur",
+      "caption": "Generer sammenlåsende SVG-skjærelinjer direkte inne i komplekse organiske silhuetter, og finjuster hvert anker på lerretet."
+    },
+    "highlights": [
+      "Fungerer med enhver lukket SVG-kontur — sirkler, hjerter, sekskanter, dyr, kartformer eller logoer",
+      "Tegn konturer direkte med Bezier, Blyant (støtter Apple Pencil), Sirkel, Rektangel eller Polygon",
+      "Returneres som en redigerbar gruppe i Lag slik at kantmøter kan justeres ved opptil 3200% zoom",
+      "Lagre mastersilhuetter i .jigsawproject-pakker for raskt å lage utgaver med 24, 48 eller 100 brikker"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Slik klargjør du dyre-, hjerte- og logokonturer slik at kantbrikkene holder",
+        "paragraphs": [
+          "Uregelmessige silhuetter gir to geometriske utfordringer som rektangulære brett aldri møter: smale utstikkere (som dragevinger, kaninører eller tynne bokstavstammer) samt bratte diagonale kurver der en indre rutenettlinje kan treffe ytterkanten i en skjør 20-graders kile.",
+          "Før du klikker Generer, bør du sammenligne konturens smaleste parti med ønsket brikkebredde. Ved å glatte ut hakkete autovektoriserte mikronoder og legge indre øyne eller graveringsdetaljer på et låst referanselag ser generatoren én ren lukket yttergrense."
+        ],
+        "specTable": {
+          "caption": "Klargjøring og parametervalg for figurformede silhuettkonturer",
+          "headers": [
+            "Silhuettype",
+            "Viktigste geometriske fallgruve",
+            "Anbefalt parameterjustering",
+            "Sjekk i Punktredigering etterpå"
+          ],
+          "rows": [
+            [
+              "Sirkel / rund medaljong",
+              "Flate kantfliser nær topp- og bunnpolene",
+              "Moderat Grid Size + balansert min. skjøteavstand",
+              "Se at ytterste skjøter møter buen nær 75°–90°"
+            ],
+            [
+              "Hjerte / botanisk blad",
+              "Innskjæringen øverst og skarp spiss nederst",
+              "Plasser rutenettet eller tilpass brikketall så spissen blir én hel brikke",
+              "Inspiser kløftmøtet ved 800%+ zoom"
+            ],
+            [
+              "Dyre- / maskotsilhuett",
+              "Smale ører, haler, bein eller gevir",
+              "Sørg for lemmebredde >= 1.2× brikkebredden eller utvid konturen",
+              "Fjern eller slå sammen små spisskjøter tvers over tynne bein"
+            ],
+            [
+              "Sekskant / geometrisk emblem",
+              "Seks 120°-hjørner og vinklede rette sider",
+              "Tilpass Grid Size til avstanden mellom flatsidene; øk min. skjøteavstand",
+              "Bekreft at ingen tapphals ligger tett opp i et sekskanthjørne"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Last ned vår Hjertekontur, 9-brikkers Sirkel, 36-brikkers Sekskant & Drage-SVG-er"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Finpuss buede kantskjæringer i Punktredigering",
+        "paragraphs": [
+          "Det som skiller et gjennomarbeidet laserskåret figurpuslespill fra en rå automatgenerering, er hvor rent de indre skjøtene lander langs den formede yttersilhuetten. Fordi JigsawDesigner aldri låser de genererte banene, holder tretti sekunder med Punktredigering til å skyve en kantskjæring noen millimeter bort fra en krapp sving eller myke opp en Bezier-tangent slik at hver kantbrikke kjennes gjennomtenkt og solid."
+        ],
+        "bullets": [
+          "Behold en låst kopi av det opprinnelige urørte silhuettlaget inne i .jigsawproject-filen.",
+          "Kombiner organiske silhuetter med egne åpne skjøteprofiler (som Blad-kurven) for helhetlige temautgaver.",
+          "Testskjær smale silhuettutstikkere på kapp først for å bekrefte at ingenting knekker ved utpakking."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner kjører native på iPad under redigering av vektorbaserte puslespillkurver og lag",
+          "caption": "Skisser eller importer egne silhuetter på iPad eller Mac, generer skjærelinjer og finjuster kantankre."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Muligheter med silhuettpuslespill & ærlige grenser",
+      "bestFitTitle": "JigsawDesigner utmerker seg på",
+      "bestFitItems": [
+        "Å generere redigerbare sammenlåsende SVG-skjøter inne i lukkede ikke-rektangulære konturer (dyr, hjerter, sirkler, emblemer)",
+        "Å kombinere egne silhuetter med egne åpne Bezier-skjøtestiler på Mac, iPad og iPhone",
+        "Manuell etterredigering med Punktredigering der indre skjærelinjer møter komplekse kurver"
+      ],
+      "otherFitTitle": "Nåværende avgrensninger du bør kjenne til",
+      "otherFitItems": [
+        "Automatisk innsetting av figurformede Whimsy-brikker inne i rutenettet skjer ikke automatisk — tegn eller plasser egne indre konturer manuelt",
+        "Konturer med åpne glipper må lukkes til én sammenhengende ytre bane før generering"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Kan jeg importere en dyre- eller logo-SVG fra Illustrator, Affinity eller Inkscape?",
+        "answer": "Ja. Lagre eller eksporter yttersilhuetten som én lukket SVG-bane, importer den i JigsawDesigner 1.6.0 på Mac, iPad eller iPhone, velg den lukkede konturen og generer redigerbare puslespillskjærelinjer inne i den."
+      },
+      {
+        "question": "Hvorfor klarte ikke den importerte silhuetten min å generere skjærelinjer?",
+        "answer": "Sjekk panelet Lag og zoom inn på endepunktene med Punktredigering: den vanligste årsaken er en åpen kontur bygget av flere usammenhengende linjer eller en sammensatt bane med løse indre øyer. Slå sammen eller forenkle ytterkanten til én lukket bane først."
+      },
+      {
+        "question": "Finnes det eksempler på figurpuslespill å laste ned og inspisere?",
+        "answer": "Ja. Vår side Gratis SVG-maler inneholder ekte Drage- og Fruktformede SVG-skjærelinjer eksportert fra JigsawDesigner 1.6.0, pluss en 9-brikkers Sirkel, en 36-brikkers Sekskant og en lukket Hjerte-startkontur."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Puslespillgenerator",
+        "description": "Oversikt over innebygd C++-skjærelinjegenerering og parameterjustering."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Egne Bezier-skjøtemaler",
+        "description": "Kombiner figurformede silhuetter med organiske eller bredhalsede tapp-profiler."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis figur- & rutenett-SVG-maler",
+        "description": "Last ned Drage-, Frukt-, Sekskant-, Sirkel- og Hjerte-SVG-er."
+      }
+    ],
+    "labels": {
+      "home": "Hjem",
+      "help": "Hjelpesenter",
+      "contents": "På denne siden",
+      "breadcrumbs": "Brødsmulesti",
+      "highlights": "Nøkkelfunksjoner",
+      "faq": "Ofte stilte spørsmål",
+      "related": "Utforsk videre",
+      "ctaTitle": "Gjør enhver lukket SVG-silhuett om til et eget puslespill",
+      "ctaDescription": "Last ned JigsawDesigner på Mac, iPad eller iPhone. Inkluderer 5 gratis genereringer; Premium låser opp ubegrenset generering og SVG-eksport.",
+      "ctaLabel": "Vis i App Store"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Referansetabeller for tapphals, brikkestørrelse & skjærespalte (kerf) til tre- og akrylpuslespill",
+    "seoTitle": "Tapphals & Kerf-tabeller for Tre- & Akrylpuslespill",
+    "seoDescription": "Praktiske millimetertabeller for laserskårne puslespill i tre, kryssfiner, MDF, akryl & kartong: minste brikkebredde, tapphalsforhold, kerf & 2×2-tester.",
+    "eyebrow": "Material- & skjøtereferanse",
+    "intro": "En tapp-profil som kjennes skarp i 2 mm laminert kartong, vil sprekke langs fibrene i 5 mm bjørkekryssfiner eller knekke sprø 3 mm støpt akryl. Bruk disse millimetertabellene til å dimensjonere rutenett og egne skjøtemaler før du skjærer hele plater.",
+    "directAnswer": {
+      "label": "Tommelfingerregel for materialdimensjonering",
+      "text": "Hold puslespillets smaleste tapphals på minst 1.0× til 1.3× materialtykkelsen — og aldri smalere enn 2.8–3.5 mm på 3 mm kryssfiner eller 4.0–5.0 mm på 4–6 mm tre og støpt akryl. Typisk CO2-/diodelaser-kerf fjerner 0.08–0.22 mm langs delte enkeltsnittskjøter; verifiser alltid passformen på en 60 × 60 mm 2×2-testprøve med identisk maskeringstape og lim før du kjører hele brettet."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Malredigereren i JigsawDesigner 1.6.0 under justering av åpne Bezier-håndtak for bredere tapphals",
+      "caption": "Form bredhalsede treprofiler eller skarpe knotter for tynn kartong i Malredigereren, og lagre dem som gjenbrukbare SVG-maler."
+    },
+    "highlights": [
+      "Millimetermatrise for tapphalsbredde og minste brikkestørrelse på tvers av 6 vanlige lasermaterialer",
+      "Tydelig forklaring på hvordan delt enkeltsnitt-kerf påvirker passform og grepsfølelse",
+      "60-sekunders kalibreringsrutine med vårt gratis 60 × 60 mm 2×2-testkort i SVG",
+      "Gjenbrukbare åpne Bezier-skjøteprofiler per materiale på tvers av Mac, iPad og iPhone"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Anbefalt brikkestørrelse, tapphalsbredde og laserskjærespalte per materiale",
+        "paragraphs": [
+          "Treets fiberretning og akrylens sprøhet avgjør hvor smått et puslespillrutenett trygt kan gjøres. Kryssfiner og massivt lindetre sprekker lett når en smal tapphals løper parallelt med dekkfinerens fibre, mens støpt akryl motstår fibersplitt, men sprekker ved skarpe indre hjørner hvis Bezier-kurver kniper for brått sammen.",
+          "Bruk konstruksjonstabellen under til å matche platetykkelsen din med realistiske minste brikkebredder og tapphalsmål i JigsawDesigner."
+        ],
+        "specTable": {
+          "caption": "Referansetabell for materiale, brikkebredde og minste tapphals til laserskårne puslespill",
+          "headers": [
+            "Materiale & tykkelse",
+            "Typisk enkeltsnitt-kerf",
+            "Anbefalt brikkebredde",
+            "Minste trygge tapphalsbredde"
+          ],
+          "rows": [
+            [
+              "1.8–2.2 mm laminert papp / gråpapp",
+              "0.08–0.14 mm",
+              "18–28 mm (klassisk bordpuslespill)",
+              "2.4–3.2 mm (18%–22% av kanten)"
+            ],
+            [
+              "3.0 mm linde- / bjørkekryssfiner for laser",
+              "0.11–0.18 mm",
+              "24–38 mm",
+              "3.2–4.5 mm (20%–25% av kanten)"
+            ],
+            [
+              "3.0 mm høydensitets-MDF / trefiberplate",
+              "0.12–0.20 mm",
+              "22–35 mm",
+              "3.0–4.2 mm (ensartet, ingen fibersprekk)"
+            ],
+            [
+              "4.0–5.0 mm kryssfiner med edeltrefiner",
+              "0.15–0.24 mm",
+              "32–50 mm",
+              "4.5–6.5 mm (bred avrundet hals)"
+            ],
+            [
+              "6.0 mm tykt barne- / gavetre",
+              "0.18–0.28 mm",
+              "45–75 mm (store solide brikker)",
+              "6.5–9.0 mm (myk knottprofil)"
+            ],
+            [
+              "3.0 mm støpt akryl (maskert)",
+              "0.10–0.18 mm (smeltet blank kant)",
+              "28–45 mm",
+              "4.0–5.5 mm (myke buer, null skarpe knekk)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Kalibrer passformen på 60 sekunder med en 2×2-testprøve",
+        "paragraphs": [
+          "På en delt enkeltsnittskjøt gjør en vanlig utadrettet 'kerf offset' i laserprogrammet ingen nytte — flytter du én delt linje mot venstre, blir brikke A bredere samtidig som brikke B blir nøyaktig like mye smalere! Passformen i et enkeltsnittpuslespill styres i stedet av å holde laserens skjærespalte smal (nøyaktig fokushøyde, ren optikk, ett rent pass ved riktig fart/effekt) og velge en velproporsjonert Bezier-knott.",
+          "Last ned vårt gratis `60 × 60 mm` 2×2 kerf-kalibreringskort i SVG (eller beskjær et 4-brikkers hjørne fra ditt `.jigsawproject`), skjær det på et kapphjørne av nøyaktig samme maskerte plate, og sjekk tre fysiske tegn: rent utfall uten slag, ingen brun røyklekkasje under maskeringstapen og sterk hals ved lett bøying på tvers av fibrene."
+        ],
+        "bullets": [
+          "Test alltid med papirmaskering eller UV-trykt laminat ferdig påført — overflatebelegg endrer laserfokus og kerf-bredde.",
+          "For støpt akryl: bruk lavt lufttrykk og myke Bezier-håndtak med god radius i Malredigereren for å unngå spenningsrisser.",
+          "Lagre egne navngitte skjøtemaler (`3mm-Bjork-Klassisk.svg`, `5mm-Barn-BredHals.svg`, `3mm-Akryl-Myk.svg`) i JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Last ned gratis 60 × 60 mm 2×2 laser kerf-test SVG"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Beregn antall brikker & fysiske brettmål"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Når du justerer geometri i JigsawDesigner kontra i laser-CAM",
+      "bestFitTitle": "Juster i JigsawDesigner når",
+      "bestFitItems": [
+        "Tapphalser knekker langs trefibrene eller sprekker akryl → utvid halskurven i Malredigereren eller øk Grid Size",
+        "Tapper havner for tett på hjørner → øk minste skjøteavstand i Prosjektparametere",
+        "Du ønsker ulik tappfølelse for 3 mm bjørk kontra 6 mm barneplater"
+      ],
+      "otherFitTitle": "Juster i LightBurn / xTool / Glowforge når",
+      "otherFitItems": [
+        "Skjøtene er brede og kraftig forkullede → sjekk linsefokus, øk hastigheten, unngå langsomme ekstra pass og kontroller luftassistanse",
+        "Reflekser fra bikubebordet soter rått tre på baksiden → løft platen på avstandspigger eller bruk lettklebende papirmaskering"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Bør jeg aktivere Kerf Offset i LightBurn på en enkeltsnitt puslespill-SVG?",
+        "answer": "Nei — på en delt indre enkeltsnittlinje flytter en offset bare linjen inn i den ene nabobrikken på bekostning av motparten i stedet for å kompensere begge sider. Du får tettere enkeltsnittpassform ved å stille inn nøyaktig fokushøyde, bruke en finere fokuslinse om mulig og tegne en tydeligere knottkurve i Malredigereren i JigsawDesigner."
+      },
+      {
+        "question": "Hvilket treverk er best til laserskårne puslespill?",
+        "answer": "3 mm lasertilpasset lindekryssfiner, hulromsfri baltisk bjørk med laservennlig innendørslim (fenol-/utendørslim svir mørkere) samt tett MDF/fiberplate skjærer jevnest uten skjulte limlommer som stopper strålen."
+      },
+      {
+        "question": "Hvorfor sprekker puslespilltapper i akryl lettere enn i tre?",
+        "answer": "Støpt og ekstrudert akryl er kjervfølsom plast: enhver skarp knekk eller innsnevret hals samler bøyespenningen når brikker klikkes sammen. Bruk myke kubiske Bezier-håndtak med god radius og minst 4.0–5.5 mm halsbredde på 3 mm akryl."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Guide til enkeltsnitt laser-SVG",
+        "description": "Hvorfor delte indre Bezier-baner skjærer renere og raskere enn lukkede brikkepolygoner."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Egne åpne skjøtemaler",
+        "description": "Bygg og lagre materialspesifikke Bezier-tapp-profiler på Mac, iPad og iPhone."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis 2×2 kerf-test & blanke SVG-er",
+        "description": "Last ned det 60 × 60 mm store 2×2-kalibreringskortet og maler for 12–100 brikker."
+      }
+    ],
+    "labels": {
+      "home": "Hjem",
+      "help": "Hjelpesenter",
+      "contents": "På denne siden",
+      "breadcrumbs": "Brødsmulesti",
+      "highlights": "Viktige referansepunkter",
+      "faq": "Ofte stilte spørsmål",
+      "related": "Utforsk videre",
+      "ctaTitle": "Design materialtilpassede skjøteprofiler på Apple-enhetene dine",
+      "ctaDescription": "Last ned JigsawDesigner på Mac, iPad eller iPhone. Inkluderer 5 gratis genereringer; Premium låser opp ubegrenset generering og SVG-eksport.",
+      "ctaLabel": "Vis i App Store"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner mot nettbaserte puslespill-SVG-generatorer: teknisk sammenligning",
+    "seoTitle": "JigsawDesigner mot Online Puslespill SVG-generatorer",
+    "seoDescription": "Sammenlign JigsawDesigner (native Mac-, iPad- & iPhone-app) mot gratis nettleserbaserte puslespill SVG-generatorer og CAD-tillegg på 7 viktige punkter.",
+    "eyebrow": "Verktøysammenligning",
+    "intro": "Gratis nettskript på én side er flotte når du bare trenger et enkelt rektangulært rutenett én gang i året. Her er en nøktern teknisk sammenligning som viser hvor gratis nettleserskript stopper — og hva et native vektorverksted åpner for skapere, lærere og håndverksstudioer.",
+    "directAnswer": {
+      "label": "Oppsummering av sammenligningen",
+      "text": "Nettleserbaserte puslespill-SVG-generatorer er raske til enkle rektangulære rader × kolonner med faste matematiske tappkurver, men mangler ikke-rektangulær silhuettgenerering, egne Bezier-skjøtemaler, noderedigering etter generering og prosjektlagring. JigsawDesigner 1.6.0 er en native app for Mac, iPad og iPhone som forener C++-generering i frie konturer med en SVG-vektorredigerer med 3200% zoom, Lag, Punktredigering og .jigsawproject-pakker (5 gratis prøvegenereringer; Premium $12.99/mnd. eller $99.99/år)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "JigsawDesigner 1.6.0 native macOS-arbeidsflate for puslespill-SVG med Lag, Inspektør og skjærelinjekontroller",
+      "caption": "Native macOS-, iPadOS- og iOS-vektorarbeidsflate som kombinerer puslespillgenerering, egne skjøtemaler og Punktredigering."
+    },
+    "highlights": [
+      "Vilkårlige lukkede SVG-silhuetter (dyr, logoer, hjerter, sekskanter) mot nettskjemaer låst til rektangler",
+      "Malredigerer for åpne Bezier-skjøtekurver mot låste skyveknapper for matematisk variasjon",
+      "Etterfølgende Lag + Punktredigering i 3200% zoom i samme app",
+      "Offline native kjøring på Mac, iPad og iPhone med gjenbrukbare .jigsawproject-arkiver"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Side om side: JigsawDesigner mot nettleserskript mot desktop-tillegg",
+        "paragraphs": [
+          "Skapere som vurderer verktøy for puslespillskjærelinjer, sammenligner som regel tre alternativer: gratis nettsider med SVG-skript (som Draradech-lignende rektangulære JavaScript-generatorer), generelle tillegg til desktop-vektorprogrammer (som Inkscape- eller Illustrator-skript) og en dedikert native puslespillredigerer som JigsawDesigner.",
+          "Tabellen under sammenligner alle tre arbeidsflytene på tvers av de sju egenskapene som betyr mest i daglig laserskjæring og stanselinjearbeid."
+        ],
+        "specTable": {
+          "caption": "3-veis sammenligning: JigsawDesigner 1.6.0 mot gratis nettleserskript mot desktop-tillegg",
+          "headers": [
+            "Funksjon",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Gratis online nettleser-SVG-skript",
+            "Desktop vektorutvidelser / skript"
+          ],
+          "rows": [
+            [
+              "Ytterkonturens former",
+              "Enhver lukket SVG-silhuett (dyr, hjerter, logoer, sirkler, polygoner, rektangler)",
+              "Kun rektangler (og enkelte låste sirkler)",
+              "Vanligvis rektangulært rutenett; krever manuell boolsk beskjæring for former"
+            ],
+            [
+              "Egen tapp- / skjøteform",
+              "Visuell åpen Bezier-malredigerer med SVG-import/eksport",
+              "Fast klassisk knottformel med skyveknapper for variasjon/tappstørrelse",
+              "Låste skriptparametere; ellers manuell omtegning per kant"
+            ],
+            [
+              "Noderedigering etter generering",
+              "Innebygd Punktredigering, Lag, numeriske mål & 1%–3200% zoom",
+              "Ingen — eksporterer statisk fil umiddelbart",
+              "Redigerbar i desktop-vertsprogram (ingen native iPad/iPhone-flyt)"
+            ],
+            [
+              "Delte enkeltsnittskjøter",
+              "Ja — ren redigerbar vektorskjærelinjegruppe",
+              "Varierer (noen gir enkeltsnitt, andre lukkede brikkeløkker)",
+              "Avhenger av vedlikeholdet på tredjepartsskriptet"
+            ],
+            [
+              "Prosjektarkiv for revisjoner",
+              "Frittstående .jigsawproject-filer med lag & innebygde SVG-bilder",
+              "Ingen lagret prosjektstatus når nettleserfanen lukkes",
+              "Vertsprogrammets dokumentfil"
+            ],
+            [
+              "Enheter & bruk uten nett",
+              "Native macOS, iPadOS (Apple Pencil) og iOS offline",
+              "Enhver nettleser (krever sidelasting; tilpasset datamus)",
+              "Kun desktop-operativsystemer"
+            ],
+            [
+              "Pris",
+              "Gratis nedlasting med 5 frie genereringer; Premium $12.99/mnd. eller $99.99/år",
+              "Gratis",
+              "Gratis tillegg eller betalt abonnement på vertspakke"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Hvorfor Punktredigering etter generering sparer timer på reelle kundeoppdrag",
+        "paragraphs": [
+          "Selv på et enkelt puslespill plasserer automatiske rutenett av og til en tapp midt over øyet på et portrett, krasjer med en bokstav i en logo eller klemmer en kantbrikke langs en buet kontur. Med en statisk nettleserfil betyr det å rette to skjøter at du må importere rå-SVG-en i et annet vektorprogram, lete gjennom umerkede baner og skjøte Bezier-endepunkter for hånd.",
+          "I JigsawDesigner bor generering og vektorredigering på samme lerret: slå på referansebildelaget, flytt eller form om den uheldige skjøten i Punktredigering, lagre `.jigsawproject`-arkivet og eksporter den ferdige SVG-filen."
+        ],
+        "bullets": [
+          "Trenger du et gratis rektangulært eller sekskantet rutenett med én gang? Last ned våre 8 verifiserte enkeltsnitt-SVG-er på siden Gratis SVG-maler.",
+          "Test JigsawDesigners innebygde C++-motor på dine egne SVG-konturer med de 5 gratis genereringene i App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Hent gratis enkeltsnitt blanke SVG-er & 2×2 kerf-testkort"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Utforsk JigsawDesigners innebygde SVG-vektorredigerer"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Ærlig anbefaling: velg riktig verktøy til prosjektet ditt",
+      "bestFitTitle": "Velg JigsawDesigner når",
+      "bestFitItems": [
+        "Du jobber på Mac, iPad eller iPhone og lager figurformede puslespill, egne skjøtestiler eller produktserier i flere størrelser",
+        "Du vil legge referansegrafikk i Lag og finjustere enkelte Bezier-ankre før skjæring",
+        "Du verdsetter native offline-ytelse og frittstående .jigsawproject-revisjonsarkiver"
+      ],
+      "otherFitTitle": "Et gratis nettleserskript (eller vår gratis SVG-side) holder når",
+      "otherFitItems": [
+        "Du bare trenger ett standard 12, 24, 48 eller 100-brikkers rektangulært rutenett i dag (last ned våre gratis uten registrering)",
+        "Du utelukkende jobber på Windows eller Linux uten Mac, iPad eller iPhone"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Kan jeg prøve JigsawDesigner på min egen SVG-form før jeg betaler?",
+        "answer": "Ja. Last ned JigsawDesigner fra App Store på Mac, iPad eller iPhone — appen inkluderer 5 gratis puslespillgenereringer slik at du kan importere din egen lukkede SVG-kontur, teste egne skjøtemaler og inspisere de redigerbare skjærelinjene på lerretet før du abonnerer på Premium for ubegrenset generering og SVG-eksport."
+      },
+      {
+        "question": "Kjører JigsawDesigner på Windows eller Android?",
+        "answer": "JigsawDesigner er bygget native for Apples plattformer (Mac, iPad og iPhone). Skapere på Windows og Linux kan likevel laste ned og bruke alle 12 gratis SVG-filer på siden Gratis SVG-maler i LightBurn, Inkscape eller enhver skjæreprogramvare."
+      },
+      {
+        "question": "Kan JigsawDesigner åpne og redigere SVG-er laget av online puslespillgeneratorer?",
+        "answer": "Ja. Du kan importere vanlige vektor-SVG-filer i JigsawDesigner 1.6.0, inspisere banene i Lag, finjustere ankre med Punktredigering og eksportere oppdatert SVG-geometri."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Figurformet silhuett-puslespill",
+        "description": "Se hvordan dyre-, hjerte- og logokonturer blir til sammenlåsende puslespill."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Native Apple SVG-puslespillredigerer",
+        "description": "Utforsk Lag, Bezier-verktøy, Punktredigering og 3200% zoom."
+      },
+      {
+        "href": "/pricing",
+        "title": "JigsawDesigner planer & gratis prøve",
+        "description": "Se detaljene for de 5 gratis genereringene og App Store Premium-abonnementet."
+      }
+    ],
+    "labels": {
+      "home": "Hjem",
+      "help": "Hjelpesenter",
+      "contents": "På denne siden",
+      "breadcrumbs": "Brødsmulesti",
+      "highlights": "Høydepunkter i sammenligningen",
+      "faq": "Ofte stilte spørsmål",
+      "related": "Utforsk videre",
+      "ctaTitle": "Prøv 5 gratis puslespillgenereringer på Mac, iPad eller iPhone",
+      "ctaDescription": "Last ned JigsawDesigner i App Store. Gjeldende pris og tilgjengelighet vises for din lokale App Store.",
+      "ctaLabel": "Vis i App Store"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Referanseguide for antall puslespillbrikker, rader × kolonner & brettstørrelse",
+    "seoTitle": "Antall Puslespillbrikker, Rutenett & Størrelsestabell",
+    "seoDescription": "Referansetabeller som matcher antall puslespillbrikker (12 til 500 brikker) med rader × kolonner, ferdige mål i millimeter og trygge brikkebredder.",
+    "eyebrow": "Størrelses- & rutenettreferanse",
+    "intro": "Hvorfor inneholder så mange kommersielle puslespill merket '100 brikker' eller '500 brikker' egentlig 96, 108 eller 504 brikker? Fordi pene rektangulære rutenett går opp i hele rader × kolonner med nesten kvadratiske brikker. Bruk disse tabellene til å velge nøyaktige mål og Grid Size i JigsawDesigner.",
+    "directAnswer": {
+      "label": "Rask formel for størrelsesvalg",
+      "text": "For velbalanserte brikker sikter du mot nesten kvadratiske rutenettceller der brikkebredde = brettbredde ÷ kolonner og brikkehøyde = bretthøyde ÷ rader ligger innenfor sideforholdet 1:1 til 1.25:1. Hold brikkebredden >= 40–60 mm for småbarn og 6 mm tre, 25–38 mm for vanlige laserskårne 3 mm tregaver, og 18–24 mm for voksenpuslespill på 100–500 brikker i laminert papp."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Panelet Prosjektparametere i JigsawDesigner 1.6.0 med skyveknapper for Grid Size, Target Piece Count og Min/Max Slot Distance",
+      "caption": "Still inn Grid Size, Ønsket antall brikker og min./maks. skjøteavstand i JigsawDesigners Prosjektparametere."
+    },
+    "highlights": [
+      "Eksakt rader × kolonner oppdelingstabell fra 4-brikkers kerf-prøver opp til 504-brikkers plater",
+      "Ferdige millimetermål tilpasset vanlige A4-, 300×300 mm-, xTool- og Glowforge-laserbord",
+      "Sikkerhetsgrenser for brikkebredde slik at tapphalser holder seg sterke i tre, akryl og kartong",
+      "Slik spiller Ønsket antall brikker og Grid Size sammen på ikke-rektangulære silhuetter"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Standard antall brikker, rader × kolonner og ferdige brettmål",
+        "paragraphs": [
+          "Når du designer for et bildeformat i 3:2, 4:3 eller 1:1, hindrer et rad-kolonne-par med samme forhold langstrakte smale brikker som lett knekker på midten. Ved samtidig å sjekke ferdig bredde og høyde mot vanlige bordlasere (som `300 × 300 mm`, `320 × 240 mm` eller `490 × 275 mm` i Glowforge) slipper du nedskalering i siste liten som krymper tapphalsene under trygge grenser."
+        ],
+        "specTable": {
+          "caption": "Referansematrise for rutenettoppdeling, brettstørrelse og individuell brikkestørrelse",
+          "headers": [
+            "Utgave & eksakt brikketall",
+            "Rutenett (Kol × Rad)",
+            "Anbefalt brettmål (mm)",
+            "Nominell cellestørrelse & målgruppe"
+          ],
+          "rows": [
+            [
+              "Kerf-kalibreringsprøve (4 brikker)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · 60-sek laser kerf- & tapptest"
+            ],
+            [
+              "Småbarn / tykt tre (12 brikker)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (eller 240 × 180 mm)",
+              "50 × 50 mm · 4–6 mm kryssfiner & de yngste"
+            ],
+            [
+              "Fotogave / klasserom (24 brikker)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (passer på A4-emne)",
+              "40 × 40 mm · 3–4 mm tre- eller akrylgaver"
+            ],
+            [
+              "A4 laser-bordpuslespill (48 brikker)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Balansert familiepuslespill i tre"
+            ],
+            [
+              "Mellomstor kvadrat / brett (64–81 brikker)",
+              "8 × 8 eller 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Passer 300 × 300 mm diode-/CO2-bord"
+            ],
+            [
+              "Klassisk 100-brikkers kvadrat (100 brikker)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · 3 mm bjørke-/lindekryssfiner eller MDF"
+            ],
+            [
+              "Liggende 100-klasse (96 eller 108 brikker)",
+              "12 × 8 (3:2) eller 12 × 9 (4:3)",
+              "360 × 240 mm eller 360 × 270 mm",
+              "30 × 30 mm · Matcher 3:2- / 4:3-fotografier"
+            ],
+            [
+              "Samlerutgave 250-klasse (252 brikker)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Bredt laserbord (Glowforge / CO2)"
+            ],
+            [
+              "Utfordring 500-klasse (504 brikker)",
+              "24 × 21 (8:7) eller 28 × 18 (14:9)",
+              "520 × 455 mm eller 560 × 360 mm",
+              "20–21.6 mm · Tynn 1.8–2.2 mm papp / fin CO2-linse"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Last ned ferdige 2×2, 12, 24, 36-hex, 48 & 100-brikkers SVG-er"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Estimere antall brikker i sirkel-, hjerte- og dyresilhuetter",
+        "paragraphs": [
+          "En egen silhuett fyller bare en andel — dens **fyllingsgrad** — av sitt ytre `B × H` avgrensningsrektangel. En sirkel fyller `78.5%` (`π/4`) av sin kvadratiske ramme, en regulær sekskant fyller `86.6%`, et hjerte omtrent `65%–70%`, og en forgrenet drage- eller hjortesilhuett fyller kanskje bare `35%–50%` av rammen.",
+          "I JigsawDesigner slipper du å regne fyllingsgrad for hånd: sett **Target Piece Count** til ønsket sluttantall og tilpass **Grid Size** slik at den indre cellebredden passer til materialtykkelsen, sjekk deretter gruppen i Lag og generer alternative tettheter på et øyeblikk."
+        ],
+        "bullets": [
+          "Når du skalerer en eksportert SVG ned i skjæreprogrammet, deler du minste tapphalsbredde med samme skalafaktor slik at halsene forblir >= 3.0 mm på 3 mm tre.",
+          "Dupliser master-.jigsawproject-filen for å holde 24-, 48- og 100-brikkers varenumre ryddig atskilt."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "JigsawDesigner 1.6.0-lerret med mål på importert SVG-kontur og rent redigerbart vektorhierarki",
+          "caption": "Kontroller eksakte objektmål i Inspektøren, og sammenlign flere brikketettheter i ett .jigsawproject."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Velg riktig brikketetthet for laserbordet og målgruppen",
+      "bestFitTitle": "Hold deg til 12–100 brikker (28–50 mm celler) når",
+      "bestFitItems": [
+        "Du skjærer 3–6 mm kryssfiner, lindetre eller støpt akryl på borddiode eller 40W–60W CO2-laser",
+        "Du lager bryllupsgjestebøker, barnebrett, skolemateriell eller figurformede dyrepuslespill",
+        "Du vil ha null knekte tapphalser og raske skjæretider på 3–12 minutter per plate"
+      ],
+      "otherFitTitle": "Gå opp til 150–500+ brikker (18–25 mm celler) når",
+      "otherFitItems": [
+        "Du bruker 1.8–2.5 mm laminert gråpapp, tett MDF eller fin edeltrefiner med en skarp kortfokus CO2-linse",
+        "Laserbordet har god plass til 450–600 mm plater med effektivt avtrekk og luftassistanse"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Hvorfor har et rektangulært '500-brikkers' puslespill vanligvis 504 brikker?",
+        "answer": "Tallet 500 går bare opp nær kvadratiske forhold som 25 × 20, noe som låser brettet til 5:4-format. Nærliggende tall som 504 (24 × 21 eller 28 × 18) og 108 (12 × 9) passer vanlige 4:3- og 3:2-bilder samtidig som hver brikke forblir nesten kvadratisk."
+      },
+      {
+        "question": "Hva er den minste trygge brikkestørrelsen for 3 mm kryssfiner på en laserskjærer?",
+        "answer": "På 3 mm linde- eller bjørkekryssfiner sikrer en nominell brikkebredde på minst 24–30 mm at tapphalsen holder seg rundt 3.2–4.5 mm bred — sterk nok til å motstå brudd på tvers av dekkfinerens fibre."
+      },
+      {
+        "question": "Kan jeg laste ned ferdigdimensjonerte 12, 24, 48 og 100-brikkers SVG-rutenett for å teste på laserbordet mitt?",
+        "answer": "Ja. Last ned alle 8 geometriske enkeltsnitt SVG-maler — inkludert 2×2 (60×60 mm), 12 brikker (200×150 mm), 24 brikker (240×160 mm), 36 brikker sekskant, 48 brikker (320×240 mm) og 100 brikker (300×300 mm) — gratis på siden Gratis SVG-maler."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Kerf- & tapphals-tabeller for tre & akryl",
+        "description": "Tilpass valgt cellebredde mot minste trygge tapphalstykkelse per materiale."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Steg-for-steg-guide til laserskåret puslespill",
+        "description": "Helhetsguide fra lukket kontur til 2×2-prøvesnitt og flere størrelsesutgaver."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis enkeltsnitt SVG-maler",
+        "description": "Last ned enkeltsnitt-SVG-er for 2×2, 12, 24, 36-hex, 48 og 100 brikker."
+      }
+    ],
+    "labels": {
+      "home": "Hjem",
+      "help": "Hjelpesenter",
+      "contents": "På denne siden",
+      "breadcrumbs": "Brødsmulesti",
+      "highlights": "Viktig om størrelser",
+      "faq": "Ofte stilte spørsmål",
+      "related": "Utforsk videre",
+      "ctaTitle": "Still inn nøyaktige rutenettmål & brikketall på Mac, iPad & iPhone",
+      "ctaDescription": "Last ned JigsawDesigner i App Store. Prøv 5 gratis genereringer; Premium låser opp ubegrenset generering og SVG-eksport.",
+      "ctaLabel": "Vis i App Store"
+    }
+  }
+}

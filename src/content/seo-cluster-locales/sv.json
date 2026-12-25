@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Guide till enkelsnittade pussel-SVG:er: slipp dubbelbrända laserkanter",
+    "seoTitle": "Enkelsnittad Pussel-SVG Guide för Laserskärare",
+    "seoDescription": "Lär dig varför enkelsnittade pussel-SVG:er med delade Bezier-banor stoppar dubbelsotning, glapp kerf och långa skärtider i LightBurn, xTool och Glowforge.",
+    "eyebrow": "Vektorteknik för laserskärning",
+    "intro": "Om dina laserskurna trä- eller akrylpusselbitar lämnar bikakebädden med sotiga svarta foghalsar och skramlig passform beror det nästan alltid på dubbla slutna vektorpolygoner per bit. Här ser du hur delad SVG-geometri för enkelsnitt löser problemet direkt vid källan.",
+    "directAnswer": {
+      "label": "Kort svar",
+      "text": "En enkelsnittad pussel-SVG lagrar varje inre gräns mellan två grannbitar som en gemensam kubisk Bezier-bana i stället för två överlappande slutna bitkonturer. Eftersom laserstrålen följer varje inre skarv en gång i stället för två skär enkelsnitts-SVG:er cirka 40%–48% snabbare, eliminerar dubbelsotning på tunna foghalsar och bevarar tajt passform i LightBurn, xTool Creative Space och Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "JigsawDesigner 1.6.0-rityta med genererade enkelsnittade inre pusselbanor tydligt organiserade i panelen Lager",
+      "caption": "JigsawDesigner genererar delade inre skärlinjer separerade från den slutna ytterkonturen i en redigerbar SVG-grupp."
+    },
+    "highlights": [
+      "En delad vektorbana per inre skarv — inga staplade dubblettlinjer som bränner samma trä två gånger",
+      "Tydlig lageruppdelning mellan inre skärlinjer (skärs först) och pusslets ytterkant (skärs sist)",
+      "Granskningsbar upp till 3200% zoom med Punktredigering i JigsawDesigner på Mac, iPad och iPhone",
+      "Gratis nedladdningsbart 2×2 kerf-testkort & enkelsnittade 12–100 bitars SVG:er redo för direkt test"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Varför slutna SVG-polygoner per bit förstör laserskurna pussel",
+        "paragraphs": [
+          "Clipart-sajter och spelgrafikverktyg ritar ofta varje enskild pusselbit som en egen sluten form så att bitarna kan dras isär på skärmen. På skärmen ser ett rutnät med 48 slutna bitar identiskt ut med en riktig stanslinje — ända tills du skickar filen till en CO2- eller diodlaser.",
+          "Längs varje inre kant ligger högerkanten på bit A på exakt samma X/Y-koordinater som vänsterkanten på bit B. Om inte laserprogrammet rensar bort motsatta kubiska kurvor utan missar skjuter lasern två gånger längs varje inre foghals: dubbel värmeenergi bränner smala träfibrer, breddar skärspalten och lämnar klibbigt hartssot över maskerat tryck."
+        ],
+        "specTable": {
+          "caption": "Uppmätt verkstadseffekt: delad enkelsnitts-SVG mot slutna polygoner per bit (48 bitar, 320×240 mm skiva)",
+          "headers": [
+            "Faktor vid laserskärning",
+            "Delad inre enkelsnitts-SVG",
+            "Staplade slutna polygoner i SVG",
+            "Varför det spelar roll"
+          ],
+          "rows": [
+            [
+              "Inre skarvpassager",
+              "14 sammanhängande delade banor (1 pass/skarv)",
+              "96 överlappande bitkanter (2 pass/skarv)",
+              "Slipper dubbel värmebelastning på sköra foghalsar"
+            ],
+            [
+              "Effektiv skärspalt (3 mm lindplywood)",
+              "0.12–0.18 mm skärspalt från en passage",
+              "0.22–0.34 mm breddat bränndike",
+              "Håller lagda partier stadiga utan spröda halsar"
+            ],
+            [
+              "Uppskattad lasersträcka",
+              "~3.6 meter total vektorbana",
+              "~6.4 meter total vektorbana (+78% extra rörelse)",
+              "Halverar nästan maskintiden vid serieproduktion"
+            ],
+            [
+              "Kontroll över skärordning",
+              "#internal-cutlines först → #outer-boundary sist",
+              "Bit-för-bit-utfall rubbar skivan mitt i jobbet",
+              "Skivan hålls plan mot luftassistansens tryck"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ladda ner verifierade enkelsnitts-SVG:er och 2×2 kerf-kortet"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Så kontrollerar du enkelsnittsstruktur och skärordning innan lasern startas",
+        "paragraphs": [
+          "I JigsawDesigner 1.6.0 hamnar de genererade pusselskärlinjerna direkt i panelen Lager som strukturerade, redigerbara vektorbanor i stället för ett låst block. Du kan tända och släcka ytterkonturen och gruppen med inre skärlinjer var för sig, zooma upp till 3200% för att se hur skarvar möter böjda kanter och exportera ren SVG-geometri.",
+          "När du importerar en pussel-SVG till LightBurn, xTool Creative Space eller Glowforge gör du tre 15-sekunderskontroller: bekräfta fysisk bredd och höjd i millimeter (och korrigera eventuella antaganden om 72 DPI kontra 96 DPI), se till att varje skärlager står på Line/Cut i stället för Fill/Engrave och lägg inre skärlinjer före ytterkonturen."
+        ],
+        "bullets": [
+          "Skär inre skarvar först medan den omgivande råskivan håller brädet plant på bikakebädden.",
+          "Kör det kostnadsfria 60 × 60 mm 2×2-kalibreringskortet för kerf varje gång du byter träsats eller maskeringstejp.",
+          "Håll dekorativa gravyrlager eller passmärken för tryck låsta i separata färgkodade grupper."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Punktredigering i JigsawDesigner 1.6.0 som granskar mjuka Bezier-ankare och handtag längs pusseltappar",
+          "caption": "Zooma upp till 3200% i Punktredigering för att granska enskilda enkelsnittade Bezier-ankare och halsbredd."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "När enkelsnitts-SVG krävs jämfört med separata slutna bitar",
+      "bestFitTitle": "Använd delade enkelsnitts-SVG:er (JigsawDesigner) för",
+      "bestFitItems": [
+        "CO2-, diod- och fiberlaserskärning i plywood, lindträ, MDF, ädelträfaner, gjuten akryl och papp",
+        "Skärplottrar med släp- eller rullkniv samt stanslinjeförberedelse för förpackningar",
+        "Egna figurformade siluetter och egna öppna Bezier-fogstilar redigerade på Mac, iPad eller iPhone"
+      ],
+      "otherFitTitle": "Använd separata slutna bitformer endast när",
+      "otherFitItems": [
+        "Du animerar frilagda flygande pusselbitar i rörelsegrafik eller i ett digitalt 2D-webbspel",
+        "Du medvetet sprider ut bitarna på skivan för att skära kerf-kompenserad intarsia en bit i taget"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Hur ser jag om en pussel-SVG verkligen är enkelsnittad?",
+        "answer": "Öppna SVG-filen i JigsawDesigner (eller din vektorredigerare), växla till Punktredigering eller Lager och klicka på en inre tapp. Om en flytt eller döljning av banan lämnar en tom yta i stället för en identisk linje under är skarven enkelsnittad."
+      },
+      {
+        "question": "Löser LightBurns funktion 'Remove Overlapping Lines' staplade Bezier-kurvor?",
+        "answer": "LightBurns överlappsborttagning fungerar bra på identiska raka linjesegment, men motriktade kubiska Bezier-kurvor med omvänd start/slut-riktning eller små avrundningsskillnader slinker ofta igenom och skärs ändå dubbelt. Genom att utgå från äkta enkelsnittsgeometri slipper du problemet helt."
+      },
+      {
+        "question": "Kan jag testa en enkelsnitts-SVG i min laserskärare gratis direkt?",
+        "answer": "Ja. Besök vår sida Gratis SVG-mallar för att ladda ner det 60 × 60 mm stora 2×2 kerf-kalibreringskortet, 36-bitars hexagonen och tomma enkelsnittsmallar på 12–100 bitar utan konto."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Kerf- och tapphals-guide för trä & akryl",
+        "description": "Tabeller i millimeter för tapphalsbredd och bitstorlek i 2–6 mm trä, akryl och kartong."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Arbetsflöde för laserskuret pussel i SVG",
+        "description": "Komplett checklista från JigsawDesigner till LightBurn, xTool och Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis SVG-mallar med enkelsnitt",
+        "description": "Ladda ner 8 geometriska enkelsnitts-SVG:er och 4 exporter från JigsawDesigner 1.6.0."
+      }
+    ],
+    "labels": {
+      "home": "Startsida",
+      "help": "Hjälpcenter",
+      "contents": "På den här sidan",
+      "breadcrumbs": "Brödsmulor",
+      "highlights": "Viktiga insikter",
+      "faq": "Vanliga frågor",
+      "related": "Utforska vidare",
+      "ctaTitle": "Generera rena enkelsnittade pussel-SVG:er på Mac, iPad & iPhone",
+      "ctaDescription": "Hämta JigsawDesigner i App Store. Prova 5 gratis pusselgenereringar; uppgradera till Premium för obegränsad generering och SVG-export.",
+      "ctaLabel": "Visa i App Store"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Skapa figurformade siluettpussel: djur, hjärtan, cirklar & logotyper",
+    "seoTitle": "Figurpussel & Siluettpussel — Egna SVG-konturer",
+    "seoDescription": "Skapa figurformade pusselskärlinjer i SVG inuti djur-, hjärt-, cirkel-, hexagon- och logotypsiluetter på Mac, iPad & iPhone med JigsawDesigner.",
+    "eyebrow": "Icke-rektangulär pusseldesign",
+    "intro": "De flesta pusselskript på nätet tvingar in varje projekt i en vanlig fyrkantig ram. JigsawDesigners inbyggda C++-motor delar upp valfria slutna vektorsiluetter — djur, växter, hjärtan, hexagoner, maskotar och varumärkessymboler — i redigerbara sammanlänkade SVG-skärlinjer.",
+    "directAnswer": {
+      "label": "Kort svar",
+      "text": "För att skapa ett icke-rektangulärt figurpussel i SVG ritar eller importerar du en sluten vektorkontur (som en djursiluett, ett hjärta, en cirkel eller ett emblem) i JigsawDesigner 1.6.0 på Mac, iPad eller iPhone. Ställ in Grid Size, Önskat antal bitar och minsta fogavstånd så att smala partier blir hållbara, generera skärlinjerna och justera eventuella spetsiga kanthörn i Punktredigering före SVG-export."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Arbetsytan i JigsawDesigner 1.6.0 med sammanlänkade pusselskärlinjer genererade inuti en icke-rektangulär drakkontur",
+      "caption": "Generera sammanlänkade SVG-skärlinjer direkt inuti komplexa organiska siluetter och finjustera varje ankarpunkt på ritytan."
+    },
+    "highlights": [
+      "Fungerar med valfri sluten SVG-kontur — cirklar, hjärtan, hexagoner, djur, kartformer eller logotyper",
+      "Rita konturer direkt med Bezier, Penna (stöd för Apple Pencil), Cirkel, Rektangel eller Polygon",
+      "Returneras som en redigerbar grupp i Lager så att kantskarvar kan justeras i upp till 3200% zoom",
+      "Spara mastersiluetter i .jigsawproject-paket för att snabbt ta fram utgåvor med 24, 48 eller 100 bitar"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Så förbereder du djur-, hjärt- och logotypkonturer så att kantbitarna håller",
+        "paragraphs": [
+          "Oregelbundna siluetter för med sig två geometriska utmaningar som rektangulära bräden aldrig möter: smala utskott (som drakvingar, kaninöron eller tunna bokstavsstammar) samt branta diagonala kurvor där en inre rutnätslinje annars kan möta ytterkanten i en skör 20-graderskil.",
+          "Innan du klickar på Generera jämför du konturens smalaste parti med din tänkta bitbredd. Genom att jämna ut taggiga autovektoriserade mikronoder och låsa inre dekordetaljer eller gravyrmotiv på ett separat referenslager ser generatorn en enda ren sluten yttergräns."
+        ],
+        "specTable": {
+          "caption": "Förberedelse och parameterval för figurformade siluetter",
+          "headers": [
+            "Siluettyp",
+            "Viktigaste geometriska fallgrop",
+            "Rekommenderad parameterinställning",
+            "Kontroll i Punktredigering efteråt"
+          ],
+          "rows": [
+            [
+              "Cirkel / rund medaljong",
+              "Flacka kantflisor nära topp- och bottenpolerna",
+              "Måttlig Grid Size + balanserat minsta fogavstånd",
+              "Se att yttersta skarvar möter bågen nära 75°–90°"
+            ],
+            [
+              "Hjärta / botaniskt blad",
+              "Övre klyftan och skarpa nedre spetsen",
+              "Placera rutnätet eller justera bitantal så spetsen blir en hel bit",
+              "Granska mötet i klyftan vid 800%+ zoom"
+            ],
+            [
+              "Djur- / maskotsiluett",
+              "Smala öron, svansar, ben eller horn",
+              "Se till att utskottets bredd >= 1.2× bitbredden eller bredda konturen",
+              "Ta bort eller slå ihop små spetsskarvar över tunna ben"
+            ],
+            [
+              "Hexagon / geometrisk sköld",
+              "Sex 120°-hörn och vinklade raka sidor",
+              "Anpassa Grid Size till måttet mellan sidorna; öka minsta fogavstånd",
+              "Kontrollera att ingen foghals trängs precis vid ett hexagonhörn"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ladda ner Hjärtkonturen, 9-bitars Cirkeln, 36-bitars Hexagonen & Draken i SVG"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Finjustera böjda kantskärningar i Punktredigering",
+        "paragraphs": [
+          "Det som skiljer ett välgjort laserskuret siluettpussel från en rå automatgenerering är hur rent de inre skarvarna landar mot den formade ytterkanten. Eftersom JigsawDesigner aldrig låser de genererade banorna räcker trettio sekunder i Punktredigering för att flytta en kantskärning några millimeter bort från en tvär böj eller mjuka upp en Bezier-tangent så att varje kantbit känns genomtänkt och stark."
+        ],
+        "bullets": [
+          "Behåll en låst kopia av ditt ursprungliga orörda siluettlager inuti .jigsawproject-filen.",
+          "Kombinera organiska siluetter med egna öppna fogprofiler (som bladkurvan) för sammanhållna temautgåvor.",
+          "Testskär smala siluettutskott i spillmaterial först för att bekräfta att inget brister när bitarna plockas ur."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner på iPad vid redigering av egna pusselkurvor och lager",
+          "caption": "Skissa eller importera egna siluetter på iPad eller Mac, generera skärlinjer och finjustera kantankare."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Möjligheter med siluettpussel och ärliga gränser",
+      "bestFitTitle": "JigsawDesigner är särskilt starkt på",
+      "bestFitItems": [
+        "Att generera redigerbara sammanlänkade SVG-skarvar inuti enskilda slutna icke-rektangulära konturer (djur, hjärtan, cirklar, emblem)",
+        "Att kombinera egna siluetter med egna öppna Bezier-fogstilar på Mac, iPad och iPhone",
+        "Manuell finjustering i Punktredigering där inre skärlinjer möter komplexa ytterkurvor"
+      ],
+      "otherFitTitle": "Nuvarande avgränsningar att känna till",
+      "otherFitItems": [
+        "Automatisk utplacering av figurala Whimsy-bitar inne i rutnätet görs inte automatiskt — rita eller placera egna inre former manuellt",
+        "Konturer med öppna glipor måste slutas till en sammanhängande ytterbana före generering"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Kan jag importera en djur- eller logotyp-SVG från Illustrator, Affinity eller Inkscape?",
+        "answer": "Ja. Spara eller exportera yttersiluetten som en enda sluten SVG-bana, importera den till JigsawDesigner 1.6.0 på Mac, iPad eller iPhone, markera den slutna konturen och generera redigerbara pusselskärlinjer inuti den."
+      },
+      {
+        "question": "Varför gick det inte att generera skärlinjer i min importerade siluett?",
+        "answer": "Kontrollera panelen Lager och zooma in på ändpunkterna med Punktredigering: den vanligaste orsaken är en öppen kontur som består av flera lösa segment eller en sammansatt bana med kvarlämnade inre öar. Slut eller förenkla ytterkanten till en sluten bana först."
+      },
+      {
+        "question": "Finns det exempel på figurformade pussel att ladda ner och granska?",
+        "answer": "Ja. Vår sida Gratis SVG-mallar innehåller äkta Drak- och Fruktformade SVG-skärlinjer exporterade från JigsawDesigner 1.6.0, plus en 9-bitars Cirkel, en 36-bitars Hexagon och en sluten Hjärtkontur."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Pusselgenerator",
+        "description": "Översikt över den inbyggda C++-genereringen och parameterstyrningen."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Egna Bezier-fogmallar",
+        "description": "Kombinera figurformade siluetter med organiska eller bredhalsade tappprofiler."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis figur- & rutnätsmallar i SVG",
+        "description": "Ladda ner Draken, Frukten, Hexagonen, Cirkeln och Hjärtat i SVG."
+      }
+    ],
+    "labels": {
+      "home": "Startsida",
+      "help": "Hjälpcenter",
+      "contents": "På den här sidan",
+      "breadcrumbs": "Brödsmulor",
+      "highlights": "Viktiga möjligheter",
+      "faq": "Vanliga frågor",
+      "related": "Utforska vidare",
+      "ctaTitle": "Förvandla valfri sluten SVG-siluett till ett eget pussel",
+      "ctaDescription": "Hämta JigsawDesigner på Mac, iPad eller iPhone. Innehåller 5 gratis genereringar; Premium låser upp obegränsad generering och SVG-export.",
+      "ctaLabel": "Visa i App Store"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Referenstabeller för tapphals, bitstorlek & skärspalt (kerf) i trä- och akrylpussel",
+    "seoTitle": "Tapphals & Kerf-tabeller för Trä- & Akrylpussel",
+    "seoDescription": "Praktiska millimetertabeller för laserskurna pussel i trä, plywood, MDF, akryl och kartong: minsta bitbredd, tapphalskvot, kerf och 2×2-provsnitt.",
+    "eyebrow": "Material- & fogreferens",
+    "intro": "En fogprofil som känns distinkt i 2 mm laminerad kartong spricker längs fibrerna i 5 mm björkplywood eller knäcker spröd 3 mm gjuten akryl. Använd dessa millimetertabeller för att dimensionera rutnät och egna fogmallar innan du skär hela skivor.",
+    "directAnswer": {
+      "label": "Tumregel för materialdimensionering",
+      "text": "Håll pusslets smalaste tapphals minst 1.0× till 1.3× materialtjockleken — och aldrig smalare än 2.8–3.5 mm på 3 mm plywood eller 4.0–5.0 mm på 4–6 mm trä och gjuten akryl. En typisk CO2-/diodlaser tar bort 0.08–0.22 mm kerf längs enkelsnittade delade skarvar; bekräfta alltid passformen med en 60 × 60 mm 2×2-provruta med exakt samma maskering och lim innan du kör hela pusslet."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Mallredigeraren i JigsawDesigner 1.6.0 vid justering av öppna Bezier-handtag för bredare tapphals",
+      "caption": "Forma bredhalsade träprofiler eller skarpa knoppar för tunn kartong i Mallredigeraren och spara dem som återanvändbara SVG-mallar."
+    },
+    "highlights": [
+      "Millimetermatris för tapphalsbredd och minsta bitstorlek över 6 vanliga lasermaterial",
+      "Tydlig förklaring av hur enkelsnittad skärspalt påverkar passform och greppkänsla",
+      "60-sekunders kalibreringsmetod med vårt gratis 60 × 60 mm 2×2-testkort i SVG",
+      "Återanvändbara öppna Bezier-fogprofiler per material som delas mellan Mac, iPad och iPhone"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Rekommenderad bitstorlek, tapphalsbredd och laserskärspalt per material",
+        "paragraphs": [
+          "Träets fiberriktning och akrylens sprödhet styr hur finmaskigt du säkert kan göra ett pusselrutnät. Plywood och massivt lindträ klyvs lätt när en smal tapphals löper parallellt med ytfanerets fibrer, medan gjuten akryl saknar fiberriktning men spricker vid tvära innerhörn om Bezier-kurvor nyper åt för skarpt.",
+          "Använd konstruktionstabellen nedan för att matcha din skivtjocklek mot realistiska minsta bitbredder och tapphalsmått i JigsawDesigner."
+        ],
+        "specTable": {
+          "caption": "Referenstabell för material, bitbredd och minsta tapphals vid laserskuret pussel",
+          "headers": [
+            "Material & tjocklek",
+            "Typisk enkelsnitts-kerf",
+            "Rekommenderad bitbredd",
+            "Minsta säkra tapphalsbredd"
+          ],
+          "rows": [
+            [
+              "1.8–2.2 mm laminerad papp / gråpapp",
+              "0.08–0.14 mm",
+              "18–28 mm (klassiskt bordspussel)",
+              "2.4–3.2 mm (18%–22% av kanten)"
+            ],
+            [
+              "3.0 mm lind- / björkplywood för laser",
+              "0.11–0.18 mm",
+              "24–38 mm",
+              "3.2–4.5 mm (20%–25% av kanten)"
+            ],
+            [
+              "3.0 mm högdensitets-MDF / board",
+              "0.12–0.20 mm",
+              "22–35 mm",
+              "3.0–4.2 mm (isotropisk, ingen fiberspricka)"
+            ],
+            [
+              "4.0–5.0 mm plywood med ädelträfaner",
+              "0.15–0.24 mm",
+              "32–50 mm",
+              "4.5–6.5 mm (bred rundad hals)"
+            ],
+            [
+              "6.0 mm tjockt barn- / presentträ",
+              "0.18–0.28 mm",
+              "45–75 mm (rejält greppvänliga bitar)",
+              "6.5–9.0 mm (mjuk knopprofil)"
+            ],
+            [
+              "3.0 mm gjuten akryl (maskerad)",
+              "0.10–0.18 mm (smält polerad kant)",
+              "28–45 mm",
+              "4.0–5.5 mm (mjuka bågar, inga skarpa veck)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Kalibrera passformen på 60 sekunder med en 2×2-provruta",
+        "paragraphs": [
+          "På en delad enkelsnittsskarv gör en vanlig utåtriktad 'kerf offset' i laserprogrammet ingen nytta — flyttar man en delad linje åt vänster blir bit A bredare samtidigt som bit B blir exakt lika mycket smalare! Passformen i ett enkelsnittspussel styrs i stället av att hålla laserstrålens skärspalt smal (exakt fokushöjd, ren lins, ett rent snitt med rätt fart/effekt) och att välja en välavvägd Bezier-knopp.",
+          "Ladda ner vårt gratis `60 × 60 mm` 2×2 kerf-kalibreringskort i SVG (eller beskär ett 4-bitarshörn ur ditt `.jigsawproject`), skär det i ett spillhörn av exakt samma maskerade skiva och kontrollera tre saker: att bitarna faller ur utan våld, inget brunt rökinsläpp under maskeringstejpen och att halsen tål lätt böjning tvärs över fibrerna."
+        ],
+        "bullets": [
+          "Testa alltid med pappersmaskering eller UV-tryckt laminat redan monterat — ytbeläggningar ändrar fokus och skärspalt.",
+          "För gjuten akryl: använd lågt lufttryck och mjuka Bezier-handtag med generös radie i Mallredigeraren för att undvika spänningssprickor.",
+          "Spara separat namngivna fogmallar (`3mm-Bjork-Klassisk.svg`, `5mm-Barn-BredHals.svg`, `3mm-Akryl-Mjuk.svg`) i JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ladda ner gratis 60 × 60 mm 2×2 kerf-testkort i SVG"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Beräkna antal bitar & fysiska brädmått"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "När du ska justera geometrin i JigsawDesigner kontra i laser-CAM",
+      "bestFitTitle": "Justera i JigsawDesigner när",
+      "bestFitItems": [
+        "Tapphalsar går av längs träfibrerna eller spräcker akryl → bredda halskurvan i Mallredigeraren eller öka Grid Size",
+        "Tappar hamnar för tätt intill hörn → höj minsta fogavstånd i Projektparametrar",
+        "Du vill ha olika fogkänsla för 3 mm björk jämfört med 6 mm barnpussel"
+      ],
+      "otherFitTitle": "Justera i LightBurn / xTool / Glowforge när",
+      "otherFitItems": [
+        "Skarvarna blir breda och kraftigt sotiga → kontrollera linsfokus, öka hastigheten, undvik onödiga långsamma dubbelpass och kontrollera luftassistans",
+        "Baksidan sotas av reflexer från bikakebädden → lyft skivan på distanspiggar eller använd svag pappersmaskering"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Ska jag aktivera Kerf Offset i LightBurn på en enkelsnittad pussel-SVG?",
+        "answer": "Nej — på en delad inre enkelsnittslinje förskjuter en offset bara linjen in i ena grannbiten på bekostnad av den mötande biten i stället för att kompensera båda sidor. För tajtare enkelsnittspassning ställer du in exakt fokushöjd, använder kortare fokuslins om möjligt och ritar en tydligare knoppform i JigsawDesigners Mallredigerare."
+      },
+      {
+        "question": "Vilket träslag är bäst för laserskurna pussel?",
+        "answer": "3 mm laseranpassad lindplywood, kvist- och hålrumsfri björkplywood med laseranpassat inomhuslim (fenol-/utomhuslim sotas mörkare) samt tät MDF/board skär jämnast utan dolda limfickor som stoppar strålen."
+      },
+      {
+        "question": "Varför spricker pusseltappar i akryl lättare än i trä?",
+        "answer": "Gjuten och extruderad akryl är brottkänsliga plaster vid skarpa anvisningar: varje tvär knyck eller hopklämd hals koncentrerar böjspänningen när bitar trycks ihop. Använd mjuka kubiska Bezier-handtag med generös radie och minst 4.0–5.5 mm halsbredd på 3 mm akryl."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Guide till enkelsnittade laser-SVG:er",
+        "description": "Varför delade inre Bezier-banor skär renare och snabbare än slutna bitpolygoner."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Egna öppna fogmallar",
+        "description": "Skapa och spara materialanpassade Bezier-fogprofiler på Mac, iPad och iPhone."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis 2×2 kerf-test & tomma SVG:er",
+        "description": "Ladda ner det 60 × 60 mm stora 2×2-kalibreringskortet och mallar för 12–100 bitar."
+      }
+    ],
+    "labels": {
+      "home": "Startsida",
+      "help": "Hjälpcenter",
+      "contents": "På den här sidan",
+      "breadcrumbs": "Brödsmulor",
+      "highlights": "Viktiga referenspunkter",
+      "faq": "Vanliga frågor",
+      "related": "Utforska vidare",
+      "ctaTitle": "Designa materialanpassade fogprofiler på dina Apple-enheter",
+      "ctaDescription": "Hämta JigsawDesigner på Mac, iPad eller iPhone. Innehåller 5 gratis genereringar; Premium låser upp obegränsad generering och SVG-export.",
+      "ctaLabel": "Visa i App Store"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner mot webbaserade pussel-SVG-generatorer: teknisk jämförelse",
+    "seoTitle": "JigsawDesigner mot Online Pussel-SVG-generatorer",
+    "seoDescription": "Jämför JigsawDesigner (inbyggd app för Mac, iPad & iPhone) mot gratis webbaserade pussel-SVG-generatorer och CAD-tillägg över 7 praktiska kriterier.",
+    "eyebrow": "Verktygsjämförelse",
+    "intro": "Gratis webbskript på en sida fungerar utmärkt när du bara behöver ett enkelt rektangulärt rutnät en gång om året. Här är en saklig teknisk jämförelse som visar var gratis webbläsarskript tar slut — och vad en inbyggd vektorarbetsyta öppnar upp för skapare, lärare och hantverksstudior.",
+    "directAnswer": {
+      "label": "Sammanfattning av jämförelsen",
+      "text": "Webbläsarbaserade pussel-SVG-generatorer är snabba för enkla rektangulära rader × kolumner med fasta matematiska tappkurvor, men saknar generering i icke-rektangulära siluetter, egna Bezier-fogmallar, punktredigering efter generering och projektsparning. JigsawDesigner 1.6.0 är en inbyggd app för Mac, iPad och iPhone som förenar C++-generering i fria konturer med en SVG-vektorredigerare med 3200% zoom, Lager, Punktredigering och .jigsawproject-paket (5 gratis provgenereringar; Premium $12.99/mån eller $99.99/år)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "JigsawDesigner 1.6.0 inbyggd macOS-arbetsyta för pussel-SVG med Lager, Granskare och skärlinjekontroller",
+      "caption": "Inbyggd vektorarbetsyta för macOS, iPadOS och iOS som förenar pusselgenerering, egna fogmallar och Punktredigering."
+    },
+    "highlights": [
+      "Valfria slutna SVG-siluetter (djur, logotyper, hjärtan, hexagoner) mot webbformulär låsta till rektanglar",
+      "Mallredigerare för öppna Bezier-fogkurvor mot hårdkodade reglage för matematisk slumpning",
+      "Efterföljande Lager + Punktredigering i 3200% zoom i samma app",
+      "Inbyggd offlinekörning på Mac, iPad och iPhone med återanvändbara .jigsawproject-arkiv"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Sida vid sida: JigsawDesigner mot webbskript mot tillägg i desktop-program",
+        "paragraphs": [
+          "Skapare som utvärderar verktyg för pusselskärlinjer väljer oftast mellan tre spår: gratis webbsidor med SVG-skript (som Draradech-liknande rektangulära JavaScript-generatorer), generella tillägg i desktop-vektorprogram (som Inkscape- eller Illustrator-skript) samt en dedikerad inbyggd pusselredigerare som JigsawDesigner.",
+          "Tabellen nedan jämför alla tre arbetsflödena över de sju egenskaper som betyder mest i daglig laserskärning och stanslinjeproduktion."
+        ],
+        "specTable": {
+          "caption": "Trepartsjämförelse: JigsawDesigner 1.6.0 mot gratis webbskript mot desktop-tillägg",
+          "headers": [
+            "Kapacitet",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Gratis pusselskript i webbläsaren",
+            "Tillägg i desktop-vektorprogram"
+          ],
+          "rows": [
+            [
+              "Ytterkonturens form",
+              "Valfri sluten SVG-siluett (djur, hjärtan, logotyper, cirklar, polygoner, rektanglar)",
+              "Endast rektanglar (och enstaka låsta cirklar)",
+              "Oftast rektangulärt rutnät; krävande manuell boolesk beskärning för former"
+            ],
+            [
+              "Egen tapp- / fogform",
+              "Visuell öppen Bezier-mallredigerare med SVG-import/export",
+              "Fast klassisk knoppformel med sifferreglage för slump/tappstorlek",
+              "Hårdkodade skriptparametrar; annars manuell omritning per kant"
+            ],
+            [
+              "Punktredigering efter generering",
+              "Inbyggd Punktredigering, Lager, numeriska mått & 1%–3200% zoom",
+              "Ingen — exporterar statisk fil direkt",
+              "Redigerbar i värdprogrammet på dator (inget inbyggt iPad/iPhone-flöde)"
+            ],
+            [
+              "Enkelsnittade delade skarvar",
+              "Ja — ren redigerbar vektorgrupp för skärlinjer",
+              "Varierar (vissa ger enkelsnitt, andra ger slutna bitöglor)",
+              "Varierar beroende på tredjepartsskriptets underhåll"
+            ],
+            [
+              "Projektarkiv för revisioner",
+              "Fristående .jigsawproject-filer med bevarade lager & inbäddade SVG-bilder",
+              "Ingen sparad projektstatus när webbläsarfliken stängs",
+              "Värdprogrammets dokumentfil"
+            ],
+            [
+              "Enheter & offlinebruk",
+              "Inbyggt på macOS, iPadOS (Apple Pencil) och iOS offline",
+              "Valfri webbläsare (kräver sidladdning; anpassad för datormus)",
+              "Endast stationära operativsystem"
+            ],
+            [
+              "Prismodell",
+              "Gratis nedladdning med 5 fria genereringar; Premium $12.99/mån eller $99.99/år",
+              "Gratis",
+              "Gratis tillägg eller betald prenumeration på värdsvit"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Varför Punktredigering efter generering sparar timmar i skarpa kunduppdrag",
+        "paragraphs": [
+          "Även på ett enkelt pussel placerar automatiska rutnät ibland en tapp rakt genom ett porträttmotivs öga, krockar med en bokstav i en logotyp eller klämmer ihop en kantbit längs en böjd kontur. Med en statisk webbnedladdning innebär rättning av två skarvar att du måste importera rå-SVG:n till ett annat vektorprogram, leta bland omärkta banor och klippa ihop Bezier-ändpunkter för hand.",
+          "I JigsawDesigner bor generering och vektorredigering på samma rityta: tänd lagret med din referensbild, flytta eller forma om den störande skarven i Punktredigering, spara `.jigsawproject`-arkivet och exportera den färdiga SVG-filen."
+        ],
+        "bullets": [
+          "Behöver du ett gratis rektangulärt eller sexkantigt rutnät direkt? Ladda ner våra 8 verifierade enkelsnitts-SVG:er på sidan Gratis SVG-mallar.",
+          "Testa JigsawDesigners inbyggda C++-motor på dina egna SVG-konturer med de 5 fria genereringarna från App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Hämta gratis tomma enkelsnitts-SVG:er & 2×2 kerf-testkort"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Utforska JigsawDesigners inbyggda SVG-vektorredigerare"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Ärlig rekommendation: välj rätt verktyg för ditt projekt",
+      "bestFitTitle": "Välj JigsawDesigner när",
+      "bestFitItems": [
+        "Du arbetar på Mac, iPad eller iPhone och skapar figurformade pussel, egna fogstilar eller produktserier i flera storlekar",
+        "Du vill lägga referensmotiv i Lager och finjustera enskilda Bezier-ankare före skärning",
+        "Du värdesätter inbyggd offlineprestanda och fristående .jigsawproject-arkiv för revisioner"
+      ],
+      "otherFitTitle": "Ett gratis webbskript (eller vårt gratis SVG-bibliotek) räcker när",
+      "otherFitItems": [
+        "Du bara behöver ett vanligt rektangulärt rutnät på 12, 24, 48 eller 100 bitar idag (ladda ner våra gratis utan registrering)",
+        "Du uteslutande arbetar på Windows eller Linux utan tillgång till Mac, iPad eller iPhone"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Kan jag prova JigsawDesigner på min egen SVG-form innan jag betalar?",
+        "answer": "Ja. Ladda ner JigsawDesigner från App Store på Mac, iPad eller iPhone — appen innehåller 5 gratis pusselgenereringar så att du kan importera din egen slutna SVG-kontur, testa egna fogmallar och inspektera de redigerbara skärlinjerna på ritytan innan du prenumererar på Premium för obegränsad generering och SVG-export."
+      },
+      {
+        "question": "Fungerar JigsawDesigner på Windows eller Android?",
+        "answer": "JigsawDesigner är byggt inbyggt för Apples plattformar (Mac, iPad och iPhone). Skapare på Windows och Linux kan fortfarande ladda ner och använda alla 12 gratis SVG-filer på vår sida Gratis SVG-mallar i LightBurn, Inkscape eller valfritt skärflöde."
+      },
+      {
+        "question": "Kan JigsawDesigner öppna och redigera SVG-filer från online-pusselgeneratorer?",
+        "answer": "Ja. Du kan importera vanliga vektor-SVG-filer i JigsawDesigner 1.6.0, granska banorna i Lager, finjustera ankarpunkter med Punktredigering och exportera uppdaterad SVG-geometri."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Skapa figurformade siluettpussel",
+        "description": "Se hur djur-, hjärt- och logotypkonturer blir sammanlänkade pussel."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Inbyggd SVG-pusselredigerare för Apple",
+        "description": "Utforska Lager, Bezier-verktyg, Punktredigering och 3200% zoom."
+      },
+      {
+        "href": "/pricing",
+        "title": "Priser & gratis provperiod i JigsawDesigner",
+        "description": "Se detaljerna för de 5 fria genereringarna och Premium via App Store."
+      }
+    ],
+    "labels": {
+      "home": "Startsida",
+      "help": "Hjälpcenter",
+      "contents": "På den här sidan",
+      "breadcrumbs": "Brödsmulor",
+      "highlights": "Höjdpunkter i jämförelsen",
+      "faq": "Vanliga frågor",
+      "related": "Utforska vidare",
+      "ctaTitle": "Prova 5 gratis pusselgenereringar på Mac, iPad eller iPhone",
+      "ctaDescription": "Hämta JigsawDesigner i App Store. Aktuellt pris och tillgänglighet visas för din lokala App Store.",
+      "ctaLabel": "Visa i App Store"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Referensguide för antal pusselbitar, rader × kolumner & brädstorlek",
+    "seoTitle": "Antal Pusselbitar, Rutnät & Storlekstabell Guide",
+    "seoDescription": "Referenstabeller som matchar antal pusselbitar (12 till 500 bitar) med rader × kolumner, färdiga mått i millimeter och säkra bitbredder för laserskärning.",
+    "eyebrow": "Storleks- & rutnätsreferens",
+    "intro": "Varför innehåller så många kommersiella pussel märkta '100 bitar' eller '500 bitar' i själva verket 96, 108 eller 504 bitar? Därför att jämna rektangulära rutnät delas upp i hela rader × kolumner med nästan kvadratiska celler. Använd tabellerna här för att välja exakta mått och Grid Size i JigsawDesigner.",
+    "directAnswer": {
+      "label": "Snabb formel för storleksval",
+      "text": "För välbalanserade pusselbitar siktar du på nästan kvadratiska rutnätsceller där bitbredd = brädbredd ÷ kolumner och bithöjd = brädhöjd ÷ rader ligger inom proportionen 1:1 till 1.25:1. Håll varje bits bredd >= 40–60 mm för barnpussel och 6 mm trä, 25–38 mm för vanliga laserskurna 3 mm träpresenter, och 18–24 mm för vuxenpussel på 100–500 bitar i laminerad papp."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Panelen Projektparametrar i JigsawDesigner 1.6.0 med reglage för Grid Size, Target Piece Count och Min/Max Slot Distance",
+      "caption": "Ställ in Grid Size, Önskat antal bitar samt minsta/största fogavstånd i JigsawDesigners projektparametrar."
+    },
+    "highlights": [
+      "Exakt uppdelningstabell i rader × kolumner från 4-bitars kerf-provrutor upp till 504-bitars skivor",
+      "Färdiga millimetermått anpassade för vanliga A4-, 300×300 mm-, xTool- och Glowforge-laserbäddar",
+      "Säkerhetsgränser för bitbredd så att tapphalsar håller i trä, akryl och kartong",
+      "Så samverkar Önskat antal bitar och Grid Size på icke-rektangulära siluetter"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Standardantal pusselbitar, rader × kolumner och färdiga brädmått",
+        "paragraphs": [
+          "När du utgår från ett foto i sidförhållandet 3:2, 4:3 eller 1:1 förhindrar ett rad-och-kolumn-par med samma proportion utdragna smala bitar som lätt går av på mitten. Genom att dessutom stämma av färdig bredd och höjd mot vanliga bordsmonterade laserbäddar (som `300 × 300 mm`, `320 × 240 mm` eller `490 × 275 mm` i Glowforge) slipper du nedskalning i sista stund som krymper foghalsarna under säkra gränser."
+        ],
+        "specTable": {
+          "caption": "Referensmatris för rutnätsuppdelning, brädstorlek och individuell bitstorlek",
+          "headers": [
+            "Utgåva & exakt bitantal",
+            "Rutnät (Kol × Rad)",
+            "Rekommenderat brädmått (mm)",
+            "Nominell cellstorlek & målgrupp"
+          ],
+          "rows": [
+            [
+              "Kerf-kalibreringsruta (4 bitar)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · 60-sek kerf- & tapptest för laser"
+            ],
+            [
+              "Småbarn / tjockt trä (12 bitar)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (eller 240 × 180 mm)",
+              "50 × 50 mm · 4–6 mm plywood & yngre barn"
+            ],
+            [
+              "Fotopresent / klassrum (24 bitar)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (ryms på A4-ämne)",
+              "40 × 40 mm · 3–4 mm trä- eller akrylpresenter"
+            ],
+            [
+              "A4 bordspussel för laser (48 bitar)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Balanserat familjepussel i trä"
+            ],
+            [
+              "Mellanstor kvadrat / bricka (64–81 bitar)",
+              "8 × 8 eller 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Passar 300 × 300 mm diod-/CO2-bäddar"
+            ],
+            [
+              "Klassisk 100-bitars kvadrat (100 bitar)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · 3 mm björk-/lindplywood eller MDF"
+            ],
+            [
+              "Liggande 100-klass (96 eller 108 bitar)",
+              "12 × 8 (3:2) eller 12 × 9 (4:3)",
+              "360 × 240 mm eller 360 × 270 mm",
+              "30 × 30 mm · Matchar foton i 3:2 / 4:3"
+            ],
+            [
+              "Samlarutgåva 250-klass (252 bitar)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Bred laserbädd (Glowforge / CO2)"
+            ],
+            [
+              "Utmaning 500-klass (504 bitar)",
+              "24 × 21 (8:7) eller 28 × 18 (14:9)",
+              "520 × 455 mm eller 560 × 360 mm",
+              "20–21.6 mm · Tunn 1.8–2.2 mm papp / fin CO2-lins"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Ladda ner färdiga SVG:er för 2×2, 12, 24, 36-hex, 48 & 100 bitar"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Uppskatta antal bitar inuti cirkel-, hjärt- och djursiluetter",
+        "paragraphs": [
+          "En egen siluett täcker bara en del — dess **fyllnadsgrad** — av sin yttre `B × H`-ram. En cirkel fyller `78.5%` (`π/4`) av sin kvadratiska ytterram, en regelbunden hexagon fyller `86.6%`, ett hjärta cirka `65%–70%`, och en utbredd drake eller hjort med horn kan fylla så lite som `35%–50%` av sin ytterram.",
+          "I JigsawDesigner slipper du räkna fyllnadsgrad för hand: ställ in **Target Piece Count** på önskat slutantal och anpassa **Grid Size** så att den inre cellbredden passar materialtjockleken, granska sedan gruppen i Lager och prova alternativa tätheter på ett ögonblick."
+        ],
+        "bullets": [
+          "Om du skalar ner en exporterad SVG i skärprogrammet delar du minsta tapphalsbredd med samma skalfaktor så att halsarna förblir >= 3.0 mm på 3 mm trä.",
+          "Duplicera din master-.jigsawproject-fil för att hålla utgåvor på 24, 48 och 100 bitar tydligt åtskilda."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "JigsawDesigner 1.6.0-rityta med mått på importerad SVG-kontur och ren redigerbar vektorhierarki",
+          "caption": "Kontrollera exakta objektmått i Granskaren och jämför flera bittätheter i ett och samma .jigsawproject."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Välj rätt bittäthet för din laserbädd och målgrupp",
+      "bestFitTitle": "Håll dig till 12–100 bitar (28–50 mm celler) när",
+      "bestFitItems": [
+        "Du skär 3–6 mm plywood, lindträ eller gjuten akryl på bordsdiod eller 40W–60W CO2-laser",
+        "Du gör bröllopsgästböcker, barnpussel, skolmaterial eller figurformade djurpussel",
+        "Du vill ha noll avbrutna tapphalsar och snabba körtider på 3–12 minuter per skiva"
+      ],
+      "otherFitTitle": "Gå upp till 150–500+ bitar (18–25 mm celler) när",
+      "otherFitItems": [
+        "Du skär 1.8–2.5 mm laminerad gråpapp, tät MDF eller tunt ädelträ med en skarp kortfokuserad CO2-lins",
+        "Din laserbädd rymmer skivor på 450–600 mm med effektivt utsug och luftassistans"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Varför har ett rektangulärt '500-bitars' pussel oftast 504 bitar?",
+        "answer": "Talet 500 delas bara jämnt nära kvadratiska proportioner som 25 × 20, vilket låser brädet till 5:4-format. Närliggande tal som 504 (24 × 21 eller 28 × 18) och 108 (12 × 9) matchar vanliga 4:3- och 3:2-foton samtidigt som varje enskild bit förblir nästan kvadratisk."
+      },
+      {
+        "question": "Vilken är den minsta säkra bitstorleken för 3 mm plywood i en laserskärare?",
+        "answer": "På 3 mm lind- eller björkplywood håller en nominell bitbredd på minst 24–30 mm tapphalsen runt 3.2–4.5 mm bred — tillräckligt stark för att inte knäckas tvärs över ytfanerets fibrer."
+      },
+      {
+        "question": "Kan jag ladda ner färdigdimensionerade SVG-rutnät med 12, 24, 48 och 100 bitar att provköra?",
+        "answer": "Ja. Ladda ner alla 8 geometriska enkelsnitts-SVG-mallar — inklusive 2×2 (60×60 mm), 12 bitar (200×150 mm), 24 bitar (240×160 mm), 36 bitar hexagon, 48 bitar (320×240 mm) och 100 bitar (300×300 mm) — gratis på sidan Gratis SVG-mallar."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Kerf- och tapphals-tabeller för trä & akryl",
+        "description": "Matcha din valda cellbredd mot minsta säkra tapphals per material."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Steg-för-steg-guide för laserskuret pussel",
+        "description": "Helhetsguide från sluten kontur till 2×2-provsnitt och flera storleksutgåvor."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Gratis SVG-mallar med enkelsnitt",
+        "description": "Ladda ner enkelsnitts-SVG:er för 2×2, 12, 24, 36-hex, 48 och 100 bitar."
+      }
+    ],
+    "labels": {
+      "home": "Startsida",
+      "help": "Hjälpcenter",
+      "contents": "På den här sidan",
+      "breadcrumbs": "Brödsmulor",
+      "highlights": "Viktigt om storleksval",
+      "faq": "Vanliga frågor",
+      "related": "Utforska vidare",
+      "ctaTitle": "Ställ in exakta rutnätsmått & bitantal på Mac, iPad & iPhone",
+      "ctaDescription": "Hämta JigsawDesigner i App Store. Prova 5 gratis genereringar; Premium låser upp obegränsad generering och SVG-export.",
+      "ctaLabel": "Visa i App Store"
+    }
+  }
+}

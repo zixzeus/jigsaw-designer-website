@@ -66,6 +66,25 @@ export type LearningEntry = {
   duration: string;
 };
 
+export type SpecTable = {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+};
+
+export type DirectAnswer = {
+  label: string;
+  text: string;
+};
+
+export type FitGuidance = {
+  heading: string;
+  bestFitTitle: string;
+  bestFitItems: string[];
+  otherFitTitle: string;
+  otherFitItems: string[];
+};
+
 export type ContentSection = {
   id: string;
   title: string;
@@ -73,6 +92,7 @@ export type ContentSection = {
   bullets?: string[];
   note?: string;
   image?: ContentImage;
+  specTable?: SpecTable;
   guideChapter?: GuideChapterId;
   guideIntro?: string;
   iphoneGuide?: IPhoneExtraChapter;
@@ -100,9 +120,11 @@ export type ArticleContent = {
   seoDescription: string;
   eyebrow: string;
   intro: string;
+  directAnswer?: DirectAnswer;
   leadImage?: ContentImage;
   highlights?: string[];
   sections: ContentSection[];
+  fitGuidance?: FitGuidance;
   faq?: ContentFaq[];
   related?: RelatedLink[];
   labels: {

@@ -1,6 +1,6 @@
 import type {SiteLocale} from "@/config/seo";
 import type {MarketingSlug} from "./marketing-pages";
-import type {ArticleContent, ContentFaq, ContentSection} from "./types";
+import type {ArticleContent, ContentFaq, ContentSection, DirectAnswer, FitGuidance} from "./types";
 
 import locale_ar from "./marketing-depth-locales/ar.json";
 import locale_ca from "./marketing-depth-locales/ca.json";
@@ -39,6 +39,8 @@ import locale_zhHant from "./marketing-depth-locales/zh-Hant.json";
 export interface MarketingDepthOverlay {
   readonly seoTitle?: string;
   readonly seoDescription?: string;
+  readonly directAnswer?: DirectAnswer;
+  readonly fitGuidance?: FitGuidance;
   readonly extraSections: readonly ContentSection[];
   readonly extraFaq: readonly ContentFaq[];
 }
@@ -90,6 +92,8 @@ export function applyMarketingDepth(
     ...base,
     seoTitle: overlay.seoTitle ?? base.seoTitle,
     seoDescription: overlay.seoDescription ?? base.seoDescription,
+    directAnswer: overlay.directAnswer ?? base.directAnswer,
+    fitGuidance: overlay.fitGuidance ?? base.fitGuidance,
     sections: [...base.sections, ...overlay.extraSections],
     faq: [...(base.faq ?? []), ...overlay.extraFaq],
   };

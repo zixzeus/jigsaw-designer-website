@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "Generator puzzli SVG — program do projektowania puzzli",
     "seoDescription": "Generuj edytowalne linie cięcia puzzli SVG z dowolnego zamkniętego obrysu na Macu, iPadzie i iPhonie. Ustaw liczbę elementów, profile łączeń i edytuj węzły.",
+    "directAnswer": {
+      "label": "Szybka odpowiedź",
+      "text": "JigsawDesigner 1.6.0 to natywny generator puzzli na Maca, iPada i iPhona, który tworzy edytowalne linie cięcia SVG z pojedynczym cięciem wewnątrz dowolnego zamkniętego obrysu wektorowego — nie tylko prostokątów. Projektant steruje parametrami Target Piece Count, Grid Size, Minimum/Maximum Slot Distance oraz wielorazowymi otwartymi szablonami łączeń Bezier, a następnie dopracowuje węzły przy powiększeniu do 3200% przed eksportem SVG (5 darmowych generowań w zestawie; Premium odblokowuje generowanie bez limitu i eksport SVG)."
+    },
+    "fitGuidance": {
+      "heading": "Kiedy JigsawDesigner pasuje najlepiej, a kiedy wybrać inne narzędzie",
+      "bestFitTitle": "Wybierz JigsawDesigner, gdy potrzebujesz",
+      "bestFitItems": [
+        "Edytowalnych linii cięcia puzzli SVG wewnątrz nieprostokątnych sylwetek (zwierzęta, logo, koła, ozdoby) oraz prostokątów",
+        "Własnych otwartych profili łączeń Bezier, panelu Warstwy i edycji węzłów Point Edit w jednej natywnej aplikacji na Maca, iPada i iPhona",
+        "Samodzielnych archiwów .jigsawproject pozwalających korygować gęstość elementów lub wybrane narożniki w kolejnych wersjach"
+      ],
+      "otherFitTitle": "Wybierz inne narzędzie, gdy wymagasz",
+      "otherFitItems": [
+        "Interaktywnej gry przeglądarkowej do układania cyfrowych zdjęć online zamiast eksportu wektorowych linii cięcia",
+        "Bezpośredniego generowania kodu G-code, sterowników mocy/prędkości lasera lub formatów dokumentów innych niż SVG"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -16,14 +34,49 @@
           "Porównaj wąskie detale (uszy, ogony, cienkie łodygi) z parametrem Grid Size, aby elementy zachowały wytrzymałość po wycięciu.",
           "Zablokuj lub ukryj dekoracyjne warstwy graficzne i referencyjne przed uruchomieniem generowania."
         ],
+        "specTable": {
+          "caption": "Matryca parametrów sterujących generowaniem w JigsawDesigner",
+          "headers": [
+            "Parametr generatora",
+            "Wpływ geometryczny na linie cięcia",
+            "Kiedy zwiększyć",
+            "Kiedy zmniejszyć"
+          ],
+          "rows": [
+            [
+              "Target Piece Count",
+              "Określa ogólną gęstość podziału wewnątrz zamkniętego konturu",
+              "Większe plansze fizyczne lub trudniejsze edycje dla dorosłych",
+              "Układanki dla maluchów, grube twarde drewno lub wąskie detale sylwetki"
+            ],
+            [
+              "Grid Size",
+              "Steruje bazowym rozstawem komórek na nieregularnych obrysach",
+              "Gruba sklejka 4–6 mm lub akryl wymagający szerokich szyjek wypustek",
+              "Karton z wąskim rzazem lub kompaktowe plansze powyżej 100 elementów"
+            ],
+            [
+              "Min / Max Slot Distance",
+              "Pilnuje odstępu wypustek od sąsiednich narożników",
+              "Ochrona przed kruchymi szyjkami przy ostrych załamaniach sylwetki",
+              "Umożliwienie zaczepów na krótszych krawędziach wewnętrznych"
+            ],
+            [
+              "Otwarty szablon łączenia",
+              "Zastępuje proste odcinki wewnętrzne własną krzywą wypustki Bezier",
+              "Profil z szeroką szyjką do drewna i zestawów dziecięcych",
+              "Wyrazisty liść lub klasyczna główka do puzzli ekspozycyjnych"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Pobierz darmowe kontury startowe i puste szablony puzzli SVG"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "Przeczytaj pełny opis parametrów generowania"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "Poznaj proces tworzenia puzzli o niestandardowych sylwetkach"
           }
         ]
       },
@@ -41,7 +94,7 @@
           "Przy własnych otwartych profilach łączeń przetestuj najpierw nieco mniejszą gęstość, aby organiczne wypustki miały odpowiednią przestrzeń.",
           "Zachowaj jedną nienaruszoną warstwę obrysu w pliku .jigsawproject, aby w kilka chwil wygenerować alternatywne rozmiary."
         ],
-        "note": "Potrzebujesz gotowej geometrii na start? Pobierz pusty szablon SVG na 12, 24, 48 lub 100 elementów albo zamknięty kontur serca z naszej biblioteki darmowych szablonów SVG i przetestuj różne parametry w JigsawDesigner."
+        "note": "Potrzebujesz gotowej geometrii na start? Pobierz kartę testową rzazu lasera 2×2, sześciokąt 36 elementów lub puste szablony SVG 12–100 elementów z biblioteki Darmowych szablonów SVG i przetestuj warianty parametrów w JigsawDesigner."
       }
     ],
     "extraFaq": [
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "Wykrojnik puzzle SVG — generator linii cięcia i siatek",
     "seoDescription": "Twórz własne wykrojniki puzzli z edytowalnymi liniami cięcia SVG, profilami łączeń Bezier, panelem Warstwy i Edycją węzłów na Macu, iPadzie i iPhonie.",
+    "directAnswer": {
+      "label": "Szybka odpowiedź",
+      "text": "Czysty wykrojnik puzzli oddziela zamknięty obwód zewnętrzny od współdzielonych wewnętrznych linii cięcia z pojedynczym przebiegiem, dzięki czemu wiązka lasera, wykrojnik rotacyjny i nóż wleczony przecinają każdą krawędź elementu raz zamiast podwójnie po nałożonych wielokątach. JigsawDesigner 1.6.0 generuje edytowalne grupy wektorowe wykrojników na Macu, iPadzie i iPhonie z własnymi otwartymi szablonami Bezier i inspekcją węzłów do 3200%."
+    },
+    "fitGuidance": {
+      "heading": "Zakres wykrojnika a dalsze przekazanie do produkcji",
+      "bestFitTitle": "Użyj JigsawDesigner, aby przygotować",
+      "bestFitItems": [
+        "Współdzieloną geometrię wykrojnika SVG z pojedynczym cięciem w prostokącie, kole, sercu lub konturze marki",
+        "Spójne, wielorazowe otwarte szyjki wypustek Bezier dopasowane do tektury, sklejki lipowej lub akrylu",
+        "Sprawdzone warstwy cięcia SVG gotowe do wyrównania ze spadem grafiki w programie DTP lub CAM"
+      ],
+      "otherFitTitle": "Dokończ w docelowym programie do składu / CAM",
+      "otherFitItems": [
+        "Separacje barwne CMYK, znaczniki cięcia/spadu oraz mostki trzymające na wykrojniku stalowym",
+        "Maszynowe parametry prędkości, mocy lasera, nadmuchu powietrza i kompensacji rzazu"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -76,14 +147,44 @@
           "Sprawdź ciasne połączenia przy zaokrąglonych brzegach za pomocą Edycji węzłów przed eksportem SVG.",
           "Utrzymuj znaczniki pasowania i warstwy druku całkowicie oddzielone od linii wykrojnika w projektach łączących druk z wycinaniem."
         ],
+        "specTable": {
+          "caption": "Porównanie geometrii wykrojnika: współdzielone pojedyncze ścieżki vs nałożone zamknięte wielokąty elementów",
+          "headers": [
+            "Wskaźnik produkcyjny",
+            "Współdzielone szwy pojedynczego cięcia",
+            "Nałożone zamknięte wielokąty elementów"
+          ],
+          "rows": [
+            [
+              "Liczba przejść po szwie wewnętrznym",
+              "1 przebieg na każdą wspólną krawędź",
+              "2 nakładające się przebiegi na każdym szwie wewnętrznym"
+            ],
+            [
+              "Rzaz lasera i przypalenie krawędzi",
+              "Czysty pojedynczy rzaz wiązki (typowo 0,08–0,22 mm)",
+              "Poszerzony luźny styk + mocne okopcenie na szyjkach wypustek"
+            ],
+            [
+              "Czas cyklu maszyny",
+              "Bazowy czas wycinania",
+              "Około 1,7×–1,9× dłuższy czas pracy lasera"
+            ],
+            [
+              "Zachowanie noża wleczonego / plotera",
+              "Jedno płynne prowadzenie ostrza po łukach Bezier",
+              "Drugi przebieg podrywa i strzępi laminowane włókna papieru"
+            ]
+          ]
+        },
         "links": [
+          {
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "Przeczytaj szczegółowy poradnik SVG z pojedynczym cięciem na laser"
+          },
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Sprawdź i pobierz przykładowe wykrojniki SVG z pojedynczym cięciem"
-          },
-          {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "Zobacz listę kontrolną SVG dla cięcia laserowego"
           }
         ]
       },
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "Cięcie laserowe puzzli SVG — przygotowanie i kontrola",
     "seoDescription": "Przygotuj czyste linie cięcia puzzli SVG w JigsawDesigner i sprawdź jednostki, skalę, kolejność cięcia, rzaz oraz test materiału przed pracą na laserze.",
+    "directAnswer": {
+      "label": "Podsumowanie kontroli przed cięciem laserowym",
+      "text": "Aby wyciąć czyste puzzle laserem w LightBurn, xTool Creative Space lub Glowforge, wyeksportuj linie SVG z pojedynczym cięciem z JigsawDesigner, zweryfikuj wymiary w milimetrach natychmiast po imporcie (unikając przesunięcia 72/96 DPI), ustaw cięcie szwów wewnętrznych przed zewnętrznym obrysem i potwierdź spasowanie rzazu na próbce 2×2 (60 × 60 mm) z tego samego zamaskowanego drewna lub akrylu."
+    },
+    "fitGuidance": {
+      "heading": "Jak JigsawDesigner współpracuje z oprogramowaniem lasera",
+      "bestFitTitle": "Przygotuj w JigsawDesigner (Mac, iPad, iPhone)",
+      "bestFitItems": [
+        "Zamkniętą własną sylwetkę lub ramkę prostokątną + współdzielone wewnętrzne linie cięcia Bezier",
+        "Dopasowaną do materiału szerokość szyjek wypustek dzięki otwartym szablonom łączeń i korekcie Point Edit",
+        "Czysty eksport wektorowy SVG bez zduplikowanych nałożonych krawędzi cięcia"
+      ],
+      "otherFitTitle": "Skonfiguruj w LightBurn / xTool / Glowforge",
+      "otherFitItems": [
+        "Kontrolę wymiarów obwiedni w mm oraz priorytet kolorów warstw (najpierw szwy wewnętrzne, na końcu obwód)",
+        "Moc lasera, prędkość, wysokość ogniskowej, nadmuch powietrza oraz ewentualny offset po próbie 2×2"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -133,14 +252,43 @@
           "Sprawdź liczbę węzłów i usuń ukryte kształty referencyjne oraz warstwy nietnące przed startem zadania.",
           "Wyłącz przypadkowe grawerowanie wypełnień na warstwach cięcia, aby każda ścieżka była traktowana wyłącznie jako cięcie liniowe."
         ],
+        "specTable": {
+          "caption": "Lista kontrolna skali importu SVG i kolejności cięcia w popularnych programach laserowych",
+          "headers": [
+            "Program sterujący lasera",
+            "Domyślna jednostka SVG",
+            "Zalecana kolejność cięcia",
+            "Pierwsza kontrola po imporcie"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (możliwość zmiany na 72 DPI w ustawieniach)",
+              "Warstwa 01 Niebieska (#1A66CC) środek → Warstwa 02 Czarna (#111827) obrys na końcu",
+              "Potwierdź szer. × wys. w mm na górnym pasku z aktywną kłódką proporcji"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / jednostki viewBox SVG",
+              "Najpierw grupa wewnętrzna → wycięcie obwodu w ostatnim kroku",
+              "Sprawdź szerokość w mm i ustaw tryb obróbki na Cut (nie Engrave)"
+            ],
+            [
+              "Glowforge App",
+              "Standardowa przestrzeń robocza SVG 96 DPI",
+              "Ułóż kroki na lewym pasku: linie wewnętrzne nad obrysem zewnętrznym",
+              "Porównaj wymiary na linijce z fizyczną zamaskowaną płytą"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Przetestuj laser na darmowych szablonach SVG z pojedynczym cięciem"
+            "label": "Pobierz darmową kartę kalibracji rzazu lasera 2×2 SVG"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "Przejdź przez 6-etapowy poradnik cięcia laserowego puzzli"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "Zobacz tabele szyjek wypustek i rzazu dla drewna oraz akrylu"
           }
         ]
       },
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "Własny szablon puzzli i otwarte profile łączeń SVG",
     "seoDescription": "Rysuj, importuj i wykorzystuj własne otwarte szablony łączeń Bezier w JigsawDesigner lub pobierz darmowe startowe szablony puzzli SVG na Mac, iPad i iPhone.",
+    "directAnswer": {
+      "label": "Szybka odpowiedź",
+      "text": "W JigsawDesigner 1.6.0 własny szablon puzzli działa na dwóch poziomach: (1) dowolny zamknięty kontur zewnętrzny SVG (prostokąt, koło, serce, zwierzę, logo) wyznacza obrys układanki, a (2) otwarta sześcienna krzywa Bezier w Edytorze szablonów definiuje wielorazowy profil wypustek stosowany na krawędziach wewnętrznych — przenośny jako osobny plik SVG między Makiem, iPadem i iPhonem."
+    },
+    "fitGuidance": {
+      "heading": "Wybór między darmowymi szablonami startowymi SVG a własnymi profilami łączeń",
+      "bestFitTitle": "Użyj własnych otwartych szablonów w JigsawDesigner, gdy",
+      "bestFitItems": [
+        "Chcesz wyróżniającego kształtu zaczepów dla swojej marki (liść, fala, szeroka szyjka do drewna lub zaokrąglony zaczep dziecięcy)",
+        "Musisz poszerzyć proporcje szyjki dla kruchego wylewanego akrylu lub sklejki 5–6 mm bez ręcznego przerysowywania każdego szwu",
+        "Tworzysz serie w kilku rozmiarach (24, 48, 100+ elementów), które mają dzielić ten sam styl łączeń"
+      ],
+      "otherFitTitle": "Sięgnij po darmowe puste szablony startowe SVG, gdy",
+      "otherFitItems": [
+        "Potrzebujesz od ręki karty testowej rzazu 2×2, sześciokąta 36 elementów lub klasycznej siatki 12/24/48/100 elementów",
+        "Chcesz przeanalizować gotowe otwarte pliki SVG profili Liść i Zaokrąglona główka przed narysowaniem własnego"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -190,6 +356,35 @@
           "Unikaj bardzo ciasnych pętli i samoprzecięć w krzywej łączenia, które mogłyby przeciąć element na wylot.",
           "Przetestuj każdy nowy profil przy małej i dużej liczbie elementów, aby sprawdzić jego zachowanie na krótkich odcinkach przy obrysie."
         ],
+        "specTable": {
+          "caption": "Wytyczne projektowania otwartych profili łączeń Bezier według stylu",
+          "headers": [
+            "Styl profilu łączenia",
+            "Zalecana liczba węzłów Bezier",
+            "Zalecany stosunek szyjki do krawędzi",
+            "Najlepsze dopasowanie materiału"
+          ],
+          "rows": [
+            [
+              "Zaokrąglona główka z szeroką szyjką",
+              "5–7 gładkich symetrycznych węzłów",
+              "22%–28% długości krawędzi elementu",
+              "Sklejka lipowa i brzozowa 4–6 mm oraz układanki dziecięce"
+            ],
+            [
+              "Klasyczna główka stołowa",
+              "6–8 wyważonych węzłów sześciennych",
+              "17%–22% długości krawędzi elementu",
+              "Tektura 2–3 mm, MDF i laminowany karton"
+            ],
+            [
+              "Organiczny liść / asymetryczna fala",
+              "6–9 kierunkowych węzłów Bezier",
+              "20%–26% z łagodnymi promieniami wewnętrznymi",
+              "Fornirowana sklejka 3–4 mm i kolekcjonerskie zestawy z akrylu"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
@@ -233,6 +428,24 @@
   "svg-puzzle-editor": {
     "seoTitle": "Edytor puzzli SVG — wektorowe narzędzie na Apple",
     "seoDescription": "Rysuj, importuj i edytuj linie cięcia puzzli SVG narzędziami Bezier, Edycja węzłów, Warstwy, zoom 1%–3200% oraz zapis .jigsawproject na Macu, iPadzie i iPhonie.",
+    "directAnswer": {
+      "label": "Szybka odpowiedź",
+      "text": "JigsawDesigner 1.6.0 łączy generator linii cięcia puzzli z natywnym edytorem wektorowym SVG na Maca, iPada i iPhona. Zamiast eksportować zablokowane ścieżki wymagające poprawek w zewnętrznym programie CAD, wygenerowane puzzle trafiają bezpośrednio do panelu Warstwy, gdzie przybliżysz widok od 1% do 3200%, poprawisz węzły Bezier w Point Edit, zastosujesz transformacje liczbowe i zapiszesz pakiety .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Gdzie błyszczy edytor SVG w JigsawDesigner na tle dużych pakietów desktopowych",
+      "bestFitTitle": "Idealny dla twórców puzzli, którzy oczekują",
+      "bestFitItems": [
+        "Pracy bez przełączania programów: narysuj lub zaimportuj obrys SVG, wygeneruj linie cięcia i popraw ciasne narożniki na tym samym płótnie",
+        "Natywnej edycji wektorowej z obsługą Apple Pencil, gładzika i dotyku na Macu, iPadzie i iPhonie przy zoomie 1%–3200%",
+        "Czystego importu/eksportu SVG oraz archiwów .jigsawproject zachowujących osadzone bitmapy, gradienty i ścieżki przycinania"
+      ],
+      "otherFitTitle": "Połącz z programem do druku / cięcia, gdy potrzebujesz",
+      "otherFitItems": [
+        "Wielostronicowego składu tekstu, przygotowania poligraficznego CMYK lub retuszu zdjęć rastrowych",
+        "Bezpośredniego sterowania sprzętowego ploterem laserowym, nożowym lub frezarką CNC"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -247,14 +460,44 @@
           "Blokuj grafiki referencyjne i przełączaj widoczność grup w panelu Warstwy, aby ocenić same ścieżki cięcia.",
           "Korzystaj z pełnej historii cofania i ponawiania podczas testowania edycji wielokrotnych lub łączenia konturów."
         ],
+        "specTable": {
+          "caption": "Przegląd narzędzi edycji wektorowej w JigsawDesigner 1.6.0",
+          "headers": [
+            "Funkcja edytora",
+            "Obsługiwane narzędzia",
+            "Główne zastosowanie przy projektowaniu puzzli"
+          ],
+          "rows": [
+            [
+              "Prymitywy rysunkowe",
+              "Bezier, Pencil, Linia, Prostokąt, Okrąg, Wielokąt",
+              "Tworzenie zamkniętych własnych sylwetek puzzli lub otwartych krzywych łączeń"
+            ],
+            [
+              "Point Edit i uchwyty",
+              "Przesuwanie węzłów, styczne Bezier, czyszczenie zbędnych punktów",
+              "Łagodzenie ostrych narożników linii cięcia przy łukach sylwetek i logo"
+            ],
+            [
+              "Zoom płótna i Inspektor",
+              "Powiększenie 1%–3200% + pola liczbowe X/Y, Szer./Wys. i obrót",
+              "Submilimetrowa kontrola szwów i dokładne wymiarowanie planszy"
+            ],
+            [
+              "Warstwy i .jigsawproject",
+              "Widoczność, blokada, hierarchia grup, osadzone obrazy SVG",
+              "Porządek między grafiką referencyjną, głównym obrysem i wariantami siatki"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Pobierz przykładowe pliki SVG do otwarcia i edycji w JigsawDesigner"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "Przeczytaj dokumentację narzędzi edycji wektorowej"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "Porównaj JigsawDesigner ze skryptami puzzli w przeglądarce"
           }
         ]
       },
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "Jak zrobić puzzle wycinane laserowo SVG — poradnik",
     "seoDescription": "Poradnik krok po kroku do cięcia laserowego puzzli SVG: przygotowanie obrysu, szablony łączeń, Edycja węzłów, testy rzazu i warianty projektu.",
+    "directAnswer": {
+      "label": "Przegląd procesu w 6 krokach",
+      "text": "Aby wykonać czyste puzzle wycinane laserowo: (1) przygotuj jeden zamknięty zewnętrzny kontur SVG, (2) wybierz lub narysuj dopasowany do materiału otwarty szablon łączenia, (3) wygeneruj wewnętrzne szwy pojedynczego cięcia w JigsawDesigner, (4) sprawdź styki z obwodem przy dużym powiększeniu w Point Edit, (5) wytnij próbkę 2×2 (60 × 60 mm) w LightBurn/xTool/Glowforge z cięciem wnętrza przed obrysem, oraz (6) zapisuj wersje rozmiarowe w .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Lista kontrolna przed cięciem pełnego arkusza drewna lub akrylu",
+      "bestFitTitle": "Możesz ciąć pełny arkusz, gdy",
+      "bestFitItems": [
+        "Próbka 2×2 na skrawku wypada czysto bez wypychania i trzyma się razem przy delikatnym uniesieniu za dwa rogi",
+        "Wewnętrzne linie cięcia są przypisane do wcześniejszego przebiegu lasera niż zewnętrzny kontur",
+        "Fizyczna szerokość i wysokość w milimetrach po imporcie SVG zgadzają się z naklejonym wydrukiem lub płytą"
+      ],
+      "otherFitTitle": "Zatrzymaj się i skoryguj w JigsawDesigner, gdy",
+      "otherFitItems": [
+        "Szyjki wypustek przepalają się lub pękają wzdłuż słojów sklejki (poszerz szyjkę szablonu łączenia lub zwiększ Grid Size)",
+        "Przy wąskich uszach lub narożnikach sylwetki powstają drobne ostre skrawki (przesuń węzły w Point Edit)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -303,14 +564,44 @@
           "Zanotuj sprawdzone parametry prędkości, mocy, liczby przebiegów i grubości materiału w notatkach warsztatowych.",
           "Wyeksportuj sprawdzony szablon łączenia jako SVG, aby kolejne układanki miały powtarzalne spasowanie."
         ],
+        "specTable": {
+          "caption": "Diagnostyka i korekta po próbnym cięciu 2×2 na skrawku",
+          "headers": [
+            "Obserwacja po próbie 2×2",
+            "Prawdopodobna przyczyna",
+            "Zalecane rozwiązanie"
+          ],
+          "rows": [
+            [
+              "Szyjki wypustek pękają lub mocno ciemnieją",
+              "Zbyt wąska szyjka dla danej grubości drewna/akrylu lub podwójny przebieg",
+              "Użyj SVG pojedynczego cięcia + poszerz szyjkę w Edytorze szablonów lub zwiększ Grid Size"
+            ],
+            [
+              "Elementy grzechoczą luźno i wypadają",
+              "Szeroki rzaz lasera (rozogniskowana soczewka lub zbyt wolny, mocny przebieg)",
+              "Sprawdź wysokość ogniskowej, zwiększ prędkość / obniż moc lub dodaj drobny offset w CAM"
+            ],
+            [
+              "Zewnętrzny rząd przesuwa się w trakcie pracy",
+              "Zewnętrzny obrys został wycięty przed zakończeniem szwów wewnętrznych",
+              "Przesuń #internal-cutlines przed #outer-boundary w kolejności cięcia lasera"
+            ],
+            [
+              "Drobny klinowy odprysk przy łuku obrysu",
+              "Koniec szwu spotyka stromy łuk sylwetki pod ostrym kątem",
+              "Przesuń końcowy węzeł bliżej kąta prostego 90° w trybie Point Edit"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Pobierz darmowe szablony startowe i profile łączeń do ćwiczeń"
+            "label": "Pobierz kartę kalibracji rzazu lasera 2×2 SVG i siatki startowe"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "Dowiedz się, jak projektować wytrzymalsze profile łączeń"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Sprawdź tabele liczby elementów i wymiarów planszy"
           }
         ]
       },

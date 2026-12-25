@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Einzelschnitt-Puzzle-SVG Leitfaden: Schluss mit doppelt verbrannten Laserkanten",
+    "seoTitle": "Einzelschnitt-Puzzle-SVG Leitfaden für Lasercutter",
+    "seoDescription": "Warum geteilte Einzelschnitt-Puzzle-SVGs doppeltes Ankohlen, breiten Kerf und lange Laufzeiten in LightBurn, xTool & Glowforge verhindern.",
+    "eyebrow": "Leitfaden zur Laser-Vektorgeometrie",
+    "intro": "Wenn deine gelaserten Holz- oder Acryl-Puzzleteile mit schwarz verkohlten Nasenhälsen und klapprigem Sitz vom Wabengitter kommen, sind fast immer doppelt übereinanderliegende Einzelteil-Polygone schuld. So behebt geteilte Einzelschnitt-SVG-Geometrie das Problem direkt an der Quelle.",
+    "directAnswer": {
+      "label": "Kurzantwort",
+      "text": "Eine Einzelschnitt-Puzzle-SVG speichert jede innere Trennlinie zwischen zwei benachbarten Puzzleteilen als genau einen gemeinsam genutzten kubischen Bezier-Pfad statt als zwei deckungsgleiche geschlossene Teilumrisse. Weil der Laserstrahl jede Innennaht nur einmal statt zweimal abfährt, schneiden Einzelschnitt-SVGs rund 40%–48% schneller, vermeiden doppelte Schmauchspuren an empfindlichen Nasenhälsen und bewahren eine straffe Schnittspalt-Passung (Kerf) in LightBurn, xTool Creative Space und Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "Arbeitsfläche in JigsawDesigner 1.6.0 mit generierten Einzelschnitt-Innenpfaden eines Puzzles, sauber geordnet im Ebenen-Bereich",
+      "caption": "JigsawDesigner erzeugt gemeinsam genutzte innere Schnittlinien getrennt von der geschlossenen Außenkontur innerhalb einer bearbeitbaren SVG-Gruppe."
+    },
+    "highlights": [
+      "Ein gemeinsamer Vektorpfad pro Innennaht — keine doppelt übereinanderliegenden Linien, die dasselbe Holz zweimal verbrennen",
+      "Saubere Ebenentrennung zwischen inneren Schnittlinien (zuerst schneiden) und äußerem Puzzlerand (zuletzt schneiden)",
+      "Bis 3200% Zoom mit Point Edit in JigsawDesigner auf Mac, iPad und iPhone prüfbar",
+      "Kostenlose 2×2-Kerf-Testkarte & Einzelschnitt-SVGs mit 12–100 Teilen zum sofortigen Probelauf verfügbar"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Warum geschlossene Einzelteil-Polygone gelaserte Puzzles ruinieren",
+        "paragraphs": [
+          "Clipart-Plattformen und Spiele-Exporteure bauen Puzzlegrafiken meist so auf, dass jedes einzelne Puzzleteil als eigenes geschlossenes Objekt gezeichnet wird, damit man Teile am Bildschirm auseinanderziehen kann. Optisch sieht ein Raster aus 48 geschlossenen Teilen genauso aus wie eine Stanzform — bis du die Datei an einen CO2- oder Diodenlaser schickst.",
+          "Entlang jeder Innenkante liegt die rechte Grenze von Teil A exakt auf denselben X/Y-Koordinaten wie die linke Grenze von Teil B. Sofern deine Lasersoftware gegenläufige kubische Kurven nicht restlos bereinigt, feuert der Laser an jedem inneren Nasenhals zweimal: doppelte Hitze trifft auf schmale Holzfasern, der Schnittspalt (Kerf) weitet sich auf und klebriger Harzschmauch zieht unter die Maskierfolie."
+        ],
+        "specTable": {
+          "caption": "Messbarer Werkstatt-Effekt: Geteilte Einzelschnitt-SVG vs. geschlossene Einzelpolygone (48 Teile, 320×240 mm)",
+          "headers": [
+            "Laser-Produktionsfaktor",
+            "Geteilte Einzelschnitt-Innen-SVG",
+            "Gestapelte Einzelpolygon-SVG",
+            "Praktische Auswirkung"
+          ],
+          "rows": [
+            [
+              "Durchgänge auf Innennähten",
+              "14 durchgehende geteilte Pfade (1 Pass/Naht)",
+              "96 überlappende Teilekanten (2 Pässe/Naht)",
+              "Verhindert doppelte Hitzeeinwirkung an feinen Hälsen"
+            ],
+            [
+              "Effektiver Schnittspalt (3 mm Linde)",
+              "0,12–0,18 mm Einzelstrahl-Kerf",
+              "0,22–0,34 mm aufgeweiteter Brandgraben",
+              "Hält zusammengesteckte Gruppen straff ohne Bröseln"
+            ],
+            [
+              "Verfahrweg des Laserkopfs",
+              "ca. 3,6 Meter Vektorpfad gesamt",
+              "ca. 6,4 Meter Vektorpfad (+78% Mehrweg)",
+              "Halbiert nahezu die Maschinenlaufzeit bei Serien"
+            ],
+            [
+              "Steuerung der Schnittfolge",
+              "#internal-cutlines zuerst → #outer-boundary zuletzt",
+              "Einzelteile kippen frühzeitig aus der Platte",
+              "Platte bleibt bis zum Schluss plan gegen Air Assist fixiert"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Geprüfte Einzelschnitt-Start-SVGs & 2×2-Kerf-Karte herunterladen"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Einzelschnitt-Struktur und Schnittfolge vor dem Laserstart prüfen",
+        "paragraphs": [
+          "In JigsawDesigner 1.6.0 landen generierte Puzzle-Schnittlinien direkt als strukturierte, bearbeitbare Vektorpfade im Ebenen-Bereich statt als undurchsichtiger flacher Block. Du kannst Außenkontur und Innenschnittgruppe getrennt ein- und ausblenden, bis 3200% hineinzoomen, um Treffpunkte am gebogenen Rand zu prüfen, und saubere SVG-Geometrie exportieren.",
+          "Führe beim Import in LightBurn, xTool Creative Space oder Glowforge drei 15-Sekunden-Checks durch: physische Breite und Höhe in Millimetern kontrollieren (um 72-DPI- vs. 96-DPI-Abweichungen auszugleichen), jede Schnittebene auf Linie/Schneiden statt Füllen/Gravieren stellen und innere Schnittlinien zeitlich vor der Außenkontur einplanen."
+        ],
+        "bullets": [
+          "Schneide zuerst alle Innennähte, solange der äußere Plattenrahmen das Brett flach auf dem Wabengitter hält.",
+          "Nutze bei jedem Wechsel von Holzcharge oder Maskierband die kostenlose 60 × 60 mm große 2×2-Laser-Kerf-Testkarte.",
+          "Halte Gravurmotive oder Passermarken gesperrt auf farblich getrennten Ebenen."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Point-Edit-Ansicht in JigsawDesigner 1.6.0 beim Prüfen glatter Einzelschnitt-Bezier-Anker und Griffe an Puzzlenasen",
+          "caption": "Zoome in Point Edit bis auf 3200%, um einzelne Bezier-Ankerpunkte und die Halsbreite zu kontrollieren."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Wann Einzelschnitt-SVGs Pflicht sind — und wann geschlossene Einzelteile sinnvoll sind",
+      "bestFitTitle": "Nutze geteilte Einzelschnitt-SVGs (JigsawDesigner) für",
+      "bestFitItems": [
+        "CO2-, Dioden- und Faserlaserschnitt auf Sperrholz, Lindenholz, MDF, Edelholzfurnier, Gussacryl und Graupappe",
+        "Schleppmesser- und Rotationsklingen-Plotter sowie Bandstahl-Stanzformen für Verpackungen",
+        "Freie Sonderform-Silhouetten und eigene offene Bezier-Nasenstile auf Mac, iPad oder iPhone"
+      ],
+      "otherFitTitle": "Nutze getrennte geschlossene Einzelteile nur, wenn",
+      "otherFitItems": [
+        "du einzelne auseinanderfliegende Puzzleteile in Motion-Graphics-Software oder einem 2D-Webspiel animierst",
+        "du Teile absichtlich mit Abstand auf einer Platte verteilst, um Kerf-kompensierte Intarsien einzeln auszuschneiden"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Wie erkenne ich sicher, ob eine Puzzle-SVG wirklich als Einzelschnitt aufgebaut ist?",
+        "answer": "Öffne das SVG in JigsawDesigner (oder deinem Vektoreditor), wechsle zu Point Edit oder Ebenen und klicke eine innere Nase an. Wenn beim Verschieben oder Ausblenden dieses Pfads leerer Raum erscheint statt einer zweiten deckungsgleichen Linie darunter, ist die Naht ein echter Einzelschnitt."
+      },
+      {
+        "question": "Entfernt LightBurns Funktion „Überlappende Linien löschen“ doppelte Bezier-Kurven zuverlässig?",
+        "answer": "Bei identischen geraden Liniensegmenten funktioniert die Bereinigung gut, doch gegenläufige kubische Bezier-Kurven mit umgekehrter Pfadrichtung oder minimalen Rundungsdifferenzen schlüpfen oft durch und werden trotzdem doppelt gelasert. Echte Einzelschnitt-Geometrie vermeidet das Problem von Anfang an."
+      },
+      {
+        "question": "Kann ich sofort kostenlos eine Einzelschnitt-SVG auf meinem Laser testen?",
+        "answer": "Ja. Auf unserer Seite Kostenlose SVG-Vorlagen lädst du die 60 × 60 mm große 2×2-Laser-Kerf-Testkarte, das 36-Teile-Sechseck sowie Blanko-Einzelschnitt-SVGs mit 12–100 Teilen ohne Registrierung herunter."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Holz- & Acryl-Tabellen für Nasenhals & Kerf",
+        "description": "Millimeterwerte für Halsbreite und Teilegröße bei 2–6 mm Holz, Acryl und Karton."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Laserschnitt-Puzzle-SVG-Workflow",
+        "description": "Kompletter Übergabe-Check von JigsawDesigner nach LightBurn, xTool und Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Kostenlose Einzelschnitt-SVG-Vorlagen",
+        "description": "8 geometrische Einzelschnitt-SVGs und 4 Exporte aus JigsawDesigner 1.6.0 laden."
+      }
+    ],
+    "labels": {
+      "home": "Startseite",
+      "help": "Hilfe-Center",
+      "contents": "Auf dieser Seite",
+      "breadcrumbs": "Brotkrümelnavigation",
+      "highlights": "Wichtigste Erkenntnisse",
+      "faq": "Häufig gestellte Fragen",
+      "related": "Weiterlesen",
+      "ctaTitle": "Saubere Einzelschnitt-Puzzle-SVGs auf Mac, iPad & iPhone generieren",
+      "ctaDescription": "Lade JigsawDesigner im App Store. Teste 5 kostenlose Puzzle-Generierungen; Premium schaltet unbegrenzte Generierung und SVG-Export frei.",
+      "ctaLabel": "Im App Store ansehen"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Sonderform- & Silhouetten-Puzzles erstellen: Tiere, Herzen, Kreise & Logos",
+    "seoTitle": "Sonderform-Puzzle erstellen — Eigene SVG-Silhouetten",
+    "seoDescription": "Erstelle eigene Sonderform-Puzzle-Schnittlinien als SVG in Tier-, Herz-, Kreis-, Sechseck- & Logo-Silhouetten auf Mac, iPad & iPhone mit JigsawDesigner.",
+    "eyebrow": "Nicht-rechteckiges Puzzle-Design",
+    "intro": "Die meisten Online-Puzzleskripte zwängen jedes Motiv in ein schlichtes Viereck. Die native C++-Engine von JigsawDesigner unterteilt beliebige geschlossene Vektor-Silhouetten — Tiere, Blätter, Herzen, Sechsecke, Maskottchen und Markenlogos — in bearbeitbare verzahnte SVG-Schnittlinien.",
+    "directAnswer": {
+      "label": "Kurzantwort",
+      "text": "Für ein nicht-rechteckiges Sonderform-Puzzle als SVG zeichnest oder importierst du eine einzelne geschlossene Vektorkontur (etwa Tier-Silhouette, Herz, Kreis oder Emblem) in JigsawDesigner 1.6.0 auf Mac, iPad oder iPhone. Stelle Grid Size, Ziel-Teilezahl und Minimum Slot Distance so ein, dass schmale Ausläufer stabil bleiben, generiere die Schnittlinien und verfeinere spitze Randwinkel in Point Edit vor dem SVG-Export."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Arbeitsbereich in JigsawDesigner 1.6.0 mit verzahnten Puzzle-Schnittlinien innerhalb einer freien Drachen-Silhouette",
+      "caption": "Erzeuge verzahnte SVG-Schnittlinien direkt in komplexen organischen Silhouetten und verfeinere jeden Ankerpunkt auf der Zeichenfläche."
+    },
+    "highlights": [
+      "Funktioniert mit jeder geschlossenen SVG-Einzelkontur — Kreise, Herzen, Sechsecke, Tiere, Landkarten oder Logos",
+      "Umrisse direkt mit Bezier, Pencil (Apple Pencil unterstützt), Kreis, Rechteck oder Polygon zeichnen",
+      "Rückgabe als bearbeitbare Ebenengruppe zum Feintuning von Randpunkten bis 3200% Zoom",
+      "Master-Silhouetten als .jigsawproject speichern und rasch 24-, 48- oder 100-Teile-Editionen ableiten"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Tier-, Herz- und Logo-Konturen vorbereiten, damit Randteile stabil bleiben",
+        "paragraphs": [
+          "Unregelmäßige Silhouetten bringen zwei geometrische Hürden mit, die Rechtecke nicht kennen: schmale Ausläufer (wie Drachenflügel, Hasenohren oder Serifen) und steile Kurven, auf die eine innere Rasterlinie in einem brüchigen 20-Grad-Keil treffen könnte.",
+          "Prüfe vor dem Klick auf Generieren die schmalste Einschnürung deiner Kontur gegen die geplante Teilebreite. Wenn du unruhige Mikro-Knoten aus Auto-Traces glättest und innere Gravurdetails auf einer gesperrten Referenzebene hältst, erkennt der Generator genau eine saubere geschlossene Außenkontur."
+        ],
+        "specTable": {
+          "caption": "Vorbereitung & Parametereinstellung für Sonderform-Silhouetten",
+          "headers": [
+            "Silhouetten-Typ",
+            "Typische geometrische Herausforderung",
+            "Empfohlene Parametereinstellung",
+            "Point-Edit-Kontrolle nach dem Generieren"
+          ],
+          "rows": [
+            [
+              "Kreis / rundes Medaillon",
+              "Flache Bogensplitter am oberen/unteren Pol",
+              "Mittlere Grid Size + ausgewogene Min Slot Distance",
+              "Prüfen, ob äußere Nähte nahe 75°–90° auf den Kreisbogen treffen"
+            ],
+            [
+              "Herz / botanisches Blatt",
+              "Obere Einbuchtung & spitze untere Spitze",
+              "Raster oder Teilezahl so wählen, dass die Spitze ein solides Teil bildet",
+              "Einbuchtung bei 800%+ Zoom auf sauberen Anschluss prüfen"
+            ],
+            [
+              "Tier- / Maskottchen-Silhouette",
+              "Schmale Ohren, Schwänze, Beine oder Geweihe",
+              "Ausläuferbreite >= 1,2× Ziel-Teilebreite halten oder Kontur leicht aufweiten",
+              "Winzige Quernähte in dünnen Spitzen entfernen oder zusammenführen"
+            ],
+            [
+              "Sechseck / geometrisches Wappen",
+              "Sechs 120°-Ecken & schräge geradlinige Kanten",
+              "Grid Size auf Schlüsselweite abstimmen; Min Slot Distance erhöhen",
+              "Sicherstellen, dass kein Nasenhals direkt in eine Sechseck-Ecke ragt"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Herz-Umriss, 9-Teile-Kreis, 36-Teile-Sechseck & Drachen-SVG herunterladen"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Randübergänge entlang gebogener Konturen in Point Edit veredeln",
+        "paragraphs": [
+          "Was ein hochwertiges gelasertes Silhouetten-Puzzle von einem rohen Skript-Export unterscheidet, ist der saubere Anschluss der Innenlinien an die geformte Außenkontur. Weil JigsawDesigner die erzeugten Pfade offen bearbeitbar hält, genügen dreißig Sekunden in Point Edit, um einen Randtreffpunkt ein paar Millimeter aus einer engen Biegung zu schieben oder eine Bezier-Tangente zu beruhigen."
+        ],
+        "bullets": [
+          "Bewahre ein gesperrtes Duplikat deiner unveränderten Originalsilhouette in der .jigsawproject-Datei auf.",
+          "Kombiniere organische Silhouetten mit eigenen offenen Verzahnungsprofilen (etwa der Blatt-Kurve) für stimmige Themen-Sets.",
+          "Teste schmale Silhouetten-Ausläufer zuerst auf Restmaterial, damit beim Auspacken nichts abbricht."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner nativ auf dem iPad beim Bearbeiten eigener Vektor-Puzzlekurven und Ebenen",
+          "caption": "Skizziere oder importiere eigene Silhouetten auf iPad oder Mac, generiere Schnittlinien und verfeinere Randanker."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Stärken bei Sonderform-Silhouetten & ehrliche Systemgrenzen",
+      "bestFitTitle": "Hier glänzt JigsawDesigner",
+      "bestFitItems": [
+        "Bearbeitbare verzahnte SVG-Nähte in einzelnen geschlossenen Freiformen (Tiere, Herzen, Kreise, Wappen) erzeugen",
+        "Eigene Silhouetten mit individuellen offenen Bezier-Nasenprofilen auf Mac, iPad und iPhone kombinieren",
+        "Manueller Point-Edit-Feinschliff überall dort, wo Innenlinien auf komplexe Außenkurven treffen"
+      ],
+      "otherFitTitle": "Aktuelle Grenzen im Funktionsumfang",
+      "otherFitItems": [
+        "Automatisches Einstreuen figürlicher Whimsy-Motivteile im Innenraster erfolgt nicht automatisch — eigene Innenkonturen werden gezielt von Hand platziert",
+        "Konturen mit offenen Lücken müssen vor dem Generieren zu einem durchgehenden Außenpfad geschlossen werden"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Kann ich ein Tier- oder Logo-SVG aus Illustrator, Affinity oder Inkscape importieren?",
+        "answer": "Ja. Speichere die äußere Silhouette als einen geschlossenen SVG-Pfad, importiere die Datei in JigsawDesigner 1.6.0 auf Mac, iPad oder iPhone, wähle die Kontur aus und generiere bearbeitbare Puzzle-Schnittlinien darin."
+      },
+      {
+        "question": "Warum wurden in meiner importierten Silhouette keine Schnittlinien erzeugt?",
+        "answer": "Prüfe den Ebenen-Bereich und zoome mit Point Edit an die Endpunkte: Meist besteht der Umriss aus mehreren unverbundenen Einzelsegmenten oder einem zusammengesetzten Pfad mit inneren Inseln. Verbinde oder vereinfache den Außenrand zuerst zu einem einzigen geschlossenen Pfad."
+      },
+      {
+        "question": "Gibt es fertige Sonderform-Beispiele zum Herunterladen und Untersuchen?",
+        "answer": "Ja. Auf der Seite Kostenlose SVG-Vorlagen findest du echte Drachen- und Obst-Schnittlinien aus JigsawDesigner 1.6.0 sowie den 9-Teile-Kreis, das 36-Teile-Sechseck und die geschlossene Herz-Startkontur."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Puzzle-Generator Übersicht",
+        "description": "Überblick zur nativen C++-Schnittliniengenerierung und Parameterabstimmung."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Eigene Bezier-Verzahnungsvorlagen",
+        "description": "Kombiniere Sonderformen mit organischen oder breit ausgelegten Nasenprofilen."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Kostenlose Sonderform- & Raster-SVGs",
+        "description": "Drachen-, Obst-, Sechseck-, Kreis- und Herz-Startvorlagen als SVG laden."
+      }
+    ],
+    "labels": {
+      "home": "Startseite",
+      "help": "Hilfe-Center",
+      "contents": "Auf dieser Seite",
+      "breadcrumbs": "Brotkrümelnavigation",
+      "highlights": "Kernfunktionen",
+      "faq": "Häufig gestellte Fragen",
+      "related": "Weiterlesen",
+      "ctaTitle": "Verwandle jede geschlossene SVG-Silhouette in ein eigenes Puzzle",
+      "ctaDescription": "Lade JigsawDesigner auf Mac, iPad oder iPhone. Enthält 5 kostenlose Generierungen; Premium schaltet unbegrenzte Generierung und SVG-Export frei.",
+      "ctaLabel": "Im App Store ansehen"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Holz- & Acryl-Laserpuzzle: Referenztabellen für Nasenhals, Teilegröße & Schnittspalt (Kerf)",
+    "seoTitle": "Holz- & Acryl-Laserpuzzle: Nasenhals- & Kerf-Tabellen",
+    "seoDescription": "Praxistabellen in Millimetern für gelaserte Holz-, Sperrholz-, MDF-, Acryl- & Kartonpuzzles: minimale Teilebreite, Nasenhals, Kerf & 2×2-Testschnitt.",
+    "eyebrow": "Material- & Verzahnungsreferenz",
+    "intro": "Ein Nasenprofil, das in 2 mm kaschiertem Karton knackig sitzt, bricht in 5 mm Birkensperrholz längs der Faser weg oder sprengt sprödes 3 mm Gussacryl. Mit diesen Millimeter-Tabellen dimensionierst du Teilegitter und eigene Verzahnungsvorlagen sicher vor dem Zuschnitt.",
+    "directAnswer": {
+      "label": "Faustregel zur Materialauslegung",
+      "text": "Halte den schmalsten Puzzle-Nasenhals mindestens bei 1,0× bis 1,3× deiner Materialstärke — und niemals schmaler als 2,8–3,5 mm bei 3 mm Sperrholz bzw. 4,0–5,0 mm bei 4–6 mm Holz und Gussacryl. Typische CO2-/Diodenlaser tragen entlang geteilter Einzelschnitt-Nähte 0,08–0,22 mm Schnittspalt (Kerf) ab; prüfe die Passung stets vorab mit einer 60 × 60 mm großen 2×2-Testkarte inklusive identischer Maskierung und Klebeschicht."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Vorlageneditor in JigsawDesigner 1.6.0 beim Anpassen offener Bezier-Griffe für breitere Nasenhälse",
+      "caption": "Forme breite Holzprofile oder feine Kartonköpfe im Vorlageneditor von JigsawDesigner und sichere sie als wiederverwendbare SVG-Vorlagen."
+    },
+    "highlights": [
+      "Millimeter-Matrix für Nasenhalsbreite und minimale Teilegröße über 6 gängige Laser-Materialien",
+      "Klare Erklärung, wie sich der gemeinsame Einzelschnitt-Kerf auf den spürbaren Zusammenhalt auswirkt",
+      "60-Sekunden-Kalibrierablauf mit unserer kostenlosen 60 × 60 mm 2×2-Testkarten-SVG",
+      "Wiederverwendbare materialspezifische Bezier-Verzahnungsprofile für Mac, iPad und iPhone"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Empfohlene Teilegröße, Nasenhalsbreite und Laser-Kerf nach Material",
+        "paragraphs": [
+          "Faserrichtung im Holz und Kerbempfindlichkeit bei Acryl bestimmen, wie fein du ein Puzzleraster auslegen darfst. Sperrholz und massives Lindenholz spalten sich leicht, wenn ein dünner Nasenhals parallel zur Deckfurnierfaser läuft, während Gussacryl zwar faserfrei ist, aber an engen Innenradien reißt, wenn Bezier-Kurven zu scharf einschnüren.",
+          "Nutze die folgende Konstruktionstabelle, um deine Plattenstärke in JigsawDesigner mit realistischen Mindest-Teilebreiten und Halsmaßen abzugleichen."
+        ],
+        "specTable": {
+          "caption": "Referenztabelle für Laserschnitt-Puzzles: Material, Teilebreite & minimale Nasenhalsbreite",
+          "headers": [
+            "Trägermaterial & Stärke",
+            "Typischer Einzelschnitt-Kerf",
+            "Empfohlene Teilebreite",
+            "Minimale sichere Halsbreite"
+          ],
+          "rows": [
+            [
+              "1,8–2,2 mm kaschierte Graupappe / Buchbinderpappe",
+              "0,08–0,14 mm",
+              "18–28 mm (klassisches Tischpuzzle)",
+              "2,4–3,2 mm (18%–22% der Kante)"
+            ],
+            [
+              "3,0 mm Linden- / Birken-Lasersperrholz",
+              "0,11–0,18 mm",
+              "24–38 mm",
+              "3,2–4,5 mm (20%–25% der Kante)"
+            ],
+            [
+              "3,0 mm hochdichtes MDF / Hartfaser",
+              "0,12–0,20 mm",
+              "22–35 mm",
+              "3,0–4,2 mm (isotrop, kein Faserriss)"
+            ],
+            [
+              "4,0–5,0 mm Edelholz-Furniersperrholz",
+              "0,15–0,24 mm",
+              "32–50 mm",
+              "4,5–6,5 mm (breiter runder Hals)"
+            ],
+            [
+              "6,0 mm starkes Kinder- / Massivholz",
+              "0,18–0,28 mm",
+              "45–75 mm (griffige Großteile)",
+              "6,5–9,0 mm (sanftes Knopfprofil)"
+            ],
+            [
+              "3,0 mm Gussacryl (maskiert)",
+              "0,10–0,18 mm (glatt geschmolzene Kante)",
+              "28–45 mm",
+              "4,0–5,5 mm (weiche Bögen, keine Knicke)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "In 60 Sekunden die Passung mit einem 2×2-Testmuster abstimmen",
+        "paragraphs": [
+          "Auf einer geteilten Einzelschnitt-Naht bringt ein klassischer „Kerf-Außenversatz“ in der Lasersoftware keinen Vorteil — verschiebt man eine gemeinsame Linie nach links, wird Teil A genau um jenen Betrag breiter, um den Teil B schmaler wird! Stattdessen entsteht ein satter Einzelschnitt-Sitz durch einen schmalen Laserstrahl (exakte Fokushöhe, saubere Linse, ein zügiger Einzeldurchgang) und eine ausgewogen ausgeformte Bezier-Kopfwölbung.",
+          "Lade unsere kostenlose `60 × 60 mm` große 2×2-Laser-Kerf-Kalibrierungstestkarte als SVG herunter (oder schneide eine 4-Teile-Ecke aus deinem `.jigsawproject`), lasere sie auf einem Reststück deiner maskierten Originalplatte und prüfe drei Punkte: sauberes Herausfallen ohne Klopfen, kein brauner Schmauch unter dem Transferpapier und Biegefestigkeit quer zur Holzfaser."
+        ],
+        "bullets": [
+          "Teste immer mit bereits aufgebrachtem Papier-Transfertape oder UV-Drucklaminat — Beschichtungen verändern Fokuslage und Schnittspalt.",
+          "Arbeite bei Gussacryl mit sanftem Air Assist und weiten Bezier-Radien im Vorlageneditor, um Spannungs-Mikrorisse zu vermeiden.",
+          "Speichere getrennte benannte Verzahnungsvorlagen (`3mm-Birke-Klassik.svg`, `5mm-Kinder-Breithals.svg`, `3mm-Acryl-Weich.svg`) in JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Kostenlose 60 × 60 mm 2×2-Laser-Kerf-Test-SVG herunterladen"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Teilezahl & physische Plattenmaße berechnen"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Wann du Geometrie in JigsawDesigner anpasst vs. im Laser-CAM",
+      "bestFitTitle": "In JigsawDesigner anpassen, wenn",
+      "bestFitItems": [
+        "Nasenhälse längs der Holzfaser brechen oder Acryl reißt → Halskurve im Vorlageneditor verbreitern oder Grid Size erhöhen",
+        "Nasen zu dicht an Ecken sitzen → Minimum Slot Distance in den Projektparametern anheben",
+        "du unterschiedliche haptische Nasenformen für 3 mm Birke gegenüber 6 mm Kinderbrettern wünschst"
+      ],
+      "otherFitTitle": "In LightBurn / xTool / Glowforge anpassen, wenn",
+      "otherFitItems": [
+        "Nähte breit und stark verkohlt sind → Linsenfokus prüfen, Geschwindigkeit erhöhen, unnötige langsame Mehrfachpässe vermeiden und Air Assist kontrollieren",
+        "Rückseitiger Wabengitter-Flashback rohes Holz verfärbt → Platte auf Pins anheben oder schwach klebendes Maskierpapier aufbringen"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Sollte ich bei einer Einzelschnitt-Puzzle-SVG den Kerf-Versatz in LightBurn aktivieren?",
+        "answer": "Nein — bei einer gemeinsam genutzten Innenlinie verschiebt ein Offset den Pfad lediglich in ein Nachbarteil hinein und nimmt dem Gegenstück exakt denselben Betrag weg. Einen strafferen Einzelschnitt-Sitz erreichst du durch präzise Fokushöhe, saubere Optik und kräftiger ausgeformte Kopfkurven im Vorlageneditor von JigsawDesigner."
+      },
+      {
+        "question": "Welches Holz eignet sich am besten für gelaserte Puzzles?",
+        "answer": "3 mm Laser-Lindensperrholz, lunkerfreies Baltisches Birkensperrholz mit lasergeeigneter Innenverleimung (wasserfester Phenolharzleim verkohlt dunkler) sowie hochdichtes MDF/HDF schneiden am gleichmäßigsten ohne Leimnester."
+      },
+      {
+        "question": "Warum reißen Acryl-Puzzlenasen leichter als Holz?",
+        "answer": "Gegossenes und extrudiertes Acryl sind kerbempfindliche Kunststoffe: Jeder scharfe Knick oder zu enge Hals bündelt Biegespannungen beim Zusammenstecken. Nutze weiche kubische Bezier-Griffe mit mindestens 4,0–5,5 mm Halsbreite bei 3 mm Acryl."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Einzelschnitt-Laser-SVG Leitfaden",
+        "description": "Warum geteilte Bezier-Innenpfade sauberer und schneller schneiden als geschlossene Polygone."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Eigene offene Verzahnungsvorlagen",
+        "description": "Materialspezifische Bezier-Nasenprofile auf Mac, iPad und iPhone entwerfen und speichern."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Kostenlose 2×2-Kerf-Karte & Blanko-SVGs",
+        "description": "Die 60 × 60 mm 2×2-Kalibrierkarte und Vorlagen für 12–100 Teile laden."
+      }
+    ],
+    "labels": {
+      "home": "Startseite",
+      "help": "Hilfe-Center",
+      "contents": "Auf dieser Seite",
+      "breadcrumbs": "Brotkrümelnavigation",
+      "highlights": "Referenz-Highlights",
+      "faq": "Häufig gestellte Fragen",
+      "related": "Weiterlesen",
+      "ctaTitle": "Materialgerechte Puzzle-Verzahnungsprofile auf Apple-Geräten entwerfen",
+      "ctaDescription": "Lade JigsawDesigner auf Mac, iPad oder iPhone. Enthält 5 kostenlose Generierungen; Premium schaltet unbegrenzte Generierung und SVG-Export frei.",
+      "ctaLabel": "Im App Store ansehen"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner vs. Online-Browser-Puzzle-Generatoren: Technischer Vergleich",
+    "seoTitle": "JigsawDesigner vs. Online-Puzzle-SVG-Generatoren",
+    "seoDescription": "Technischer Vergleich: JigsawDesigner (nativ für Mac, iPad & iPhone) gegen kostenlose Browser-Puzzle-Generatoren und Desktop-CAD-Skripte nach 7 Kriterien.",
+    "eyebrow": "Werkzeugvergleich",
+    "intro": "Kostenlose Ein-Seiten-Webskripte sind praktisch, wenn man einmal im Jahr ein schlichtes Rechteckraster braucht. Dieser sachliche Technikvergleich zeigt, wo Browser-Skripte an ihre Grenzen stoßen — und was eine native Vektor-Puzzle-Werkbank für Maker, Lehrkräfte und Manufakturen eröffnet.",
+    "directAnswer": {
+      "label": "Vergleich auf einen Blick",
+      "text": "Browser-basierte Puzzle-SVG-Generatoren punkten bei schnellen Rechteck-Downloads (Zeilen × Spalten) mit fester mathematischer Nasenform, bieten jedoch weder freie Sonderform-Silhouetten noch eigene Bezier-Verzahnungskurven, Knoten-Nachbearbeitung oder Projektdateien. JigsawDesigner 1.6.0 ist eine native App für Mac, iPad und iPhone mit C++-Freiform-Generierung, 3200%-Zoom-Vektoreditor, Ebenen, Point Edit und .jigsawproject-Paketen (5 kostenlose Test-Generierungen; Premium $12.99/Monat oder $99.99/Jahr)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "Native macOS-SVG-Arbeitsfläche von JigsawDesigner 1.6.0 mit Ebenen, Inspektor und Schnittlinien-Steuerung",
+      "caption": "Nativer Vektor-Arbeitsbereich für macOS, iPadOS und iOS: Puzzlegenerierung, eigene Verzahnungsvorlagen und Point-Edit-Feinschliff in einem."
+    },
+    "highlights": [
+      "Beliebige geschlossene SVG-Silhouetten (Tiere, Logos, Herzen, Sechsecke) statt reiner Rechteck-Formulare im Web",
+      "Visueller Vorlageneditor für offene Bezier-Verzahnungen statt starrer Zufalls-Schieberegler",
+      "Nachgelagerte Ebenen + 3200% Point-Edit-Knotenkorrektur direkt in derselben App",
+      "Offline-Ausführung nativ auf Mac, iPad und iPhone mit wiederverwendbaren .jigsawproject-Archiven"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Direktvergleich: JigsawDesigner vs. Browser-SVG-Skripte vs. Desktop-Plugins",
+        "paragraphs": [
+          "Wer Software für Puzzle-Schnittlinien auswählt, vergleicht meist drei Wege: kostenlose Webseiten-Skripte (klassische rechteckige JavaScript-Generatoren), Erweiterungen für allgemeine Desktop-Vektorprogramme (etwa Inkscape- oder Illustrator-Skripte) und einen spezialisierten nativen Puzzle-Editor wie JigsawDesigner.",
+          "Die folgende Matrix stellt alle drei Ansätze anhand der sieben Kriterien gegenüber, die im Alltag beim Laserschneiden und Stanzformbau den Unterschied machen."
+        ],
+        "specTable": {
+          "caption": "3-Wege-Workflow-Vergleich: JigsawDesigner 1.6.0 vs. kostenlose Browser-Skripte vs. Desktop-Plugins",
+          "headers": [
+            "Fähigkeit",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Kostenlose Browser-SVG-Skripte",
+            "Desktop-Vektor-Plugins / Skripte"
+          ],
+          "rows": [
+            [
+              "Außenkontur-Formen",
+              "Jede geschlossene SVG-Silhouette (Tiere, Herzen, Logos, Kreise, Polygone, Rechtecke)",
+              "Nur Rechtecke (vereinzelt starre Kreise)",
+              "Meist Rechteckraster; für Sonderformen manuelles Beschneiden nötig"
+            ],
+            [
+              "Eigene Nasen- / Verzahnungsform",
+              "Visueller Bezier-Vorlageneditor (offener Pfad) mit SVG-Import/-Export",
+              "Feste Standardformel mit Jitter-/Größen-Reglern",
+              "Fest codierte Skriptparameter; sonst manuelles Neuzeichnen pro Kante"
+            ],
+            [
+              "Knotenbearbeitung nach Generierung",
+              "Integriertes Point Edit, Ebenen, numerische Transformation & 1%–3200% Zoom",
+              "Keine — exportiert sofort eine statische Datei",
+              "Im Host-Desktopprogramm möglich (kein nativer iPad-/iPhone-Workflow)"
+            ],
+            [
+              "Geteilte Einzelschnitt-Nähte",
+              "Ja — saubere bearbeitbare Vektor-Schnittliniengruppe",
+              "Unterschiedlich (teils Einzelschnitt, teils geschlossene Einzelteile)",
+              "Abhängig von der Pflege des jeweiligen Drittanbieter-Skripts"
+            ],
+            [
+              "Projekt- & Revisionsarchiv",
+              "Eigenständige .jigsawproject-Dateien inklusive Ebenen & eingebetteten SVG-Bildern",
+              "Kein Projektstatus nach dem Schließen des Browser-Tabs",
+              "Dokumentformat der jeweiligen Desktop-Suite"
+            ],
+            [
+              "Geräte & Offline-Betrieb",
+              "Nativ auf macOS, iPadOS (Apple Pencil) und iOS komplett offline",
+              "Webbrowser (erfordert Seitenabruf; auf Mausbedienung ausgelegt)",
+              "Nur Desktop-Betriebssysteme"
+            ],
+            [
+              "Preismodell",
+              "Kostenloser Download mit 5 Gratis-Generierungen; Premium $12.99/Monat oder $99.99/Jahr",
+              "Kostenlos",
+              "Kostenloses Plugin oder kostenpflichtiges Abo der Host-Suite"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Warum Point Edit nach der Generierung bei echten Aufträgen Stunden spart",
+        "paragraphs": [
+          "Selbst bei einfachen Puzzles legt ein automatisches Raster gelegentlich eine Nase mitten durch das Auge eines Porträts, schneidet ungünstig in einen Logobuchstaben oder schnürt ein Randstück an einer Kurve ab. Bei einem statischen Browser-Download bedeutet das Korrigieren zweier Nähte: Roh-SVG in ein anderes Vektorprogramm laden, unbenannte Pfade durchsuchen und Bezier-Endpunkte mühsam von Hand neu vernähen.",
+          "In JigsawDesigner liegen Generierung und Vektorbearbeitung auf derselben Arbeitsfläche: Referenzmotiv einblenden, die störende Naht in Point Edit verschieben, das `.jigsawproject`-Archiv sichern und das fertige SVG exportieren."
+        ],
+        "bullets": [
+          "Du brauchst sofort ein kostenloses Rechteck- oder Sechseck-Raster? Lade unsere 8 geprüften Einzelschnitt-SVGs in der kostenlosen Vorlagenbibliothek.",
+          "Teste die native C++-Engine von JigsawDesigner an deinen eigenen SVG-Umrissen mit den 5 kostenlosen Generierungen aus dem App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Kostenlose Blanko-Einzelschnitt-SVGs & 2×2-Kerf-Karte laden"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Integrierten SVG-Vektoreditor von JigsawDesigner entdecken"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Ehrliche Empfehlung: Das passende Werkzeug für dein Projekt",
+      "bestFitTitle": "Wähle JigsawDesigner, wenn",
+      "bestFitItems": [
+        "du auf Mac, iPad oder iPhone arbeitest und Sonderform-Puzzles, eigene Marken-Verzahnungen oder mehrteilige Produktserien baust",
+        "du Referenzgrafiken in Ebenen unterlegen und einzelne Bezier-Anker vor dem Lasern feinjustieren möchtest",
+        "du Wert auf native Offline-Performance und eigenständige .jigsawproject-Revisionsarchive legst"
+      ],
+      "otherFitTitle": "Ein Browser-Skript (oder unsere Gratis-SVG-Bibliothek) reicht aus, wenn",
+      "otherFitItems": [
+        "du heute nur ein einzelnes rechteckiges 12-, 24-, 48- oder 100-Teile-Raster brauchst (lade unsere Vorlagen gratis ohne Konto)",
+        "du ausschließlich unter Windows oder Linux ohne Mac, iPad oder iPhone arbeitest"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Kann ich JigsawDesigner an meiner eigenen SVG-Sonderform kostenlos ausprobieren?",
+        "answer": "Ja. Lade JigsawDesigner im App Store auf Mac, iPad oder iPhone herunter — 5 kostenlose Puzzle-Generierungen sind enthalten, sodass du deine eigene geschlossene SVG-Kontur importieren, Verzahnungsvorlagen testen und die bearbeitbaren Schnittlinien prüfen kannst, bevor du Premium für unbegrenzte Generierung und SVG-Export abonnierst."
+      },
+      {
+        "question": "Läuft JigsawDesigner unter Windows oder Android?",
+        "answer": "JigsawDesigner ist nativ für Apple-Plattformen (Mac, iPad und iPhone) entwickelt. Maker unter Windows und Linux können dennoch alle 12 kostenlosen SVG-Dateien unserer Vorlagenseite in LightBurn, Inkscape oder jedem anderen Schneide-Workflow nutzen."
+      },
+      {
+        "question": "Kann JigsawDesigner SVGs öffnen und nachbearbeiten, die aus Online-Generatoren stammen?",
+        "answer": "Ja. Du kannst reguläre Vektor-SVGs in JigsawDesigner 1.6.0 importieren, ihre Pfade in Ebenen prüfen, Ankerpunkte mit Point Edit korrigieren und aktualisierte SVG-Geometrie exportieren."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Sonderform- & Silhouetten-Puzzles",
+        "description": "So werden Tier-, Herz- und Logo-Konturen zu verzahnten Puzzles."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Nativer Apple SVG-Puzzle-Editor",
+        "description": "Ebenen, Bezier-Werkzeuge, Point Edit und 3200% Zoom im Detail."
+      },
+      {
+        "href": "/pricing",
+        "title": "JigsawDesigner Tarife & Gratis-Test",
+        "description": "Überblick zu den 5 Gratis-Generierungen und dem App-Store-Premium-Abo."
+      }
+    ],
+    "labels": {
+      "home": "Startseite",
+      "help": "Hilfe-Center",
+      "contents": "Auf dieser Seite",
+      "breadcrumbs": "Brotkrümelnavigation",
+      "highlights": "Vergleichspunkte",
+      "faq": "Häufig gestellte Fragen",
+      "related": "Weiterlesen",
+      "ctaTitle": "Teste 5 kostenlose Puzzle-Generierungen auf Mac, iPad oder iPhone",
+      "ctaDescription": "Lade JigsawDesigner im App Store. Aktuelle Preise und Verfügbarkeit werden für deinen regionalen Store angezeigt.",
+      "ctaLabel": "Im App Store ansehen"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Puzzle-Teilezahl, Zeilen × Spalten & Plattenmaße: Referenz- und Größentabellen",
+    "seoTitle": "Puzzle-Teilezahl, Rastergröße & Plattenmaße-Tabellen",
+    "seoDescription": "Referenztabellen für Puzzle-Teilezahlen (12 bis 500 Teile), Zeilen × Spalten, fertige Millimeter-Plattenmaße und sichere Teilebreiten für Lasercutter.",
+    "eyebrow": "Größen- & Rasterreferenz",
+    "intro": "Warum haben so viele kommerzielle „100-Teile“- oder „500-Teile“-Puzzles in Wahrheit 96, 108 oder 504 Teile? Weil saubere Rechteckraster in ganzzahlige Zeilen × Spalten mit nahezu quadratischen Zellen aufgehen müssen. Nutze diese Tabellen für exakte Plattenmaße und passende Grid-Size-Werte in JigsawDesigner.",
+    "directAnswer": {
+      "label": "Schnelle Größenformel",
+      "text": "Für harmonisch verzahnte Puzzleteile sollten Rasterzellen nahezu quadratisch bleiben: Teilebreite = Plattenbreite ÷ Spalten und Teilehöhe = Plattenhöhe ÷ Zeilen im Verhältnis 1:1 bis maximal 1,25:1. Plane mindestens 40–60 mm Teilebreite für Kleinkind-/6-mm-Holzpuzzles, 25–38 mm für klassische gelaserte 3-mm-Holzgeschenke und 18–24 mm für 100–500-teilige Erwachsenenpuzzles aus kaschierter Graupappe."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Projektparameter-Bereich in JigsawDesigner 1.6.0 mit Reglern für Grid Size, Target Piece Count und Minimum/Maximum Slot Distance",
+      "caption": "Stelle Grid Size, Target Piece Count und Minimum/Maximum Slot Distance direkt in den Projektparametern von JigsawDesigner ein."
+    },
+    "highlights": [
+      "Exakte Zeilen-×-Spalten-Aufteilung vom 4-Teile-Kerf-Muster bis zum 504-Teile-Brett",
+      "Fertige Millimeter-Plattenmaße abgestimmt auf A4-, 300×300-mm-, xTool- und Glowforge-Laserflächen",
+      "Mindest-Teilebreiten als Leitplanke für bruchfeste Nasenhälse in Holz, Acryl und Karton",
+      "Zusammenspiel von Target Piece Count und Grid Size bei nicht-rechteckigen Silhouetten"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Standard-Teilezahlen, Spalten × Zeilen und empfohlene Plattenmaße",
+        "paragraphs": [
+          "Wenn du für ein Foto im Seitenverhältnis 3:2, 4:3 oder 1:1 gestaltest, verhindert ein passendes Spalten-zu-Zeilen-Paar langgezogene schmale Puzzleteile, die in der Mitte durchbrechen. Ein Abgleich mit typischen Laser-Arbeitsflächen (wie `300 × 300 mm`, `320 × 240 mm` oder `490 × 275 mm` bei Glowforge) spart zudem nachträgliches Verkleinern, bei dem Nasenhälse unter das sichere Mindestmaß schrumpfen würden."
+        ],
+        "specTable": {
+          "caption": "Referenzmatrix für Puzzle-Rasteraufteilung, Plattengröße & Einzelteilmaße",
+          "headers": [
+            "Editionsstufe & exakte Teilezahl",
+            "Raster (Spalten × Zeilen)",
+            "Empfohlenes Plattenmaß (mm)",
+            "Zellenmaß & Einsatzbereich"
+          ],
+          "rows": [
+            [
+              "Kerf-Kalibriermuster (4 Teile)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · 60-Sek.-Kerf- & Nasentest"
+            ],
+            [
+              "Kleinkind / dickes Holz (12 Teile)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (oder 240 × 180 mm)",
+              "50 × 50 mm · 4–6 mm Sperrholz & Vorschule"
+            ],
+            [
+              "Fotogeschenk / Schule (24 Teile)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (passt auf A4)",
+              "40 × 40 mm · 3–4 mm Holz- oder Acrylgeschenk"
+            ],
+            [
+              "A4-Laser-Tischpuzzle (48 Teile)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Ausgewogenes Familien-Holzpuzzle"
+            ],
+            [
+              "Mittleres Quadrat (64–81 Teile)",
+              "8 × 8 oder 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Passt auf 300 × 300 mm Laserbetten"
+            ],
+            [
+              "Klassisches 100er-Quadrat (100 Teile)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · 3 mm Birke/Linde oder MDF"
+            ],
+            [
+              "Querformat 100er-Klasse (96 / 108 Teile)",
+              "12 × 8 (3:2) oder 12 × 9 (4:3)",
+              "360 × 240 mm oder 360 × 270 mm",
+              "30 × 30 mm · Passend für 3:2- / 4:3-Fotos"
+            ],
+            [
+              "Sammler 250er-Klasse (252 Teile)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Breites Laserbett (Glowforge / CO2)"
+            ],
+            [
+              "Challenge 500er-Klasse (504 Teile)",
+              "24 × 21 (8:7) oder 28 × 18 (14:9)",
+              "520 × 455 mm oder 560 × 360 mm",
+              "20–21,6 mm · Dünne 1,8–2,2 mm Pappe / feine CO2-Linse"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Fertige 2×2-, 12-, 24-, 36-Sechseck-, 48- & 100-Teile-SVGs laden"
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Teilezahl in Kreis-, Herz- und Tier-Silhouetten realistisch abschätzen",
+        "paragraphs": [
+          "Eine freie Silhouette füllt nur einen Bruchteil — ihren **Füllgrad** — ihres äußeren `B × H`-Begrenzungsrechtecks aus. Ein Kreis füllt `78,5%` (`π/4`) seines Quadrats, ein regelmäßiges Sechseck `86,6%`, ein Herz rund `65%–70%` und ein ausladender Drache oder Hirsch mit Geweih oft nur `35%–50%` seines Rahmens.",
+          "In JigsawDesigner musst du diesen Füllgrad nicht von Hand ausrechnen: Stelle **Target Piece Count** auf deine gewünschte Endteilezahl und passe **Grid Size** so an, dass die innere Zellenbreite zu deiner Plattenstärke passt. Prüfe das Ergebnis in den Ebenen und generiere Varianten in wenigen Augenblicken."
+        ],
+        "bullets": [
+          "Wenn du ein exportiertes SVG später in der Lasersoftware verkleinerst, teile auch die minimale Halsbreite durch denselben Faktor — auf 3 mm Holz sollte der Hals >= 3,0 mm bleiben.",
+          "Dupliziere deine Master-.jigsawproject-Datei, um 24-, 48- und 100-Teile-Editionen sauber getrennt zu pflegen."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "Zeichenfläche in JigsawDesigner 1.6.0 mit importierten SVG-Konturmaßen und sauberer bearbeitbarer Ebenenstruktur",
+          "caption": "Prüfe exakte Objektmaße im Inspektor und vergleiche mehrere Teilezahl-Varianten innerhalb einer .jigsawproject-Datei."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Die passende Teiledichte für dein Laserbett und deine Zielgruppe wählen",
+      "bestFitTitle": "Bleibe bei 12–100 Teilen (28–50 mm Zellen), wenn",
+      "bestFitItems": [
+        "du 3–6 mm Sperrholz, Lindenholz oder Gussacryl auf Desktop-Diodenlasern oder 40W–60W-CO2-Lasern schneidest",
+        "du Hochzeits-Gästebücher, Kinderbretter, Lernmaterialien oder hochwertige Tier-Silhouetten fertigst",
+        "du null gebrochene Nasenhälse und kurze Laserlaufzeiten von 3–12 Minuten pro Brett anstrebst"
+      ],
+      "otherFitTitle": "Steige auf 150–500+ Teile (18–25 mm Zellen), wenn",
+      "otherFitItems": [
+        "du 1,8–2,5 mm kaschierte Graupappe, dichtes MDF oder Feinfurnier mit einer kurzbrennweitigen CO2-Fokuslinse schneidest",
+        "dein Laser-Arbeitsbereich 450–600 mm große Bögen samt kräftiger Absaugung und Air Assist souverän aufnimmt"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Warum hat ein rechteckiges „500-Teile“-Puzzle meistens 504 Teile?",
+        "answer": "Die Zahl 500 lässt sich nahe einem quadratischen Verhältnis nur als 25 × 20 zerlegen, was ein starres 5:4-Format erzwingt. Benachbarte Zahlen wie 504 (24 × 21 oder 28 × 18) und 108 (12 × 9) passen zu klassischen 4:3- und 3:2-Fotoproportionen bei nahezu quadratischen Einzelteilen."
+      },
+      {
+        "question": "Was ist die kleinste sichere Puzzleteilgröße für 3 mm Sperrholz auf dem Lasercutter?",
+        "answer": "Bei 3 mm Linden- oder Birkensperrholz sorgt eine nominelle Teilebreite ab 24–30 mm dafür, dass der Nasenhals rund 3,2–4,5 mm breit bleibt — stabil genug gegen Querbruch im Deckfurnier."
+      },
+      {
+        "question": "Kann ich vorformatierte 12-, 24-, 48- und 100-Teile-SVG-Raster zum Testen herunterladen?",
+        "answer": "Ja. Lade alle 8 geometrischen Einzelschnitt-SVG-Vorlagen — darunter 2×2 (60×60 mm), 12 Teile (200×150 mm), 24 Teile (240×160 mm), 36er-Sechseck, 48 Teile (320×240 mm) und 100 Teile (300×300 mm) — kostenlos auf unserer Seite Kostenlose SVG-Vorlagen."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Holz- & Acryl-Tabellen für Hals & Kerf",
+        "description": "Stimme deine gewählte Zellenbreite auf die sichere Mindest-Halsbreite je Material ab."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Schritt-für-Schritt zum Laser-Puzzle",
+        "description": "Kompletter Ablauf vom geschlossenen Umriss über den 2×2-Test bis zur Seriengröße."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Kostenlose Einzelschnitt-SVG-Vorlagen",
+        "description": "Einzelschnitt-SVGs für 2×2, 12, 24, 36-Sechseck, 48 und 100 Teile laden."
+      }
+    ],
+    "labels": {
+      "home": "Startseite",
+      "help": "Hilfe-Center",
+      "contents": "Auf dieser Seite",
+      "breadcrumbs": "Brotkrümelnavigation",
+      "highlights": "Wichtige Maßregeln",
+      "faq": "Häufig gestellte Fragen",
+      "related": "Weiterlesen",
+      "ctaTitle": "Rastergrößen & Teilezahlen exakt auf Mac, iPad & iPhone abstimmen",
+      "ctaDescription": "Lade JigsawDesigner im App Store. Teste 5 kostenlose Generierungen; Premium schaltet unbegrenzte Generierung und SVG-Export frei.",
+      "ctaLabel": "Im App Store ansehen"
+    }
+  }
+}

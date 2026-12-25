@@ -12,6 +12,11 @@ import {
   marketingSlugs,
 } from "@/content/marketing-pages";
 import {
+  getSeoClusterPage,
+  isSeoClusterSlug,
+  seoClusterSlugs,
+} from "@/content/seo-clusters";
+import {
   getGeneratedSiteTranslation,
   hasGeneratedLocaleContent,
 } from "@/content/localized-content";
@@ -26,11 +31,17 @@ export const dynamicParams = false;
 function resolveTopic(locale: string, topic: string) {
   const pathname = `/${topic}`;
 
-  if (
-    !isSiteLocale(locale) ||
-    !isRouteAvailable(pathname, locale) ||
-    !isMarketingSlug(topic)
-  ) {
+  if (!isSiteLocale(locale) || !isRouteAvailable(pathname, locale)) {
+    notFound();
+  }
+
+  if (isSeoClusterSlug(topic)) {
+    const clusterContent = getSeoClusterPage(topic, locale);
+    if (!clusterContent) notFound();
+    return {content: clusterContent, pathname, locale};
+  }
+
+  if (!isMarketingSlug(topic)) {
     notFound();
   }
 
@@ -47,8 +58,9 @@ function resolveTopic(locale: string, topic: string) {
 }
 
 export function generateStaticParams() {
+  const allSlugs = [...marketingSlugs, ...seoClusterSlugs];
   return FULL_CONTENT_LOCALES.flatMap((locale) =>
-    marketingSlugs.map((topic) => ({locale, topic})),
+    allSlugs.map((topic) => ({locale, topic})),
   );
 }
 

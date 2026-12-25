@@ -2,14 +2,14 @@
   "navLabel": "Șabloane SVG gratuite",
   "homeCardEyebrow": "Resurse vectoriale descărcabile",
   "homeCardTitle": "Șabloane puzzle SVG gratuite",
-  "homeCardDescription": "Descarcă șabloane puzzle SVG goale cu tăiere unică de 12, 24, 48 și 100 de piese, contururi cerc și inimă, plus exemple reale și profile de îmbinare exportate din JigsawDesigner 1.6.0.",
-  "seoTitle": "Șabloane puzzle SVG gratuite (12–100 piese)",
-  "seoDescription": "Descarcă gratuit șabloane puzzle SVG editabile (12, 24, 48, 100 piese, cerc, inimă), linii de tăiere și profile deschise din JigsawDesigner 1.6.0.",
+  "homeCardDescription": "Descarcă un card de testare kerf laser 2×2, un hexagon de 36 de piese, șabloane puzzle SVG goale cu tăiere unică (12–100 piese), contururi cerc și inimă, plus exporturi JigsawDesigner 1.6.0.",
+  "seoTitle": "Șabloane puzzle SVG gratuite și card kerf 2×2",
+  "seoDescription": "Descarcă 8 șabloane puzzle SVG gratuite cu tăiere unică (card test kerf 2×2, hexagon 36 piese, grile 12–100 piese, cerc, inimă) plus exporturi JigsawDesigner 1.6.0.",
   "eyebrow": "Bibliotecă gratuită de șabloane SVG",
   "title": "Șabloane puzzle SVG gratuite și editabile",
-  "intro": "Descarcă șabloane geometrice curate cu tăiere unică pentru puzzle SVG, contururi închise de pornire și exporturi reale din JigsawDesigner 1.6.0. Inspectează traseele în orice editor vectorial sau importă un contur și un profil de îmbinare în JigsawDesigner pe Mac, iPad sau iPhone pentru a genera orice număr de piese.",
+  "intro": "Descarcă șabloane geometrice curate cu tăiere unică pentru puzzle — inclusiv un card de calibrare kerf laser 2×2 de 60 × 60 mm și o grilă hexagonală de 36 de piese — plus contururi închise de pornire și exporturi SVG reale din JigsawDesigner 1.6.0. Inspectează traseele în orice editor vectorial sau importă un contur și un profil de îmbinare în JigsawDesigner pe Mac, iPad sau iPhone pentru a genera orice număr de piese.",
   "starterHeading": "Șabloane puzzle SVG geometrice goale și contururi",
-  "starterIntro": "Fiecare fișier dreptunghiular și circular separă conturul exterior (#111827) de liniile interne comune de îmbinare Bezier cu tăiere unică (#1A66CC), astfel încât muchiile adiacente să fie tăiate o singură dată, nu de două ori. Fișierul inimă oferă o limită închisă curată, gata de împărțit în orice densitate de piese.",
+  "starterIntro": "Fiecare fișier dreptunghiular, hexagonal și circular separă conturul exterior (#111827) de liniile interne comune de îmbinare Bezier cu tăiere unică (#1A66CC), astfel încât muchiile adiacente să fie tăiate o singură dată, nu de două ori. Fișierul inimă oferă o limită închisă curată, gata de împărțit în orice densitate de piese.",
   "exportedHeading": "Linii de tăiere și profile de îmbinare exportate din JigsawDesigner 1.6.0",
   "exportedIntro": "Explorează linii de tăiere SVG reale exportate din JigsawDesigner 1.6.0 pe contururi neregulate, alături de două fișiere SVG cu profile de îmbinare cu traseu deschis pe care le poți importa direct în Editorul de șabloane (Template Editor).",
   "guideHeading": "Cum să personalizezi și să pregătești aceste șabloane SVG",
@@ -26,18 +26,36 @@
     "structure": "Structură SVG",
     "source": "Sursă",
     "usageNoteTitle": "Notă despre geometria vectorială",
-    "usageNoteBody": "Toate șabloanele sunt furnizate ca geometrie vectorială SVG editabilă, fără setări specifice utilajului pentru putere, viteză sau lățimea tăieturii (kerf). Verifică întotdeauna unitățile, scara și interpretarea grosimii de linie, și efectuează un mic test pe material de probă în software-ul tău de tăiere înainte de a prelucra placa finală.",
+    "usageNoteBody": "Toate șabloanele sunt furnizate ca geometrie vectorială SVG editabilă, fără setări specifice utilajului pentru putere, viteză sau lățimea tăieturii (kerf). Verifică întotdeauna unitățile, scara și interpretarea grosimii de linie, și rulează proba 2×2 pe un rest de material în software-ul tău de tăiere înainte de a prelucra placa întreagă.",
     "ctaTitle": "Ai nevoie de un număr personalizat de piese, un contur propriu sau o altă formă de îmbinare?",
     "ctaDescription": "Deschide orice contur SVG închis în JigsawDesigner 1.6.0 pe Mac, iPad sau iPhone, desenează propriul profil de îmbinare Bezier deschis și finisează fiecare nod. Include 5 generări gratuite; Premium deblochează generarea nelimitată și exportul SVG.",
     "ctaLabel": "Descarcă JigsawDesigner din App Store",
-    "ctaAria": "Descarcă JigsawDesigner din App Store"
+    "ctaAria": "Descarcă JigsawDesigner din App Store",
+    "shareHeading": "Distribuie sau menționează aceste șabloane SVG cu tăiere unică",
+    "shareIntro": "Publici un proiect de puzzle tăiat cu laser pe Instructables, Reddit sau un forum de makeri? Copiază acest link Markdown de atribuire cu un singur clic:",
+    "copyShareBtn": "Copiază linkul Markdown",
+    "copiedLabel": "Copiat în clipboard",
+    "copyFailedLabel": "Copierea a eșuat"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "Card SVG de testare și calibrare kerf laser 2×2",
+      "summary": "Eșantion compact de 4 piese (60 × 60 mm) cu tăiere unică pentru reglarea fantei kerf, a nivelului de carbonizare și a fermității gâtului îmbinării pe un rest de lemn sau acril înainte de tăierea plăcii întregi.",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "Card SVG de testare și calibrare kerf laser 2 pe 2 cu 4 piese și linii interioare albastre cu tăiere unică într-un pătrat de 60 pe 60 milimetri",
+      "sourceLabel": "Șablon SVG de pornire cu tăiere unică",
+      "piecesLabel": "4 piese (eșantion de probă 2×2)",
+      "dimensionsLabel": "Zonă activă 60 × 60 mm",
+      "structureLabel": "Grupuri outer-boundary + internal-cutlines"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
       "title": "Șablon puzzle SVG gol de 12 piese (4×3)",
-      "summary": "Piese mari cu îmbinare solidă, potrivite pentru planșe de copii mici, prototipuri din placaj gros și teste rapide de calibrare a tăieturii (kerf).",
+      "summary": "Piese mari cu îmbinare solidă, potrivite pentru planșe de copii mici, prototipuri din placaj gros și proiecte practice la clasă.",
       "src": "/templates/blank-puzzle-12-piece-v1.svg",
       "filename": "jigsawdesigner-blank-12-piece-4x3.svg",
       "alt": "Șablon puzzle SVG gol de 12 piese, grilă 4 pe 3, cu margine exterioară rotunjită și linii interne albastre cu tăiere unică",
@@ -60,6 +78,19 @@
       "structureLabel": "Grupuri outer-boundary + internal-cutlines"
     },
     {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "Șablon puzzle SVG hexagonal de 36 de piese",
+      "summary": "Contur exterior geometric hexagonal cu latura superioară dreaptă, umplut cu linii interne Bezier comune cu tăiere unică decupate curat la toate cele șase laturi înclinate.",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "Șablon puzzle SVG hexagonal cu tăiere unică și linii interne Bezier de îmbinare decupate la un contur cu șase laturi",
+      "sourceLabel": "Șablon SVG de pornire cu tăiere unică",
+      "piecesLabel": "36 de piese în hexagon",
+      "dimensionsLabel": "Hexagon 208 × 180 mm",
+      "structureLabel": "Hexagon outer-boundary + linii de tăiere decupate"
+    },
+    {
       "id": "blank-48-piece",
       "category": "starter-grid",
       "title": "Șablon puzzle SVG gol de 48 de piese (8×6)",
@@ -76,7 +107,7 @@
       "id": "blank-100-piece",
       "category": "starter-grid",
       "title": "Șablon puzzle SVG gol de 100 de piese (10×10)",
-      "summary": "Grilă pătrată de 100 de piese cu celule compacte de 30 × 30 mm pentru testarea toleranței fine a tăieturii și a alinerii graficii dense.",
+      "summary": "Grilă pătrată de 100 de piese cu celule compacte de 30 × 30 mm pentru testarea toleranței fine a tăieturii și a alinierii graficii dense.",
       "src": "/templates/blank-puzzle-100-piece-v1.svg",
       "filename": "jigsawdesigner-blank-100-piece-10x10.svg",
       "alt": "Șablon puzzle SVG gol pătrat de 100 de piese, grilă 10 pe 10",
@@ -172,7 +203,7 @@
       "title": "1. De ce contează traseele SVG comune cu tăiere unică",
       "body": "Multe grafici generice exportă fiecare piesă de puzzle ca un poligon închis independent, suprapunând două linii identice pe fiecare muchie comună. Trimise la un cutter laser sau plotter cu lamă, liniile duplicate taie aceeași îmbinare de două ori, lărgind tăietura (kerf) și arzând gâturile subțiri ale urechilor.",
       "bullets": [
-        "Șabloanele SVG dreptunghiulare și circulare de aici salvează liniile interne ca trasee comune continue în grupul #internal-cutlines.",
+        "Șabloanele SVG dreptunghiulare, hexagonale și circulare de aici salvează liniile interne ca trasee comune continue în grupul #internal-cutlines.",
         "Perimetrul exterior este izolat în #outer-boundary, astfel încât să poți programa tăierile interne mai întâi și decuparea exterioară la final în software-ul de tăiere."
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. Verifică unitățile, scara și lățimea tăieturii înainte de debitare",
+      "title": "3. Rulează cardul de testare kerf 2×2 și verifică unitățile fizice",
       "body": "Diferite programe vectoriale și de tăiere laser interpretează coordonatele SVG fără unități la 96 DPI, 72 DPI sau 1 unitate = 1 mm. Confirmă dimensiunile fizice înainte de a tăia o coală întreagă.",
       "bullets": [
         "Verifică lățimea și înălțimea cadrului de încadrare imediat după deschiderea SVG-ului în software-ul de tăiere și redimensionează dacă programul folosește implicit DPI în pixeli.",
-        "Taie o secțiune de probă 2×2 pe un rest din același material pentru a verifica potrivirea pieselor și rezistența gâtului de îmbinare pe grosimea exactă de placaj, MDF, acril sau mucava."
+        "Taie mai întâi Cardul de calibrare kerf laser 2×2 (60 × 60 mm) pe un rest de material pentru a confirma potrivirea pieselor și rezistența gâtului de îmbinare pe grosimea exactă de placaj, MDF, acril sau mucava."
       ]
     }
   ],
   "faq": [
     {
       "question": "Sunt aceste șabloane puzzle SVG goale gratuite pentru descărcare?",
-      "answer": "Da. Poți descărca toate cele șase fișiere SVG geometrice de pornire și cele patru exemple exportate din JigsawDesigner 1.6.0 direct de pe această pagină, fără să creezi cont."
+      "answer": "Da. Poți descărca toate cele opt fișiere SVG geometrice de pornire și cele patru exemple exportate din JigsawDesigner 1.6.0 direct de pe această pagină, fără să creezi cont."
     },
     {
       "question": "Pot redimensiona șabloanele SVG fără să pierd finețea curbelor?",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "Ghid SVG laser cu tăiere unică",
+      "description": "Vezi de ce traseele interioare comune elimină arderea dublă în LightBurn, xTool și Glowforge."
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "Tabele kerf și gâturi de îmbinare pentru lemn și acril",
+      "description": "Verifică rapoartele recomandate pentru gâtul urechilor, lățimea pieselor și parametrii testului 2×2."
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "Creator de puzzle în siluete personalizate",
+      "description": "Generează linii de tăiere cu îmbinare în contururi de animale, inimi, cercuri și sigle."
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "Șabloane de îmbinare personalizate",
       "description": "Desenează, importă și reutilizează profile de conexiune Bezier cu traseu deschis în Editorul de șabloane."
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "Generator de matriță de decupare puzzle",
-      "description": "Înțelege limitele exterioare, liniile comune de tăiere, proeminențele, adânciturile și rafinarea vectorială."
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "Flux SVG pentru puzzle cu tăiere laser",
-      "description": "Urmează lista de verificare înainte de a trimite geometria SVG către software-ul de tăiere."
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "Ghid pas cu pas pentru puzzle tăiat cu laser",
-      "description": "Parcurge configurarea conturului, generarea, editarea nodurilor și validarea ulterioară."
     }
   ]
 }

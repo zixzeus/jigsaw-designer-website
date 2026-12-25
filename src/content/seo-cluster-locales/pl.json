@@ -1,0 +1,806 @@
+{
+  "single-cut-laser-jigsaw-svg-guide": {
+    "slug": "single-cut-laser-jigsaw-svg-guide",
+    "schemaType": "Article",
+    "title": "Szablony puzzli SVG do cięcia laserowego: pojedyncze cięcie bez podwójnego przypalania",
+    "seoTitle": "Szablony puzzli SVG do cięcia laserowego (1 cięcie)",
+    "seoDescription": "Dowiedz się, dlaczego współdzielone szablony puzzli SVG z pojedynczym cięciem eliminują podwójne przypalanie, luźny rzaz i długi czas pracy w LightBurn, xTool i Glowforge.",
+    "eyebrow": "Inżynieria wektorowa pod laser",
+    "intro": "Jeśli wycinane laserowo puzzle z drewna lub akrylu schodzą ze stołu plastra miodu z osmolonymi szyjkami wypustek i zbyt dużym luzem, niemal zawsze odpowiadają za to zduplikowane zamknięte wielokąty poszczególnych elementów. Zobacz, jak współdzielona geometria SVG z pojedynczym cięciem rozwiązuje ten problem u źródła.",
+    "directAnswer": {
+      "label": "Szybka odpowiedź",
+      "text": "Szablon puzzli SVG z pojedynczym cięciem zapisuje każdą wewnętrzną granicę między sąsiednimi elementami jako jedną współdzieloną krzywą sześcienną Bezier zamiast dwóch nałożonych zamkniętych obrysów. Ponieważ wiązka lasera przechodzi po każdym szwie wewnętrznym raz zamiast dwukrotnie, pliki pojedynczego cięcia skracają czas obróbki o ok. 40%–48%, eliminują podwójne zwęglenie delikatnych szyjek i utrzymują czyste spasowanie jednego rzazu w LightBurn, xTool Creative Space oraz Glowforge."
+    },
+    "leadImage": {
+      "src": "/generated-result-editable-v1-6.webp",
+      "alt": "Płótno JigsawDesigner 1.6.0 pokazujące wygenerowane wewnętrzne ścieżki puzzli z pojedynczym cięciem uporządkowane w panelu Warstwy",
+      "caption": "JigsawDesigner generuje współdzielone wewnętrzne linie cięcia oddzielone od zamkniętego obrysu zewnętrznego wewnątrz edytowalnej grupy SVG."
+    },
+    "highlights": [
+      "Jedna współdzielona ścieżka wektorowa na każdy szew wewnętrzny — zero nałożonych duplikatów przypalających drewno dwa razy",
+      "Czytelne rozdzielenie warstw między liniami wewnętrznymi (cięte najpierw) a zewnętrzną ramką puzzli (cięta na końcu)",
+      "Kontrola przy powiększeniu do 3200% w trybie Point Edit w JigsawDesigner na Macu, iPadzie i iPhonie",
+      "Darmowa karta testowa rzazu 2×2 oraz szablony SVG 12–100 elementów z pojedynczym cięciem gotowe do natychmiastowego testu"
+    ],
+    "sections": [
+      {
+        "id": "why-double-lines-ruin-laser-puzzles",
+        "title": "Dlaczego zamknięte wielokąty SVG dla każdego elementu psują puzzle na laserze",
+        "paragraphs": [
+          "Banki klipartów i eksportery grafik do gier rysują zwykle każdy puzel jako osobny zamknięty kształt, aby elementy można było rozsuwać na ekranie. Wizualnie siatka 48 zamkniętych elementów wygląda identycznie jak wykrojnik — dopóki nie wyślesz jej na laser CO2 lub diodowy.",
+          "Wzdłuż każdej krawędzi wewnętrznej prawa ścianka elementu A leży dokładnie na tych samych współrzędnych X/Y co lewa ścianka elementu B. Jeśli program sterujący nie usunie nakładających się krzywych sześciennych, laser wypala każdą szyjkę wypustki dwukrotnie: wprowadza podwójną dawkę ciepła w wąskie włókna drewna, poszerza szczelinę rzazu i zostawia lepki osad żywiczny na taśmie maskującej."
+        ],
+        "specTable": {
+          "caption": "Zmierzony wpływ w warsztacie: współdzielone SVG pojedynczego cięcia vs zamknięte wielokąty (plansza 48 el., 320×240 mm)",
+          "headers": [
+            "Czynnik produkcji laserowej",
+            "Współdzielone wewnętrzne SVG (1 cięcie)",
+            "Nałożone zamknięte wielokąty SVG",
+            "Dlaczego to ważne"
+          ],
+          "rows": [
+            [
+              "Przejścia po szwach wewnętrznych",
+              "14 ciągłych współdzielonych ścieżek (1 przejście/szew)",
+              "96 nakładających się krawędzi elementów (2 przejścia/szew)",
+              "Eliminuje podwójne nagrzewanie cienkich szyjek"
+            ],
+            [
+              "Rzeczywisty rzaz (sklejka lipowa 3 mm)",
+              "0,12–0,18 mm pojedynczej wiązki",
+              "0,22–0,34 mm poszerzonego rowka ze zwęgleniem",
+              "Utrzymuje zwarte łączenie bez kruszenia szyjek"
+            ],
+            [
+              "Szacowana droga głowicy lasera",
+              "~3,6 metra łącznej ścieżki wektorowej",
+              "~6,4 metra łącznej ścieżki (+78% zbędnego ruchu)",
+              "Prawie o połowę krótszy czas pracy przy seriach"
+            ],
+            [
+              "Kontrola kolejności cięcia",
+              "Najpierw #internal-cutlines → na końcu #outer-boundary",
+              "Wypadające kolejno sztuki przesuwają arkusz w trakcie cięcia",
+              "Arkusz leży stabilnie mimo ciśnienia nadmuchu air-assist"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Pobierz sprawdzone szablony SVG z pojedynczym cięciem i kartę rzazu 2×2"
+          }
+        ]
+      },
+      {
+        "id": "layer-order-and-dpi-preflight",
+        "title": "Jak zweryfikować strukturę pojedynczego cięcia i kolejność warstw przed startem lasera",
+        "paragraphs": [
+          "W JigsawDesigner 1.6.0 wygenerowane linie cięcia trafiają bezpośrednio do panelu Warstwy jako uporządkowane edytowalne ścieżki wektorowe, a nie zablokowany obiekt. Możesz niezależnie przełączać widoczność obrysu zewnętrznego i grupy linii wewnętrznych, przybliżać widok do 3200% w miejscach styku szwów z łukami i eksportować czystą geometrię SVG.",
+          "Po zaimportowaniu pliku SVG puzzli do LightBurn, xTool Creative Space lub Glowforge wykonaj trzy 15-sekundowe kontrole: sprawdź szerokość i wysokość w milimetrach (korygując ewentualną różnicę 72 DPI vs 96 DPI), upewnij się, że każda warstwa cięcia ma tryb Line/Cut zamiast Fill/Engrave, oraz ustaw linie wewnętrzne przed zewnętrznym obrysem."
+        ],
+        "bullets": [
+          "Wycinaj szwy wewnętrzne jako pierwsze, dopóki zewnętrzna ramka arkusza trzyma płytę płasko na stole plastra miodu.",
+          "Uruchamiaj darmową kartę testową rzazu lasera 2×2 (60 × 60 mm) przy każdej zmianie partii sklejki lub taśmy maskującej.",
+          "Trzymaj dekoracyjne warstwy grawerowania oraz znaczniki pasowania druku zablokowane w osobnych grupach kolorystycznych."
+        ],
+        "image": {
+          "src": "/vector-point-edit-v1-6.webp",
+          "alt": "Widok Point Edit w JigsawDesigner 1.6.0 pokazujący gładkie węzły i uchwyty Bezier na wypustkach pojedynczego cięcia",
+          "caption": "Przybliż do 3200% w trybie Point Edit, aby ocenić pojedyncze węzły Bezier i prześwit szyjek wypustek."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Kiedy niezbędne jest SVG pojedynczego cięcia, a kiedy osobne zamknięte elementy",
+      "bestFitTitle": "Używaj współdzielonych plików SVG pojedynczego cięcia (JigsawDesigner) do",
+      "bestFitItems": [
+        "Cięcia laserami CO2, diodowymi i fiber w sklejce, lipie, MDF, fornirze, wylewanym akrylu oraz tekturze",
+        "Ploterów z nożem wleczonym lub ostrzem obrotowym oraz przygotowania wykrojników introligatorskich",
+        "Niestandardowych sylwetek i autorskich otwartych profili wypustek Bezier edytowanych na Macu, iPadzie lub iPhonie"
+      ],
+      "otherFitTitle": "Używaj osobnych zamkniętych kształtów elementów tylko wtedy, gdy",
+      "otherFitItems": [
+        "Animujesz rozsypujące się pojedyncze puzzle w programie motion-graphics lub w dwuwymiarowej grze webowej",
+        "Celowo rozsuwasz elementy na arkuszu, aby wycinać intarsję z indywidualną kompensacją rzazu sztuka po sztuce"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Jak sprawdzić, czy plik SVG puzzli ma faktycznie pojedyncze cięcie?",
+        "answer": "Otwórz plik SVG w JigsawDesigner (lub dowolnym edytorze wektorowym), przełącz się na Point Edit albo panel Warstwy i kliknij jedną wewnętrzną wypustkę. Jeśli po przesunięciu lub ukryciu tej ścieżki pod spodem widać puste tło zamiast drugiej identycznej linii, szew jest pojedynczy."
+      },
+      {
+        "question": "Czy funkcja „Remove Overlapping Lines” w LightBurn naprawia nałożone krzywe Bezier zamkniętych elementów?",
+        "answer": "Usuwanie nakładających się linii w LightBurn działa pewnie na identycznych prostych odcinkach, lecz przeciwstawne krzywe sześcienne Bezier o odwróconym kierunku punktów lub minimalnych różnicach zaokrągleń zmiennoprzecinkowych często omijają deduplikację i nadal są cięte podwójnie. Start z prawdziwą geometrią pojedynczego cięcia całkowicie eliminuje to ryzyko."
+      },
+      {
+        "question": "Czy mogę od razu za darmo przetestować plik SVG pojedynczego cięcia na swoim laserze?",
+        "answer": "Tak. Odwiedź stronę Darmowe szablony SVG, aby pobrać bez rejestracji kartę kalibracji rzazu lasera 2×2 (60 × 60 mm), sześciokąt 36 elementów oraz puste szablony 12–100 elementów z pojedynczym cięciem."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Poradnik szyjek i rzazu dla drewna oraz akrylu",
+        "description": "Liczbowe tabele szerokości szyjek i rozmiarów elementów dla drewna, akrylu i tektury 2–6 mm."
+      },
+      {
+        "href": "/laser-cut-jigsaw-puzzle-svg",
+        "title": "Obieg pracy SVG przy cięciu laserowym puzzli",
+        "description": "Kompletna kontrola przed cięciem od JigsawDesigner do LightBurn, xTool i Glowforge."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Darmowe szablony SVG z pojedynczym cięciem",
+        "description": "Pobierz 8 geometrycznych szablonów SVG i 4 eksporty z JigsawDesigner 1.6.0."
+      }
+    ],
+    "labels": {
+      "home": "Strona główna",
+      "help": "Centrum pomocy",
+      "contents": "Na tej stronie",
+      "breadcrumbs": "Ścieżka nawigacji",
+      "highlights": "Najważniejsze wnioski",
+      "faq": "Najczęściej zadawane pytania",
+      "related": "Zobacz również",
+      "ctaTitle": "Generuj czyste szablony puzzli SVG z pojedynczym cięciem na Macu, iPadzie i iPhonie",
+      "ctaDescription": "Pobierz JigsawDesigner z App Store. Wypróbuj 5 darmowych generowań; przejdź na Premium, aby odblokować generowanie bez limitu i eksport SVG.",
+      "ctaLabel": "Zobacz w App Store"
+    }
+  },
+  "shaped-silhouette-jigsaw-puzzle-maker": {
+    "slug": "shaped-silhouette-jigsaw-puzzle-maker",
+    "schemaType": "Article",
+    "title": "Generator puzzli o niestandardowych kształtach: zwierzęta, serca, koła i logo",
+    "seoTitle": "Puzzle o własnych kształtach — sylwetki i obrysy SVG",
+    "seoDescription": "Twórz linie cięcia puzzli SVG wewnątrz sylwetek zwierząt, serc, kół, sześciokątów i znaków logo na Macu, iPadzie oraz iPhonie w JigsawDesigner.",
+    "eyebrow": "Projektowanie puzzli nieprostokątnych",
+    "intro": "Większość internetowych skryptów zamyka każdy projekt w zwykłym prostokącie. Natywny silnik C++ w JigsawDesigner dzieli dowolne zamknięte sylwetki wektorowe — zwierzęta, motywy roślinne, serca, sześciokąty, maskotki i znaki marek — na edytowalne linie cięcia SVG.",
+    "directAnswer": {
+      "label": "Szybka odpowiedź",
+      "text": "Aby stworzyć nieprostokątne puzzle kształtowe SVG, narysuj lub zaimportuj pojedynczy zamknięty kontur wektorowy (np. sylwetkę zwierzęcia, serce, koło lub emblemat) do JigsawDesigner 1.6.0 na Macu, iPadzie lub iPhonie. Dobierz Grid Size, Target Piece Count i Minimum Slot Distance tak, aby wąskie końcówki pozostały wytrzymałe, wygeneruj linie cięcia i popraw ostre narożniki obwodu w Point Edit przed eksportem SVG."
+    },
+    "leadImage": {
+      "src": "/guide/generation-after-v1.webp",
+      "alt": "Przestrzeń robocza JigsawDesigner 1.6.0 z wygenerowanymi liniami cięcia puzzli wewnątrz niestandardowego konturu smoka",
+      "caption": "Generuj zazębiające się linie cięcia SVG bezpośrednio wewnątrz złożonych sylwetek organicznych i dopracowuj każdy węzeł na płótnie."
+    },
+    "highlights": [
+      "Działa z dowolnym pojedynczym zamkniętym konturem SVG — kołami, sercami, sześciokątami, zwierzętami, mapami czy znakami logo",
+      "Rysowanie obrysów bezpośrednio narzędziami Bezier, Pencil (z obsługą Apple Pencil), Okrąg, Prostokąt lub Wielokąt",
+      "Wynik zwracany jako edytowalna grupa w Warstwach, dzięki czemu styki z krawędzią poprawisz przy zoomie do 3200%",
+      "Zapis głównych sylwetek w pakietach .jigsawproject do szybkiego wypuszczania edycji 24, 48 i 100 elementów"
+    ],
+    "sections": [
+      {
+        "id": "contour-geometry-rules",
+        "title": "Jak przygotować kontury zwierząt, serc i logo, aby elementy brzegowe były mocne",
+        "paragraphs": [
+          "Nieregularne sylwetki wprowadzają dwa wyzwania geometryczne nieobecne w prostokątnych planszach: wąskie wypustki kształtu (skrzydła smoka, uszy królika, szeryfy liter) oraz strome skośne łuki, gdzie linia siatki mogłaby przeciąć obrys pod kruchym kątem 20 stopni.",
+          "Przed kliknięciem Generate porównaj najwęższe przewężenie sylwetki z docelową szerokością elementu. Wygładzenie poszarpanych mikrowęzłów po automatycznej wektoryzacji oraz zablokowanie wewnętrznych detali grawerowanych na osobnej warstwie referencyjnej gwarantuje, że generator otrzyma jeden czysty zamknięty obrys zewnętrzny."
+        ],
+        "specTable": {
+          "caption": "Przygotowanie konturu sylwetki i dobór parametrów",
+          "headers": [
+            "Typ sylwetki",
+            "Główne ryzyko geometryczne",
+            "Zalecane ustawienie parametrów",
+            "Kontrola Point Edit po wygenerowaniu"
+          ],
+          "rows": [
+            [
+              "Koło / okrągły medalion",
+              "Płytkie łukowe skrawki przy górnym i dolnym biegunie",
+              "Umiarkowany Grid Size + wyważony Min Slot Distance",
+              "Upewnij się, że skrajne szwy spotykają łuk pod kątem 75°–90°"
+            ],
+            [
+              "Serce / liść botaniczny",
+              "Górne wcięcie oraz ostry dolny czubek",
+              "Ustaw siatkę lub liczbę elementów tak, by czubek tworzył jeden pełny puzel",
+              "Sprawdź okolicę górnego wcięcia przy powiększeniu 800%+"
+            ],
+            [
+              "Sylwetka zwierzęcia / maskotki",
+              "Wąskie uszy, ogony, łapy lub poroże",
+              "Zachowaj szerokość detalu >= 1,2× szerokości elementu lub poszerz kontur",
+              "Usuń lub połącz drobny szew odcinający sam czubek kończyny"
+            ],
+            [
+              "Sześciokąt / geometryczna tarcza",
+              "Sześć wierzchołków 120° i skośne proste boki",
+              "Dopasuj Grid Size do rozpiętości boków; zwiększ Min Slot Distance",
+              "Sprawdź, czy żadna szyjka wypustki nie wchodzi w sam wierzchołek"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Pobierz kontur Serca, Koło 9 el., Sześciokąt 36 el. oraz Smoka w SVG"
+          }
+        ]
+      },
+      {
+        "id": "refine-perimeter-intersections",
+        "title": "Dopracowanie punktów styku z zakrzywionym obrysem w trybie Point Edit",
+        "paragraphs": [
+          "To, co odróżnia dopracowane puzzle wycinane laserowo od surowego zrzutu ze skryptu, to sposób, w jaki wewnętrzne linie lądują na rzeźbionym obrysie zewnętrznym. Ponieważ JigsawDesigner nie blokuje wygenerowanych ścieżek, pół minuty w trybie Point Edit wystarczy, by przesunąć punkt styku o kilka milimetrów od ciasnego zakrętu lub wygładzić styczną Bezier, nadając każdemu elementowi brzegowemu trwałość."
+        ],
+        "bullets": [
+          "Zachowaj zablokowaną kopię oryginalnej nienaruszonej warstwy sylwetki wewnątrz pliku .jigsawproject.",
+          "Łącz organiczne sylwetki z własnymi otwartymi profilami łączeń (np. krzywą Liść), tworząc spójne tematycznie zestawy.",
+          "Przetestuj wąskie końcówki sylwetki na skrawku materiału, aby upewnić się, że nic nie pęka przy wyjmowaniu."
+        ],
+        "image": {
+          "src": "/device-ipad-vector-editing-v1-6.webp",
+          "alt": "JigsawDesigner działający natywnie na iPadzie podczas edycji niestandardowych krzywych puzzli i warstw",
+          "caption": "Szkicuj lub importuj własne sylwetki na iPadzie lub Macu, generuj linie cięcia i koryguj węzły przy obrysie."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Możliwości i uczciwe granice przy puzzlach kształtowych",
+      "bestFitTitle": "JigsawDesigner sprawdza się świetnie przy",
+      "bestFitItems": [
+        "Generowaniu edytowalnych szwów SVG wewnątrz pojedynczych zamkniętych konturów nieprostokątnych (zwierzęta, serca, koła, odznaki)",
+        "Łączeniu niestandardowych sylwetek z własnymi otwartymi profilami wypustek Bezier na Macu, iPadzie i iPhonie",
+        "Ręcznym dopracowaniu w Point Edit miejsc, w których linie wewnętrzne przecinają złożone łuki"
+      ],
+      "otherFitTitle": "Aktualne granice zakresu, o których warto wiedzieć",
+      "otherFitItems": [
+        "Automatyczne wstawianie figuralnych elementów Whimsy wewnątrz siatki nie jest zautomatyzowane — własne kontury wewnętrzne rysuje się lub umieszcza ręcznie",
+        "Kontury z otwartymi przerwami muszą zostać domknięte w jedną ciągłą ścieżkę zewnętrzną przed uruchomieniem generatora"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Czy mogę zaimportować sylwetkę zwierzęcia lub logo SVG z Illustratora, Affinity albo Inkscape?",
+        "answer": "Tak. Wyeksportuj lub zapisz zewnętrzną sylwetkę jako jedną zamkniętą ścieżkę SVG, zaimportuj ją do JigsawDesigner 1.6.0 na Macu, iPadzie lub iPhonie, zaznacz zamknięty kontur i wygeneruj wewnątrz edytowalne linie cięcia."
+      },
+      {
+        "question": "Dlaczego zaimportowana sylwetka nie wygenerowała linii cięcia?",
+        "answer": "Sprawdź panel Warstwy i przybliż końce ścieżek w Point Edit: najczęstszą przyczyną jest otwarty kontur złożony z kilku niepołączonych odcinków albo ścieżka złożona zawierająca przypadkowe wewnętrzne wyspy. Najpierw połącz lub uprość obrys zewnętrzny do jednej zamkniętej ścieżki."
+      },
+      {
+        "question": "Czy mogę pobrać gotowe przykłady puzzli kształtowych do obejrzenia?",
+        "answer": "Tak. Na stronie Darmowe szablony SVG znajdziesz rzeczywiste linie cięcia Smoka i Owocu wyeksportowane z JigsawDesigner 1.6.0, a także Koło 9 elementów, Sześciokąt 36 elementów i zamknięty kontur startowy Serca."
+      }
+    ],
+    "related": [
+      {
+        "href": "/jigsaw-puzzle-generator",
+        "title": "Generator puzzli SVG",
+        "description": "Przegląd natywnego silnika C++ i strojenia parametrów generowania."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Własne szablony łączeń Bezier",
+        "description": "Połącz sylwetki kształtowe z organicznymi lub szerokoszyjkowymi profilami wypustek."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Darmowe kształtowe i siatkowe szablony SVG",
+        "description": "Pobierz szablony Smoka, Owocu, Sześciokąta, Koła oraz Serca w formacie SVG."
+      }
+    ],
+    "labels": {
+      "home": "Strona główna",
+      "help": "Centrum pomocy",
+      "contents": "Na tej stronie",
+      "breadcrumbs": "Ścieżka nawigacji",
+      "highlights": "Kluczowe możliwości",
+      "faq": "Najczęściej zadawane pytania",
+      "related": "Zobacz również",
+      "ctaTitle": "Zamień dowolną zamkniętą sylwetkę SVG we własne puzzle",
+      "ctaDescription": "Pobierz JigsawDesigner na Maca, iPada lub iPhona. Zawiera 5 darmowych generowań; Premium odblokowuje generowanie bez limitu i eksport SVG.",
+      "ctaLabel": "Zobacz w App Store"
+    }
+  },
+  "wooden-acrylic-puzzle-tab-kerf-guide": {
+    "slug": "wooden-acrylic-puzzle-tab-kerf-guide",
+    "schemaType": "Article",
+    "title": "Tabele referencyjne szyjek wypustek, rozmiaru elementów i rzazu lasera dla drewna i akrylu",
+    "seoTitle": "Puzzle z drewna i akrylu: tabele szyjek i rzazu",
+    "seoDescription": "Praktyczne tabele w milimetrach dla puzzli wycinanych laserowo z drewna, sklejki, MDF, akrylu i tektury: minimalna szerokość elementu, szyjka wypustki, rzaz i test 2×2.",
+    "eyebrow": "Poradnik materiałowy i geometryczny",
+    "intro": "Profil wypustki, który świetnie trzyma w laminowanej tekturze 2 mm, pęknie wzdłuż słojów w sklejce brzozowej 5 mm albo ukruszy wylewany akryl 3 mm. Skorzystaj z poniższych tabel milimetrowych, aby dobrać siatkę elementów i własne szablony łączeń przed rozkrojem pełnych płyt.",
+    "directAnswer": {
+      "label": "Zasada doboru pod materiał",
+      "text": "Utrzymuj najwęższą szyjkę wypustki na poziomie co najmniej 1,0×–1,3× grubości materiału — i nigdy węższą niż 2,8–3,5 mm w sklejce 3 mm oraz 4,0–5,0 mm w drewnie 4–6 mm i wylewanym akrylu. Typowy rzaz lasera CO2/diodowego usuwa 0,08–0,22 mm na pojedynczym szwie; zawsze potwierdź spasowanie na próbce 2×2 (60 × 60 mm) z identyczną taśmą maskującą i klejem przed cięciem całej planszy."
+    },
+    "leadImage": {
+      "src": "/template_editor-v1-6.webp",
+      "alt": "Edytor szablonów w JigsawDesigner 1.6.0 podczas regulacji otwartych uchwytów Bezier w celu poszerzenia szyjki wypustki",
+      "caption": "Modeluj szerokie szyjki do drewna lub wyraziste główki do cienkiej tektury w Edytorze szablonów JigsawDesigner i zapisuj je jako wielorazowe pliki SVG."
+    },
+    "highlights": [
+      "Milimetrowa tabela szerokości szyjek i minimalnych rozmiarów elementów dla 6 popularnych materiałów laserowych",
+      "Przejrzyste wyjaśnienie wpływu pojedynczego rzazu na odczuwalną ciasność składania puzzli",
+      "60-sekundowy protokół kalibracji 2×2 z wykorzystaniem darmowej karty testowej 60 × 60 mm SVG",
+      "Wielorazowe otwarte profile łączeń Bezier przenośne między Makiem, iPadem i iPhonem"
+    ],
+    "sections": [
+      {
+        "id": "material-tab-neck-matrix",
+        "title": "Zalecany rozmiar elementu, szerokość szyjki wypustki i rzaz lasera według materiału",
+        "paragraphs": [
+          "Kierunkowość włókien drewna oraz kruchość akrylu wyznaczają bezpieczną dolną granicę wielkości komórek siatki. Sklejka i lita lipa łatwo pękają, gdy wąska szyjka biegnie równolegle do słojów zewnętrznego forniru, natomiast wylewany akryl nie ma słojów, ale pęka w ostrych kątach wewnętrznych przy zbyt gwałtownie zaciśniętych krzywych Bezier.",
+          "Skorzystaj z poniższej tabeli inżynierskiej, aby dopasować grubość podłoża do bezpiecznej szerokości elementu oraz wymiarów szyjki w JigsawDesigner."
+        ],
+        "specTable": {
+          "caption": "Tabela referencyjna materiałów, szerokości elementów i minimalnej szyjki wypustki dla puzzli laserowych",
+          "headers": [
+            "Materiał i grubość",
+            "Typowy rzaz pojedynczego cięcia",
+            "Zalecana szerokość elementu",
+            "Minimalna bezpieczna szyjka"
+          ],
+          "rows": [
+            [
+              "1,8–2,2 mm laminowana tektura / szara tektura",
+              "0,08–0,14 mm",
+              "18–28 mm (klasyczne stołowe)",
+              "2,4–3,2 mm (18%–22% krawędzi)"
+            ],
+            [
+              "3,0 mm sklejka laserowa lipowa / brzozowa",
+              "0,11–0,18 mm",
+              "24–38 mm",
+              "3,2–4,5 mm (20%–25% krawędzi)"
+            ],
+            [
+              "3,0 mm gęsty MDF / płyta HDF",
+              "0,12–0,20 mm",
+              "22–35 mm",
+              "3,0–4,2 mm (izotropowy, brak pękania wzdłuż słojów)"
+            ],
+            [
+              "4,0–5,0 mm sklejka fornirowana drewnem liściastym",
+              "0,15–0,24 mm",
+              "32–50 mm",
+              "4,5–6,5 mm (szeroka zaokrąglona szyjka)"
+            ],
+            [
+              "6,0 mm grube drewno dla dzieci / edycje pamiątkowe",
+              "0,18–0,28 mm",
+              "45–75 mm (duże bryłowe elementy)",
+              "6,5–9,0 mm (łagodny profil zaczepu)"
+            ],
+            [
+              "3,0 mm wylewany akryl (w folii / taśmie)",
+              "0,10–0,18 mm (gładka stopiona krawędź)",
+              "28–45 mm",
+              "4,0–5,5 mm (płynne łuki, zero ostrych załamań)"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "two-by-two-kerf-calibration",
+        "title": "Jak skalibrować spasowanie w 60 sekund za pomocą próbki testowej 2×2",
+        "paragraphs": [
+          "Na współdzielonym pojedynczym szwie puzzli włączenie standardowego „zewnętrznego offsetu rzazu” w programie lasera nie pomaga — przesunięcie jednej wspólnej ścieżki w lewo poszerza element A dokładnie kosztem zwężenia elementu B! Spasowanie przy pojedynczym cięciu zależy od utrzymania wąskiego rzazu wiązki (dokładna ogniskowa, czysta optyka, jeden sprawny przebieg przy właściwej prędkości i mocy) oraz dobrze wyprofilowanego rozszerzenia główki Bezier.",
+          "Pobierz naszą darmową Kartę testową kalibracji rzazu lasera 2×2 (`60 × 60 mm`) w SVG (albo wytnij narożnik 4 elementów ze swojego pliku `.jigsawproject`), wytnij ją na skrawku docelowej zamaskowanej płyty i sprawdź trzy cechy fizyczne: swobodne wypadanie elementów bez wybijania, brak brunatnych podpaleń pod taśmą maskującą oraz odporność szyjki pracującej w poprzek włókien."
+        ],
+        "bullets": [
+          "Zawsze testuj z już naklejoną papierową taśmą transferową lub laminatem wydruku UV — powłoki zmieniają ogniskowanie i szerokość rzazu.",
+          "Przy wylewanym akrylu stosuj umiarkowany nadmuch powietrza oraz gładkie, szerokie promienie uchwytów Bezier w Edytorze szablonów, aby zapobiec mikropęknięciom naprężeniowym.",
+          "Zapisz osobne nazwane szablony łączeń (`3mm-Brzoza-Klasyczny.svg`, `5mm-Dzieciece-SzerokaSzyjka.svg`, `3mm-Akryl-Gladki.svg`) w JigsawDesigner."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Pobierz darmową kartę testową rzazu lasera 2×2 (60 × 60 mm) SVG"
+          },
+          {
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Oblicz liczbę elementów i fizyczne wymiary planszy"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Kiedy korygować geometrię w JigsawDesigner, a kiedy ustawienia CAM lasera",
+      "bestFitTitle": "Skoryguj w JigsawDesigner, gdy",
+      "bestFitItems": [
+        "Szyjki wypustek łamią się wzdłuż słojów lub kruszą akryl → poszerz krzywą szyjki w Edytorze szablonów lub zwiększ Grid Size",
+        "Wypustki podchodzą zbyt blisko narożników → zwiększ Minimum Slot Distance w parametrach projektu",
+        "Potrzebujesz odmiennego kształtu zaczepów dla brzozy 3 mm i grubych tabliczek dziecięcych 6 mm"
+      ],
+      "otherFitTitle": "Skoryguj w LightBurn / xTool / Glowforge, gdy",
+      "otherFitItems": [
+        "Szczeliny są szerokie i mocno zwęglone → sprawdź ostrość soczewki, zwiększ prędkość posuwu, unikaj wolnych wielokrotnych przejść i skontroluj nadmuch",
+        "Odbicia od stołu plastra miodu brudzą spód surowego drewna → unieś materiał na dystansach lub naklej papierową taśmę maskującą"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Czy należy włączać Kerf Offset w LightBurn dla szablonu puzzli SVG z pojedynczym cięciem?",
+        "answer": "Nie — na współdzielonej pojedynczej linii wewnętrznej odsunięcie ścieżki przesuwa ją w głąb jednego elementu kosztem sąsiedniego, zamiast kompensować obie strony. Ciaśniejsze spasowanie przy pojedynczym cięciu uzyskasz przez precyzyjne ustawienie ogniskowej, dobór soczewki o mniejszej plamce oraz zaprojektowanie wyraźniejszego rozszerzenia główki w Edytorze szablonów JigsawDesigner."
+      },
+      {
+        "question": "Jakie drewno najlepiej nadaje się do puzzli wycinanych laserowo?",
+        "answer": "Najrówniej tnie się sklejka lipowa klasy laserowej 3 mm, bezpustkowa sklejka brzozowa klejona klejem wewnętrznym przyjaznym dla lasera (ciemny klej fenolowy/wodoodporny mocno się zwęgla) oraz gęsty MDF/HDF bez pustek klejowych."
+      },
+      {
+        "question": "Dlaczego wypustki puzzli z akrylu pękają łatwiej niż drewniane?",
+        "answer": "Akryl wylewany i ekstrudowany jest wrażliwy na działanie karbu: każde ostre załamanie lub przewężona szyjka skupia naprężenia zginające przy wciskaniu elementów. Stosuj gładkie łuki sześcienne Bezier o dużym promieniu i szyjkę co najmniej 4,0–5,5 mm dla akrylu 3 mm."
+      }
+    ],
+    "related": [
+      {
+        "href": "/single-cut-laser-jigsaw-svg-guide",
+        "title": "Poradnik SVG z pojedynczym cięciem",
+        "description": "Dlaczego współdzielone wewnętrzne ścieżki Bezier tną czyściej i szybciej niż zamknięte wielokąty."
+      },
+      {
+        "href": "/custom-jigsaw-puzzle-template",
+        "title": "Własne otwarte szablony łączeń",
+        "description": "Buduj i zapisuj dopasowane do materiału profile wypustek Bezier na Macu, iPadzie i iPhonie."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Darmowy test rzazu 2×2 i puste szablony SVG",
+        "description": "Pobierz kartę kalibracyjną 2×2 (60 × 60 mm) oraz szablony 12–100 elementów."
+      }
+    ],
+    "labels": {
+      "home": "Strona główna",
+      "help": "Centrum pomocy",
+      "contents": "Na tej stronie",
+      "breadcrumbs": "Ścieżka nawigacji",
+      "highlights": "Najważniejsze parametry",
+      "faq": "Najczęściej zadawane pytania",
+      "related": "Zobacz również",
+      "ctaTitle": "Projektuj dopasowane do materiału profile łączeń puzzli na urządzeniach Apple",
+      "ctaDescription": "Pobierz JigsawDesigner na Maca, iPada lub iPhona. Zawiera 5 darmowych generowań; Premium odblokowuje generowanie bez limitu i eksport SVG.",
+      "ctaLabel": "Zobacz w App Store"
+    }
+  },
+  "jigsawdesigner-vs-online-puzzle-generators": {
+    "slug": "jigsawdesigner-vs-online-puzzle-generators",
+    "schemaType": "Article",
+    "title": "JigsawDesigner a darmowe generatory puzzli SVG online w przeglądarce: porównanie techniczne",
+    "seoTitle": "JigsawDesigner vs generatory puzzli SVG online w przeglądarce",
+    "seoDescription": "Porównaj natywną aplikację JigsawDesigner (Mac, iPad i iPhone) z darmowymi generatorami puzzli SVG w przeglądarce oraz wtyczkami desktopowymi w 7 kryteriach.",
+    "eyebrow": "Porównanie narzędzi",
+    "intro": "Darmowe jednostronicowe skrypty webowe wystarczają, gdy raz w roku potrzebujesz prostej prostokątnej siatki. Poniżej znajdziesz rzeczowe porównanie inżynierskie pokazujące, gdzie kończą się możliwości skryptów przeglądarkowych — a co otwiera przed twórcami, nauczycielami i pracowniami natywny warsztat wektorowy.",
+    "directAnswer": {
+      "label": "Podsumowanie porównania",
+      "text": "Przeglądarkowe generatory puzzli SVG sprawdzają się przy błyskawicznym pobraniu prostokątnej siatki wiersze × kolumny ze stałym wzorem wypustek, lecz nie oferują generowania w nieprostokątnych sylwetkach, rysowania własnych profili Bezier, edycji węzłów po wygenerowaniu ani zapisu projektu. JigsawDesigner 1.6.0 to natywna aplikacja na Maca, iPada i iPhona łącząca silnik C++ dla dowolnych obrysów z edytorem wektorowym SVG o zoomie 3200%, Warstwami, Point Edit i pakietami .jigsawproject (5 darmowych generowań na start; Premium $12.99/mies. lub $99.99/rok)."
+    },
+    "leadImage": {
+      "src": "/device-mac-svg-workspace-v1-6.webp",
+      "alt": "Natywne środowisko pracy SVG w JigsawDesigner 1.6.0 na macOS z panelem Warstwy, Inspektorem i sterowaniem liniami cięcia",
+      "caption": "Natywne środowisko wektorowe macOS, iPadOS i iOS łączące generowanie puzzli, własne szablony łączeń i korektę Point Edit."
+    },
+    "highlights": [
+      "Dowolne zamknięte sylwetki SVG (zwierzęta, logo, serca, sześciokąty) zamiast wyłącznie prostokątnych formularzy www",
+      "Edytor otwartych profili łączeń Bezier zamiast sztywnych suwaków losowego odchylenia matematycznego",
+      "Panel Warstwy + edycja węzłów Point Edit przy zoomie 3200% bezpośrednio po wygenerowaniu w tej samej aplikacji",
+      "Natywna praca offline na Macu, iPadzie i iPhonie z wielorazowymi archiwami .jigsawproject"
+    ],
+    "sections": [
+      {
+        "id": "seven-point-comparison-table",
+        "title": "Porównanie bezpośrednie: JigsawDesigner vs skrypty przeglądarkowe SVG vs wtyczki do programów desktopowych",
+        "paragraphs": [
+          "Twórcy szukający narzędzia do linii cięcia puzzli porównują zazwyczaj trzy opcje: darmowe skrypty SVG na stronach www (np. prostokątne generatory JavaScript w stylu Draradech), wtyczki do ogólnych programów wektorowych (skrypty do Inkscape lub Illustratora) oraz dedykowany natywny edytor puzzli, taki jak JigsawDesigner.",
+          "Poniższa tabela zestawia wszystkie trzy podejścia w siedmiu obszarach kluczowych w codziennym cięciu laserowym i przygotowaniu wykrojników."
+        ],
+        "specTable": {
+          "caption": "Porównanie 3 obiegów pracy: JigsawDesigner 1.6.0 vs darmowe skrypty www vs wtyczki desktopowe",
+          "headers": [
+            "Możliwość",
+            "JigsawDesigner 1.6.0 (Mac / iPad / iPhone)",
+            "Darmowe skrypty SVG w przeglądarce",
+            "Wtyczki / skrypty programów desktopowych"
+          ],
+          "rows": [
+            [
+              "Kształt obrysu zewnętrznego",
+              "Dowolna zamknięta sylwetka SVG (zwierzęta, serca, logo, koła, wielokąty, prostokąty)",
+              "Wyłącznie prostokąty (sporadycznie stałe koło)",
+              "Zwykle prostokątna siatka; kształty wymagają ręcznego przycinania Boole'a"
+            ],
+            [
+              "Własny kształt wypustki / łączenia",
+              "Wizualny Edytor otwartych profili Bezier z importem i eksportem SVG",
+              "Stały wzór klasycznej główki z suwakami losowości i wielkości",
+              "Zaszyte parametry skryptu; inaczej ręczne przerysowanie krawędzi"
+            ],
+            [
+              "Edycja węzłów po wygenerowaniu",
+              "Wbudowany Point Edit, Warstwy, transformacje liczbowe i zoom 1%–3200%",
+              "Brak — natychmiast pobiera statyczny plik",
+              "Edycja w programie macierzystym na komputerze (brak natywnej pracy na iPadzie/iPhonie)"
+            ],
+            [
+              "Współdzielone szwy pojedynczego cięcia",
+              "Tak — czysta edytowalna grupa wektorowych linii cięcia",
+              "Różnie (część daje pojedyncze cięcie, część zamknięte pętle elementów)",
+              "Zależy od stanu utrzymania zewnętrznego skryptu"
+            ],
+            [
+              "Archiwum rewizji projektu",
+              "Samodzielne pliki .jigsawproject zachowujące warstwy i osadzone obrazy SVG",
+              "Brak zapisu stanu projektu po zamknięciu karty przeglądarki",
+              "Plik dokumentu programu macierzystego"
+            ],
+            [
+              "Urządzenia i praca offline",
+              "Natywnie offline na macOS, iPadOS (Apple Pencil) oraz iOS",
+              "Dowolna przeglądarka (wymaga wczytania strony; obsługa pod mysz)",
+              "Wyłącznie komputerowe systemy operacyjne"
+            ],
+            [
+              "Cennik",
+              "Darmowe pobranie z 5 generowaniami; Premium $12.99/mies. lub $99.99/rok",
+              "Darmowe",
+              "Darmowa wtyczka lub płatna subskrypcja pakietu graficznego"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "when-to-upgrade-from-web-scripts",
+        "title": "Dlaczego edycja Point Edit po generowaniu oszczędza godziny przy realnych zleceniach",
+        "paragraphs": [
+          "Nawet w prostej układance automatyczna siatka potrafi czasem poprowadzić wypustkę dokładnie przez oko fotografowanej osoby, wejść w literę logotypu marki lub ścisnąć brzegowy element przy zakrzywionym konturze. Przy statycznym pliku z przeglądarki poprawienie dwóch szwów oznacza import surowego SVG do innego programu wektorowego, szukanie nieopisanych ścieżek złożonych i ręczne rozcinanie punktów Bezier.",
+          "W JigsawDesigner generowanie i edycja wektorowa odbywają się na jednym płótnie: włączasz podgląd warstwy z grafiką referencyjną, przesuwasz lub modelujesz kłopotliwy szew w trybie Point Edit, zapisujesz archiwum `.jigsawproject` i eksportujesz gotowy plik SVG."
+        ],
+        "bullets": [
+          "Potrzebujesz darmowej siatki prostokątnej lub sześciokątnej od zaraz? Pobierz 8 sprawdzonych plików SVG pojedynczego cięcia w bibliotece Darmowe szablony SVG.",
+          "Przetestuj natywny silnik C++ JigsawDesigner na własnych konturach SVG dzięki 5 darmowym generowaniom dostępnym po pobraniu z App Store."
+        ],
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Pobierz darmowe puste szablony SVG z pojedynczym cięciem i kartę rzazu 2×2"
+          },
+          {
+            "href": "/svg-puzzle-editor",
+            "label": "Poznaj wbudowany edytor wektorowy SVG w JigsawDesigner"
+          }
+        ]
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Uczciwa rekomendacja: dobierz właściwe narzędzie do projektu",
+      "bestFitTitle": "Wybierz JigsawDesigner, gdy",
+      "bestFitItems": [
+        "Pracujesz na Macu, iPadzie lub iPhonie i tworzysz puzzle o własnych kształtach, autorskie wypustki lub linie produktów w wielu rozmiarach",
+        "Chcesz podłożyć grafikę referencyjną w Warstwach i precyzyjnie skorygować pojedyncze węzły Bezier przed cięciem",
+        "Cenisz natywną wydajność offline oraz samodzielne archiwa rewizji .jigsawproject"
+      ],
+      "otherFitTitle": "Darmowy skrypt w przeglądarce (lub nasza biblioteka SVG) wystarczy, gdy",
+      "otherFitItems": [
+        "Potrzebujesz dziś jednej standardowej prostokątnej siatki 12, 24, 48 lub 100 elementów (nasze pobierzesz za darmo bez rejestracji)",
+        "Pracujesz wyłącznie na systemie Windows lub Linux bez dostępu do Maca, iPada czy iPhona"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Czy mogę wypróbować JigsawDesigner na własnym kształcie SVG przed zakupem?",
+        "answer": "Tak. Pobierz JigsawDesigner z App Store na Maca, iPada lub iPhona — aplikacja zawiera 5 darmowych generowań puzzli, dzięki którym zaimportujesz własny zamknięty kontur SVG, przetestujesz własne szablony łączeń i sprawdzisz edytowalne linie cięcia na płótnie przed wyborem subskrypcji Premium odblokowującej nielimitowane generowanie i eksport SVG."
+      },
+      {
+        "question": "Czy JigsawDesigner działa na systemach Windows lub Android?",
+        "answer": "JigsawDesigner jest tworzony natywnie dla platform Apple (Mac, iPad i iPhone). Użytkownicy systemów Windows i Linux mogą bezpłatnie pobrać i wykorzystać wszystkie 12 plików SVG z naszej strony Darmowe szablony SVG w programach LightBurn, Inkscape lub dowolnym oprogramowaniu tnącym."
+      },
+      {
+        "question": "Czy JigsawDesigner potrafi otwierać i edytować pliki SVG utworzone w generatorach online?",
+        "answer": "Tak. Możesz zaimportować wektorowe pliki SVG do JigsawDesigner 1.6.0, przejrzeć ścieżki w panelu Warstwy, poprawić węzły narzędziem Point Edit i wyeksportować zaktualizowaną geometrię SVG."
+      }
+    ],
+    "related": [
+      {
+        "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+        "title": "Generator puzzli kształtowych",
+        "description": "Zobacz, jak sylwetki zwierząt, serc i logo zamieniają się w zazębiające się puzzle."
+      },
+      {
+        "href": "/svg-puzzle-editor",
+        "title": "Natywny edytor puzzli SVG na Apple",
+        "description": "Sprawdź panel Warstwy, narzędzia Bezier, Point Edit oraz powiększenie do 3200%."
+      },
+      {
+        "href": "/pricing",
+        "title": "Plany JigsawDesigner i wersja próbna",
+        "description": "Sprawdź 5 darmowych generowań oraz szczegóły subskrypcji Premium w App Store."
+      }
+    ],
+    "labels": {
+      "home": "Strona główna",
+      "help": "Centrum pomocy",
+      "contents": "Na tej stronie",
+      "breadcrumbs": "Ścieżka nawigacji",
+      "highlights": "Kluczowe różnice",
+      "faq": "Najczęściej zadawane pytania",
+      "related": "Zobacz również",
+      "ctaTitle": "Wypróbuj 5 darmowych generowań puzzli na Macu, iPadzie lub iPhonie",
+      "ctaDescription": "Pobierz JigsawDesigner z App Store. Aktualne ceny i dostępność są widoczne w Twoim sklepie App Store.",
+      "ctaLabel": "Zobacz w App Store"
+    }
+  },
+  "puzzle-piece-count-grid-size-calculator-guide": {
+    "slug": "puzzle-piece-count-grid-size-calculator-guide",
+    "schemaType": "Article",
+    "title": "Liczba elementów puzzli, siatka wiersze × kolumny i wymiary planszy — tabele referencyjne",
+    "seoTitle": "Liczba elementów puzzli, siatka i wymiary planszy",
+    "seoDescription": "Tabele dopasowujące liczbę elementów puzzli (od 12 do 500) do siatek wiersze × kolumny, gotowych wymiarów planszy w milimetrach oraz bezpiecznej szerokości elementów.",
+    "eyebrow": "Wymiarowanie i siatki podziału",
+    "intro": "Dlaczego tak wiele pudełek z napisem „100 elementów” lub „500 elementów” zawiera w rzeczywistości 96, 108 albo 504 puzzle? Ponieważ czyste siatki prostokątne dzielą się na pełne wiersze × kolumny o zbliżonych do kwadratu komórkach. Skorzystaj z tych tabel, aby dobrać dokładne wymiary planszy i parametr Grid Size w JigsawDesigner.",
+    "directAnswer": {
+      "label": "Szybki wzór wymiarowania",
+      "text": "Dla zrównoważonych puzzli celuj w niemal kwadratowe oczka siatki, gdzie szerokość elementu = szerokość planszy ÷ liczba kolumn oraz wysokość elementu = wysokość planszy ÷ liczba wierszy mieszczą się w proporcji od 1:1 do 1,25:1. Zachowaj szerokość pojedynczego elementu >= 40–60 mm dla dzieci i drewna 6 mm, 25–38 mm dla prezentowych puzzli laserowych ze sklejki 3 mm oraz 18–24 mm dla dorosłych układanek 100–500 elementów z tektury."
+    },
+    "leadImage": {
+      "src": "/guide/project-parameters-v1.webp",
+      "alt": "Panel Project Parameters w JigsawDesigner 1.6.0 z suwakami Grid Size, Target Piece Count oraz Minimum/Maximum Slot Distance",
+      "caption": "Dobierz Grid Size, Target Piece Count oraz zakres Minimum/Maximum Slot Distance w inspektorze parametrów projektu JigsawDesigner."
+    },
+    "highlights": [
+      "Dokładna tabela rozkładu kolumny × wiersze od próbek rzazu 4 el. aż po plansze 504-elementowe",
+      "Gotowe wymiary w milimetrach dopasowane do stołów roboczych A4, 300×300 mm, xTool oraz Glowforge",
+      "Bezpieczne progi szerokości elementów chroniące szyjki wypustek w drewnie, akrylu i kartonie",
+      "Współpraca parametrów Target Piece Count i Grid Size na nieregularnych sylwetkach"
+    ],
+    "sections": [
+      {
+        "id": "rectangular-grid-sizing-table",
+        "title": "Standardowe liczby elementów puzzli, układy kolumny × wiersze i wymiary plansz",
+        "paragraphs": [
+          "Projektując pod zdjęcie o proporcjach 3:2, 4:3 lub 1:1, wybór pary kolumn i wierszy o takim samym stosunku boków zapobiega powstawaniu wydłużonych, wąskich puzzli łamiących się w połowie. Dodatkowo sprawdzenie docelowej szerokości i wysokości względem typowych pól roboczych laserów biurkowych (np. `300 × 300 mm`, `320 × 240 mm` lub `490 × 275 mm` w Glowforge) pozwala uniknąć zmniejszania projektu w ostatniej chwili kosztem wytrzymałości szyjek."
+        ],
+        "specTable": {
+          "caption": "Tabela rozkładu siatki puzzli, wymiarów planszy i wielkości pojedynczej komórki",
+          "headers": [
+            "Klasa edycji i dokładna liczba",
+            "Siatka (Kol. × Wiersze)",
+            "Zalecany wymiar planszy (mm)",
+            "Nominalna komórka i zastosowanie"
+          ],
+          "rows": [
+            [
+              "Próbka kalibracji rzazu (4 el.)",
+              "2 × 2 (1:1)",
+              "60 × 60 mm",
+              "30 × 30 mm · 60-sek. test rzazu lasera i szyjek"
+            ],
+            [
+              "Maluchy / grube drewno (12 el.)",
+              "4 × 3 (4:3)",
+              "200 × 150 mm (lub 240 × 180 mm)",
+              "50 × 50 mm · Sklejka 4–6 mm i najmłodsi"
+            ],
+            [
+              "Fotoprezent / edukacja (24 el.)",
+              "6 × 4 (3:2)",
+              "240 × 160 mm (mieści się na A4)",
+              "40 × 40 mm · Upominki z drewna lub akrylu 3–4 mm"
+            ],
+            [
+              "Stołowe na laser A4 (48 el.)",
+              "8 × 6 (4:3)",
+              "320 × 240 mm",
+              "40 × 40 mm · Rodzinne puzzle drewniane"
+            ],
+            [
+              "Średni kwadrat / tacka (64–81 el.)",
+              "8 × 8 lub 9 × 9 (1:1)",
+              "280 × 280 mm",
+              "31–35 mm · Pasuje na stoły diodowe/CO2 300 × 300 mm"
+            ],
+            [
+              "Klasyczny kwadrat 100 (100 el.)",
+              "10 × 10 (1:1)",
+              "300 × 300 mm",
+              "30 × 30 mm · Sklejka brzozowa/lipowa 3 mm lub MDF"
+            ],
+            [
+              "Poziome klasy 100 (96 lub 108 el.)",
+              "12 × 8 (3:2) lub 12 × 9 (4:3)",
+              "360 × 240 mm lub 360 × 270 mm",
+              "30 × 30 mm · Zgodne z fotografią 3:2 i 4:3"
+            ],
+            [
+              "Kolekcjonerskie klasy 250 (252 el.)",
+              "18 × 14 (9:7)",
+              "450 × 350 mm",
+              "25 × 25 mm · Szeroki stół lasera (Glowforge / CO2)"
+            ],
+            [
+              "Wyzwanie klasy 500 (504 el.)",
+              "24 × 21 (8:7) lub 28 × 18 (14:9)",
+              "520 × 455 mm lub 560 × 360 mm",
+              "20–21,6 mm · Cienka tektura 1,8–2,2 mm / precyzyjna optyka CO2"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "href": "/free-puzzle-svg-templates",
+            "label": "Pobierz gotowe szablony SVG: 2×2, 12, 24, sześciokąt 36, 48 i 100 el."
+          }
+        ]
+      },
+      {
+        "id": "irregular-area-piece-estimation",
+        "title": "Szacowanie liczby elementów wewnątrz kół, serc i sylwetek zwierząt",
+        "paragraphs": [
+          "Niestandardowa sylwetka zajmuje tylko część — swój **współczynnik wypełnienia** — zewnętrznego prostokąta obwiedni `Szer. × Wys.`. Koło wypełnia `78,5%` (`π/4`) opisanego kwadratu, sześciokąt foremny `86,6%`, serce około `65%–70%`, a rozłożysta sylwetka smoka lub jelenia z porożem często zaledwie `35%–50%` swojej ramki.",
+          "W JigsawDesigner nie musisz liczyć pola wypełnienia ręcznie: ustaw **Target Piece Count** na oczekiwaną liczbę końcową i dopasuj **Grid Size**, aby utrzymać szerokość komórek odpowiednią dla grubości materiału, a następnie oceń wygenerowaną grupę w panelu Warstwy i w razie potrzeby wygeneruj alternatywną gęstość w kilka chwil."
+        ],
+        "bullets": [
+          "Zmniejszając wyeksportowany plik SVG w programie lasera, podziel minimalną szerokość szyjki wypustki przez ten sam współczynnik skali, aby szyjki nie spadły poniżej 3,0 mm w drewnie 3 mm.",
+          "Duplikuj główny plik .jigsawproject, aby utrzymać warianty 24, 48 i 100 elementów jako czytelnie rozdzielone produkty."
+        ],
+        "image": {
+          "src": "/svg-import-fidelity-v1-6.webp",
+          "alt": "Płótno JigsawDesigner 1.6.0 pokazujące wymiary zaimportowanego obrysu SVG oraz czystą edytowalną strukturę wektorową",
+          "caption": "Sprawdzaj dokładne wymiary obiektów w Inspektorze i porównuj kilka wariantów gęstości wewnątrz jednego pliku .jigsawproject."
+        }
+      }
+    ],
+    "fitGuidance": {
+      "heading": "Dobór gęstości elementów do pola roboczego lasera i odbiorców",
+      "bestFitTitle": "Trzymaj się zakresu 12–100 elementów (komórki 28–50 mm), gdy",
+      "bestFitItems": [
+        "Wycinasz sklejkę 3–6 mm, lipę lub wylewany akryl na biurkowych laserach diodowych albo CO2 40W–60W",
+        "Tworzysz księgi gości weselnych, układanki dziecięce, pomoce dydaktyczne lub butikowe puzzle kształtowe",
+        "Zależy Ci na braku połamanych szyjek oraz szybkim cyklu cięcia rzędu 3–12 minut na planszę"
+      ],
+      "otherFitTitle": "Wejdź na poziom 150–500+ elementów (komórki 18–25 mm), gdy",
+      "otherFitItems": [
+        "Używasz laminowanej szarej tektury 1,8–2,5 mm, gęstego MDF lub cienkiej sklejki z krótkoogniskową soczewką CO2",
+        "Twój stół roboczy swobodnie mieści arkusze 450–600 mm przy wydajnym wyciągu spalin i nadmuchu powietrza"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Dlaczego prostokątne puzzle „500 elementów” mają zazwyczaj 504 elementy?",
+        "answer": "Liczba 500 rozkłada się blisko kwadratu jedynie jako 25 × 20, co narzuca stałą proporcję planszy 5:4. Sąsiednie iloczyny, takie jak 504 (24 × 21 lub 28 × 18) oraz 108 (12 × 9), pasują do popularnych kadrów fotograficznych 4:3 i 3:2, utrzymując niemal kwadratowy kształt pojedynczych puzzli."
+      },
+      {
+        "question": "Jaki jest najmniejszy bezpieczny rozmiar elementu puzzli dla sklejki 3 mm na laserze?",
+        "answer": "W sklejce lipowej lub brzozowej 3 mm utrzymanie nominalnej szerokości elementu na poziomie co najmniej 24–30 mm zapewnia szyjkę wypustki o szerokości ok. 3,2–4,5 mm — wystarczająco mocną, by nie pękała w poprzek włókien zewnętrznego forniru."
+      },
+      {
+        "question": "Czy mogę pobrać gotowe zwymiarowane siatki SVG na 12, 24, 48 i 100 elementów do testu na swoim stole?",
+        "answer": "Tak. Pobierz bezpłatnie wszystkie 8 geometrycznych szablonów SVG z pojedynczym cięciem — w tym 2×2 (60×60 mm), 12 el. (200×150 mm), 24 el. (240×160 mm), sześciokąt 36 el., 48 el. (320×240 mm) i 100 el. (300×300 mm) — na stronie Darmowe szablony SVG."
+      }
+    ],
+    "related": [
+      {
+        "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+        "title": "Tabele szyjek i rzazu dla drewna oraz akrylu",
+        "description": "Dopasuj wybraną szerokość komórki do minimalnej bezpiecznej grubości szyjki dla danego materiału."
+      },
+      {
+        "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
+        "title": "Poradnik cięcia puzzli laserem krok po kroku",
+        "description": "Pełny proces od zamkniętego konturu po próbę 2×2 na skrawku i edycje wielorozmiarowe."
+      },
+      {
+        "href": "/free-puzzle-svg-templates",
+        "title": "Darmowe szablony SVG z pojedynczym cięciem",
+        "description": "Pobierz szablony 2×2, 12, 24, sześciokąt 36, 48 i 100 elementów w SVG."
+      }
+    ],
+    "labels": {
+      "home": "Strona główna",
+      "help": "Centrum pomocy",
+      "contents": "Na tej stronie",
+      "breadcrumbs": "Ścieżka nawigacji",
+      "highlights": "Wskazówki wymiarowania",
+      "faq": "Najczęściej zadawane pytania",
+      "related": "Zobacz również",
+      "ctaTitle": "Dobieraj dokładne rozmiary siatki i liczby elementów na Macu, iPadzie i iPhonie",
+      "ctaDescription": "Pobierz JigsawDesigner z App Store. Wypróbuj 5 darmowych generowań; Premium odblokowuje generowanie bez limitu i eksport SVG.",
+      "ctaLabel": "Zobacz w App Store"
+    }
+  }
+}

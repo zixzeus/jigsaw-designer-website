@@ -2,14 +2,14 @@
   "navLabel": "Gratis SVG-sjablonen",
   "homeCardEyebrow": "Downloadbare vectorbestanden",
   "homeCardTitle": "Gratis legpuzzel SVG-sjablonen",
-  "homeCardDescription": "Download blanco puzzelsjablonen als SVG met enkelvoudige snijlijnen voor 12, 24, 48 en 100 stukjes, cirkel- en hartcontouren, plus echte exports en verbindingsprofielen uit JigsawDesigner 1.6.0.",
-  "seoTitle": "Gratis Puzzel Sjabloon SVG (12–100 Stukjes)",
-  "seoDescription": "Download gratis bewerkbare puzzel sjablonen als SVG (12, 24, 48, 100 stukjes, cirkel, hart) plus snijlijnen en open verbindingsprofielen uit JigsawDesigner 1.6.0.",
+  "homeCardDescription": "Download een 2×2 laser-kerf-testkaart, een zeshoek van 36 stukjes, blanco puzzel-SVG's met enkelvoudige snijlijnen (12–100 stukjes), cirkel- en hartcontouren en JigsawDesigner 1.6.0-exports.",
+  "seoTitle": "Gratis Puzzel SVG-Sjablonen & 2×2 Kerf-Testkaart",
+  "seoDescription": "Download 8 gratis legpuzzel SVG-sjablonen met enkelvoudige snede (2×2 kerf-testkaart, 36-stukjes zeshoek, 12–100 stukjes, cirkel, hart) en JigsawDesigner 1.6.0 exports.",
   "eyebrow": "Gratis SVG-sjablonenbibliotheek",
   "title": "Gratis bewerkbare legpuzzel SVG-sjablonen",
-  "intro": "Download strakke geometrische puzzelsjablonen met enkelvoudige snijlijnen, gesloten startcontouren en echte SVG-exports uit JigsawDesigner 1.6.0. Inspecteer de paden in elke vector-editor of importeer een contour en verbindingsprofiel in JigsawDesigner op Mac, iPad of iPhone voor eigen puzzel design met elk gewenst aantal stukjes.",
+  "intro": "Download strakke geometrische puzzelsjablonen met enkelvoudige snijlijnen — waaronder een 60 × 60 mm 2×2 laser-kerf-testkaart en een zeshoekig raster van 36 stukjes — plus gesloten startcontouren en echte SVG-exports uit JigsawDesigner 1.6.0. Inspecteer de paden in elke vector-editor of importeer een contour en verbindingsprofiel in JigsawDesigner op Mac, iPad of iPhone om eigen aantallen stukjes te genereren.",
   "starterHeading": "Blanco geometrische puzzel SVG-sjablonen & contouren",
-  "starterIntro": "Elk rechthoekig en rond bestand scheidt de buitenrand (#111827) van gedeelde interne enkelvoudige Bezier-snijlijnen (#1A66CC), zodat aangrenzende randen één keer in plaats van twee keer worden gesneden. Het hartbestand biedt een strakke gesloten contour die je kunt vullen met elke gewenste stukjesdichtheid.",
+  "starterIntro": "Elk rechthoekig, zeshoekig en rond bestand scheidt de buitenrand (#111827) van gedeelde interne enkelvoudige Bezier-snijlijnen (#1A66CC), zodat aangrenzende randen één keer in plaats van twee keer worden gesneden. Het hartbestand biedt een strakke gesloten contour die je kunt vullen met elke gewenste stukjesdichtheid.",
   "exportedHeading": "Snijlijnen & verbindingsprofielen geëxporteerd uit JigsawDesigner 1.6.0",
   "exportedIntro": "Bekijk echte SVG-snijlijnen die met JigsawDesigner 1.6.0 zijn gegenereerd op onregelmatige contouren, samen met twee SVG-verbindingsprofielen met open pad die je direct in de Sjablooneditor kunt importeren.",
   "guideHeading": "Zo pas je deze puzzel SVG-sjablonen aan en bereid je ze voor",
@@ -26,13 +26,31 @@
     "structure": "SVG-structuur",
     "source": "Bron",
     "usageNoteTitle": "Opmerking over vectorgeometrie",
-    "usageNoteBody": "Alle sjablonen worden geleverd als bewerkbare SVG-vectorgeometrie zonder machinespecifieke vermogens-, snelheids- of zaagsnede-instellingen (kerf). Controleer altijd de eenheden, schaal en lijninterpretatie en voer eerst een kleine proefsnede op restmateriaal uit in je snijsoftware voordat je definitief materiaal gebruikt.",
+    "usageNoteBody": "Alle sjablonen worden geleverd als bewerkbare SVG-vectorgeometrie zonder machinespecifieke vermogens-, snelheids- of zaagsnede-instellingen (kerf). Controleer altijd de eenheden, schaal en lijninterpretatie en snijd eerst de 2×2 proefkaart op restmateriaal in je snijsoftware voordat je een volledige plaat gebruikt.",
     "ctaTitle": "Eigen aantal stukjes, puzzelcontour of verbindingsvorm nodig?",
     "ctaDescription": "Open elke gesloten SVG-contour in JigsawDesigner 1.6.0 op Mac, iPad of iPhone, teken je eigen open Bezier-verbindingsprofiel en verfijn elk knooppunt. Inclusief 5 keer gratis genereren; Premium ontgrendelt onbeperkt genereren en SVG-export.",
     "ctaLabel": "Download JigsawDesigner in de App Store",
-    "ctaAria": "Download JigsawDesigner in de App Store"
+    "ctaAria": "Download JigsawDesigner in de App Store",
+    "shareHeading": "Deel of vermeld deze enkelvoudige SVG-sjablonen",
+    "shareIntro": "Deel je een lasergesneden puzzelproject op Instructables, Reddit of een makersforum? Kopieer deze Markdown-bronvermelding met één klik:",
+    "copyShareBtn": "Markdown-link kopiëren",
+    "copiedLabel": "Gekopieerd naar klembord",
+    "copyFailedLabel": "Kopiëren mislukt"
   },
   "starterTemplates": [
+    {
+      "id": "kerf-test-2x2",
+      "category": "starter-grid",
+      "title": "2×2 Laser-Kerf Kalibratie Testkaart SVG",
+      "summary": "Compact enkelvoudig proefstuk van 4 stukjes (60 × 60 mm) om zaagsnede (kerf), rookaanslag en klemkracht van de verbindingshalzen af te stellen op resthout of acryl vóór het snijden van een hele plaat.",
+      "src": "/templates/2x2-laser-kerf-calibration-test-v1.svg",
+      "filename": "jigsawdesigner-2x2-laser-kerf-test-60x60mm.svg",
+      "alt": "4-delige 2 bij 2 laser-kerf kalibratietest legpuzzel SVG met blauwe enkelvoudige binnennaden in een vierkant van 60 bij 60 millimeter",
+      "sourceLabel": "Start-SVG met enkelvoudige snijlijnen",
+      "piecesLabel": "4 stukjes (2×2 proefstuk)",
+      "dimensionsLabel": "60 × 60 mm werkgebied",
+      "structureLabel": "groepen outer-boundary + internal-cutlines"
+    },
     {
       "id": "blank-12-piece",
       "category": "starter-grid",
@@ -58,6 +76,19 @@
       "piecesLabel": "24 stukjes (6×4-raster)",
       "dimensionsLabel": "240 × 160 mm werkgebied",
       "structureLabel": "groepen outer-boundary + internal-cutlines"
+    },
+    {
+      "id": "hexagon-36-piece",
+      "category": "shaped-outline",
+      "title": "Zeshoekig Puzzel Sjabloon SVG — 36 stukjes",
+      "summary": "Geometrische zeshoekige buitencontour met vlakke bovenzijde, gevuld met gedeelde enkelvoudige Bezier-naden die strak op alle zes de schuine zijden aansluiten.",
+      "src": "/templates/36-piece-hexagon-single-cut-v1.svg",
+      "filename": "jigsawdesigner-hexagon-36-piece.svg",
+      "alt": "Zeshoekig legpuzzel SVG-sjabloon met enkelvoudige snijlijnen en Bezier-binnennaden bijgesneden op een zeszijdige buitenrand",
+      "sourceLabel": "Start-SVG met enkelvoudige snijlijnen",
+      "piecesLabel": "36 stukjes in zeshoek",
+      "dimensionsLabel": "208 × 180 mm zeshoek",
+      "structureLabel": "zeshoek outer-boundary + bijgesneden snijlijnen"
     },
     {
       "id": "blank-48-piece",
@@ -172,7 +203,7 @@
       "title": "1. Waarom gedeelde enkelvoudige SVG-snijlijnen belangrijk zijn",
       "body": "Veel standaard bestanden exporteren elk puzzelstukje als een losse gesloten veelhoek, waardoor er langs elke gedeelde rand twee identieke lijnen exact op elkaar liggen. Bij een lasersnijder of sleepmesplotter snijden dubbele lijnen dezelfde naad twee keer, wat de kerf verbreedt en dunne halzen doet verkolen.",
       "bullets": [
-        "De rechthoekige en ronde start-SVG's hier slaan interne naden op als doorlopende gedeelde paden binnen #internal-cutlines.",
+        "De rechthoekige, zeshoekige en ronde start-SVG's hier slaan interne naden op als doorlopende gedeelde paden binnen #internal-cutlines.",
         "De buitenomtrek staat afzonderlijk in #outer-boundary, zodat je in je snijsoftware eerst de interne sneden en als laatste de buitenrand kunt laten uitsnijden."
       ]
     },
@@ -188,18 +219,18 @@
     },
     {
       "id": "preflight-before-cut",
-      "title": "3. Controleer eenheden, schaal en kerf vóór het snijden",
+      "title": "3. Snijd de 2×2 kerf-kaart en controleer fysieke eenheden",
       "body": "Verschillende vector- en snijprogramma's interpreteren eenheidsloze SVG-coördinaten op 96 DPI, 72 DPI of als 1 eenheid = 1 mm. Controleer de fysieke afmetingen voordat je een volledige plaat snijdt.",
       "bullets": [
         "Controleer de breedte en hoogte van het begrenzingskader direct na het openen van de SVG in je snijsoftware en schaal bij als je pakket standaard pixel-DPI gebruikt.",
-        "Snijd eerst een proefstuk van 2×2 stukjes uit restmateriaal om de pasvorm en halssterkte te testen voor jouw exacte dikte multiplex, MDF, acryl of grijskarton."
+        "Snijd eerst de 60 × 60 mm 2×2 Laser-Kerf Kalibratie Testkaart uit restmateriaal om de pasvorm en halssterkte te bevestigen voor jouw exacte dikte multiplex, MDF, acryl of grijskarton."
       ]
     }
   ],
   "faq": [
     {
       "question": "Zijn deze blanco legpuzzel SVG-sjablonen gratis te downloaden?",
-      "answer": "Ja. Je kunt alle zes geometrische start-SVG's en de vier voorbeeldexports uit JigsawDesigner 1.6.0 rechtstreeks vanaf deze pagina downloaden zonder een account aan te maken."
+      "answer": "Ja. Je kunt alle acht geometrische start-SVG's en de vier voorbeeldexports uit JigsawDesigner 1.6.0 rechtstreeks vanaf deze pagina downloaden zonder een account aan te maken."
     },
     {
       "question": "Kan ik de SVG-sjablonen schalen zonder dat de curves onscherp worden?",
@@ -220,24 +251,24 @@
   ],
   "related": [
     {
+      "href": "/single-cut-laser-jigsaw-svg-guide",
+      "title": "Gids voor enkelvoudige laser-SVG's",
+      "description": "Ontdek waarom gedeelde binnenpaden dubbel inbranden voorkomen in LightBurn, xTool en Glowforge."
+    },
+    {
+      "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+      "title": "Hout- & acryl-tabellen voor hals & kerf",
+      "description": "Bekijk aanbevolen halsverhoudingen, stukjesbreedtes en 2×2 testwaarden per materiaal."
+    },
+    {
+      "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+      "title": "Vormpuzzels & silhouetten maken",
+      "description": "Genereer in elkaar grijpende snijlijnen binnen dier-, hart-, cirkel- en logocontouren."
+    },
+    {
       "href": "/custom-jigsaw-puzzle-template",
       "title": "Eigen verbindingssjablonen",
       "description": "Teken, importeer en hergebruik open Bezier-verbindingsprofielen in de Sjablooneditor."
-    },
-    {
-      "href": "/jigsaw-dieline-generator",
-      "title": "Puzzel stansvorm generator",
-      "description": "Begrijp buitencontouren, gedeelde snijlijnen, noppen, uitsparingen en vectorverfijning."
-    },
-    {
-      "href": "/laser-cut-jigsaw-puzzle-svg",
-      "title": "Lasergesneden puzzel SVG-workflow",
-      "description": "Volg de controlelijst voordat je SVG-geometrie naar je lasersnijsoftware stuurt."
-    },
-    {
-      "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-      "title": "Stappenplan lasergesneden puzzel",
-      "description": "Doorloop contourvoorbereiding, genereren, punten bewerken en eindcontrole stap voor stap."
     }
   ]
 }

@@ -8,6 +8,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import TemplateShareBox from "@/components/TemplateShareBox";
 import {getMediaDimensions} from "@/config/media";
 import {FULL_CONTENT_LOCALES, isRouteAvailable, isSiteLocale} from "@/config/seo";
 import {getTemplatesPage, type PuzzleTemplateItem} from "@/content/templates-page";
@@ -221,6 +222,15 @@ export default async function FreePuzzleSvgTemplatesPage({
               {content.labels.usageNoteBody}
             </p>
           </aside>
+
+          <TemplateShareBox
+            heading={content.labels.shareHeading ?? "Share or Credit These Single-Cut SVG Templates"}
+            intro={content.labels.shareIntro ?? "Posting your laser-cut puzzle build on Instructables, Reddit, or a cutter forum? Copy this clean Markdown attribution link in one click:"}
+            buttonLabel={content.labels.copyShareBtn ?? "Copy Markdown Link"}
+            copiedLabel={content.labels.copiedLabel ?? "Copied"}
+            failedLabel={content.labels.copyFailedLabel ?? "Copy failed"}
+            pageUrl={localizedAbsoluteUrl(resolved.locale, pathname)}
+          />
         </section>
 
         <section aria-labelledby="templates-faq-title" className="border-t border-border py-14">

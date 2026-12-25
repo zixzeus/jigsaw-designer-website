@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "Jigsaw Puzzle Generator & SVG Cutline Software",
     "seoDescription": "Generate editable jigsaw puzzle SVG cutlines from any closed outline on Mac, iPad & iPhone. Tune piece count, slot templates & refine points before export.",
+    "directAnswer": {
+      "label": "Quick Answer",
+      "text": "JigsawDesigner 1.6.0 is a native Mac, iPad, and iPhone jigsaw puzzle generator that builds single-cut editable SVG cutlines inside any closed vector outline—not only rectangles. Designers control Target Piece Count, Grid Size, Minimum/Maximum Slot Distance, and reusable open-path Bezier slot templates, then refine anchors up to 3200% zoom before SVG export (5 free generations included; Premium unlocks unlimited generation and SVG export)."
+    },
+    "fitGuidance": {
+      "heading": "When JigsawDesigner Fits vs When Another Tool Fits Better",
+      "bestFitTitle": "Choose JigsawDesigner When You Need",
+      "bestFitItems": [
+        "Editable SVG puzzle cutlines generated inside non-rectangular custom silhouettes (animals, logos, circles, ornaments) as well as rectangles",
+        "Custom open-path Bezier slot profiles, Layers, and Point Edit node refinement in one native Mac, iPad, and iPhone app",
+        "Self-contained .jigsawproject archives so you can adjust piece density or individual corners across revisions"
+      ],
+      "otherFitTitle": "Use Another Tool When You Require",
+      "otherFitItems": [
+        "An interactive browser game where players solve digital photo puzzles online rather than exporting vector cutlines",
+        "Direct machine G-code, laser power/speed drivers, or non-SVG document export formats"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -16,14 +34,49 @@
           "Check narrow features (such as ears, tails, or thin stems) against your Grid Size so pieces stay sturdy when cut.",
           "Isolate decorative artwork or reference layers by locking or hiding them before running generation."
         ],
+        "specTable": {
+          "caption": "JigsawDesigner Generation Parameter Control Matrix",
+          "headers": [
+            "Generator Control",
+            "Geometric Effect on Cutlines",
+            "When to Increase",
+            "When to Decrease"
+          ],
+          "rows": [
+            [
+              "Target Piece Count",
+              "Sets overall subdivision density inside the closed outline",
+              "Larger physical boards or adult challenge editions",
+              "Toddler puzzles, thick hardwood, or narrow limbs"
+            ],
+            [
+              "Grid Size",
+              "Controls underlying cell spacing across irregular contours",
+              "Thick 4–6 mm plywood or acrylic needing wide tab necks",
+              "Fine-kerf cardstock or compact 100+ piece boards"
+            ],
+            [
+              "Min / Max Slot Distance",
+              "Guards clearance between tabs and neighboring corners",
+              "Preventing fragile pinched necks near sharp silhouette bends",
+              "Allowing interlocks along shorter interior piece edges"
+            ],
+            [
+              "Open-Path Slot Template",
+              "Replaces straight interior spans with your Bezier tab curve",
+              "Wide-neck profile for wood & kids sets",
+              "Expressive leaf or classic bulb for display puzzles"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Download free starter outlines & blank puzzle SVGs"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "Read the full generation parameter reference"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "Explore custom shaped silhouette puzzle workflows"
           }
         ]
       },
@@ -41,7 +94,7 @@
           "Pair custom open-path slot templates with slightly lower density first so organic tabs have room to breathe.",
           "Keep one untouched boundary layer in your .jigsawproject file so regenerating alternate sizes takes moments."
         ],
-        "note": "Need immediate starting geometry? Grab a 12, 24, 48, or 100-piece blank SVG or closed heart outline from our Free SVG Templates library and test parameter variations inside JigsawDesigner."
+        "note": "Need immediate starting geometry? Grab our 2×2 laser kerf test card, 36-piece hexagon, or 12–100 piece blank SVGs from the Free SVG Templates library and test parameter variations inside JigsawDesigner."
       }
     ],
     "extraFaq": [
@@ -51,7 +104,7 @@
       },
       {
         "question": "How is a native Apple puzzle generator different from browser-only generators?",
-        "answer": "Browser generators typically output a locked grid download with minimal post-generation editing. JigsawDesigner combines native C++ generation with a full vector editor on Mac, iPad, and iPhone—allowing custom open Bezier slot profiles, Layers management, Point Edit node refinement, and local .jigsawproject archives."
+        "answer": "Browser generators typically output a locked rectangular grid download with minimal post-generation editing. JigsawDesigner combines native C++ generation with a full vector editor on Mac, iPad, and iPhone—allowing custom open Bezier slot profiles, Layers management, Point Edit node refinement, and local .jigsawproject archives."
       },
       {
         "question": "Can I adjust a single awkward piece after generating the cutlines?",
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "Jigsaw Dieline Generator — Custom SVG Cutlines",
     "seoDescription": "Design custom jigsaw puzzle dielines with editable SVG cutlines, reusable Bezier slot profiles, Layers & Point Edit on Mac, iPad, and iPhone.",
+    "directAnswer": {
+      "label": "Quick Answer",
+      "text": "A clean jigsaw dieline separates the closed outer perimeter from single-cut shared interior seam paths so laser beams, rotary dies, and drag knives traverse every piece border once rather than double-cutting overlapping polygons. JigsawDesigner 1.6.0 generates editable vector dieline groups on Mac, iPad, and iPhone with custom open-path Bezier slot templates and 3200% zoom node inspection."
+    },
+    "fitGuidance": {
+      "heading": "Dieline Scope & Downstream Production Handoff",
+      "bestFitTitle": "Use JigsawDesigner To Produce",
+      "bestFitItems": [
+        "Single-cut shared SVG dieline geometry inside rectangular, circular, heart, or custom brand contours",
+        "Consistent, reusable open-path Bezier tab necks tailored to cardboard, basswood, plywood, or acrylic",
+        "Inspected SVG cut layers ready to align over artwork bleed layers in your downstream layout or cutter tool"
+      ],
+      "otherFitTitle": "Complete Downstream In Your Layout / CAM Tool",
+      "otherFitItems": [
+        "CMYK press color separations, crop/bleed marks, and steel-rule dieboard bridge nicks",
+        "Machine-specific laser speed, power, air-assist, and kerf offset compensation"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -76,14 +147,44 @@
           "Inspect tight junctions along curved outer borders with Point Edit before exporting SVG.",
           "Keep artwork registration marks or print layers strictly separate from cutting paths when preparing combined print-and-cut layouts."
         ],
+        "specTable": {
+          "caption": "Dieline Geometry Comparison: Single-Cut Shared Paths vs Stacked Closed Piece Polygons",
+          "headers": [
+            "Production Metric",
+            "Single-Cut Shared Interior Seams",
+            "Per-Piece Stacked Closed Polygons"
+          ],
+          "rows": [
+            [
+              "Interior Seam Pass Count",
+              "1 pass per shared edge",
+              "2 overlapping passes on every internal seam"
+            ],
+            [
+              "Laser Kerf & Edge Char",
+              "Clean single-beam kerf (0.08–0.22 mm typical)",
+              "Widened loose fit + heavy smoke staining on tab necks"
+            ],
+            [
+              "Machine Cycle Time",
+              "Baseline cutting time",
+              "Roughly 1.7×–1.9× longer cutting duration"
+            ],
+            [
+              "Drag-Knife / Plotter Behavior",
+              "Single smooth blade sweep along Bezier tabs",
+              "Second pass lifts and tears laminated paper fibers"
+            ]
+          ]
+        },
         "links": [
+          {
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "Read the deep-dive Single-Cut Laser SVG Guide"
+          },
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Inspect & download sample single-cut dieline SVGs"
-          },
-          {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "Review the laser-cutting SVG preflight workflow"
           }
         ]
       },
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "Laser-Cut Jigsaw Puzzle SVG Workflow & Preflight",
     "seoDescription": "Prepare clean jigsaw puzzle SVG cutlines in JigsawDesigner, then verify units, scale, cut order, kerf & scrap tests in LightBurn, xTool, or Glowforge workflows.",
+    "directAnswer": {
+      "label": "Laser Preflight Summary",
+      "text": "For clean laser-cut jigsaw puzzles in LightBurn, xTool Creative Space, or Glowforge, export single-cut SVG cutlines from JigsawDesigner, verify physical millimeter dimensions immediately upon import (avoiding 72/96 DPI drift), assign interior seams to cut before the outer perimeter border, and validate kerf fit on a 60 × 60 mm 2×2 test swatch using the exact masked wood or acrylic stock."
+    },
+    "fitGuidance": {
+      "heading": "How JigsawDesigner Pairs With Your Laser Software",
+      "bestFitTitle": "Prepare in JigsawDesigner (Mac, iPad, iPhone)",
+      "bestFitItems": [
+        "Closed custom silhouette or rectangular border + single-cut shared interior Bezier cutlines",
+        "Material-appropriate tab neck widths via custom open-path slot templates and Point Edit cleanup",
+        "Clean SVG vector export without duplicate stacked cut edges"
+      ],
+      "otherFitTitle": "Configure in LightBurn / xTool / Glowforge",
+      "otherFitItems": [
+        "Physical millimeter bounding-box check, layer color cut priority (inside seams first, outer border last)",
+        "Laser power, speed, focal height, air assist, and optional kerf offset after a 2×2 scrap test"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -133,14 +252,43 @@
           "Inspect node count and remove any hidden reference shapes or non-cutting artwork layers prior to running the job.",
           "Disable unintentional fill engraving on cut layers so every path is interpreted strictly as a line cut."
         ],
+        "specTable": {
+          "caption": "SVG Import Scale & Cut-Order Checklist Across Popular Laser Software",
+          "headers": [
+            "Laser Control App",
+            "Default SVG Unit Assumption",
+            "Recommended Cut Sequence",
+            "First Check After Import"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (configurable to 72 DPI in Settings)",
+              "Layer 01 Blue (#1A66CC) inside first → Layer 02 Black (#111827) outer last",
+              "Confirm W × H in mm on top numeric toolbar with lock icon active"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / SVG viewBox units",
+              "Score/Cut interior group first → perimeter cut pass last",
+              "Verify width in mm and set processing mode to Cut (not Engrave)"
+            ],
+            [
+              "Glowforge App",
+              "96 DPI standard SVG workspace",
+              "Order left-sidebar steps: internal cutlines above outer border",
+              "Check ruler dimensions against physical masked Proofgrade/stock board"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Test your cutter with our free single-cut starter SVGs"
+            "label": "Download our free 2×2 Laser Kerf Calibration SVG"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "Follow the complete 6-step laser puzzle guide"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "See wood & acrylic tab-neck and kerf tables"
           }
         ]
       },
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "Custom Jigsaw Puzzle Piece Template & SVG Slots",
     "seoDescription": "Build, import & reuse custom open-path Bezier jigsaw slot templates in JigsawDesigner, or download free starter puzzle SVG templates for Mac, iPad & iPhone.",
+    "directAnswer": {
+      "label": "Quick Answer",
+      "text": "In JigsawDesigner 1.6.0, a custom puzzle piece template works at two levels: (1) any closed SVG outer contour (rectangle, circle, heart, animal, logo) defines the puzzle border, and (2) an open-path cubic Bezier curve in the Template Editor defines the reusable interlocking tab/slot profile applied across interior edges—exportable and portable as standalone SVG files across Mac, iPad, and iPhone."
+    },
+    "fitGuidance": {
+      "heading": "Choosing Between Free Starter SVGs and Custom Slot Templates",
+      "bestFitTitle": "Use Custom Open-Path Templates In JigsawDesigner When",
+      "bestFitItems": [
+        "You want a signature brand interlock shape (leaf, wave, wide-neck wood tab, or rounded toddler knob)",
+        "You need to widen neck ratios for brittle cast acrylic or 5–6 mm plywood without redrawing every seam manually",
+        "You produce multi-size editions (24, 48, 100+ pieces) that must share identical interlock styling"
+      ],
+      "otherFitTitle": "Grab Our Free Blank Starter SVGs When",
+      "otherFitItems": [
+        "You just want an immediate 2×2 kerf test card, 36-piece hexagon, or 12/24/48/100-piece classic grid right now",
+        "You want working open-path Leaf and Rounded Knob SVG files to study before drawing your own"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -190,6 +356,35 @@
           "Avoid razor-thin loops or self-crossing strokes inside the slot curve that could sever pieces during cutting.",
           "Test each new custom profile at both low and high piece counts to see how it scales on short border edges."
         ],
+        "specTable": {
+          "caption": "Open-Path Bezier Slot Profile Design Guidelines by Style",
+          "headers": [
+            "Slot Profile Style",
+            "Recommended Bezier Anchor Count",
+            "Recommended Neck-to-Edge Ratio",
+            "Best Material Match"
+          ],
+          "rows": [
+            [
+              "Wide-Neck Rounded Knob",
+              "5–7 smooth symmetric anchors",
+              "22%–28% of piece edge span",
+              "4–6 mm basswood, birch plywood & kids boards"
+            ],
+            [
+              "Classic Tabletop Bulb",
+              "6–8 balanced cubic anchors",
+              "17%–22% of piece edge span",
+              "2–3 mm chipboard, MDF & laminated cardstock"
+            ],
+            [
+              "Organic Leaf / Asymmetric Wave",
+              "6–9 directional Bezier anchors",
+              "20%–26% with gentle inner radii",
+              "3–4 mm hardwood veneer & collector acrylic sets"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
@@ -226,13 +421,31 @@
       },
       {
         "question": "Where can I download sample slot profile SVGs to inspect?",
-        "answer": "Visit the Free SVG Templates page to download both the Leaf and Rounded Knob open-path slot SVGs exported from JigsawDesigner 1.6.0, along with blank 12–100 piece starter templates."
+        "answer": "Visit the Free SVG Templates page to download both the Leaf and Rounded Knob open-path slot SVGs exported from JigsawDesigner 1.6.0, along with 8 geometric single-cut starter templates."
       }
     ]
   },
   "svg-puzzle-editor": {
     "seoTitle": "SVG Puzzle Editor & Vector Drawing Tool for Apple",
     "seoDescription": "Draw, import & edit SVG puzzle cutlines with Bezier tools, Point Edit, Layers, 1%–3200% zoom, and .jigsawproject saves natively on Mac, iPad & iPhone.",
+    "directAnswer": {
+      "label": "Quick Answer",
+      "text": "JigsawDesigner 1.6.0 combines a puzzle cutline generator with a native Apple SVG vector editor on Mac, iPad, and iPhone. Instead of exporting locked paths that require external desktop CAD software to fix, every generated puzzle lands directly in Layers where you can zoom from 1% to 3200%, edit Bezier anchors with Point Edit, apply numeric transforms, and save self-contained .jigsawproject packages."
+    },
+    "fitGuidance": {
+      "heading": "Where JigsawDesigner's SVG Editor Shines vs Full Desktop Suites",
+      "bestFitTitle": "Ideal For Puzzle Makers Who Want",
+      "bestFitItems": [
+        "Zero round-tripping: draw or import an SVG outline, generate cutlines, and fix tight perimeter anchors in the same canvas",
+        "Native Apple Pencil, trackpad, and touch vector editing across Mac, iPad, and iPhone with 1%–3200% zoom",
+        "Clean SVG import/export plus .jigsawproject archives preserving embedded bitmap artwork, gradients, and clip paths"
+      ],
+      "otherFitTitle": "Pair With a Print / Cutter App When You Need",
+      "otherFitItems": [
+        "Multi-page book typography, CMYK press preflight, or raster photo retouching",
+        "Direct hardware control over laser cutters, vinyl plotters, or CNC routers"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -247,14 +460,44 @@
           "Lock reference graphics and toggle group visibility in Layers to inspect cut paths in complete isolation.",
           "Rely on full undo/redo history while experimenting with multi-selection edits or contour joins."
         ],
+        "specTable": {
+          "caption": "JigsawDesigner 1.6.0 Vector Editing Toolset Overview",
+          "headers": [
+            "Editor Capability",
+            "Supported Controls",
+            "Primary Puzzle Design Use Case"
+          ],
+          "rows": [
+            [
+              "Drawing Primitives",
+              "Bezier, Pencil, Line, Rectangle, Circle, Polygon",
+              "Create closed custom puzzle silhouettes or open-path slot curves"
+            ],
+            [
+              "Point Edit & Handles",
+              "Anchor move, cubic Bezier tangent handles, node cleanup",
+              "Relax acute cutline corners along curved animal or logo borders"
+            ],
+            [
+              "Canvas Zoom & Inspector",
+              "1%–3200% zoom + numeric X/Y, W/H, and rotation fields",
+              "Sub-millimeter seam inspection and exact board sizing"
+            ],
+            [
+              "Layers & .jigsawproject",
+              "Visibility, lock, group hierarchy, embedded SVG imagery",
+              "Keep reference artwork, master outline, and cutline passes organized"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Download sample SVGs to open and edit in JigsawDesigner"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "Read the Vector Editing tool reference"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "Compare JigsawDesigner vs browser-only puzzle scripts"
           }
         ]
       },
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "How to Make a Laser-Cut Jigsaw Puzzle SVG Guide",
     "seoDescription": "Step-by-step guide to creating a laser-cut jigsaw puzzle SVG: closed outline setup, custom slot templates, Point Edit cleanup, kerf tests & project revisions.",
+    "directAnswer": {
+      "label": "6-Step Workflow Overview",
+      "text": "To make a clean laser-cut jigsaw puzzle: (1) prepare one closed outer SVG contour, (2) choose or draw a material-matched open-path slot template, (3) generate single-cut interior seams in JigsawDesigner, (4) inspect perimeter junctions at high zoom with Point Edit, (5) run a 60 × 60 mm 2×2 test cut in LightBurn/xTool/Glowforge with interior seams cut before the outer border, and (6) version multi-size editions in .jigsawproject."
+    },
+    "fitGuidance": {
+      "heading": "Checklist Before Committing Full Wood or Acrylic Stock",
+      "bestFitTitle": "Ready To Cut Full Sheet When",
+      "bestFitItems": [
+        "Your 2×2 scrap test drops out cleanly without forcing pieces and holds together when gently lifted by two corners",
+        "Interior cutlines are assigned to an earlier laser pass than the outer perimeter boundary",
+        "Physical millimeter width and height match your mounted print or raw board stock after SVG import"
+      ],
+      "otherFitTitle": "Stop & Adjust In JigsawDesigner First When",
+      "otherFitItems": [
+        "Tab necks char through or snap along plywood grain (widen the slot template neck or increase Grid Size)",
+        "Tiny acute sliver pieces appear along narrow ears or corners of a shaped silhouette (nudge anchors in Point Edit)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -303,14 +564,44 @@
           "Document the validated cutter speed, power, pass count, and material thickness in your workshop notes.",
           "Keep your winning slot template exported as an SVG so future puzzles match the exact tested fit."
         ],
+        "specTable": {
+          "caption": "2×2 Scrap Test Diagnostic & Adjustment Reference",
+          "headers": [
+            "2×2 Test Cut Observation",
+            "Likely Root Cause",
+            "Recommended Fix"
+          ],
+          "rows": [
+            [
+              "Tab necks snap or char dark brown",
+              "Tab neck too narrow for wood/acrylic thickness or double-pass seam",
+              "Use single-cut SVG + widen neck in Template Editor or raise Grid Size"
+            ],
+            [
+              "Pieces rattle loosely & fall apart",
+              "Wide laser kerf (unfocused lens or slow over-powered pass)",
+              "Verify focal height, raise speed / lower power, or apply slight kerf offset in cutter app"
+            ],
+            [
+              "Outer row shifts out of alignment mid-job",
+              "Outer puzzle border was cut before internal seams finished",
+              "Move #internal-cutlines ahead of #outer-boundary in laser cut order"
+            ],
+            [
+              "Tiny wedge sliver along curved border",
+              "Seam endpoint meets steep silhouette curve at an acute angle",
+              "Nudge endpoint anchor toward 90° perpendicular in Point Edit"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Download free starter templates & slot profiles to practice"
+            "label": "Download the 2×2 Laser Kerf Calibration SVG & starter grids"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "Learn how to design sturdier custom slot profiles"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Check piece count & board dimension sizing tables"
           }
         ]
       },
@@ -330,7 +621,7 @@
     "extraFaq": [
       {
         "question": "How many pieces should I start with for my first laser-cut jigsaw puzzle?",
-        "answer": "Start with 12 to 24 pieces on a manageable 150–240 mm board. Larger pieces make it much easier to evaluate kerf fit, charring, masking cleanup, and tab neck durability before moving up to 48 or 100+ pieces."
+        "answer": "Start with our 4-piece 2×2 kerf test swatch first, then a 12 to 24 piece board at 150–240 mm. Larger pieces make it much easier to evaluate kerf fit, charring, masking cleanup, and tab neck durability before moving up to 48 or 100+ pieces."
       },
       {
         "question": "Do I need a separate desktop vector app to tweak generated puzzle cutlines?",
@@ -338,7 +629,7 @@
       },
       {
         "question": "Where can I grab ready-to-test blank puzzle SVGs before drawing my own outline?",
-        "answer": "Head to our Free SVG Templates hub to download blank 12, 24, 48, and 100-piece single-cut SVGs plus circular and heart starter outlines."
+        "answer": "Head to our Free SVG Templates hub to download the 2×2 kerf test card, 36-piece hexagon, blank 12/24/48/100-piece single-cut SVGs, and circular and heart starter outlines."
       }
     ]
   }

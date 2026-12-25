@@ -2,6 +2,24 @@
   "jigsaw-puzzle-generator": {
     "seoTitle": "Yapboz Yapma Programı & SVG Kesim Çizgisi",
     "seoDescription": "Mac, iPad ve iPhone'da herhangi bir kapalı dış hattan düzenlenebilir yapboz SVG kesim çizgileri oluşturun. Parça sayısını, geçme şablonlarını ve düğümleri ayarlayın.",
+    "directAnswer": {
+      "label": "Kısa Yanıt",
+      "text": "JigsawDesigner 1.6.0; Mac, iPad ve iPhone'da yalnızca dikdörtgenlerin değil, herhangi bir kapalı vektör dış hattının içinde tek kesimli düzenlenebilir SVG kesim çizgileri üreten yerel bir yapboz oluşturucudur. Target Piece Count, Grid Size, Minimum/Maximum Slot Distance ve yeniden kullanılabilir açık yollu Bezier geçme şablonlarını kontrol eder, SVG dışa aktarmadan önce bağlantı noktalarını %3200 yakınlaştırmaya kadar düzenlersiniz (5 ücretsiz oluşturma dahildir; Premium sınırsız oluşturma ve SVG dışa aktarmayı açar)."
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner Ne Zaman Uygun, Başka Bir Araç Ne Zaman Daha Doğru?",
+      "bestFitTitle": "Şunlara İhtiyacınız Varsa JigsawDesigner'ı Seçin",
+      "bestFitItems": [
+        "Dikdörtgenlerin yanı sıra dikdörtgen olmayan özel siluetlerin (hayvanlar, logolar, daireler, süsler) içinde üretilen düzenlenebilir SVG kesim çizgileri",
+        "Tek bir yerel Mac, iPad ve iPhone uygulamasında özel açık yollu Bezier geçme profilleri, Katmanlar ve Point Edit düğüm iyileştirmesi",
+        "Revizyonlar boyunca parça yoğunluğunu veya tekil köşeleri güncelleyebilmek için bağımsız .jigsawproject arşivleri"
+      ],
+      "otherFitTitle": "Şunlar Gerekiyorsa Başka Bir Araç Kullanın",
+      "otherFitItems": [
+        "Vektör kesim çizgisi dışa aktarmak yerine oyuncuların ekranda dijital fotoğraf yapbozu çözdüğü etkileşimli bir tarayıcı oyunu",
+        "Doğrudan makine G-code çıktısı, lazer güç/hız sürücüleri veya SVG dışındaki belge biçimleri"
+      ]
+    },
     "extraSections": [
       {
         "id": "boundary-preparation-rules",
@@ -16,14 +34,49 @@
           "Parçaların kesildikten sonra sağlam kalması için kulak, kuyruk veya ince sap gibi dar bölgeleri Grid Size değerinizle karşılaştırın.",
           "Oluşturmayı başlatmadan önce dekoratif grafikleri veya referans katmanlarını kilitleyerek ya da gizleyerek ayırın."
         ],
+        "specTable": {
+          "caption": "JigsawDesigner Oluşturma Parametreleri Kontrol Matrisi",
+          "headers": [
+            "Oluşturucu Ayarı",
+            "Kesim Çizgilerine Geometrik Etkisi",
+            "Ne Zaman Artırılır?",
+            "Ne Zaman Azaltılır?"
+          ],
+          "rows": [
+            [
+              "Target Piece Count (Hedef Parça)",
+              "Kapalı dış hat içindeki genel alt bölünme yoğunluğunu belirler",
+              "Büyük fiziksel tablalar veya yetişkin zorluk sürümleri",
+              "Çocuk yapbozları, kalın masif ahşap veya dar uzantılar"
+            ],
+            [
+              "Grid Size (Izgara Boyutu)",
+              "Düzensiz konturlar üzerindeki temel hücre aralığını yönetir",
+              "Geniş boyun gerektiren 4–6 mm kalın kontrplak veya akrilik",
+              "İnce kerfli karton veya kompakt 100+ parçalı tablalar"
+            ],
+            [
+              "Min / Max Slot Distance",
+              "Kulakçıklar ile komşu köşeler arasındaki güvenli boşluğu korur",
+              "Keskin siluet dönüşlerinde kırılgan dar boyunları önlemek için",
+              "Kısa iç parça kenarlarında da geçmelere izin vermek için"
+            ],
+            [
+              "Açık Yollu Geçme Şablonu",
+              "Düz iç kenar aralıklarını kendi Bezier kulakçık eğrinizle değiştirir",
+              "Ahşap ve çocuk setleri için geniş boyunlu profil",
+              "Sergileme yapbozları için organik yaprak veya klasik başlık"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Ücretsiz başlangıç dış hatlarını ve boş yapboz SVG şablonlarını indirin"
           },
           {
-            "href": "/help/jigsaw-generation",
-            "label": "Tüm yapboz oluşturma parametreleri rehberini okuyun"
+            "href": "/shaped-silhouette-jigsaw-puzzle-maker",
+            "label": "Özel şekilli siluet yapboz iş akışlarını keşfedin"
           }
         ]
       },
@@ -62,6 +115,24 @@
   "jigsaw-dieline-generator": {
     "seoTitle": "Yapboz Bıçak İzi ve SVG Kesim Çizgisi Oluşturucu",
     "seoDescription": "Mac, iPad ve iPhone'da düzenlenebilir SVG kesim çizgileri, yeniden kullanılabilir Bezier geçme profilleri, Katmanlar ve Point Edit ile özel yapboz bıçak izi tasarlayın.",
+    "directAnswer": {
+      "label": "Kısa Yanıt",
+      "text": "Temiz bir yapboz bıçak izi (dieline), kapalı dış çevreyi tek kesimli ortak iç birleşim yollarından ayırır; böylece lazer ışınları, döner kalıplar ve sürüklemeli bıçaklar üst üste binmiş çokgenleri iki kez kesmek yerine her parça sınırından bir kez geçer. JigsawDesigner 1.6.0; Mac, iPad ve iPhone'da açık yollu Bezier geçme şablonları ve %3200 düğüm incelemesiyle düzenlenebilir vektör bıçak izi grupları üretir."
+    },
+    "fitGuidance": {
+      "heading": "Bıçak İzi Kapsamı ve Üretim Yazılımına Devir",
+      "bestFitTitle": "JigsawDesigner ile Şunları Üretin",
+      "bestFitItems": [
+        "Dikdörtgen, daire, kalp veya özel marka konturları içinde tek kesimli ortak SVG bıçak izi geometrisi",
+        "Karton, ıhlamur, kontrplak veya akriliğe uyarlanmış tutarlı ve yeniden kullanılabilir Bezier kulakçık boyunları",
+        "Sayfa düzeni veya CAM aracınızda baskı taşma katmanlarının üzerine hizalamaya hazır doğrulanmış SVG kesim katmanları"
+      ],
+      "otherFitTitle": "Sayfa Düzeni / CAM Aracınızda Şunları Tamamlayın",
+      "otherFitItems": [
+        "CMYK matbaa renk ayrımları, kesim/taşma işaretleri ve çelik bıçaklı kalıp tutucu çentikleri",
+        "Makineye özgü lazer hızı, gücü, hava desteği ve kerf telafisi ayarları"
+      ]
+    },
     "extraSections": [
       {
         "id": "single-cut-vs-closed-piece",
@@ -76,14 +147,44 @@
           "SVG dışa aktarmadan önce kıvrımlı dış sınırlar boyunca oluşan dar birleşimleri Point Edit ile kontrol edin.",
           "Birleşik baskı-ve-kesim düzenleri hazırlarken baskı hizalama işaretlerini ve görsel katmanlarını kesim yollarından kesin biçimde ayrı tutun."
         ],
+        "specTable": {
+          "caption": "Bıçak İzi Geometri Karşılaştırması: Tek Kesimli Ortak Yollar ve Üst Üste Kapalı Çokgenler",
+          "headers": [
+            "Üretim Ölçütü",
+            "Tek Kesimli Ortak İç Birleşimler",
+            "Parça Başına Üst Üste Kapalı Çokgenler"
+          ],
+          "rows": [
+            [
+              "İç Birleşim Geçiş Sayısı",
+              "Ortak kenar başına 1 geçiş",
+              "Her iç birleşimde üst üste 2 geçiş"
+            ],
+            [
+              "Lazer Kerfi ve Kenar Yanığı",
+              "Temiz tek ışın kerfi (tipik 0,08–0,22 mm)",
+              "Genişlemiş gevşek geçme + boyunlarda yoğun is lekesi"
+            ],
+            [
+              "Makine Çevrim Süresi",
+              "Temel referans kesim süresi",
+              "Yaklaşık 1,7×–1,9× daha uzun kesim süresi"
+            ],
+            [
+              "Sürüklemeli Bıçak / Plotter",
+              "Bezier kulakçıklar boyunca tek akıcı bıçak hareketi",
+              "İkinci geçiş lamine kağıt liflerini kaldırır ve yırtar"
+            ]
+          ]
+        },
         "links": [
+          {
+            "href": "/single-cut-laser-jigsaw-svg-guide",
+            "label": "Kapsamlı Tek Kesimli Lazer SVG Rehberi'ni okuyun"
+          },
           {
             "href": "/free-puzzle-svg-templates",
             "label": "Örnek tek kesimli bıçak izi SVG dosyalarını inceleyin ve indirin"
-          },
-          {
-            "href": "/laser-cut-jigsaw-puzzle-svg",
-            "label": "Lazer kesim SVG ön kontrol iş akışını inceleyin"
           }
         ]
       },
@@ -119,6 +220,24 @@
   "laser-cut-jigsaw-puzzle-svg": {
     "seoTitle": "Lazer Kesim Yapboz SVG İş Akışı ve Kesim Ön Kontrolü",
     "seoDescription": "JigsawDesigner'da temiz lazer kesim yapboz şablonu SVG dosyaları hazırlayın; LightBurn, xTool veya Glowforge akışlarında birim, ölçek, kesim sırası ve kerfi doğrulayın.",
+    "directAnswer": {
+      "label": "Lazer Ön Kontrol Özeti",
+      "text": "LightBurn, xTool Creative Space veya Glowforge'da temiz lazer kesim yapbozlar için JigsawDesigner'dan tek kesimli SVG kesim çizgileri dışa aktarın, içe aktarır aktarmaz fiziksel milimetre ölçülerini doğrulayın (72/96 DPI sapmasını önleyin), iç birleşimleri dış çevre sınırından önce kesilecek şekilde atayın ve birebir aynı maskeli ahşap veya akrilik üzerinde 60 × 60 mm 2×2 test kartıyla kerf sıkılığını doğrulayın."
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner Lazer Yazılımınızla Nasıl Eşleşir?",
+      "bestFitTitle": "JigsawDesigner'da Hazırlayın (Mac, iPad, iPhone)",
+      "bestFitItems": [
+        "Kapalı özel siluet veya dikdörtgen çerçeve + tek kesimli ortak iç Bezier kesim çizgileri",
+        "Özel açık yollu geçme şablonları ve Point Edit temizliğiyle malzemeye uygun kulakçık boynu genişlikleri",
+        "Üst üste binmiş yinelenen kesim kenarları içermeyen temiz SVG vektör dışa aktarımı"
+      ],
+      "otherFitTitle": "LightBurn / xTool / Glowforge İçinde Yapılandırın",
+      "otherFitItems": [
+        "Fiziksel milimetre sınır kutusu kontrolü ve katman rengi kesim önceliği (önce iç birleşimler, en son dış çerçeve)",
+        "2×2 artık malzeme testinden sonra lazer gücü, hızı, odak yüksekliği, hava desteği ve isteğe bağlı kerf telafisi"
+      ]
+    },
     "extraSections": [
       {
         "id": "units-scale-and-layer-handoff",
@@ -133,14 +252,43 @@
           "İşi başlatmadan önce düğüm sayısını inceleyin ve gizli referans şekilleri ya da kesilmeyen görsel katmanlarını kaldırın.",
           "Her yolun yalnızca çizgi kesimi olarak yorumlanması için kesim katmanlarında istenmeyen dolgu kazımayı devre dışı bırakın."
         ],
+        "specTable": {
+          "caption": "Popüler Lazer Yazılımlarında SVG İçe Aktarma Ölçeği ve Kesim Sırası Kontrol Listesi",
+          "headers": [
+            "Lazer Kontrol Uygulaması",
+            "Varsayılan SVG Birim Kabulü",
+            "Önerilen Kesim Sırası",
+            "İçe Aktarma Sonrası İlk Kontrol"
+          ],
+          "rows": [
+            [
+              "LightBurn",
+              "96 DPI (Ayarlar'da 72 DPI olarak değiştirilebilir)",
+              "Katman 01 Mavi (#1A66CC) iç önce → Katman 02 Siyah (#111827) dış en son",
+              "Kilit simgesi açıkken üst araç çubuğunda G × Y (mm) değerini doğrulayın"
+            ],
+            [
+              "xTool Creative Space",
+              "96 DPI / SVG viewBox birimleri",
+              "Önce iç grubu kesin → dış çevre kesim geçişini en sona bırakın",
+              "Genişliği mm olarak kontrol edin ve işlem modunu Kes (Kazıma değil) yapın"
+            ],
+            [
+              "Glowforge App",
+              "96 DPI standart SVG çalışma alanı",
+              "Sol kenar çubuğu adımlarını sıralayın: iç çizgiler dış sınırın üstünde",
+              "Cetvel ölçülerini tabladaki maskeli fiziksel plakayla karşılaştırın"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Ücretsiz tek kesimli başlangıç SVG şablonlarıyla makinenizi test edin"
+            "label": "Ücretsiz 2×2 Lazer Kerf Kalibrasyon SVG dosyamızı indirin"
           },
           {
-            "href": "/how-to-make-a-laser-cut-jigsaw-puzzle",
-            "label": "Eksiksiz 6 adımlı lazer yapboz rehberini takip edin"
+            "href": "/wooden-acrylic-puzzle-tab-kerf-guide",
+            "label": "Ahşap ve akrilik kulakçık boynu ve kerf tablolarını inceleyin"
           }
         ]
       },
@@ -176,6 +324,24 @@
   "custom-jigsaw-puzzle-template": {
     "seoTitle": "Özel Puzzle Şablonu ve Yapboz Şablonu SVG",
     "seoDescription": "JigsawDesigner'da açık yollu Bezier geçme şablonları oluşturun, içe aktarın ve yeniden kullanın; Mac, iPad ve iPhone için ücretsiz başlangıç SVG şablonlarını indirin.",
+    "directAnswer": {
+      "label": "Kısa Yanıt",
+      "text": "JigsawDesigner 1.6.0'da özel yapboz parçası şablonu iki düzeyde çalışır: (1) herhangi bir kapalı SVG dış konturu (dikdörtgen, daire, kalp, hayvan, logo) yapboz sınırını tanımlar ve (2) Şablon Düzenleyici'deki açık yollu kübik Bezier eğrisi iç kenarlara uygulanan yeniden kullanılabilir kulakçık/geçme profilini belirler; bu profil Mac, iPad ve iPhone arasında bağımsız SVG dosyası olarak taşınabilir."
+    },
+    "fitGuidance": {
+      "heading": "Ücretsiz Başlangıç SVG'leri ile Özel Geçme Şablonları Arasında Seçim",
+      "bestFitTitle": "Şu Durumlarda JigsawDesigner'da Özel Açık Yollu Şablonlar Kullanın",
+      "bestFitItems": [
+        "Markanıza özgü bir geçme şekli (yaprak, dalga, geniş boyunlu ahşap kulakçık veya yuvarlak çocuk başlığı) istediğinizde",
+        "Kırılgan dökme akrilik veya 5–6 mm kontrplak için her birleşimi tek tek çizmeden boyun oranını genişletmeniz gerektiğinde",
+        "Birebir aynı geçme stilini paylaşması gereken çok boyutlu seriler (24, 48, 100+ parça) ürettiğinizde"
+      ],
+      "otherFitTitle": "Şu Durumlarda Ücretsiz Boş Başlangıç SVG'lerimizi İndirin",
+      "otherFitItems": [
+        "Hemen şimdi bir 2×2 kerf test kartına, 36 parçalı altıgene veya 12/24/48/100 parçalı klasik ızgaraya ihtiyacınız olduğunda",
+        "Kendi eğrinizi çizmeden önce çalışan açık yollu Yaprak ve Yuvarlatılmış Başlık SVG dosyalarını incelemek istediğinizde"
+      ]
+    },
     "extraSections": [
       {
         "id": "anatomy-of-open-slot-path",
@@ -190,6 +356,35 @@
           "Geçme eğrisi içinde kesim sırasında parçaları koparabilecek aşırı ince halkalardan veya kendi kendini kesen çizgilerden kaçının.",
           "Her yeni özel profili hem düşük hem yüksek parça sayılarında deneyerek kısa kenarlarda nasıl ölçeklendiğini gözlemleyin."
         ],
+        "specTable": {
+          "caption": "Stile Göre Açık Yollu Bezier Geçme Profili Tasarım Rehberi",
+          "headers": [
+            "Geçme Profili Stili",
+            "Önerilen Bezier Düğüm Sayısı",
+            "Önerilen Boyun / Kenar Oranı",
+            "En Uygun Malzeme Eşleşmesi"
+          ],
+          "rows": [
+            [
+              "Geniş Boyunlu Yuvarlak Başlık",
+              "5–7 pürüzsüz simetrik düğüm",
+              "Kenar açıklığının %22–%28'i",
+              "4–6 mm ıhlamur, huş kontrplak ve çocuk panoları"
+            ],
+            [
+              "Klasik Masaüstü Başlığı",
+              "6–8 dengeli kübik düğüm",
+              "Kenar açıklığının %17–%22'si",
+              "2–3 mm mukavva, MDF ve lamine karton"
+            ],
+            [
+              "Organik Yaprak / Asimetrik Dalga",
+              "6–9 yönlü Bezier düğümü",
+              "Yumuşak iç yarıçaplarla %20–%26",
+              "3–4 mm sert ahşap kaplama ve koleksiyonluk akrilik"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
@@ -233,6 +428,24 @@
   "svg-puzzle-editor": {
     "seoTitle": "SVG Yapboz Düzenleyici ve Apple İçin Vektör Çizim Aracı",
     "seoDescription": "Mac, iPad ve iPhone'da yerel olarak Bezier araçları, Point Edit, Katmanlar, %1–%3200 yakınlaştırma ve .jigsawproject kaydıyla SVG yapboz kesim çizgileri düzenleyin.",
+    "directAnswer": {
+      "label": "Kısa Yanıt",
+      "text": "JigsawDesigner 1.6.0, yapboz kesim çizgisi oluşturucusunu Mac, iPad ve iPhone'da yerel bir Apple SVG vektör düzenleyicisiyle birleştirir. Harici masaüstü CAD yazılımında düzeltme gerektiren kilitli yollar dışa aktarmak yerine, üretilen her yapboz doğrudan Katmanlar paneline iner; %1–%3200 yakınlaştırma, Point Edit ile Bezier düğüm düzenleme, sayısal dönüştürmeler ve bağımsız .jigsawproject paketleri sunar."
+    },
+    "fitGuidance": {
+      "heading": "JigsawDesigner SVG Düzenleyicisinin Masaüstü Paketlere Göre Öne Çıktığı Noktalar",
+      "bestFitTitle": "Şunları İsteyen Yapboz Üreticileri İçin İdealdir",
+      "bestFitItems": [
+        "Sıfır uygulama geçişi: SVG dış hattını çizin veya içe aktarın, kesim çizgilerini üretin ve dar çevre düğümlerini aynı tuvalde düzeltin",
+        "%1–%3200 yakınlaştırmayla Mac, iPad ve iPhone'da Apple Pencil, izleme dörtgeni ve dokunmatik vektör düzenleme",
+        "Temiz SVG içe/dışa aktarma ve gömülü bitmap görselleri, gradyanları ve kırpma yollarını koruyan .jigsawproject arşivleri"
+      ],
+      "otherFitTitle": "Şunlar Gerektiğinde Bir Baskı / Kesim Uygulamasıyla Eşleştirin",
+      "otherFitItems": [
+        "Çok sayfalı kitap tipografisi, CMYK matbaa ön kontrolü veya raster fotoğraf rötuşu",
+        "Lazer kesiciler, vinil plotterlar veya CNC frezeler üzerinde doğrudan donanım kontrolü"
+      ]
+    },
     "extraSections": [
       {
         "id": "precision-editing-workflow",
@@ -247,14 +460,44 @@
           "Kesim yollarını tam izolasyon içinde incelemek için Katmanlar panelinde referans grafikleri kilitleyin ve grup görünürlüğünü açıp kapatın.",
           "Çoklu seçim düzenlemelerini veya kontur birleştirmelerini denerken tam geri alma/yineleme geçmişinden yararlanın."
         ],
+        "specTable": {
+          "caption": "JigsawDesigner 1.6.0 Vektör Düzenleme Araç Seti Özeti",
+          "headers": [
+            "Düzenleyici Yeteneği",
+            "Desteklenen Kontroller",
+            "Yapboz Tasarımındaki Temel Kullanımı"
+          ],
+          "rows": [
+            [
+              "Çizim Araçları",
+              "Bezier, Pencil, Çizgi, Dikdörtgen, Daire, Çokgen",
+              "Kapalı özel yapboz siluetleri veya açık yollu geçme eğrileri oluşturma"
+            ],
+            [
+              "Point Edit ve Tutamaçlar",
+              "Düğüm taşıma, kübik Bezier teğet tutamaçları, düğüm temizliği",
+              "Kıvrımlı hayvan veya logo kenarlarındaki dar kesim açılarını yumuşatma"
+            ],
+            [
+              "Tuval Yakınlaştırma ve Inspector",
+              "%1–%3200 yakınlaştırma + sayısal X/Y, G/Y ve döndürme alanları",
+              "Milimetre altı birleşim kontrolü ve tam tabla boyutlandırma"
+            ],
+            [
+              "Katmanlar ve .jigsawproject",
+              "Görünürlük, kilitleme, grup yapısı, gömülü SVG görselleri",
+              "Referans görseli, ana dış hattı ve kesim denemelerini düzenli tutma"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
             "label": "JigsawDesigner'da açıp düzenlemek için örnek SVG'leri indirin"
           },
           {
-            "href": "/help/vector-editing",
-            "label": "Vektör Düzenleme araçları rehberini okuyun"
+            "href": "/jigsawdesigner-vs-online-puzzle-generators",
+            "label": "JigsawDesigner'ı tarayıcı tabanlı yapboz oluşturucularla karşılaştırın"
           }
         ]
       },
@@ -290,6 +533,24 @@
   "how-to-make-a-laser-cut-jigsaw-puzzle": {
     "seoTitle": "Lazer Kesim Yapboz SVG Nasıl Yapılır? Adım Adım Rehber",
     "seoDescription": "Lazer kesim yapboz SVG oluşturma rehberi: kapalı dış hat hazırlığı, özel geçme şablonları, Point Edit düzeltmeleri, kerf testi ve proje revizyonları.",
+    "directAnswer": {
+      "label": "6 Adımlı İş Akışı Özeti",
+      "text": "Temiz bir lazer kesim yapboz yapmak için: (1) tek bir kapalı dış SVG konturu hazırlayın, (2) malzemeye uygun açık yollu bir geçme şablonu seçin veya çizin, (3) JigsawDesigner'da tek kesimli iç birleşimler oluşturun, (4) yüksek yakınlaştırmada Point Edit ile çevre kesişimlerini inceleyin, (5) LightBurn/xTool/Glowforge'da iç çizgiler dış sınırdan önce kesilecek şekilde 60 × 60 mm 2×2 deneme kesimi yapın ve (6) çok boyutlu sürümleri .jigsawproject ile sürümleyin."
+    },
+    "fitGuidance": {
+      "heading": "Tam Ahşap veya Akrilik Levhayı Kesmeden Önce Kontrol Listesi",
+      "bestFitTitle": "Şu Durumlarda Tam Levhayı Kesmeye Hazırsınız",
+      "bestFitItems": [
+        "2×2 artık malzeme testiniz parçaları zorlamadan temizce düşüyor ve iki köşesinden nazikçe kaldırıldığında bir arada duruyorsa",
+        "İç kesim çizgileri dış çevre sınırından daha önceki bir lazer geçişine atanmışsa",
+        "SVG içe aktarma sonrasında milimetre cinsinden genişlik ve yükseklik, sıvanmış baskınızla veya ham plakanızla birebir eşleşiyorsa"
+      ],
+      "otherFitTitle": "Şu Durumlarda Durun ve Önce JigsawDesigner'da Ayarlayın",
+      "otherFitItems": [
+        "Kulakçık boyunları yanıp kopuyor veya kontrplak damarı boyunca yarılıyorsa (Şablon Düzenleyici'de boynu genişletin veya Grid Size değerini artırın)",
+        "Şekilli bir siluetin dar kulaklarında veya köşelerinde ufak sivri kıymık parçalar oluşuyorsa (Point Edit'te düğümleri kaydırın)"
+      ]
+    },
     "extraSections": [
       {
         "id": "refine-fit-and-revisions",
@@ -303,14 +564,44 @@
           "Onaylanan kesim hızını, gücünü, geçiş sayısını ve malzeme kalınlığını atölye notlarınıza kaydedin.",
           "Gelecekteki yapbozların aynı doğrulanmış sıkılıkla eşleşmesi için başarılı geçme şablonunuzu SVG olarak dışa aktarıp saklayın."
         ],
+        "specTable": {
+          "caption": "2×2 Artık Malzeme Testi Tanılama ve Düzeltme Tablosu",
+          "headers": [
+            "2×2 Deneme Kesimi Gözlemi",
+            "Olası Temel Neden",
+            "Önerilen Çözüm"
+          ],
+          "rows": [
+            [
+              "Boyunlar kırılıyor veya koyu kahverengi yanıyor",
+              "Ahşap/akrilik kalınlığına göre dar boyun veya çift geçişli çizgi",
+              "Tek kesimli SVG kullanın + Şablon Düzenleyici'de boynu genişletin veya Grid Size artırın"
+            ],
+            [
+              "Parçalar gevşek sallanıyor ve dağılıyor",
+              "Geniş lazer kerfi (odaksız mercek veya yavaş ve aşırı güçlü geçiş)",
+              "Odak yüksekliğini doğrulayın, hızı artırın / gücü düşürün veya hafif kerf telafisi uygulayın"
+            ],
+            [
+              "Dış sıra işlem ortasında hizadan kayıyor",
+              "İç birleşimler bitmeden önce dış yapboz çerçevesi kesildi",
+              "Lazer kesim sırasında #internal-cutlines grubunu #outer-boundary önüne alın"
+            ],
+            [
+              "Kıvrımlı kenarda ufak kama şeklinde kıymık",
+              "Birleşim uç noktası dik siluet eğrisine dar açıyla çarpıyor",
+              "Point Edit'te uç bağlantı noktasını 90° dike yaklaştırın"
+            ]
+          ]
+        },
         "links": [
           {
             "href": "/free-puzzle-svg-templates",
-            "label": "Pratik yapmak için ücretsiz başlangıç şablonlarını ve geçme profillerini indirin"
+            "label": "2×2 Lazer Kerf Kalibrasyon SVG kartını ve başlangıç ızgaralarını indirin"
           },
           {
-            "href": "/custom-jigsaw-puzzle-template",
-            "label": "Daha dayanıklı özel geçme profillerinin nasıl tasarlanacağını öğrenin"
+            "href": "/puzzle-piece-count-grid-size-calculator-guide",
+            "label": "Parça sayısı ve tabla boyutu referans tablolarını inceleyin"
           }
         ]
       },
