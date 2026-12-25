@@ -93,6 +93,8 @@ export default async function FreePuzzleSvgTemplatesPage({
     name: content.seoTitle,
     description: content.seoDescription,
     inLanguage: resolved.locale,
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-25",
     mainEntity: itemList,
   };
 

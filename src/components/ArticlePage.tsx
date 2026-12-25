@@ -7,7 +7,7 @@ import {PRODUCT_FACTS} from "@/config/product";
 import {isRouteAvailable, type SiteLocale} from "@/config/seo";
 import type {ArticleContent, ContentImage, ContentSection} from "@/content/types";
 import {Link} from "@/i18n/navigation";
-import {createBreadcrumbJsonLd, localizedAbsoluteUrl} from "@/lib/seo";
+import {absoluteUrl, createBreadcrumbJsonLd, localizedAbsoluteUrl} from "@/lib/seo";
 
 import AppStoreCTA from "./AppStoreCTA";
 import Breadcrumbs from "./Breadcrumbs";
@@ -57,9 +57,12 @@ export default function ArticlePage({
       headline: content.title,
       description: content.seoDescription,
       inLanguage: locale,
+      datePublished: "2026-09-11",
+      dateModified: "2026-12-25",
+      image: absoluteUrl(leadImage?.src ?? PRODUCT_FACTS.defaultSocialImage),
       mainEntityOfPage: canonical,
-      author: {"@type": "Organization", name: PRODUCT_FACTS.name},
-      publisher: {"@type": "Organization", name: PRODUCT_FACTS.name},
+      author: {"@type": "Organization", name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin},
+      publisher: {"@type": "Organization", name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin},
       ...(isHowTo
         ? {
             name: content.title,

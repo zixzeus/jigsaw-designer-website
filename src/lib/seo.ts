@@ -78,7 +78,7 @@ export function createPageMetadata({
   const openGraphImages = [{url: imageUrl, width: 1200, height: 630, alt: title}];
 
   return {
-    title: title.includes(PRODUCT_FACTS.name) ? {absolute: title} : title,
+    title: title.includes(PRODUCT_FACTS.name) || [...title].length > 43 ? {absolute: title} : title,
     description,
     alternates: {
       canonical,

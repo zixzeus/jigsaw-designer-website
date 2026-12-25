@@ -43,7 +43,7 @@ export default async function Home({params}: {params: HomeParams}) {
   const structuredData = [
     {"@context": "https://schema.org", "@type": "Organization", "@id": organizationId, name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin, logo: absoluteUrl(PRODUCT_FACTS.appIcon), contactPoint: {"@type": "ContactPoint", contactType: "customer support", email: PRODUCT_FACTS.supportEmail}},
     {"@context": "https://schema.org", "@type": "WebSite", "@id": websiteId, name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin, inLanguage: SITE_LOCALES, publisher: {"@id": organizationId}},
-    {"@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`, name: c.seoTitle, description: c.seoDescription, url: canonical, inLanguage: locale, isPartOf: {"@id": websiteId}},
+    {"@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`, name: c.seoTitle, description: c.seoDescription, url: canonical, inLanguage: locale, datePublished: "2026-09-11", dateModified: "2026-12-25", isPartOf: {"@id": websiteId}},
     {"@context": "https://schema.org", "@type": "SoftwareApplication", name: PRODUCT_FACTS.name, applicationCategory: "DesignApplication", operatingSystem: PRODUCT_FACTS.operatingSystems.join(", "), description: c.seoDescription, url: canonical, downloadUrl: getAppStoreUrl(locale), softwareVersion: PRODUCT_FACTS.currentVersion, isAccessibleForFree: PRODUCT_FACTS.freeGenerationLimit > 0, publisher: {"@id": organizationId}},
   ];
   return (
