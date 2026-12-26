@@ -16,7 +16,7 @@ import {getInterfaceGuideCopy} from "@/content/interface-guide";
 import {getIPhoneGuideCopy} from "@/content/iphone-guide";
 import {Link} from "@/i18n/navigation";
 import {LEGACY_GUIDE_DESTINATIONS} from "@/content/guide-destinations";
-import {createBreadcrumbJsonLd, createPageMetadata, localizedAbsoluteUrl} from "@/lib/seo";
+import {absoluteUrl, createBreadcrumbJsonLd, createPageMetadata, localizedAbsoluteUrl} from "@/lib/seo";
 
 const pathname = "/help/interface-guide";
 type Params = Promise<{locale: string}>;
@@ -64,11 +64,17 @@ export default async function InterfaceGuidePage({params}: {params: Params}) {
     <div className={styles.page}>
       <JsonLd data={[
         {
-          "@context": "https://schema.org", "@type": "TechArticle",
-          headline: copy.title, description: copy.metaDescription, inLanguage: locale,
+          "@context": "https://schema.org",
+          "@type": ["Article", "TechArticle"],
+          headline: copy.title,
+          description: copy.metaDescription,
+          inLanguage: locale,
+          datePublished: "2026-09-11",
+          dateModified: "2026-12-26",
+          image: absoluteUrl(PRODUCT_FACTS.defaultSocialImage),
           mainEntityOfPage: localizedAbsoluteUrl(locale, pathname),
-          author: {"@type": "Organization", name: PRODUCT_FACTS.name},
-          publisher: {"@type": "Organization", name: PRODUCT_FACTS.name},
+          author: {"@type": "Organization", name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin},
+          publisher: {"@type": "Organization", name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin},
         },
         createBreadcrumbJsonLd({locale, items: breadcrumbItems}),
       ]} />

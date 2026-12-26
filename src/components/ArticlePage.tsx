@@ -50,22 +50,33 @@ export default function ArticlePage({
     {label: content.title},
   ];
 
+  const articleSchemaType = content.schemaType === "TechArticle"
+    ? ["Article", "TechArticle"]
+    : "Article";
+
   const structuredData: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
-      "@type": content.schemaType ?? "Article",
+      "@type": articleSchemaType,
       headline: content.title,
       description: content.seoDescription,
       inLanguage: locale,
       datePublished: "2026-09-11",
-      dateModified: "2026-12-25",
+      dateModified: "2026-12-26",
       image: absoluteUrl(leadImage?.src ?? PRODUCT_FACTS.defaultSocialImage),
       mainEntityOfPage: canonical,
       author: {"@type": "Organization", name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin},
       publisher: {"@type": "Organization", name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin},
-      ...(isHowTo
-        ? {
+    },
+    ...(isHowTo
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "HowTo",
             name: content.title,
+            description: content.seoDescription,
+            inLanguage: locale,
+            image: absoluteUrl(leadImage?.src ?? PRODUCT_FACTS.defaultSocialImage),
             step: content.sections.map((section, index) => ({
               "@type": "HowToStep",
               position: index + 1,
@@ -73,9 +84,9 @@ export default function ArticlePage({
               text: section.paragraphs.join(" "),
               url: `${canonical}#${section.id}`,
             })),
-          }
-        : {}),
-    },
+          },
+        ]
+      : []),
     createBreadcrumbJsonLd({
       locale,
       items: breadcrumbs.map((item) => ({

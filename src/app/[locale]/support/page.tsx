@@ -7,14 +7,14 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import {PRODUCT_FACTS} from "@/config/product";
+import {getAppStoreUrl, PRODUCT_FACTS} from "@/config/product";
 import {getCommerceCopy} from "@/content/commerce";
 import {isRouteAvailable, isSiteLocale, type SiteLocale} from "@/config/seo";
 import {isTierOneLocale} from "@/content/types";
 import {getGeneratedSiteTranslation, hasGeneratedLocaleContent} from "@/content/localized-content";
 import {supportPageCopy} from "@/content/page-copy";
 import {Link} from "@/i18n/navigation";
-import {createBreadcrumbJsonLd, createPageMetadata} from "@/lib/seo";
+import {absoluteUrl, createBreadcrumbJsonLd, createPageMetadata, localizedAbsoluteUrl} from "@/lib/seo";
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
@@ -57,15 +57,59 @@ function SupportContent({locale}: {locale: SiteLocale}) {
   const pageTitle = copy?.title ?? `${support("hero.titlePart1")} ${support("hero.titlePart2")}`;
   const pageSubtitle = copy?.subtitle ?? support("hero.subtitle");
 
+  const canonical = localizedAbsoluteUrl(locale, "/support");
+  const organizationId = `${PRODUCT_FACTS.websiteOrigin}/#organization`;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <JsonLd data={createBreadcrumbJsonLd({
-        locale,
-        items: [
-          {name: navigation("home"), pathname: "/"},
-          {name: pageTitle, pathname: "/support"},
-        ],
-      })} />
+      <JsonLd data={[
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": organizationId,
+          name: PRODUCT_FACTS.name,
+          legalName: "Guangzhou Axing E - Commerce Co., Ltd.",
+          description: pageSubtitle,
+          url: PRODUCT_FACTS.websiteOrigin,
+          email: PRODUCT_FACTS.supportEmail,
+          logo: {
+            "@type": "ImageObject",
+            url: absoluteUrl(PRODUCT_FACTS.appIcon),
+            width: 512,
+            height: 512,
+          },
+          sameAs: [
+            getAppStoreUrl("en"),
+            "https://github.com/zixzeus/jigsawdesigner-free-puzzle-svg-templates",
+            "https://www.saashub.com/jigsawdesigner-alternatives",
+            "https://alternativeto.net/software/jigsawdesigner/about/",
+          ],
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: PRODUCT_FACTS.supportEmail,
+          },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": `${canonical}#contactpage`,
+          name: pageTitle,
+          description: pageSubtitle,
+          url: canonical,
+          inLanguage: locale,
+          datePublished: "2026-09-11",
+          dateModified: "2026-12-26",
+          mainEntity: {"@id": organizationId},
+        },
+        createBreadcrumbJsonLd({
+          locale,
+          items: [
+            {name: navigation("home"), pathname: "/"},
+            {name: pageTitle, pathname: "/support"},
+          ],
+        }),
+      ]} />
       <SiteHeader />
       <main>
         <header className="border-b border-border pt-28 pb-14 md:pt-36 md:pb-20">

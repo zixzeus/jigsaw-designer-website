@@ -71,6 +71,14 @@ export function organizeHelpContent(content: ArticleContent, locale: SiteLocale)
       return {...content, sections: content.sections.map((item) => item.id === "export"
         ? {...item, note: copy.exportText, iphoneGuide: "svg-export"}
         : item.id === "import" ? {...item, iphoneGuide: "svg-import"} : item)};
+    case "help/troubleshooting":
+      return {
+        ...content,
+        faq: content.faq ?? content.sections.map((item) => ({
+          question: item.title,
+          answer: item.paragraphs.join(" "),
+        })),
+      };
     default:
       return content;
   }
