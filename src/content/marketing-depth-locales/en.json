@@ -113,8 +113,8 @@
     ]
   },
   "jigsaw-dieline-generator": {
-    "seoTitle": "Jigsaw Dieline Generator — Custom SVG Cutlines",
-    "seoDescription": "Design custom jigsaw puzzle dielines with editable SVG cutlines, reusable Bezier slot profiles, Layers & Point Edit on Mac, iPad, and iPhone.",
+    "seoTitle": "Jigsaw Dieline Generator — Custom SVG Puzzle Dielines",
+    "seoDescription": "Jigsaw dieline generator for Mac, iPad, and iPhone. Build single-cut shared SVG puzzle dielines, custom Bezier slot profiles, and editable vector cutlines.",
     "directAnswer": {
       "label": "Quick Answer",
       "text": "A clean jigsaw dieline separates the closed outer perimeter from single-cut shared interior seam paths so laser beams, rotary dies, and drag knives traverse every piece border once rather than double-cutting overlapping polygons. JigsawDesigner 1.6.0 generates editable vector dieline groups on Mac, iPad, and iPhone with custom open-path Bezier slot templates and 3200% zoom node inspection."
@@ -218,8 +218,8 @@
     ]
   },
   "laser-cut-jigsaw-puzzle-svg": {
-    "seoTitle": "Laser-Cut Jigsaw Puzzle SVG Workflow & Preflight",
-    "seoDescription": "Prepare clean jigsaw puzzle SVG cutlines in JigsawDesigner, then verify units, scale, cut order, kerf & scrap tests in LightBurn, xTool, or Glowforge workflows.",
+    "seoTitle": "Laser-Cut Wooden Jigsaw Puzzle SVG Workflow & Guide",
+    "seoDescription": "Prepare single-cut wooden and acrylic jigsaw puzzle SVG cutlines in JigsawDesigner, then verify scale, cut order, and 2×2 kerf tests in LightBurn or Glowforge.",
     "directAnswer": {
       "label": "Laser Preflight Summary",
       "text": "For clean laser-cut jigsaw puzzles in LightBurn, xTool Creative Space, or Glowforge, export single-cut SVG cutlines from JigsawDesigner, verify physical millimeter dimensions immediately upon import (avoiding 72/96 DPI drift), assign interior seams to cut before the outer perimeter border, and validate kerf fit on a 60 × 60 mm 2×2 test swatch using the exact masked wood or acrylic stock."
@@ -322,8 +322,8 @@
     ]
   },
   "custom-jigsaw-puzzle-template": {
-    "seoTitle": "Custom Jigsaw Puzzle Piece Template & SVG Slots",
-    "seoDescription": "Build, import & reuse custom open-path Bezier jigsaw slot templates in JigsawDesigner, or download free starter puzzle SVG templates for Mac, iPad & iPhone.",
+    "seoTitle": "Custom Jigsaw Puzzle Piece Template & SVG Slot Maker",
+    "seoDescription": "Create, import, and reuse custom open-path Bezier jigsaw puzzle piece templates and SVG slot curves on Mac, iPad, and iPhone, or grab free starter SVGs.",
     "directAnswer": {
       "label": "Quick Answer",
       "text": "In JigsawDesigner 1.6.0, a custom puzzle piece template works at two levels: (1) any closed SVG outer contour (rectangle, circle, heart, animal, logo) defines the puzzle border, and (2) an open-path cubic Bezier curve in the Template Editor defines the reusable interlocking tab/slot profile applied across interior edges—exportable and portable as standalone SVG files across Mac, iPad, and iPhone."
@@ -426,8 +426,8 @@
     ]
   },
   "svg-puzzle-editor": {
-    "seoTitle": "SVG Puzzle Editor & Vector Drawing Tool for Apple",
-    "seoDescription": "Draw, import & edit SVG puzzle cutlines with Bezier tools, Point Edit, Layers, 1%–3200% zoom, and .jigsawproject saves natively on Mac, iPad & iPhone.",
+    "seoTitle": "SVG Puzzle Editor & Vector Jigsaw Drawing Tool",
+    "seoDescription": "Native SVG puzzle editor and vector jigsaw drawing tool for Mac, iPad, and iPhone with Bezier handles, Point Edit, Layers, 1%–3200% zoom, and .jigsawproject.",
     "directAnswer": {
       "label": "Quick Answer",
       "text": "JigsawDesigner 1.6.0 combines a puzzle cutline generator with a native Apple SVG vector editor on Mac, iPad, and iPhone. Instead of exporting locked paths that require external desktop CAD software to fix, every generated puzzle lands directly in Layers where you can zoom from 1% to 3200%, edit Bezier anchors with Point Edit, apply numeric transforms, and save self-contained .jigsawproject packages."

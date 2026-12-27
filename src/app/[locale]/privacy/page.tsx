@@ -11,7 +11,7 @@ import {PRODUCT_FACTS} from "@/config/product";
 import {WEBSITE_COMMERCE} from "@/config/commerce";
 import {getCommerceCopy} from "@/content/commerce";
 import {isRouteAvailable, isSiteLocale, type SiteLocale} from "@/config/seo";
-import {createBreadcrumbJsonLd, createPageMetadata} from "@/lib/seo";
+import {absoluteUrl, createBreadcrumbJsonLd, createPageMetadata, localizedAbsoluteUrl} from "@/lib/seo";
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
@@ -35,15 +35,33 @@ function PrivacyContent({locale}: {locale: SiteLocale}) {
     {label: navigation("home"), href: "/"},
     {label: privacy("title")},
   ];
+  const canonical = localizedAbsoluteUrl(locale, "/privacy");
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <JsonLd data={createBreadcrumbJsonLd({
-        locale,
-        items: [
-          {name: navigation("home"), pathname: "/"},
-          {name: privacy("title"), pathname: "/privacy"},
-        ],
-      })} />
+      <JsonLd data={[
+        {
+          "@context": "https://schema.org",
+          "@type": ["Article", "WebPage"],
+          headline: privacy("title"),
+          name: privacy("title"),
+          description: privacy("metaDescription"),
+          inLanguage: locale,
+          datePublished: "2026-10-30",
+          dateModified: "2026-12-27",
+          url: canonical,
+          mainEntityOfPage: canonical,
+          image: absoluteUrl(PRODUCT_FACTS.defaultSocialImage),
+          author: {"@type": "Organization", name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin},
+          publisher: {"@type": "Organization", name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin},
+        },
+        createBreadcrumbJsonLd({
+          locale,
+          items: [
+            {name: navigation("home"), pathname: "/"},
+            {name: privacy("title"), pathname: "/privacy"},
+          ],
+        }),
+      ]} />
       <SiteHeader />
       <main className="container mx-auto max-w-4xl px-6 pt-32 pb-24 md:px-12 md:pt-40">
         <Breadcrumbs items={breadcrumbItems} ariaLabel={privacy("title")} />

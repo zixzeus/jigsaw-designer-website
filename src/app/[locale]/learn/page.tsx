@@ -97,6 +97,8 @@ export default async function LearnPage({
     name: content.seoTitle,
     description: content.seoDescription,
     inLanguage: resolved.locale,
+    datePublished: "2026-09-11",
+    dateModified: "2026-12-27",
     mainEntity: itemList,
   };
   const breadcrumbJsonLd = createBreadcrumbJsonLd({

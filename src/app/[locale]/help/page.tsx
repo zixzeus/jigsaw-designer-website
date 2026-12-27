@@ -81,6 +81,8 @@ function HelpContent({locale}: {locale: SiteLocale}) {
     name: help("title"),
     description: help("metaDescription"),
     inLanguage: locale,
+    datePublished: "2026-09-11",
+    dateModified: "2026-12-27",
     url: localizedAbsoluteUrl(locale, "/help"),
     publisher: {"@type": "Organization", name: PRODUCT_FACTS.name},
     mainEntity: {
