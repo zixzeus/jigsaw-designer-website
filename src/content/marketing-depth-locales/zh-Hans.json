@@ -111,6 +111,8 @@
     ]
   },
   "jigsaw-dieline-generator": {
+    "seoTitle": "个性化拼图线稿与拼图刀模生成器 — 自定义 SVG 切割线",
+    "seoDescription": "在 Mac、iPad 与 iPhone 上生成个性化拼图线稿与单线共边 SVG 拼图刀模，支持自定义开放路径 Bezier 卡槽模板、图层管理与 3200% 缩放节点编辑。",
     "directAnswer": {
       "label": "核心速览",
       "text": "规范的拼图刀模会将闭合外边框与单线共边内部接缝路径分离，使激光束、圆压圆模切刀与刻字拖刀在每条拼片边界上只走刀一次，避免重叠闭合多边形造成的重复切割。JigsawDesigner 1.6.0 可在 Mac、iPad 与 iPhone 上生成可编辑矢量刀模分组，支持自定义开放路径 Bezier 卡槽模板与 3200% 缩放节点检查。"
