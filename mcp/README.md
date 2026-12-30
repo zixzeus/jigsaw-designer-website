@@ -16,8 +16,9 @@ This directory is designed to be mirrored or pushed directly to a separate publi
 | Package | Target Platform / Directory | Format | Guide |
 | --- | --- | --- | --- |
 | [`antigravity/jigsaw-designer/`](./antigravity/jigsaw-designer/) | Google Antigravity Marketplace | Antigravity Plugin (`plugin.json` + `mcp_config.json` + `SKILL.md` + `logo.webp`) | [README](./antigravity/jigsaw-designer/README.md) |
-| [`claude-desktop-mcpb/`](./claude-desktop-mcpb/) | Anthropic Claude Desktop Extensions (`.mcpb`) | `.mcpb` v0.3 (`manifest.json` + `user_config` + zero-dep `bridge.mjs` + `icon.png`) | [README](./claude-desktop-mcpb/README.md) |
-| [`cursor-skills/`](./cursor-skills/) | Cursor Marketplace & `skills.sh` | Agent Skill (`skills/jigsaw-designer/SKILL.md`) | [README](./cursor-skills/README.md) |
+| [`cursor-skills/`](./cursor-skills/) | Cursor Marketplace & `skills.sh` | Cursor Plugin & Agent Skill (`.cursor-plugin/plugin.json` + `skills/jigsaw-designer/SKILL.md`) | [README](./cursor-skills/README.md) |
+| [`openai-plugin/`](./openai-plugin/) | OpenAI ChatGPT & Codex Directory (`platform.openai.com/plugins`) | Agent Plugins 1.0.0 (`plugin.json` + `mcp.json` + `SKILL.md` + submission `.zip` bundles) | [README](./openai-plugin/README.md) |
+| [`claude-desktop-mcpb/`](./claude-desktop-mcpb/) | Desktop `.mcpb` Bundle | `.mcpb` v0.3 (`manifest.json` + `user_config` + zero-dep `bridge.mjs` + `icon.png`) | [README](./claude-desktop-mcpb/README.md) |
 
 For the step-by-step Chinese marketplace submission checklist (portals, metadata, validation commands, and review timelines), see [`SUBMISSION_GUIDE.md`](./SUBMISSION_GUIDE.md).
 

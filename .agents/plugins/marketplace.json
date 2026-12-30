@@ -1,0 +1,20 @@
+{
+  "name": "jigsaw-designer-official",
+  "interface": {
+    "displayName": "JigsawDesigner Official Plugins"
+  },
+  "plugins": [
+    {
+      "name": "jigsaw-designer",
+      "source": {
+        "source": "local",
+        "path": "./mcp/openai-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_FIRST_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

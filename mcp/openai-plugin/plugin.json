@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jigsaw-designer",
+  "version": "1.6.1",
+  "description": "Control JigsawDesigner Desktop live via local MCP: create projects, draw and edit vector shapes, customize slot templates, generate C++20 interlocking jigsaw puzzles, and export SVG, DXF, PDF, and AI files.",
+  "author": {
+    "name": "Eric Zeus",
+    "email": "zixzeus@gmail.com",
+    "url": "https://jigsawdesigner.com"
+  },
+  "homepage": "https://jigsawdesigner.com/en/help/mcp-setup",
+  "repository": "https://github.com/zixzeus/jigsaw-designer-website",
+  "license": "MIT",
+  "keywords": [
+    "jigsaw-puzzle",
+    "laser-cutting",
+    "svg",
+    "dxf",
+    "cad",
+    "vector-editor",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "JigsawDesigner",
+        "shortDescription": "Live CAD jigsaw puzzle studio",
+        "longDescription": "Control JigsawDesigner Desktop live via local MCP: create projects, draw and edit vector shapes, customize Bezier slot templates, generate C++20 interlocking jigsaw puzzles, and export SVG, AutoCAD R2018 DXF, PDF, and AI files.",
+        "developerName": "Guangzhou Axing E - Commerce Co., Ltd.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write",
+          "Interactive"
+        ],
+        "websiteURL": "https://jigsawdesigner.com",
+        "privacyPolicyURL": "https://jigsawdesigner.com/en/privacy",
+        "termsOfServiceURL": "https://jigsawdesigner.com/en/terms",
+        "defaultPrompt": [
+          "Create a 600x600 puzzle in JigsawDesigner with 48 pieces and export SVG and DXF.",
+          "Inspect my JigsawDesigner canvas and generate a custom Bezier tab puzzle."
+        ],
+        "brandColor": "#2563EB",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
