@@ -1,0 +1,258 @@
+{
+  "navLabel": "YZ Ajanı ve MCP Kurulumu",
+  "helpCardTitle": "YZ Ajanı ve MCP Kurulumu",
+  "helpCardDescription": "Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code veya doğrudan HTTP / stdio MCP istemcilerini JigsawDesigner Masaüstü'ne bağlayın.",
+  "seoTitle": "YZ Ajanlarını Yerel MCP ile JigsawDesigner'a Bağlama",
+  "seoDescription": "Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code veya doğrudan HTTP / stdio MCP istemcilerini JigsawDesigner Masaüstü'ne bağlayın.",
+  "eyebrow": "JigsawDesigner Yardımı · Local MCP",
+  "title": "YZ Ajanlarını Yerel MCP ile JigsawDesigner'a Bağlama",
+  "intro": "JigsawDesigner Masaüstü (macOS ve Windows), varsayılan olarak 38460 yerel loopback portunda yerleşik bir Model Context Protocol (MCP) sunucusu çalıştırır. Gelişmiş Ayarlar'daki tek tıkla kurulum düğmelerini kullanarak dosya düzenlemeden veya terminal açmadan Cursor, VS Code, Google Antigravity, Claude Desktop ya da OpenAI Codex Desktop'ı bağlayın; yapay zekâ projeler oluştursun, Bézier yuvalarını özelleştirsin, C++20 bulmacalar üretsin ve SVG, AutoCAD R2018 DXF, vektör PDF veya AI dışa aktarsın.",
+  "highlights": [
+    "Cursor, VS Code, Antigravity, Claude ve Codex için 1 tıkla kurulum",
+    "Bulut aktarımı olmadan 127.0.0.1:38460/mcp üzerinde varsayılan açık",
+    "Geliştirici olmayanlar için hazır .mcpb paketi ve Deep Link desteği",
+    "Geliştiriciler için daraltılabilir JSON, TOML ve CLI blokları"
+  ],
+  "quickstart": {
+    "navTitle": "Hızlı Başlangıç (1 Tık)",
+    "eyebrow": "3 Adımda Grafiksel Kurulum · Terminal Gerekmez",
+    "title": "Yapay Zekâ Uygulamanızı 3 Tıkla Bağlayın",
+    "intro": "JigsawDesigner Masaüstü; Cursor, VS Code, Google Antigravity, Claude Desktop ve OpenAI Codex Desktop için JSON veya TOML düzenlemesi gerektirmeyen yerleşik tek tıkla yükleyiciler içerir.",
+    "steps": [
+      {
+        "step": "Adım 1",
+        "title": "Yerel MCP Sunucusu Ayarlarını Açın",
+        "description": "JigsawDesigner Masaüstü'nü başlatın ve Projelerim'deki dişli simgesinden veya sağ Denetçi'nin altından Gelişmiş Ayarlar -> Yerel MCP Sunucusu'nu açın."
+      },
+      {
+        "step": "Adım 2",
+        "title": "Yapay Zekâ Uygulamanızın Düğmesine Tıklayın",
+        "description": "Panelden Cursor'a Kur, VS Code'a Kur, Antigravity'ye Kur, Claude .mcpb Dışa Aktar veya Codex Desktop'a Kur seçeneğine tıklayın."
+      },
+      {
+        "step": "Adım 3",
+        "title": "Onaylayın ve Tasarıma Başlayın",
+        "description": "IDE'deki Deep Link iletişim kutusunu onaylayın (Cursor / VS Code), JigsawDesigner.mcpb dosyasına çift tıklayın (Claude Desktop) veya hedef klasörü onaylayıp uygulamayı yeniden başlatın (Antigravity / Codex)."
+      }
+    ],
+    "note": "İlk bağlantı güvenliği: yeni bir yapay zekâ uygulamasının ilk isteğinde JigsawDesigner bir onay penceresi gösterir. Okuma ve Tuval Düzenlemelerine Her Zaman İzin Ver'i seçin."
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. Ön Koşullar ve Eşleştirme",
+      "title": "1. Masaüstü Ön Koşulları, Tek Tık Paneli ve İlk Eşleştirme",
+      "intro": "JigsawDesigner, yerel MCP sunucusunu doğrudan masaüstü uygulamasının içinde barındırır (Figma Desktop gibi). Yapay zekâ çalışırken JigsawDesigner'ı açık tutun; açık port veya bulut OAuth gerekmez.",
+      "bullets": [
+        "JigsawDesigner'ı macOS veya Windows'ta başlatın; sunucu otomatik olarak http://127.0.0.1:38460/mcp adresini dinler (38460 doluysa 38461–38469).",
+        "Yeşil durum ışığını, etkin portu ve tek tıkla kurulum düğmelerini görmek için Gelişmiş Ayarlar -> Yerel MCP Sunucusu'nu açın.",
+        "Yeni bir istemcinin ilk bağlantısında onay penceresinden Her Zaman İzin Ver'i seçin.",
+        "Tarayıcı Origin üstbilgisi içeren istekler HTTP 403 ile reddedilir ve mevcut dosyaların üzerine yazma işlemi yine onay ister."
+      ],
+      "note": "Güvenlik ipucu: Bearer belirtecinizi düz metin CLI bayrakları yerine JIGSAW_MCP_TOKEN ortam değişkeninde veya 0600 izinli bir dosyada saklayın.",
+      "advancedSummary": "Geliştirici ve CLI Manuel Kurulumu (Gelişmiş)",
+      "advancedNote": "Betikler için isteğe bağlı terminal sağlık denetimi ve manuel belirteç dışa aktarımı.",
+      "snippets": [
+        {
+          "label": "Terminal — Yerel Durumu Doğrula ve Belirteci Dışa Aktar",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity ve Gemini",
+      "title": "2. Google Antigravity ve Gemini CLI",
+      "intro": "Tek tıkla yükleyici, eksiksiz bir bağımsız eklenti paketini (plugin.json, resmi simge, iş akışı becerisi ve 0600 izinli mcp_config.json) ~/.gemini/config/plugins/jigsaw-designer/ altına otomatik olarak kurar.",
+      "bullets": [
+        "JigsawDesigner -> Gelişmiş Ayarlar -> Yerel MCP Sunucusu'nda Antigravity'ye Kur'a tıklayın.",
+        "macOS'ta ~/.gemini/config/plugins konumuna ayarlı klasör seçicisini onaylayın (gizli klasörler görünmüyorsa Command-Shift-. tuşlarına basın; KMP Masaüstü doğrudan yazar).",
+        "JigsawDesigner'ı yönetmek için Antigravity Desktop -> Plugins -> Installed bölümünü açın.",
+        "Terminalde Gemini CLI kullanıyorsanız aşağıdaki gelişmiş bloğu genişletin."
+      ],
+      "note": "Neden özel bir eklenti klasörü? MCP sunucusu ile JigsawDesigner becerisini Plugins -> Installed altında tek bir kartta toplar.",
+      "advancedSummary": "Geliştirici ve CLI Manuel Kurulumu (Gelişmiş)",
+      "advancedNote": "Antigravity paketi oluşturmak için manuel kabuk komutları ve Gemini CLI yapılandırması.",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — Manuel Eklenti Paketi (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT ve OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop ve CLI (ChatGPT Ekosistemi)",
+      "intro": "JigsawDesigner'dan tek tıkla OpenAI Codex Desktop'a bağlanın veya TOML dosyası düzenlemeden yerel sunucuyu doğrudan Codex Desktop'ın grafik ayarlarından ekleyin.",
+      "bullets": [
+        "JigsawDesigner'dan Tek Tık: Codex Desktop'a Kur'a tıklayın ve ~/.codex klasörünü onaylayın; JigsawDesigner mevcut kayıtları koruyarak [mcp_servers.jigsaw-designer] bölümünü config.toml ile birleştirir.",
+        "Codex Desktop Uygulamasında GUI Kurulumu: Settings -> MCP Servers -> Add Server'ı açın, Streamable HTTP seçin, URL olarak http://127.0.0.1:38460/mcp girin ve HTTP Headers altına Authorization: Bearer <belirteciniz> ekleyin.",
+        "Bağlantının etkinleşmesi için Codex Desktop'ı yeniden başlatın."
+      ],
+      "note": "ChatGPT Web ve Yerel Masaüstü: bulut bağlayıcıları genel HTTPS gerektirir; JigsawDesigner ise gizlilik için yalnızca 127.0.0.1'i dinler. Codex Desktop App veya Codex CLI kullanın.",
+      "advancedSummary": "Geliştirici ve CLI Manuel Kurulumu (Gelişmiş)",
+      "advancedNote": "Manuel ~/.codex/config.toml düzenlemesi ve codex mcp add CLI komutu.",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App ve CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — Tek Satır Kayıt",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop ve Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) ve Claude Code",
+      "intro": "Claude Desktop için JigsawDesigner; yerel portunuz, belirteciniz, resmi uygulama simgesi ve hafif bir köprüyle önceden yapılandırılmış JigsawDesigner.mcpb paketini dışa aktarır—kurmak için çift tıklamanız yeterlidir.",
+      "bullets": [
+        "JigsawDesigner -> Gelişmiş Ayarlar -> Yerel MCP Sunucusu'nda Claude .mcpb Dışa Aktar'a tıklayın ve dosyayı kaydedin.",
+        "Kaydedilen JigsawDesigner.mcpb dosyasına çift tıklayın (veya Claude Desktop -> Settings -> Extensions içine sürükleyin) ve Install'a tıklayın.",
+        ".mcpb köprüsü için Node.js kurulu olduğundan emin olun ve JigsawDesigner Masaüstü'nü açık tutun.",
+        "Terminalde Claude Code CLI için aşağıdaki gelişmiş bloğu genişletin."
+      ],
+      "note": "Claude Desktop için manuel JSON düzenlemesi gerekmez: JigsawDesigner.mcpb etkin portunuzu ve yerel belirtecinizi otomatik taşır.",
+      "advancedSummary": "Geliştirici ve CLI Manuel Kurulumu (Gelişmiş)",
+      "advancedNote": "Claude Code CLI kaydı ve manuel claude_desktop_config.json kurulumu.",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Streamable HTTP Kaydı",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (stdio Köprüsü)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code ve Diğerleri",
+      "title": "5. Cursor, VS Code ve Özel MCP İstemcileri",
+      "intro": "Cursor ve VS Code, doğrudan JigsawDesigner Masaüstü'nden resmi tek tıkla Deep Link'leri destekleyerek IDE'nizi yerel URL ve belirteç önceden doldurulmuş şekilde açar.",
+      "bullets": [
+        "Cursor (1 Tık): Cursor'a Kur'a tıklayın, Cursor'ın açılmasına izin verin ve Install'a basın.",
+        "VS Code (1 Tık): VS Code'a Kur'a tıklayın, vscode: bağlantısına izin verin ve Add MCP Server'ı onaylayın.",
+        "Windsurf veya diğer MCP istemcileri: evrensel JSON veya stdio yapılandırmasını kopyalamak için aşağıdaki gelişmiş bloğu genişletin."
+      ],
+      "note": "Port değişti mi? 38460 meşgulse, IDE'deki portu güncellemek için tek tıkla kurulum düğmesine tekrar tıklayın.",
+      "advancedSummary": "Geliştirici ve CLI Manuel Kurulumu (Gelişmiş)",
+      "advancedNote": "Özel IDE'ler için manuel mcp.json ve jigsaw-mcp-bridge stdio parçacıkları.",
+      "snippets": [
+        {
+          "label": "Evrensel Streamable HTTP — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "Evrensel stdio Köprüsü — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. Kullanılabilir MCP Araçları ve Kaynakları (38 Araç · 9 Kaynak)",
+  "capabilitiesIntro": "Tüm MCP değişiklikleri manuel düzenlemelerle aynı ana iş parçacığı CommandHistory geri alma yığınından geçer, böylece istediğiniz an Command-Z ile geri alabilirsiniz.",
+  "capabilitiesHeaders": [
+    "Yetenek Alanı",
+    "Örnek MCP Araçları ve URI'ler",
+    "Yapay Zekâ Ajanlarının Yapabilecekleri"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "Projeler ve Tuval Ayarları",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "Proje oluşturma/değiştirme, boyut, viewBox, ızgara, hedef parça sayısı ve yuva mesafelerini ayarlama."
+    },
+    {
+      "domain": "SVG Ağacı ve Vektör Çizim",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "Katmanları canlı inceleme, daire, dikdörtgen, çokgen ve kübik Bézier eğrileri çizme, gruplama ve geri alma/yineleme."
+    },
+    {
+      "domain": "Özel Bézier Yuva Şablonları",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "Yerleşik bağlantıları seçme veya ahşap, karton ya da akrilik için açık kübik Bézier profilleri oluşturma."
+    },
+    {
+      "domain": "C++20 Yapboz Motoru",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "Herhangi bir kapalı dış hattı isteğe bağlı Voronoi ayarıyla paylaşılan tek kesimli iç hatlara bölme."
+    },
+    {
+      "domain": "Çok Biçimli Vektör G/Ç",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "SVG, SVGZ, CAD DXF ve AI içe aktarma; SVG, AutoCAD R2018 DXF (kübik SPLINE korumalı), vektör PDF ve AI dışa aktarma."
+    }
+  ],
+  "promptsHeading": "Bağlandıktan Sonra Denenecek Başlangıç İstemleri",
+  "promptsIntro": "JigsawDesigner açıkken bu istemlerden birini Cursor, Antigravity, Codex veya Claude'a yapıştırın:",
+  "starterPrompts": [
+    {
+      "label": "İstem 1 — Yuvarlatılmış Bézier Kulaklı Dairesel Bulmaca Oluştur",
+      "code": "JigsawDesigner'da 'Laser Circle 36' adında 600x600 boyutunda yeni bir proje oluştur, yarıçapı 260 olan ortalanmış bir dış daire çiz, pürüzsüz bir kübik Bézier yuva şablonu oluşturup seç ve 36 parçalı bir yapboz üret."
+    },
+    {
+      "label": "İstem 2 — Lazer Kesim DXF ve Vektör PDF Dışa Aktar",
+      "code": "Mevcut JigsawDesigner belgesini incele, yapboz kesim çizgilerinin oluştuğunu doğrula ve hem AutoCAD R2018 DXF hem de vektör PDF olarak dışa aktar."
+    }
+  ],
+  "faqHeading": "Sık sorulan sorular",
+  "relatedHeading": "JigsawDesigner iş akışlarıyla devam edin",
+  "labels": {
+    "home": "Ana Sayfa",
+    "help": "JigsawDesigner Yardımı",
+    "pageName": "YZ Ajanı ve MCP Kurulumu",
+    "breadcrumbs": "İçerik haritası",
+    "contents": "Bu sayfada",
+    "highlights": "Öne çıkan entegrasyon noktaları",
+    "copyButton": "Kopyala",
+    "copiedLabel": "Panoya kopyalandı",
+    "copyFailedLabel": "Kopyalama başarısız",
+    "ctaTitle": "Özel bir parça sayısı, dış hat veya geçme şekli mi gerekiyor?",
+    "ctaDescription": "Mac, iPad veya iPhone'da JigsawDesigner 1.6.0 ile herhangi bir kapalı SVG dış hattını açın, kendi açık Bezier geçme profilinizi çizin ve her düğümü hassas biçimde düzenleyin. 5 kez ücretsiz oluşturma dahildir; Premium ile sınırsız oluşturma ve SVG dışa aktarma açılır.",
+    "ctaLabel": "JigsawDesigner'ı App Store'dan indirin"
+  },
+  "faq": [
+    {
+      "question": "Yapay zekâ MCP araçlarını çalıştırırken JigsawDesigner açık kalmalı mı?",
+      "answer": "Evet. Yerel MCP sunucusu masaüstü uygulamasının içine gömülüdür; böylece değişiklikler tuvalde anında görünür, Command-Z çalışır ve macOS korumalı alanı korunur."
+    },
+    {
+      "question": "Bilgisayarımda 38460 portu zaten kullanılıyorsa ne olur?",
+      "answer": "127.0.0.1:38460 doluysa JigsawDesigner otomatik olarak 38461–38469 arasındaki ilk boş portu seçer. Güncellemek için tek tık düğmesine tekrar tıklayın."
+    },
+    {
+      "question": "Tarayıcı istekleri veya belirteçsiz istekler neden HTTP 401 veya 403 döndürür?",
+      "answer": "Yerel CSRF ve DNS rebinding saldırılarını önlemek için sunucu yalnızca loopback dinler, Origin başlıklarını 403 ile reddeder ve 256-bit Bearer belirteci ister."
+    },
+    {
+      "question": "MCP üzerinden ücretsiz deneme ve Premium dışa aktarım nasıl işler?",
+      "answer": "MCP araçları masaüstü arayüzüyle aynı hak kurallarını paylaşır: 5 ücretsiz üretim (yalnızca başarılı olunca düşer) ve SVG, DXF, PDF, AI dışa aktarımı için Premium abonelik."
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "Başlangıç",
+      "description": "İlk projenizi oluşturun, kapalı bir kontur çizin veya içe aktarın ve kesim çizgileri oluşturun."
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "Bulmaca üretimi",
+      "description": "Sınır kurallarını, ızgara boyutunu, hedef parça sayısını ve yuva mesafe parametrelerini öğrenin."
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "Ücretsiz SVG Şablonları",
+      "description": "8 ücretsiz tek kesimli yapboz SVG şablonunu (2×2 kerf test kartı, 36 parçalı altıgen, 12–100 parça ızgaralar, daire, kalp) ve JigsawDesigner 1.6.0 çıktılarını indirin."
+    }
+  ]
+}

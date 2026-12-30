@@ -1,0 +1,258 @@
+{
+  "navLabel": "AI 助手 (MCP) 接入教學",
+  "helpCardTitle": "AI 助手與本機 MCP 安裝教學",
+  "helpCardDescription": "免命令列一鍵連接 Cursor、VS Code、Google Antigravity、Claude Desktop（.mcpb）與 OpenAI Codex 桌面版到 JigsawDesigner，並保留開發者進階 CLI 設定。",
+  "seoTitle": "JigsawDesigner 本機 MCP 安裝教學（免命令列一鍵連接 Cursor / Claude / Codex）",
+  "seoDescription": "免命令列圖形化 3 步驟一鍵將 Cursor、VS Code、Google Antigravity、Claude Desktop（.mcpb）與 OpenAI Codex 桌面版接入 JigsawDesigner 本機 MCP。",
+  "eyebrow": "JigsawDesigner 說明 · 本機 MCP 服務",
+  "title": "透過本機 MCP 將 AI 助手接入 JigsawDesigner",
+  "intro": "JigsawDesigner 桌面版（macOS 與 Windows）啟動後預設在本機迴路連接埠 38460 內建開啟 Model Context Protocol（MCP）服務。在「進階設定 -> 本機 MCP 服務」中使用內建的一鍵安裝按鈕，無需編輯 JSON 或執行終端機指令，即可直接連接 Cursor、VS Code、Google Antigravity、Claude Desktop 或 OpenAI Codex 桌面版——讓 AI 在畫布上建立專案、自訂貝茲卡槽、產生 C++20 拼圖，並匯出 SVG、AutoCAD R2018 DXF、向量 PDF 與 AI 檔案。",
+  "highlights": [
+    "內建一鍵安裝 Cursor、VS Code、Antigravity、Claude 與 Codex",
+    "預設開啟 127.0.0.1:38460/mcp，全程本機零雲端中轉",
+    "提供預先設定好的 .mcpb 擴充包與 Deep Link 圖形化確認流程",
+    "JSON、TOML 與 CLI 指令已摺疊至開發者進階選項中"
+  ],
+  "quickstart": {
+    "navTitle": "3 步驟一鍵快速接入",
+    "eyebrow": "圖形化 3 步驟接入 · 無需開啟終端機",
+    "title": "3 次點擊完成 AI 助手連線",
+    "intro": "JigsawDesigner 桌面版內建面向非開發者的一鍵安裝器，直接支援 Cursor、VS Code、Google Antigravity、Claude Desktop 與 OpenAI Codex 桌面版，無需手動修改設定檔。",
+    "steps": [
+      {
+        "step": "第 1 步",
+        "title": "開啟「本機 MCP 服務」設定",
+        "description": "啟動 JigsawDesigner 桌面版，點擊專案庫右上角齒輪圖示或右側屬性欄底部的「進階設定 -> 本機 MCP 服務」。"
+      },
+      {
+        "step": "第 2 步",
+        "title": "點擊對應 AI 用戶端的一鍵安裝按鈕",
+        "description": "在面板中直接點擊「安裝到 Cursor」、「安裝到 VS Code」、「安裝到 Antigravity」、「匯出 Claude .mcpb」或「安裝到 Codex 桌面版」。"
+      },
+      {
+        "step": "第 3 步",
+        "title": "彈窗確認即可開始對話",
+        "description": "在 IDE 的 Deep Link 彈窗中點擊確認（Cursor / VS Code），雙擊儲存的 JigsawDesigner.mcpb（Claude Desktop），或確認目標資料夾後重啟 AI 應用（Antigravity / Codex）。"
+      }
+    ],
+    "note": "首次連線安全提示：當新 AI 用戶端首次發起請求時，JigsawDesigner 視窗會彈出授權確認框，選擇「始終允許讀取與畫布編輯」即可完成配對。"
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. 前置準備與配對",
+      "title": "1. 桌面版前置準備、一鍵面板與首次配對",
+      "intro": "JigsawDesigner 採用與 Figma Desktop 相同的「桌面版 GUI 內建本機 MCP」架構：使用 AI 操控時請保持 JigsawDesigner 桌面版處於開啟狀態，無需公開網路連接埠，也無需設定雲端 OAuth 帳號。",
+      "bullets": [
+        "啟動 macOS 或 Windows 版 JigsawDesigner，內建 MCP 服務預設自動監聽 http://127.0.0.1:38460/mcp（僅當 38460 被佔用時自動順延至 38461–38469）。",
+        "開啟「進階設定 -> 本機 MCP 服務」即可檢視綠燈執行狀態、目前連接埠，以及各大主流 AI 用戶端的一鍵安裝按鈕。",
+        "當新 AI 用戶端首次連線時，JigsawDesigner 會彈出「核准本機 MCP 用戶端」確認面板，點擊「始終允許讀取與畫布編輯」即可記住該用戶端。",
+        "所有攜帶瀏覽器 Origin 標頭的跨站請求均會被 HTTP 403 攔截；覆寫本機現有檔案或清空畫布前仍會彈窗二次確認。"
+      ],
+      "note": "安全提示：如需在腳本或自訂工具中使用憑證，建議透過環境變數 JIGSAW_MCP_TOKEN 或 0600 權限設定檔保存，避免於命令列明文傳遞。",
+      "advancedSummary": "開發者與 CLI 手動設定（進階）",
+      "advancedNote": "面向終端機除錯或自研腳本的健康檢查端點與環境變數 Token 匯出指令。",
+      "snippets": [
+        {
+          "label": "終端機自我檢查 — 確認本機 MCP 服務狀態並匯出環境變數 Token",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity 與 Gemini",
+      "title": "2. Google Antigravity 桌面版與 Gemini CLI",
+      "intro": "使用 JigsawDesigner 的一鍵安裝功能，可自動將完整外掛包（plugin.json、官方圖示、SKILL 工作流技能與 0600 權限的 mcp_config.json，含目前連接埠與持久 Token）部署至 ~/.gemini/config/plugins/jigsaw-designer/。",
+      "bullets": [
+        "在 JigsawDesigner ->「進階設定 -> 本機 MCP 服務」中點擊「安裝到 Antigravity」。",
+        "在 macOS 上確認已預先定位至 ~/.gemini/config/plugins 的資料夾選擇面板即可自動寫入（若未顯示隱藏資料夾可按 Command-Shift-. 顯示；KMP 桌面版會直接寫入 ~/.gemini/config/plugins/jigsaw-designer/，Windows 為 %USERPROFILE%\\.gemini\\config\\plugins\\jigsaw-designer\\）。",
+        "開啟 Antigravity 桌面版左側 Plugins -> Installed（若處於 Knowledge Work 佈局，可至 Settings -> General -> Interface Layout 切換至 Software Engineering），即可啟用或管理 JigsawDesigner 外掛卡片。",
+        "若同時於終端機使用 Gemini CLI，可展開下方進階設定區塊將 JSON 加入 ~/.gemini/settings.json。"
+      ],
+      "note": "為何推薦獨立外掛目錄？安裝於 Plugins -> Installed 下可將 MCP 連線與 JigsawDesigner 技能指令打包在一起，隨時一鍵開關。",
+      "advancedSummary": "開發者與 CLI 手動設定（進階）",
+      "advancedNote": "手動建立 Antigravity 外掛目錄的 Shell 腳本以及終端機 Gemini CLI 設定檔。",
+      "snippets": [
+        {
+          "label": "Antigravity 桌面版 — 手動外掛包部署 (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT 與 Codex",
+      "title": "3. OpenAI Codex 桌面版與 CLI（ChatGPT 生態）",
+      "intro": "你可以直接從 JigsawDesigner 一鍵安裝到 OpenAI Codex 桌面版，或在 Codex 桌面版的圖形化設定介面中直接新增本機 MCP 服務，無需手動編輯 TOML 檔案。",
+      "bullets": [
+        "從 JigsawDesigner 一鍵安裝：在「進階設定 -> 本機 MCP 服務」點擊「安裝到 Codex 桌面版」並確認已預先定位至 ~/.codex 的資料夾對話方塊，JigsawDesigner 會無損合併 [mcp_servers.jigsaw-designer] 至 config.toml，完整保留你原有的其他設定。",
+        "在 Codex 桌面版圖形介面手動新增：開啟 Codex Desktop -> Settings -> MCP Servers -> Add Server，協定選擇 Streamable HTTP，網址填寫 http://127.0.0.1:38460/mcp，並於 HTTP Headers 填入 Authorization: Bearer <你的 Token>（可在 JigsawDesigner 點擊 Copy Token 取得）。",
+        "儲存後重啟或重新載入 Codex 桌面版即可生效。"
+      ],
+      "note": "關於 ChatGPT 網頁版與本機直連說明：ChatGPT 雲端連接器要求公開 HTTPS 網址，而 JigsawDesigner 為保障圖稿隱私僅監聽本機迴路（127.0.0.1）。在 OpenAI 官方工具中，請使用 Codex Desktop App 或 Codex CLI 連線本機畫布。",
+      "advancedSummary": "開發者與 CLI 手動設定（進階）",
+      "advancedNote": "手動編輯 ~/.codex/config.toml 或使用 codex mcp add 指令完成註冊。",
+      "snippets": [
+        {
+          "label": "OpenAI Codex 桌面版 & CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — 一行指令快速註冊",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude 桌面版與 Code",
+      "title": "4. Anthropic Claude Desktop（.mcpb）與 Claude Code",
+      "intro": "針對 Claude Desktop，JigsawDesigner 可一鍵匯出預先設定好的 JigsawDesigner.mcpb 擴充包（內含目前連接埠、Token、官方應用圖示與輕量無相依本機橋接器），儲存後雙擊即可完成安裝。",
+      "bullets": [
+        "在 JigsawDesigner ->「進階設定 -> 本機 MCP 服務」中點擊「匯出 Claude .mcpb」，將 JigsawDesigner.mcpb 儲存至下載或桌面目錄。",
+        "雙擊儲存的 JigsawDesigner.mcpb 檔案（或將其拖入 Claude Desktop -> Settings -> Extensions），點擊 Install 完成安裝。",
+        "請確認電腦已安裝 Node.js 以執行 .mcpb 本機橋接器，並於使用 Claude Desktop 時保持 JigsawDesigner 桌面版開啟。",
+        "若在終端機使用 Claude Code CLI，可展開下方進階設定區塊執行一行 HTTP 註冊指令。"
+      ],
+      "note": "Claude Desktop 零手動 JSON 設定：匯出的 JigsawDesigner.mcpb 已自動內建連接埠與本機憑證。",
+      "advancedSummary": "開發者與 CLI 手動設定（進階）",
+      "advancedNote": "Claude Code CLI 註冊指令以及手動編輯 claude_desktop_config.json 的開發者方案。",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Streamable HTTP 一鍵註冊",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (stdio 橋接)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor、VS Code 與通用用戶端",
+      "title": "5. Cursor、VS Code 與自訂 MCP 用戶端",
+      "intro": "Cursor 與 VS Code 支援直接從 JigsawDesigner 桌面版觸發官方 Deep Link 一鍵安裝，自動開啟 IDE 並預先填入本機服務網址與 Bearer Token，點擊確認即可使用。",
+      "bullets": [
+        "Cursor 一鍵安裝：在 JigsawDesigner ->「進階設定 -> 本機 MCP 服務」點擊「安裝到 Cursor」，允許系統開啟 Cursor 後點擊確認安裝。",
+        "VS Code 一鍵安裝：點擊「安裝到 VS Code」，允許開啟 vscode: 連結後於編輯器彈窗中確認新增 MCP 伺服器。",
+        "Windsurf 或其他支援 MCP 2025-06-18 / 2025-03-26 的用戶端：展開下方開發者進階設定區塊，複製通用 Streamable HTTP JSON 或 jigsaw-mcp-bridge stdio 設定。"
+      ],
+      "note": "連接埠發生順延怎麼辦？若 38460 被佔用，只需重新點擊一次對應的一鍵安裝按鈕即可自動更新最新連接埠。",
+      "advancedSummary": "開發者與 CLI 手動設定（進階）",
+      "advancedNote": "面向自訂 IDE 與 Agent 框架的 mcp.json 及 jigsaw-mcp-bridge stdio 手動設定。",
+      "snippets": [
+        {
+          "label": "通用 Streamable HTTP 直接安裝 — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "通用 stdio 橋接直接安裝 — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. 已開放的 MCP 核心能力速查（38 個工具 · 9 類即時資源）",
+  "capabilitiesIntro": "AI 助手透過 MCP 執行的每一步圖形與參數修改，都會進入與人工操作相同的主執行緒 CommandHistory 復原堆疊——你隨時可在桌面版按 ⌘Z / Ctrl+Z 一鍵復原或重做。",
+  "capabilitiesHeaders": [
+    "能力領域",
+    "代表性 MCP Tools / 資源 URI",
+    "AI 助手可直接完成的操作"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "專案管理與畫布參數",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "新建或切換專案，即時調整畫布寬高、viewBox、網格大小、目標拼圖片數、最小/最大卡槽間距並自動置中適配視窗。"
+    },
+    {
+      "domain": "SVG 圖層樹與 8 大向量工具",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "讀取完整圖層節點樹，繪製圓形、矩形、多邊形、折線與三次貝茲曲線，批次改色/描邊/群組以及多步復原重做。"
+    },
+    {
+      "domain": "自訂貝茲卡槽範本",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "切換內建卡槽或以三次貝茲路徑建立圓潤防斷頸的自訂互鎖卡扣範本，適配木板、紙板與壓克力雷射切割。"
+    },
+    {
+      "domain": "C++20 互鎖拼圖引擎",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "對任意封閉異形外輪廓執行單線共邊拼圖細分，支援傳遞 Voronoi 網格擾動、迭代次數與曲線容差等進階參數。"
+    },
+    {
+      "domain": "多格式向量匯入與匯出",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "支援匯入 SVG、壓縮 SVGZ、CAD DXF 與 Adobe Illustrator AI；支援匯出 SVG、保留精確三次 SPLINE 樣條的 AutoCAD R2018 DXF、向量 PDF 與相容 AI。"
+    }
+  ],
+  "promptsHeading": "連線成功後的推薦實戰指令",
+  "promptsIntro": "保持 JigsawDesigner 開啟，直接將下方任一指令傳送給 Cursor、Antigravity、Codex 或 Claude 即可體驗即時畫布產生：",
+  "starterPrompts": [
+    {
+      "label": "範例指令 1 — 新建圓形拼圖並自訂圓弧卡槽",
+      "code": "在 JigsawDesigner 新建一個 600x600 的專案「Laser Circle 36」，繪製一個半徑 260 置中的圓形外框，建立並選取一個圓潤的三次貝茲圓弧卡槽範本，接著產生 36 片拼圖。"
+    },
+    {
+      "label": "範例指令 2 — 一鍵匯出雷射切割 DXF 與向量 PDF",
+      "code": "檢查目前 JigsawDesigner 畫布中的拼圖圖層結構，確認切割線已產生後，將目前文件分別匯出為 AutoCAD R2018 DXF 檔案與向量 PDF 檔案。"
+    }
+  ],
+  "faqHeading": "常見問題",
+  "relatedHeading": "繼續瞭解相關工作流指南",
+  "labels": {
+    "home": "首頁",
+    "help": "說明中心",
+    "pageName": "AI 助手 (MCP) 接入教學",
+    "breadcrumbs": "麵包屑導覽",
+    "contents": "本頁內容",
+    "highlights": "接入核心要點",
+    "copyButton": "複製",
+    "copiedLabel": "已複製到剪貼簿",
+    "copyFailedLabel": "複製失敗",
+    "ctaTitle": "在 Mac、iPad 與 iPhone 上設計並以 AI 自動化產生向量拼圖刀模",
+    "ctaDescription": "前往 App Store 下載 JigsawDesigner。內建 5 次免費拼圖產生體驗；升級 Premium 解鎖無限拼圖產生與多格式向量匯出。",
+    "ctaLabel": "前往 App Store 下載 JigsawDesigner"
+  },
+  "faq": [
+    {
+      "question": "使用 AI 助手呼叫 MCP 時，需要一直開啟 JigsawDesigner 桌面版嗎？",
+      "answer": "需要。JigsawDesigner 採用純 GUI 桌面版內建本機 MCP 模式，AI 的每一步操作都會在你的畫布上即時視覺化呈現，並完整接入 Command-Z 復原紀錄與 Mac App Store 應用程式沙盒權限保護。"
+    },
+    {
+      "question": "如果本機 38460 連接埠被其他程式佔用了怎麼辦？",
+      "answer": "當 127.0.0.1:38460 被佔用時，JigsawDesigner 會自動在 38461–38469 範圍內順延綁定可用連接埠。開啟「進階設定 -> 本機 MCP 服務」後重新點擊對應 AI 應用的「一鍵安裝」按鈕即可自動更新最新連接埠。"
+    },
+    {
+      "question": "為什麼瀏覽器網頁請求或未帶 Token 的請求會回傳 401 或 403？",
+      "answer": "為防止惡意網頁跨站呼叫本機服務（localhost CSRF / DNS 重新綁定），MCP 服務嚴格僅綁定本機迴路位址，凡攜帶瀏覽器 Origin 標頭的請求一律回傳 HTTP 403，且所有呼叫均需驗證 256 位元持久 Bearer Token（缺少或錯誤回傳 HTTP 401）。"
+    },
+    {
+      "question": "免費體驗次數與 Premium 匯出權益在 MCP 中如何計算？",
+      "answer": "MCP 工具與桌面介面共用同一套權益門禁：未訂閱使用者享有 5 次免費拼圖產生（僅於拼圖成功產生後才扣減次數），而向量檔案匯出（SVG、DXF、PDF、AI）需啟用 JigsawDesigner Premium 訂閱。"
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "快速開始",
+      "description": "從零建立專案、繪製或匯入封閉輪廓並產生第一份可編輯拼圖切割線。"
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "拼圖產生",
+      "description": "詳細瞭解封閉邊界要求、網格密度、目標片數與卡槽間距參數規則。"
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "免費 SVG 範本庫",
+      "description": "免費下載 8 款單線共邊拼圖 SVG 範本與 2×2 雷射刀縫校準測試卡。"
+    }
+  ]
+}

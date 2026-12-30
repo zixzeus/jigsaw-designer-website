@@ -1,0 +1,258 @@
+{
+  "navLabel": "AI एजेंट और MCP सेटअप",
+  "helpCardTitle": "AI एजेंट और MCP सेटअप",
+  "helpCardDescription": "Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code या किसी भी HTTP / stdio MCP क्लाइंट को सीधे JigsawDesigner Desktop से कनेक्ट करें।",
+  "seoTitle": "लोकल MCP के माध्यम से AI एजेंटों को JigsawDesigner से जोड़ें",
+  "seoDescription": "Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code या किसी भी HTTP / stdio MCP क्लाइंट को सीधे JigsawDesigner Desktop से कनेक्ट करें।",
+  "eyebrow": "JigsawDesigner सहायता · Local MCP",
+  "title": "लोकल MCP के माध्यम से AI एजेंटों को JigsawDesigner से जोड़ें",
+  "intro": "JigsawDesigner डेस्कटॉप (macOS और Windows) डिफ़ॉल्ट रूप से लोकल लूपबैक पोर्ट 38460 पर बिल्ट-इन Model Context Protocol (MCP) सर्वर चलाता है। एडवांस्ड सेटिंग्स में वन-क्लिक इंस्टॉल बटन से आप बिना JSON/TOML फ़ाइल संपादित किए या टर्मिनल खोले Cursor, VS Code, Google Antigravity, Claude Desktop या OpenAI Codex Desktop को कनेक्ट कर सकते हैं—और AI से प्रोजेक्ट बनाना, बेज़ियर स्लॉट कस्टमाइज़ करना, C++20 पज़ल जनरेट करना तथा SVG, AutoCAD R2018 DXF, वेक्टर PDF और AI एक्सपोर्ट करा सकते हैं।",
+  "highlights": [
+    "Cursor, VS Code, Antigravity, Claude और Codex के लिए 1-क्लिक सेटअप",
+    "बिना क्लाउड रिले के 127.0.0.1:38460/mcp पर डिफ़ॉल्ट रूप से सक्रिय",
+    "नॉन-डेवलपर्स के लिए प्री-कॉन्फ़िगर्ड .mcpb और Deep Links",
+    "डेवलपर्स के लिए फोल्डेबल JSON, TOML और CLI ब्लॉक"
+  ],
+  "quickstart": {
+    "navTitle": "त्वरित प्रारंभ (1-क्लिक)",
+    "eyebrow": "ग्राफिकल 3-चरणीय सेटअप · टर्मिनल की आवश्यकता नहीं",
+    "title": "3 क्लिक में अपना AI ऐप कनेक्ट करें",
+    "intro": "JigsawDesigner डेस्कटॉप में Cursor, VS Code, Google Antigravity, Claude Desktop और OpenAI Codex Desktop के लिए बिल्ट-इन वन-क्लिक इंस्टॉलर शामिल हैं।",
+    "steps": [
+      {
+        "step": "चरण 1",
+        "title": "लोकल MCP सर्वर सेटिंग्स खोलें",
+        "description": "JigsawDesigner डेस्कटॉप खोलें, फिर My Projects के ऊपर-दाएँ गियर मेनू या दाएँ इंस्पेक्टर के नीचे Advanced Settings -> Local MCP Server खोलें।"
+      },
+      {
+        "step": "चरण 2",
+        "title": "अपने AI ऐप का इंस्टॉल बटन दबाएँ",
+        "description": "पैनल में Install in Cursor, Install in VS Code, Install in Antigravity, Export Claude .mcpb या Install in Codex Desktop पर क्लिक करें।"
+      },
+      {
+        "step": "चरण 3",
+        "title": "पुष्टि करें और शुरू करें",
+        "description": "IDE में Deep Link प्रॉम्प्ट की पुष्टि करें (Cursor / VS Code), JigsawDesigner.mcpb पर डबल-क्लिक करें (Claude Desktop), या फ़ोल्डर स्वीकृत करके ऐप रीस्टार्ट करें (Antigravity / Codex)।"
+      }
+    ],
+    "note": "पहली बार कनेक्शन सुरक्षा: किसी नए AI ऐप के पहले अनुरोध पर JigsawDesigner विंडो में अनुमति संवाद दिखता है। पेयर करने के लिए Always Allow चुनें।"
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. पूर्वापेक्षाएँ और पेयरिंग",
+      "title": "1. डेस्कटॉप पूर्वापेक्षाएँ, वन-क्लिक पैनल और पहली पेयरिंग",
+      "intro": "JigsawDesigner डेस्कटॉप ऐप के भीतर ही लोकल MCP सर्वर होस्ट करता है। AI सहायक के काम करते समय JigsawDesigner खुला रखें; किसी पब्लिक पोर्ट या क्लाउड OAuth की आवश्यकता नहीं है।",
+      "bullets": [
+        "macOS या Windows पर JigsawDesigner शुरू करें; सर्वर स्वचालित रूप से http://127.0.0.1:38460/mcp पर सुनता है (व्यस्त होने पर 38461–38469)।",
+        "Advanced Settings -> Local MCP Server में हरा स्टेटस डॉट, सक्रिय पोर्ट और वन-क्लिक इंस्टॉल बटन दिखते हैं।",
+        "नए क्लाइंट के पहले कनेक्शन पर स्वीकृति शीट में Always Allow चुनें।",
+        "ब्राउज़र Origin हेडर वाले अनुरोध HTTP 403 से अस्वीकार किए जाते हैं और मौजूदा फ़ाइलें ओवरराइट करने से पहले पुष्टि ली जाती है।"
+      ],
+      "note": "सुरक्षा सुझाव: अपना Bearer टोकन कमांड-लाइन फ़्लैग में देने के बजाय JIGSAW_MCP_TOKEN एनवायरनमेंट वेरिएबल या 0600 फ़ाइल में रखें।",
+      "advancedSummary": "डेवलपर और CLI मैनुअल सेटअप (उन्नत)",
+      "advancedNote": "स्क्रिप्ट या कस्टम टूलिंग के लिए वैकल्पिक टर्मिनल हेल्थ चेक और टोकन निर्यात।",
+      "snippets": [
+        {
+          "label": "टर्मिनल — लोकल स्वास्थ्य जांच और टोकन एक्सपोर्ट",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity और Gemini",
+      "title": "2. Google Antigravity और Gemini CLI",
+      "intro": "वन-क्लिक इंस्टॉलर ~/.gemini/config/plugins/jigsaw-designer/ में पूरा प्लगइन पैकेज (plugin.json, आधिकारिक आइकन, वर्कफ़्लो स्किल और 0600 mcp_config.json) अपने-आप तैनात कर देता है।",
+      "bullets": [
+        "JigsawDesigner -> Advanced Settings -> Local MCP Server में Install in Antigravity पर क्लिक करें।",
+        "macOS पर ~/.gemini/config/plugins पर पूर्व-स्थित फ़ोल्डर चयनकर्ता की पुष्टि करें (छुपे फ़ोल्डर देखने के लिए Command-Shift-. दबाएँ; KMP डेस्कटॉप सीधे लिखता है)।",
+        "Antigravity Desktop -> Plugins -> Installed खोलकर JigsawDesigner को चालू या बंद करें।",
+        "टर्मिनल Gemini CLI के लिए नीचे उन्नत ब्लॉक खोलें और ~/.gemini/settings.json में जोड़ें।"
+      ],
+      "note": "समर्पित प्लगइन फ़ोल्डर क्यों? यह MCP सर्वर और JigsawDesigner स्किल को Plugins -> Installed में एक साथ व्यवस्थित रखता है।",
+      "advancedSummary": "डेवलपर और CLI मैनुअल सेटअप (उन्नत)",
+      "advancedNote": "मैनुअल प्लगइन बंडल बनाने और Gemini CLI कॉन्फ़िगर करने के कमांड।",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — मैनुअल प्लगइन बंडल (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT और OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop और CLI (ChatGPT इकोसिस्टम)",
+      "intro": "JigsawDesigner से एक क्लिक में OpenAI Codex Desktop कनेक्ट करें या बिना TOML संपादित किए Codex Desktop की ग्राफ़िकल सेटिंग्स में लोकल सर्वर जोड़ें।",
+      "bullets": [
+        "JigsawDesigner से 1-क्लिक: Install in Codex Desktop पर क्लिक करें और ~/.codex फ़ोल्डर की पुष्टि करें; मौजूदा प्रविष्टियों को सुरक्षित रखते हुए config.toml में मर्ज हो जाएगा।",
+        "Codex Desktop ऐप में GUI सेटअप: Settings -> MCP Servers -> Add Server खोलें, Streamable HTTP चुनें, http://127.0.0.1:38460/mcp दर्ज करें और HTTP Headers में Authorization: Bearer <टोकन> जोड़ें।",
+        "कनेक्शन लागू करने के लिए Codex Desktop रीस्टार्ट करें।"
+      ],
+      "note": "ChatGPT वेब बनाम लोकल डेस्कटॉप: क्लाउड कनेक्टर को सार्वजनिक HTTPS चाहिए, जबकि JigsawDesigner गोपनीयता के लिए केवल 127.0.0.1 पर चलता है। Codex Desktop App या Codex CLI का उपयोग करें।",
+      "advancedSummary": "डेवलपर और CLI मैनुअल सेटअप (उन्नत)",
+      "advancedNote": "मैनुअल ~/.codex/config.toml और codex mcp add CLI कमांड।",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App और CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — एक-पंक्ति पंजीकरण",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop और Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) और Claude Code",
+      "intro": "Claude Desktop के लिए JigsawDesigner एक प्री-कॉन्फ़िगर्ड JigsawDesigner.mcpb बंडल एक्सपोर्ट करता है—इंस्टॉल करने के लिए बस फ़ाइल पर डबल-क्लिक करें।",
+      "bullets": [
+        "JigsawDesigner -> Advanced Settings -> Local MCP Server में Export Claude .mcpb पर क्लिक करके फ़ाइल सेव करें।",
+        "सेव की गई JigsawDesigner.mcpb पर डबल-क्लिक करें (या Claude Desktop -> Settings -> Extensions में खींचें) और Install दबाएँ।",
+        "ब्रिज के लिए Node.js इंस्टॉल होना सुनिश्चित करें और JigsawDesigner Desktop खुला रखें।",
+        "टर्मिनल में Claude Code CLI के लिए नीचे उन्नत ब्लॉक खोलें।"
+      ],
+      "note": "Claude Desktop के लिए कोई मैनुअल JSON संपादन नहीं: JigsawDesigner.mcpb में पोर्ट और टोकन पहले से शामिल होते हैं।",
+      "advancedSummary": "डेवलपर और CLI मैनुअल सेटअप (उन्नत)",
+      "advancedNote": "Claude Code CLI कमांड और मैनुअल claude_desktop_config.json सेटअप।",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Streamable HTTP पंजीकरण",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (stdio ब्रिज)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code और अन्य",
+      "title": "5. Cursor, VS Code और कस्टम MCP क्लाइंट",
+      "intro": "Cursor और VS Code सीधे JigsawDesigner Desktop से आधिकारिक 1-क्लिक Deep Link का समर्थन करते हैं, जिससे आपका IDE पहले से भरे URL और टोकन के साथ खुलता है।",
+      "bullets": [
+        "Cursor (1-क्लिक): Install in Cursor पर क्लिक करें, Cursor खुलने की अनुमति दें और Install की पुष्टि करें।",
+        "VS Code (1-क्लिक): Install in VS Code पर क्लिक करें, vscode: लिंक की अनुमति दें और Add MCP Server की पुष्टि करें।",
+        "Windsurf या अन्य MCP क्लाइंट: नीचे उन्नत ब्लॉक खोलकर यूनिवर्सल JSON या stdio कॉन्फ़िगरेशन कॉपी करें।"
+      ],
+      "note": "पोर्ट बदल गया? यदि 38460 व्यस्त था, तो सक्रिय पोर्ट अपडेट करने के लिए फिर से 1-क्लिक बटन दबाएँ।",
+      "advancedSummary": "डेवलपर और CLI मैनुअल सेटअप (उन्नत)",
+      "advancedNote": "कस्टम IDE के लिए मैनुअल mcp.json और jigsaw-mcp-bridge stdio स्निपेट।",
+      "snippets": [
+        {
+          "label": "यूनिवर्सल Streamable HTTP — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "यूनिवर्सल stdio ब्रिज — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. उपलब्ध MCP टूल्स और संसाधन (38 टूल्स · 9 संसाधन)",
+  "capabilitiesIntro": "सभी MCP परिवर्तन उसी मुख्य-थ्रेड CommandHistory अनडू स्टैक से गुजरते हैं, इसलिए आप कभी भी Command-Z दबा सकते हैं।",
+  "capabilitiesHeaders": [
+    "क्षमता क्षेत्र",
+    "प्रमुख MCP टूल्स और URI",
+    "AI एजेंट क्या कर सकते हैं"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "प्रोजेक्ट और कैनवास सेटिंग्स",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "प्रोजेक्ट बनाना/बदलना, आकार, viewBox, ग्रिड, लक्ष्य पीस संख्या और स्लॉट दूरी सेट करना।"
+    },
+    {
+      "domain": "SVG ट्री और वेक्टर ड्राइंग",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "लेयर देखना, वृत्त, आयत, बहुभुज और क्यूबिक बेज़ियर पाथ बनाना, समूहीकरण और अनडू/रीडू।"
+    },
+    {
+      "domain": "कस्टम बेज़ियर स्लॉट टेम्पलेट",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "लकड़ी, कार्डबोर्ड या एक्रिलिक के लिए बिल्ट-इन या कस्टम ओपन-पाथ बेज़ियर टैब बनाना।"
+    },
+    {
+      "domain": "C++20 पज़ल इंजन",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "किसी भी बंद आकार को वैकल्पिक वोरोनोई ट्यूनिंग के साथ सिंगल-कट पज़ल सीम में विभाजित करना।"
+    },
+    {
+      "domain": "मल्टी-फ़ॉर्मेट वेक्टर I/O",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "SVG, SVGZ, CAD DXF और AI इम्पोर्ट; SVG, AutoCAD R2018 DXF, वेक्टर PDF और संगत AI एक्सपोर्ट।"
+    }
+  ],
+  "promptsHeading": "कनेक्ट करने के बाद आज़माने के लिए शुरुआती प्रॉम्प्ट",
+  "promptsIntro": "JigsawDesigner खुले रहते हुए इनमें से कोई भी प्रॉम्प्ट Cursor, Antigravity, Codex या Claude में पेस्ट करें:",
+  "starterPrompts": [
+    {
+      "label": "प्रॉम्प्ट 1 — गोल बेज़ियर टैब के साथ वृत्ताकार पज़ल बनाएँ",
+      "code": "JigsawDesigner में 'Laser Circle 36' नाम का 600x600 नया प्रोजेक्ट बनाएँ, 260 त्रिज्या का केंद्रित बाहरी वृत्त बनाएँ, एक स्मूथ क्यूबिक-बेज़ियर स्लॉट टेम्पलेट बनाकर चुनें और 36-पीस पज़ल जनरेट करें।"
+    },
+    {
+      "label": "प्रॉम्प्ट 2 — लेज़र-कट DXF और वेक्टर PDF एक्सपोर्ट करें",
+      "code": "वर्तमान JigsawDesigner दस्तावेज़ की जाँच करें, पुष्टि करें कि पज़ल कटलाइन मौजूद हैं, और इसे AutoCAD R2018 DXF और वेक्टर PDF दोनों रूपों में एक्सपोर्ट करें।"
+    }
+  ],
+  "faqHeading": "अक्सर पूछे जाने वाले प्रश्न",
+  "relatedHeading": "JigsawDesigner वर्कफ़्लो के साथ आगे बढ़ें",
+  "labels": {
+    "home": "होम",
+    "help": "JigsawDesigner सहायता",
+    "pageName": "AI एजेंट और MCP सेटअप",
+    "breadcrumbs": "ब्रेडक्रंब",
+    "contents": "इस पृष्ठ पर",
+    "highlights": "मुख्य एकीकरण बिंदु",
+    "copyButton": "कॉपी करें",
+    "copiedLabel": "क्लिपबोर्ड पर कॉपी हो गया",
+    "copyFailedLabel": "कॉपी नहीं हो सका",
+    "ctaTitle": "क्या आपको कस्टम टुकड़ों की संख्या, बाहरी आकृति या जोड़ का आकार चाहिए?",
+    "ctaDescription": "Mac, iPad या iPhone पर JigsawDesigner 1.6.0 में कोई भी बंद SVG सीमा खोलें, अपनी खुद की ओपन Bezier स्लॉट प्रोफ़ाइल बनाएँ और हर नोड को सँवारें। इसमें 5 मुफ़्त जनरेशन शामिल हैं; Premium से असीमित जनरेशन और SVG निर्यात अनलॉक होता है।",
+    "ctaLabel": "App Store से JigsawDesigner डाउनलोड करें"
+  },
+  "faq": [
+    {
+      "question": "क्या MCP टूल्स चलाते समय JigsawDesigner को खुला रखना आवश्यक है?",
+      "answer": "हाँ। लोकल MCP सर्वर सीधे डेस्कटॉप GUI में चलता है ताकि हर बदलाव तुरंत दिखे, Command-Z काम करे और macOS सैंडबॉक्स सुरक्षित रहे।"
+    },
+    {
+      "question": "यदि मेरे कंप्यूटर पर पोर्ट 38460 पहले से उपयोग में है तो क्या होगा?",
+      "answer": "127.0.0.1:38460 व्यस्त होने पर JigsawDesigner स्वतः 38461–38469 में से अगला उपलब्ध पोर्ट चुनता है। नया पोर्ट अपडेट करने के लिए 1-क्लिक बटन फिर से दबाएँ।"
+    },
+    {
+      "question": "ब्राउज़र अनुरोध या बिना टोकन वाले अनुरोध HTTP 401 या 403 क्यों लौटाते हैं?",
+      "answer": "लोकल CSRF और DNS रीबाइंडिंग से बचाने के लिए सर्वर केवल लूपबैक स्वीकार करता है, Origin हेडर को 403 देता है और 256-बिट Bearer टोकन मांगता है।"
+    },
+    {
+      "question": "MCP पर मुफ़्त ट्रायल और Premium एक्सपोर्ट कैसे काम करते हैं?",
+      "answer": "MCP टूल्स डेस्कटॉप UI के समान नियम साझा करते हैं: 5 मुफ़्त पज़ल जनरेशन और SVG, DXF, PDF व AI एक्सपोर्ट के लिए Premium सदस्यता।"
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "शुरुआत करना",
+      "description": "अपना पहला प्रोजेक्ट बनाएँ, बंद आकृति बनाएँ या इम्पोर्ट करें और कटलाइन जनरेट करें।"
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "पज़ल जनरेशन",
+      "description": "बाउंड्री नियम, ग्रिड आकार, लक्ष्य पीस संख्या और स्लॉट दूरी पैरामीटर समझें।"
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "मुफ़्त SVG टेम्पलेट",
+      "description": "8 मुफ़्त सिंगल-कट जिग्सॉ पज़ल SVG टेम्पलेट (2×2 केर्फ़ टेस्ट कार्ड, 36-टुकड़ा षट्भुज, 12–100 टुकड़े, वृत्त, दिल) और JigsawDesigner 1.6.0 निर्यात डाउनलोड करें।"
+    }
+  ]
+}

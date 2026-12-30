@@ -1,0 +1,258 @@
+{
+  "navLabel": "AI-ügynökök és MCP-beállítás",
+  "helpCardTitle": "AI-ügynökök és MCP-beállítás",
+  "helpCardDescription": "Csatlakoztassa a Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code vagy bármely HTTP / stdio MCP-klienst közvetlenül a JigsawDesigner Desktophoz.",
+  "seoTitle": "AI-ügynökök csatlakoztatása a JigsawDesignerhez helyi MCP-n keresztül",
+  "seoDescription": "Csatlakoztassa a Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code vagy bármely HTTP / stdio MCP-klienst közvetlenül a JigsawDesigner Desktophoz.",
+  "eyebrow": "JigsawDesigner súgó · Local MCP",
+  "title": "AI-ügynökök csatlakoztatása a JigsawDesignerhez helyi MCP-n keresztül",
+  "intro": "A JigsawDesigner Desktop (macOS és Windows) alapértelmezetten beépített helyi Model Context Protocol (MCP) szervert futtat a 38460-as loopback porton. A Speciális beállítások egykattintásos gombjaival fájlok szerkesztése és terminál nélkül csatlakoztathatja a Cursor, VS Code, Google Antigravity, Claude Desktop vagy OpenAI Codex Desktop alkalmazásokat—az AI pedig projekteket hozhat létre, Bézier-füleket szabhat testre, C++20 puzzle-t generálhat és SVG, AutoCAD R2018 DXF, vektoros PDF vagy AI fájlokat exportálhat.",
+  "highlights": [
+    "1 kattintásos telepítés Cursor, VS Code, Antigravity, Claude és Codex appokhoz",
+    "Alapértelmezés szerint aktív a 127.0.0.1:38460/mcp címen felhő nélkül",
+    "Előre konfigurált .mcpb csomag és Deep Linkek terminál nélkül",
+    "JSON, TOML és CLI példák összecsukva fejlesztők számára"
+  ],
+  "quickstart": {
+    "navTitle": "Gyorsindítás (1 kattintás)",
+    "eyebrow": "Grafikus 3 lépéses beállítás · Terminál nélkül",
+    "title": "Csatlakoztassa AI alkalmazását 3 kattintással",
+    "intro": "A JigsawDesigner Desktop beépített egykattintásos telepítőket kínál a Cursor, VS Code, Google Antigravity, Claude Desktop és OpenAI Codex Desktop számára, JSON vagy TOML szerkesztése nélkül.",
+    "steps": [
+      {
+        "step": "1. lépés",
+        "title": "Nyissa meg a Helyi MCP-szervert",
+        "description": "Indítsa el a JigsawDesigner Desktopot, majd nyissa meg a Speciális beállítások -> Helyi MCP-szerver menüt a fogaskerék ikonról vagy a jobb oldali Felügyelő aljáról."
+      },
+      {
+        "step": "2. lépés",
+        "title": "Kattintson az AI alkalmazás gombjára",
+        "description": "Válassza a Telepítés Cursorba, Telepítés VS Code-ba, Telepítés Antigravityba, Claude .mcpb exportálása vagy Telepítés Codex Desktopba gombot."
+      },
+      {
+        "step": "3. lépés",
+        "title": "Hagyja jóvá és kezdje el",
+        "description": "Erősítse meg a Deep Link párbeszédablakot az IDE-ben (Cursor / VS Code), kattintson duplán a JigsawDesigner.mcpb fájlra (Claude Desktop), vagy hagyja jóvá a mappát és indítsa újra az appot (Antigravity / Codex)."
+      }
+    ],
+    "note": "Első csatlakozási védelem: új AI kliens első kérésekor a JigsawDesigner jóváhagyási ablakot jelenít meg. Válassza az Olvasás és vászonszerkesztés mindig engedélyezve lehetőséget."
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. Feltételek és párosítás",
+      "title": "1. Asztali feltételek, 1 kattintásos panel és első párosítás",
+      "intro": "A JigsawDesigner közvetlenül az asztali alkalmazásba ágyazza a helyi MCP-szervert (akárcsak a Figma Desktop). Tartsa nyitva a JigsawDesignert, amíg az AI dolgozik; nincs szükség nyilvános portokra vagy felhős OAuth-ra.",
+      "bullets": [
+        "Indítsa el a JigsawDesignert macOS-en vagy Windowson: a szerver automatikusan a http://127.0.0.1:38460/mcp címen figyel (vagy 38461–38469 között, ha a 38460 foglalt).",
+        "A Speciális beállítások -> Helyi MCP-szerver részen látható a zöld állapotjelző, az aktív port és az 1 kattintásos telepítőgombok.",
+        "Új kliens első csatlakozásakor válassza a Mindig engedélyezve opciót a jóváhagyó lapon.",
+        "A böngésző Origin fejlécét HTTP 403 blokkolja, a meglévő fájlok felülírása pedig továbbra is megerősítést kér."
+      ],
+      "note": "Biztonsági tipp: tárolja Bearer tokenjét a JIGSAW_MCP_TOKEN változóban vagy 0600 jogosultságú fájlban nyílt CLI-paraméterek helyett.",
+      "advancedSummary": "Kézi beállítás fejlesztőknek és CLI (Haladó)",
+      "advancedNote": "Opcionális terminálos állapotellenőrzés és kézi tokenexport.",
+      "snippets": [
+        {
+          "label": "Terminál — Helyi állapot ellenőrzése és token exportálása",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity és Gemini",
+      "title": "2. Google Antigravity és Gemini CLI",
+      "intro": "Az egykattintásos telepítő automatikusan telepíti a teljes önálló bővítménycsomagot (plugin.json, hivatalos ikon, munkafolyamat-skill és 0600 mcp_config.json) a ~/.gemini/config/plugins/jigsaw-designer/ mappába.",
+      "bullets": [
+        "A JigsawDesigner -> Speciális beállítások -> Helyi MCP-szerver menüben kattintson a Telepítés Antigravityba gombra.",
+        "macOS-en erősítse meg a ~/.gemini/config/plugins mappára állított választót (rejtett mappákhoz nyomja meg a Command-Shift-. billentyűket; a KMP Desktop közvetlenül ír).",
+        "Nyissa meg az Antigravity Desktop -> Plugins -> Installed nézetet a JigsawDesigner bekapcsolásához.",
+        "A terminálos Gemini CLI-hez nyissa ki az alábbi haladó blokkot."
+      ],
+      "note": "Miért külön bővítménymappa? Így az MCP-szerver és a JigsawDesigner skill egy kártyán kapcsolható a Plugins -> Installed alatt.",
+      "advancedSummary": "Kézi beállítás fejlesztőknek és CLI (Haladó)",
+      "advancedNote": "Kézi shell-parancsok az Antigravity csomaghoz és a Gemini CLI-hez.",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — Kézi csomag (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT és OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop és CLI (ChatGPT ökoszisztéma)",
+      "intro": "Csatlakoztassa az OpenAI Codex Desktopot egy kattintással a JigsawDesignerből, vagy adja hozzá a helyi szervert közvetlenül a Codex Desktop grafikus beállításaiban TOML szerkesztése nélkül.",
+      "bullets": [
+        "1 kattintás a JigsawDesignerből: kattintson a Telepítés Codex Desktopba gombra és erősítse meg a ~/.codex mappát; a JigsawDesigner biztonságosan összefűzi a [mcp_servers.jigsaw-designer] blokkot a config.toml fájllal.",
+        "GUI beállítás a Codex Desktop Appban: nyissa meg a Settings -> MCP Servers -> Add Server menüt, válassza a Streamable HTTP módot, írja be a http://127.0.0.1:38460/mcp címet és adja hozzá az Authorization: Bearer <token> fejlécet.",
+        "Indítsa újra a Codex Desktopot a kapcsolat aktiválásához."
+      ],
+      "note": "ChatGPT Web vs. helyi asztali app: a felhőcsatlakozók nyilvános HTTPS-t igényelnek, míg a JigsawDesigner csak a 127.0.0.1 címen figyel. Használja a Codex Desktop Appot vagy a Codex CLI-t.",
+      "advancedSummary": "Kézi beállítás fejlesztőknek és CLI (Haladó)",
+      "advancedNote": "Kézi ~/.codex/config.toml és codex mcp add parancs.",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App és CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — Egysoros regisztráció",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop és Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) és Claude Code",
+      "intro": "A Claude Desktophoz a JigsawDesigner egy előre konfigurált JigsawDesigner.mcpb bővítménycsomagot exportál a porttal, tokennel, hivatalos ikonnal és könnyű híddal—telepítéshez csak kattintson rá duplán.",
+      "bullets": [
+        "A JigsawDesigner -> Speciális beállítások -> Helyi MCP-szerver menüben kattintson a Claude .mcpb exportálása gombra és mentse a fájlt.",
+        "Kattintson duplán a JigsawDesigner.mcpb fájlra (vagy húzza a Claude Desktop -> Settings -> Extensions ablakba), majd kattintson az Install gombra.",
+        "Győződjön meg arról, hogy a Node.js telepítve van a .mcpb hídhoz, és tartsa nyitva a JigsawDesigner Desktopot.",
+        "A terminálos Claude Code CLI-hez nyissa ki az alábbi haladó blokkot."
+      ],
+      "note": "Nincs kézi JSON-szerkesztés a Claude Desktophoz: a JigsawDesigner.mcpb automatikusan tartalmazza az aktív portot és a helyi tokent.",
+      "advancedSummary": "Kézi beállítás fejlesztőknek és CLI (Haladó)",
+      "advancedNote": "Claude Code CLI parancs és kézi claude_desktop_config.json.",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Streamable HTTP regisztráció",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (stdio híd)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code és egyebek",
+      "title": "5. Cursor, VS Code és egyedi MCP kliensek",
+      "intro": "A Cursor és a VS Code támogatja a hivatalos egykattintásos Deep Linkeket közvetlenül a JigsawDesigner Desktopból, előre kitöltött helyi URL-lel és tokennel nyitva meg az IDE-t.",
+      "bullets": [
+        "Cursor (1 kattintás): kattintson a Telepítés Cursorba gombra, engedélyezze a Cursor megnyitását és kattintson az Install gombra.",
+        "VS Code (1 kattintás): kattintson a Telepítés VS Code-ba gombra, engedélyezze a vscode: hivatkozást és erősítse meg az Add MCP Server műveletet.",
+        "Windsurf vagy más MCP kliensek: nyissa ki az alábbi haladó blokkot az univerzális JSON vagy stdio beállítás másolásához."
+      ],
+      "note": "Megváltozott a port? Ha a 38460 foglalt volt, kattintson újra az egykattintásos gombra az aktív port frissítéséhez.",
+      "advancedSummary": "Kézi beállítás fejlesztőknek és CLI (Haladó)",
+      "advancedNote": "Kézi mcp.json és jigsaw-mcp-bridge stdio részletek.",
+      "snippets": [
+        {
+          "label": "Univerzális Streamable HTTP — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "Univerzális stdio híd — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. Elérhető MCP eszközök és erőforrások (38 eszköz · 9 erőforrás)",
+  "capabilitiesIntro": "Minden MCP-módosítás ugyanazon a főszálas CommandHistory visszavonási vermen halad át, mint a kézi szerkesztés, így bármikor visszavonható Command-Z-vel.",
+  "capabilitiesHeaders": [
+    "Képességi terület",
+    "Főbb MCP eszközök és URI-k",
+    "Mit tehetnek az AI ügynökök"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "Projektek és vászonbeállítások",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "Projektek létrehozása/váltása, méret, viewBox, rács, darabszám és fültávolságok beállítása."
+    },
+    {
+      "domain": "SVG-fa és vektoros rajzolás",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "Rétegek élő olvasása, körök, téglalapok, sokszögek és köbös Bézier-görbék rajzolása, csoportosítás és visszavonás/ismétlés."
+    },
+    {
+      "domain": "Egyedi Bézier-fülsablonok",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "Beépített csatlakozók választása vagy nyitott köbös Bézier-profilok létrehozása fához, kartonhoz vagy akrilhoz."
+    },
+    {
+      "domain": "C++20 puzzle-motor",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "Bármilyen zárt körvonal felosztása közös egyvágásos belső vágásvonalakra opcionális Voronoi finomhangolással."
+    },
+    {
+      "domain": "Többformátumú vektor I/O",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "SVG, SVGZ, CAD DXF és AI import; SVG, AutoCAD R2018 DXF (köbös SPLINE görbékkel), vektoros PDF és AI export."
+    }
+  ],
+  "promptsHeading": "Kipróbálható kezdő promptok csatlakozás után",
+  "promptsIntro": "Nyitott JigsawDesigner mellett illessze be bármelyik promptot a Cursor, Antigravity, Codex vagy Claude ablakába:",
+  "starterPrompts": [
+    {
+      "label": "1. prompt — Kerek puzzle lekerekített Bézier-fülekkel",
+      "code": "Hozz létre egy új 600x600-as 'Laser Circle 36' projektet a JigsawDesignerben, rajzolj egy középre igazított 260 sugarú külső kört, hozz létre és válassz ki egy sima köbös Bézier-fülsablont, majd generálj 36 darabos puzzle-t."
+    },
+    {
+      "label": "2. prompt — Lézervágó DXF és vektoros PDF exportálása",
+      "code": "Vizsgáld meg az aktuális JigsawDesigner dokumentumot, ellenőrizd, hogy a vágásvonalak elkészültek-e, és exportáld AutoCAD R2018 DXF és vektoros PDF formátumban is."
+    }
+  ],
+  "faqHeading": "Gyakran ismételt kérdések",
+  "relatedHeading": "Folytasd a JigsawDesigner munkafolyamatokkal",
+  "labels": {
+    "home": "Kezdőlap",
+    "help": "JigsawDesigner súgó",
+    "pageName": "AI-ügynökök és MCP-beállítás",
+    "breadcrumbs": "Útvonal",
+    "contents": "Ezen az oldalon",
+    "highlights": "Főbb tudnivalók",
+    "copyButton": "Másolás",
+    "copiedLabel": "Vágólapra másolva",
+    "copyFailedLabel": "A másolás nem sikerült",
+    "ctaTitle": "Egyedi darabszámra, saját körvonalra vagy egyéni illesztési formára van szükséged?",
+    "ctaDescription": "Nyiss meg bármilyen zárt SVG körvonalat a JigsawDesigner 1.6.0 alkalmazásban Macen, iPaden vagy iPhone-on, rajzold meg saját nyitott Bezier illesztési profilodat, és finomíts minden csomópontot. 5 ingyenes generálást tartalmaz; a Premium korlátlan generálást és SVG-exportot nyit meg.",
+    "ctaLabel": "JigsawDesigner letöltése az App Store-ból"
+  },
+  "faq": [
+    {
+      "question": "Nyitva kell maradnia a JigsawDesignernek, amíg az AI MCP-eszközöket futtat?",
+      "answer": "Igen. A helyi MCP-szerver az asztali alkalmazásban fut, így minden változás azonnal látható a vásznon, működik a Command-Z és a macOS sandbox is védett marad."
+    },
+    {
+      "question": "Mi történik, ha a 38460-as port már foglalt a gépemen?",
+      "answer": "Ha az 127.0.0.1:38460 foglalt, a JigsawDesigner automatikusan a 38461–38469 közötti következő szabad portot választja. Frissítéshez kattintson újra az 1 kattintásos gombra."
+    },
+    {
+      "question": "Miért adnak a böngészős vagy token nélküli kérések HTTP 401 vagy 403 választ?",
+      "answer": "A helyi CSRF és DNS rebinding ellen a szerver csak loopbacket fogad, az Origin fejlécet 403-mal utasítja el és 256 bites Bearer tokent kér."
+    },
+    {
+      "question": "Hogyan működik az ingyenes próba és a Premium export MCP-n keresztül?",
+      "answer": "Az MCP-eszközök ugyanazokat a jogosultságokat használják, mint a felület: 5 ingyenes generálás (csak siker esetén csökken) és Premium az SVG, DXF, PDF, AI exporthoz."
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "Első lépések",
+      "description": "Hozza létre első projektjét, rajzoljon vagy importáljon zárt kontúrt és generáljon vágásvonalakat."
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "Puzzle generálás",
+      "description": "Ismerje meg a körvonal-szabályokat, a rácsméretet, a darabszámot és a fültávolság paramétereit."
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "Ingyenes SVG sablonok",
+      "description": "Tölts le 8 ingyenes, egymenetes puzzle SVG sablont (2×2 kerf tesztkártya, 36 db-os hatszög, 12–100 db-os rácsok, kör, szív) és JigsawDesigner 1.6.0 exportokat."
+    }
+  ]
+}

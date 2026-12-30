@@ -1,0 +1,258 @@
+{
+  "navLabel": "Persediaan Ejen AI & MCP",
+  "helpCardTitle": "Persediaan Ejen AI & MCP",
+  "helpCardDescription": "Sambungkan Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code atau klien MCP HTTP / stdio terus ke JigsawDesigner Desktop.",
+  "seoTitle": "Sambungkan Ejen AI ke JigsawDesigner melalui MCP Setempat",
+  "seoDescription": "Sambungkan Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code atau klien MCP HTTP / stdio terus ke JigsawDesigner Desktop.",
+  "eyebrow": "Bantuan JigsawDesigner · Local MCP",
+  "title": "Sambungkan Ejen AI ke JigsawDesigner melalui MCP Setempat",
+  "intro": "JigsawDesigner Desktop (macOS dan Windows) menjalankan pelayan tempatan Model Context Protocol (MCP) terbina dalam pada port loopback 38460 secara lalai. Gunakan butang pasang 1-klik dalam Tetapan Lanjutan untuk menyambungkan Cursor, VS Code, Google Antigravity, Claude Desktop atau OpenAI Codex Desktop tanpa menyunting fail atau membuka terminal—dan biarkan AI mencipta projek, melaras slot Bezier, menjana teka-teki C++20 serta mengeksport SVG, AutoCAD R2018 DXF, PDF vektor atau AI.",
+  "highlights": [
+    "Persediaan 1-klik untuk Cursor, VS Code, Antigravity, Claude & Codex",
+    "Aktif secara lalai di 127.0.0.1:38460/mcp tanpa geganti awan",
+    "Himpunan .mcpb prakonfigurasi & Deep Link tanpa terminal",
+    "Kod JSON, TOML & CLI boleh lipat untuk pembangun"
+  ],
+  "quickstart": {
+    "navTitle": "Mula Pantas (1-Klik)",
+    "eyebrow": "Persediaan Grafik 3 Langkah · Tanpa Terminal",
+    "title": "Sambungkan Aplikasi AI Anda dalam 3 Klik",
+    "intro": "JigsawDesigner Desktop menyertakan pemasang 1-klik terbina dalam untuk Cursor, VS Code, Google Antigravity, Claude Desktop dan OpenAI Codex Desktop tanpa perlu menyunting fail JSON atau TOML.",
+    "steps": [
+      {
+        "step": "Langkah 1",
+        "title": "Buka Tetapan Pelayan MCP Tempatan",
+        "description": "Lancarkan JigsawDesigner Desktop, kemudian buka Tetapan Lanjutan -> Pelayan MCP Tempatan daripada ikon gear di Projek Saya atau bahagian bawah Pemeriksa kanan."
+      },
+      {
+        "step": "Langkah 2",
+        "title": "Klik Butang Pasang Aplikasi AI Anda",
+        "description": "Klik Pasang dalam Cursor, Pasang dalam VS Code, Pasang dalam Antigravity, Eksport Claude .mcpb atau Pasang dalam Codex Desktop terus dalam panel."
+      },
+      {
+        "step": "Langkah 3",
+        "title": "Sahkan & Mula Mereka Bentuk",
+        "description": "Sahkan dialog Deep Link dalam IDE (Cursor / VS Code), klik dua kali JigsawDesigner.mcpb (Claude Desktop), atau sahkan folder sasaran dan mula semula aplikasi (Antigravity / Codex)."
+      }
+    ],
+    "note": "Keselamatan sambungan pertama: pada permintaan pertama daripada aplikasi AI baharu, JigsawDesigner memaparkan dialog kelulusan. Pilih Sentiasa Benarkan Bacaan & Suntingan Kanvas."
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. Prasyarat & Gandingan",
+      "title": "1. Prasyarat Desktop, Panel 1-Klik dan Gandingan Pertama",
+      "intro": "JigsawDesigner membenamkan pelayan MCP tempatan di dalam aplikasi desktop (serupa dengan Figma Desktop). Biarkan JigsawDesigner terbuka semasa pembantu AI beroperasi; tiada port awam atau OAuth awan diperlukan.",
+      "bullets": [
+        "Lancarkan JigsawDesigner pada macOS atau Windows: pelayan mendengar secara automatik di http://127.0.0.1:38460/mcp (atau 38461–38469 jika 38460 sibuk).",
+        "Buka Tetapan Lanjutan -> Pelayan MCP Tempatan untuk melihat penunjuk hijau, port aktif dan butang pasang 1-klik.",
+        "Pada sambungan pertama klien baharu, pilih Sentiasa Benarkan dalam helaian kelulusan.",
+        "Pengepala Origin pelayar ditolak dengan HTTP 403, dan penulisan ganti fail sedia ada masih meminta pengesahan."
+      ],
+      "note": "Petua keselamatan: simpan token Bearer dalam pemboleh ubah persekitaran JIGSAW_MCP_TOKEN atau fail berizin 0600, bukan bendera CLI teks biasa.",
+      "advancedSummary": "Persediaan Manual Pembangun & CLI (Lanjutan)",
+      "advancedNote": "Semakan kesihatan terminal pilihan dan eksport token manual.",
+      "snippets": [
+        {
+          "label": "Terminal — Semak Status Tempatan & Eksport Token",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity & Gemini",
+      "title": "2. Google Antigravity & Gemini CLI",
+      "intro": "Pemasang 1-klik menempatkan pakej pemalam lengkap (plugin.json, ikon rasmi, kemahiran aliran kerja dan mcp_config.json berizin 0600) ke dalam ~/.gemini/config/plugins/jigsaw-designer/.",
+      "bullets": [
+        "Dalam JigsawDesigner -> Tetapan Lanjutan -> Pelayan MCP Tempatan, klik Pasang dalam Antigravity.",
+        "Pada macOS, sahkan pemilih folder yang dipraposisikan ke ~/.gemini/config/plugins (tekan Command-Shift-. jika folder tersembunyi tidak kelihatan; KMP Desktop menulis terus).",
+        "Buka Antigravity Desktop -> Plugins -> Installed untuk mengurus kad JigsawDesigner.",
+        "Untuk Gemini CLI di terminal, kembangkan blok lanjutan di bawah dan tambah ke ~/.gemini/settings.json."
+      ],
+      "note": "Mengapa folder pemalam khusus? Ia mengumpulkan pelayan MCP dan kemahiran JigsawDesigner dalam satu kad di bawah Plugins -> Installed.",
+      "advancedSummary": "Persediaan Manual Pembangun & CLI (Lanjutan)",
+      "advancedNote": "Arahan shell manual untuk mencipta himpunan Antigravity dan konfigurasi Gemini CLI.",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — Himpunan Manual (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT & OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop & CLI (Ekosistem ChatGPT)",
+      "intro": "Sambungkan OpenAI Codex Desktop dengan 1 klik dari JigsawDesigner atau tambah pelayan tempatan terus dalam tetapan GUI Codex Desktop tanpa menyunting TOML.",
+      "bullets": [
+        "1-Klik dari JigsawDesigner: klik Pasang dalam Codex Desktop dan sahkan folder ~/.codex; JigsawDesigner menggabungkan [mcp_servers.jigsaw-designer] ke dalam config.toml dengan selamat.",
+        "Persediaan GUI dalam Codex Desktop App: buka Settings -> MCP Servers -> Add Server, pilih Streamable HTTP, masukkan http://127.0.0.1:38460/mcp dan tambah pengepala Authorization: Bearer <token anda>.",
+        "Mula semula Codex Desktop untuk mengaktifkan sambungan."
+      ],
+      "note": "ChatGPT Web lwn Desktop Tempatan: penyambung awan memerlukan HTTPS awam, manakala JigsawDesigner hanya mengikat 127.0.0.1 demi privasi. Gunakan Codex Desktop App atau Codex CLI.",
+      "advancedSummary": "Persediaan Manual Pembangun & CLI (Lanjutan)",
+      "advancedNote": "Konfigurasi manual ~/.codex/config.toml dan arahan codex mcp add.",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App & CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — Pendaftaran Satu Baris",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop & Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) & Claude Code",
+      "intro": "Untuk Claude Desktop, JigsawDesigner mengeksport himpunan JigsawDesigner.mcpb yang diprakonfigurasi dengan port, token, ikon rasmi dan jambatan ringan—cuma klik dua kali untuk memasang.",
+      "bullets": [
+        "Dalam JigsawDesigner -> Tetapan Lanjutan -> Pelayan MCP Tempatan, klik Eksport Claude .mcpb dan simpan fail.",
+        "Klik dua kali JigsawDesigner.mcpb (atau seret ke Claude Desktop -> Settings -> Extensions) dan klik Install.",
+        "Pastikan Node.js dipasang untuk jambatan .mcpb dan biarkan JigsawDesigner Desktop terbuka.",
+        "Untuk Claude Code CLI di terminal, kembangkan blok lanjutan di bawah."
+      ],
+      "note": "Tiada suntingan JSON manual diperlukan untuk Claude Desktop: JigsawDesigner.mcpb membawa port aktif dan token tempatan anda secara automatik.",
+      "advancedSummary": "Persediaan Manual Pembangun & CLI (Lanjutan)",
+      "advancedNote": "Pendaftaran Claude Code CLI dan persediaan manual claude_desktop_config.json.",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Pendaftaran Streamable HTTP",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (Jambatan stdio)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code & Lain-lain",
+      "title": "5. Cursor, VS Code & Klien MCP Tersuai",
+      "intro": "Cursor dan VS Code menyokong Deep Link rasmi 1-klik terus dari JigsawDesigner Desktop, membuka IDE dengan URL tempatan dan token yang telah diisi.",
+      "bullets": [
+        "Cursor (1-Klik): klik Pasang dalam Cursor di tetapan MCP tempatan, benarkan Cursor dibuka dan klik Install.",
+        "VS Code (1-Klik): klik Pasang dalam VS Code, benarkan pautan vscode: dan sahkan Add MCP Server.",
+        "Windsurf atau klien MCP lain: kembangkan blok lanjutan di bawah untuk menyalin JSON atau konfigurasi stdio."
+      ],
+      "note": "Port bertukar? Jika 38460 sibuk, klik semula butang 1-klik untuk mengemas kini port aktif dalam IDE anda.",
+      "advancedSummary": "Persediaan Manual Pembangun & CLI (Lanjutan)",
+      "advancedNote": "Cebisan mcp.json dan jambatan stdio jigsaw-mcp-bridge manual.",
+      "snippets": [
+        {
+          "label": "Streamable HTTP Universal — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "Jambatan stdio Universal — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. Alat & Sumber MCP Tersedia (38 Alat · 9 Sumber)",
+  "capabilitiesIntro": "Semua pengubahsuaian MCP melalui tindanan CommandHistory utama yang sama seperti suntingan manual, jadi anda boleh menekan Command-Z bila-bila masa.",
+  "capabilitiesHeaders": [
+    "Domain Keupayaan",
+    "Alat & URI MCP Utama",
+    "Apa yang Ejen AI Boleh Lakukan"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "Projek & Tetapan Kanvas",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "Mencipta atau menukar projek, melaras saiz, viewBox, grid, sasaran kepingan dan jarak slot."
+    },
+    {
+      "domain": "Pepohon SVG & Lukisan Vektor",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "Memeriksa lapisan langsung, melukis bulatan, segi empat, poligon dan lengkung Bezier kubik, mengumpulkan serta buat asal/buat semula."
+    },
+    {
+      "domain": "Templat Slot Bezier Tersuai",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "Memilih penyambung terbina dalam atau membina profil tab Bezier terbuka untuk kayu, kadbod atau akrilik."
+    },
+    {
+      "domain": "Enjin Teka-teki C++20",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "Membahagi mana-mana kontur tertutup kepada garisan potongan tunggal dalaman berkongsi dengan penalaan Voronoi."
+    },
+    {
+      "domain": "I/O Vektor Pelbagai Format",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "Import SVG, SVGZ, CAD DXF dan AI; eksport SVG, AutoCAD R2018 DXF (mengekalkan SPLINE kubik), PDF vektor dan AI serasi."
+    }
+  ],
+  "promptsHeading": "Gesaan Permulaan Selepas Bersambung",
+  "promptsIntro": "Pastikan JigsawDesigner terbuka dan tampal mana-mana gesaan ini ke dalam Cursor, Antigravity, Codex atau Claude:",
+  "starterPrompts": [
+    {
+      "label": "Gesaan 1 — Cipta Teka-teki Bulat dengan Tab Bezier Bulat",
+      "code": "Cipta projek baharu 600x600 bernama 'Laser Circle 36' dalam JigsawDesigner, lukis bulatan luar berpusat berjejari 260, cipta dan pilih templat slot Bezier kubik licin, kemudian jana teka-teki 36 keping."
+    },
+    {
+      "label": "Gesaan 2 — Eksport DXF Potongan Laser & PDF Vektor",
+      "code": "Periksa dokumen JigsawDesigner semasa, sahkan garisan potongan teka-teki wujud, dan eksport sebagai fail AutoCAD R2018 DXF serta PDF vektor."
+    }
+  ],
+  "faqHeading": "Soalan lazim",
+  "relatedHeading": "Teruskan dengan aliran kerja JigsawDesigner",
+  "labels": {
+    "home": "Utama",
+    "help": "Bantuan JigsawDesigner",
+    "pageName": "Persediaan Ejen AI & MCP",
+    "breadcrumbs": "Laluan navigasi",
+    "contents": "Pada halaman ini",
+    "highlights": "Fakta integrasi utama",
+    "copyButton": "Salin",
+    "copiedLabel": "Disalin ke papan keratan",
+    "copyFailedLabel": "Gagal menyalin",
+    "ctaTitle": "Perlukan bilangan kepingan, garis luar atau bentuk sambungan tersuai?",
+    "ctaDescription": "Buka mana-mana sempadan SVG tertutup dalam JigsawDesigner 1.6.0 pada Mac, iPad atau iPhone, lukis profil slot Bezier laluan terbuka anda sendiri dan perhalusi setiap nod. Termasuk 5 kali penjanaan percuma; Premium membuka penjanaan tanpa had dan eksport SVG.",
+    "ctaLabel": "Muat turun JigsawDesigner di App Store"
+  },
+  "faq": [
+    {
+      "question": "Perlukah JigsawDesigner kekal terbuka semasa ejen AI menjalankan alat MCP?",
+      "answer": "Ya. Pelayan MCP berjalan dalam aplikasi desktop supaya perubahan dipaparkan terus pada kanvas, menyokong Command-Z dan mematuhi kotak pasir macOS."
+    },
+    {
+      "question": "Bagaimana jika port 38460 sudah digunakan pada komputer saya?",
+      "answer": "Jika 127.0.0.1:38460 sibuk, JigsawDesigner memilih port bebas seterusnya antara 38461 dan 38469. Klik semula butang 1-klik untuk mengemas kini port."
+    },
+    {
+      "question": "Mengapa permintaan pelayar atau tanpa token mengembalikan HTTP 401 atau 403?",
+      "answer": "Untuk melindungi daripada CSRF tempatan dan DNS rebinding, pelayan hanya menerima loopback, menolak pengepala Origin dengan 403 dan memerlukan token Bearer 256-bit."
+    },
+    {
+      "question": "Bagaimanakah percubaan percuma dan eksport Premium berfungsi melalui MCP?",
+      "answer": "Alat MCP berkongsi kelayakan yang sama dengan UI: 5 penjanaan percuma (ditolak hanya apabila berjaya) dan langganan Premium untuk eksport SVG, DXF, PDF dan AI."
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "Bermula",
+      "description": "Cipta projek pertama anda, lukis atau import kontur tertutup dan jana garisan potongan."
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "Penjanaan teka-teki",
+      "description": "Fahami peraturan sempadan, saiz grid, bilangan kepingan dan parameter jarak slot."
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "Templat SVG Percuma",
+      "description": "Muat turun 8 templat teka-teki jigsaw SVG potongan tunggal percuma (kad ujian kerf 2×2, heksagon 36 kepingan, grid 12–100, bulatan, hati) serta eksport JigsawDesigner 1.6.0."
+    }
+  ]
+}

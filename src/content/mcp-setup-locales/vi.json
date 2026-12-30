@@ -1,0 +1,258 @@
+{
+  "navLabel": "Cài đặt AI Agent & MCP",
+  "helpCardTitle": "Cài đặt AI Agent & MCP",
+  "helpCardDescription": "Kết nối Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code hoặc mọi trình khách MCP HTTP / stdio trực tiếp với JigsawDesigner Desktop.",
+  "seoTitle": "Kết nối AI Agent với JigsawDesigner qua MCP cục bộ",
+  "seoDescription": "Kết nối Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code hoặc mọi trình khách MCP HTTP / stdio trực tiếp với JigsawDesigner Desktop.",
+  "eyebrow": "Trợ giúp JigsawDesigner · Local MCP",
+  "title": "Kết nối AI Agent với JigsawDesigner qua MCP cục bộ",
+  "intro": "JigsawDesigner Desktop (macOS và Windows) tích hợp sẵn máy chủ Model Context Protocol (MCP) cục bộ trên cổng loopback 38460 theo mặc định. Hãy dùng các nút cài đặt 1 chạm trong Cài đặt nâng cao để kết nối Cursor, VS Code, Google Antigravity, Claude Desktop hoặc OpenAI Codex Desktop mà không cần sửa tệp hay mở terminal—để AI tạo dự án, tùy chỉnh khớp nối Bezier, tạo mảnh ghép C++20 và xuất SVG, AutoCAD R2018 DXF, PDF vector hoặc AI ngay trên canvas.",
+  "highlights": [
+    "Cài đặt 1 chạm cho Cursor, VS Code, Antigravity, Claude và Codex",
+    "Bật sẵn trên 127.0.0.1:38460/mcp, không qua máy chủ đám mây",
+    "Gói .mcpb cấu hình sẵn và Deep Link cho người dùng không chuyên",
+    "Đoạn mã JSON, TOML và CLI thu gọn trong mục nâng cao cho lập trình viên"
+  ],
+  "quickstart": {
+    "navTitle": "Bắt đầu nhanh (1 chạm)",
+    "eyebrow": "Thiết lập đồ họa 3 bước · Không cần terminal",
+    "title": "Kết nối ứng dụng AI chỉ với 3 cú nhấp chuột",
+    "intro": "JigsawDesigner Desktop tích hợp sẵn trình cài đặt 1 chạm cho Cursor, VS Code, Google Antigravity, Claude Desktop và OpenAI Codex Desktop mà không cần chỉnh sửa tệp JSON hay TOML.",
+    "steps": [
+      {
+        "step": "Bước 1",
+        "title": "Mở cài đặt Máy chủ MCP cục bộ",
+        "description": "Mở JigsawDesigner Desktop, vào Cài đặt nâng cao -> Máy chủ MCP cục bộ từ biểu tượng bánh răng ở góc trên hoặc cuối bảng Thanh kiểm tra bên phải."
+      },
+      {
+        "step": "Bước 2",
+        "title": "Nhấn nút cài đặt của ứng dụng AI",
+        "description": "Chọn Cài đặt vào Cursor, Cài đặt vào VS Code, Cài đặt vào Antigravity, Xuất Claude .mcpb hoặc Cài đặt vào Codex Desktop ngay trong bảng."
+      },
+      {
+        "step": "Bước 3",
+        "title": "Xác nhận và bắt đầu thiết kế",
+        "description": "Xác nhận hộp thoại Deep Link (Cursor / VS Code), nhấp đúp vào JigsawDesigner.mcpb (Claude Desktop) hoặc xác nhận thư mục đích rồi khởi động lại ứng dụng (Antigravity / Codex)."
+      }
+    ],
+    "note": "Bảo mật lần đầu: khi một ứng dụng AI mới gửi yêu cầu đầu tiên, JigsawDesigner sẽ hiện hộp thoại phê duyệt. Chọn Luôn cho phép đọc & chỉnh sửa canvas."
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. Yêu cầu & ghép nối",
+      "title": "1. Yêu cầu máy tính, bảng 1 chạm và ghép nối lần đầu",
+      "intro": "JigsawDesigner nhúng máy chủ MCP cục bộ ngay trong giao diện desktop (tương tự Figma Desktop). Hãy giữ JigsawDesigner mở khi AI thao tác; không cần mở cổng công khai hay tài khoản OAuth.",
+      "bullets": [
+        "Mở JigsawDesigner trên macOS hoặc Windows: máy chủ tự động lắng nghe tại http://127.0.0.1:38460/mcp (hoặc 38461–38469 nếu 38460 đang bận).",
+        "Mở Cài đặt nâng cao -> Máy chủ MCP cục bộ để xem đèn trạng thái xanh, cổng đang chạy và các nút cài đặt 1 chạm.",
+        "Ở lần kết nối đầu tiên từ client mới, chọn Luôn cho phép trong bảng phê duyệt.",
+        "Yêu cầu có header Origin từ trình duyệt bị chặn với mã HTTP 403 và ghi đè tệp vẫn hỏi xác nhận."
+      ],
+      "note": "Mẹo bảo mật: lưu Bearer token trong biến môi trường JIGSAW_MCP_TOKEN hoặc tệp quyền 0600 thay vì truyền qua tham số dòng lệnh.",
+      "advancedSummary": "Thiết lập thủ công cho lập trình viên & CLI (Nâng cao)",
+      "advancedNote": "Lệnh kiểm tra trạng thái qua terminal và xuất token thủ công (tùy chọn).",
+      "snippets": [
+        {
+          "label": "Terminal — Kiểm tra trạng thái cục bộ & xuất token",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity & Gemini",
+      "title": "2. Google Antigravity và Gemini CLI",
+      "intro": "Trình cài đặt 1 chạm tự động triển khai gói plugin hoàn chỉnh (plugin.json, biểu tượng chính thức, kỹ năng quy trình và mcp_config.json quyền 0600) vào ~/.gemini/config/plugins/jigsaw-designer/.",
+      "bullets": [
+        "Trong JigsawDesigner -> Cài đặt nâng cao -> Máy chủ MCP cục bộ, nhấn Cài đặt vào Antigravity.",
+        "Trên macOS, xác nhận hộp thoại thư mục đã trỏ sẵn tới ~/.gemini/config/plugins (nhấn Command-Shift-. để hiện thư mục ẩn; KMP Desktop ghi trực tiếp).",
+        "Mở Antigravity Desktop -> Plugins -> Installed để bật hoặc quản lý thẻ JigsawDesigner.",
+        "Nếu dùng Gemini CLI trong terminal, mở mục nâng cao bên dưới để thêm vào ~/.gemini/settings.json."
+      ],
+      "note": "Vì sao dùng thư mục plugin riêng? Để gom máy chủ MCP và kỹ năng JigsawDesigner thành một thẻ dễ bật/tắt trong Plugins -> Installed.",
+      "advancedSummary": "Thiết lập thủ công cho lập trình viên & CLI (Nâng cao)",
+      "advancedNote": "Lệnh shell thủ công tạo plugin Antigravity và cấu hình Gemini CLI.",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — Gói thủ công (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT & OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop & CLI (Hệ sinh thái ChatGPT)",
+      "intro": "Kết nối OpenAI Codex Desktop bằng 1 chạm từ JigsawDesigner hoặc thêm máy chủ cục bộ trực tiếp trong giao diện cài đặt của Codex Desktop mà không cần sửa tệp TOML.",
+      "bullets": [
+        "1 chạm từ JigsawDesigner: nhấn Cài đặt vào Codex Desktop và xác nhận thư mục ~/.codex; JigsawDesigner gộp an toàn [mcp_servers.jigsaw-designer] vào config.toml mà vẫn giữ nguyên các mục khác.",
+        "Thiết lập giao diện trong Codex Desktop App: mở Settings -> MCP Servers -> Add Server, chọn Streamable HTTP, nhập http://127.0.0.1:38460/mcp và thêm header Authorization: Bearer <token của bạn>.",
+        "Khởi động lại Codex Desktop để áp dụng kết nối."
+      ],
+      "note": "ChatGPT Web và Desktop cục bộ: kết nối đám mây yêu cầu HTTPS công khai, còn JigsawDesigner chỉ lắng nghe trên 127.0.0.1 để bảo mật bản vẽ. Hãy dùng Codex Desktop App hoặc Codex CLI.",
+      "advancedSummary": "Thiết lập thủ công cho lập trình viên & CLI (Nâng cao)",
+      "advancedNote": "Cấu hình thủ công ~/.codex/config.toml và lệnh codex mcp add.",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App & CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — Đăng ký một dòng",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop & Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) và Claude Code",
+      "intro": "Với Claude Desktop, JigsawDesigner xuất gói mở rộng JigsawDesigner.mcpb đã cấu hình sẵn cổng, token, biểu tượng chính thức và cầu nối nhẹ không phụ thuộc—chỉ cần nhấp đúp để cài.",
+      "bullets": [
+        "Trong JigsawDesigner -> Cài đặt nâng cao -> Máy chủ MCP cục bộ, nhấn Xuất Claude .mcpb và lưu tệp.",
+        "Nhấp đúp vào JigsawDesigner.mcpb (hoặc kéo vào Claude Desktop -> Settings -> Extensions) rồi nhấn Install.",
+        "Đảm bảo máy đã cài Node.js cho cầu nối .mcpb và giữ JigsawDesigner Desktop mở khi dùng Claude Desktop.",
+        "Với Claude Code CLI trong terminal, mở mục nâng cao bên dưới để chạy lệnh HTTP."
+      ],
+      "note": "Không cần chỉnh JSON thủ công cho Claude Desktop: JigsawDesigner.mcpb tự mang sẵn cổng đang chạy và token cục bộ.",
+      "advancedSummary": "Thiết lập thủ công cho lập trình viên & CLI (Nâng cao)",
+      "advancedNote": "Lệnh Claude Code CLI và cấu hình thủ công claude_desktop_config.json.",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Đăng ký Streamable HTTP",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (cầu nối stdio)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code & khác",
+      "title": "5. Cursor, VS Code và các trình khách MCP tùy chỉnh",
+      "intro": "Cursor và VS Code hỗ trợ Deep Link chính thức bằng 1 chạm trực tiếp từ JigsawDesigner Desktop, mở IDE với URL cục bộ và token đã điền sẵn.",
+      "bullets": [
+        "Cursor (1 chạm): nhấn Cài đặt vào Cursor trong cài đặt MCP cục bộ, cho phép mở Cursor rồi nhấn Install.",
+        "VS Code (1 chạm): nhấn Cài đặt vào VS Code, cho phép mở liên kết vscode: và xác nhận Add MCP Server.",
+        "Windsurf hoặc trình khách MCP 2025-06-18 / 2025-03-26: mở mục nâng cao bên dưới để sao chép JSON hoặc cấu hình stdio."
+      ],
+      "note": "Đổi cổng? Nếu 38460 đang bận, hãy nhấn lại nút cài đặt 1 chạm để cập nhật cổng mới vào IDE.",
+      "advancedSummary": "Thiết lập thủ công cho lập trình viên & CLI (Nâng cao)",
+      "advancedNote": "Đoạn mã mcp.json và cầu nối stdio jigsaw-mcp-bridge thủ công.",
+      "snippets": [
+        {
+          "label": "Streamable HTTP đa năng — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "Cầu nối stdio đa năng — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. Công cụ & tài nguyên MCP khả dụng (38 công cụ · 9 tài nguyên)",
+  "capabilitiesIntro": "Mọi thay đổi qua MCP đều đi qua cùng ngăn xếp CommandHistory luồng chính như chỉnh sửa thủ công, nên bạn luôn có thể hoàn tác bằng Command-Z.",
+  "capabilitiesHeaders": [
+    "Nhóm tính năng",
+    "Công cụ & URI MCP tiêu biểu",
+    "Tác nhân AI có thể làm gì"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "Dự án & thiết lập canvas",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "Tạo hoặc chuyển dự án, chỉnh kích thước, viewBox, lưới, số mảnh, khoảng cách khớp nối và khung nhìn."
+    },
+    {
+      "domain": "Cây SVG & vẽ vector",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "Xem cấu trúc lớp trực tiếp, vẽ hình tròn, chữ nhật, đa giác, đường gấp khúc, đường cong Bezier bậc ba, nhóm và hoàn tác/làm lại."
+    },
+    {
+      "domain": "Mẫu khớp nối Bezier tùy chỉnh",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "Chọn khớp có sẵn hoặc tạo đường mở Bezier bậc ba mượt mà cho gỗ, bìa cứng hoặc acrylic."
+    },
+    {
+      "domain": "Động cơ ghép hình C++20",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "Chia mọi đường bao khép kín thành nét cắt chung bên trong với tùy chọn tinh chỉnh Voronoi."
+    },
+    {
+      "domain": "Nhập/xuất vector đa định dạng",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "Nhập SVG, SVGZ, CAD DXF, AI; xuất SVG, AutoCAD R2018 DXF (giữ SPLINE bậc ba), PDF vector và AI tương thích."
+    }
+  ],
+  "promptsHeading": "Câu lệnh mẫu để thử sau khi kết nối",
+  "promptsIntro": "Giữ JigsawDesigner mở và dán một trong các câu lệnh sau vào Cursor, Antigravity, Codex hoặc Claude:",
+  "starterPrompts": [
+    {
+      "label": "Câu lệnh 1 — Tạo ghép hình tròn với khớp nối Bezier bo tròn",
+      "code": "Tạo dự án mới 600x600 tên 'Laser Circle 36' trong JigsawDesigner, vẽ đường tròn ngoài căn giữa bán kính 260, tạo và chọn một mẫu khớp nối Bezier bậc ba bo tròn mượt mà rồi tạo bộ ghép hình 36 mảnh."
+    },
+    {
+      "label": "Câu lệnh 2 — Xuất DXF cắt laser và PDF vector",
+      "code": "Kiểm tra tài liệu JigsawDesigner hiện tại, xác nhận đã có các đường cắt ghép hình, sau đó xuất sang cả tệp AutoCAD R2018 DXF và PDF vector."
+    }
+  ],
+  "faqHeading": "Câu hỏi thường gặp",
+  "relatedHeading": "Tiếp tục với các quy trình JigsawDesigner",
+  "labels": {
+    "home": "Trang chủ",
+    "help": "Trợ giúp JigsawDesigner",
+    "pageName": "Cài đặt AI Agent & MCP",
+    "breadcrumbs": "Đường dẫn điều hướng",
+    "contents": "Trên trang này",
+    "highlights": "Điểm tích hợp chính",
+    "copyButton": "Sao chép",
+    "copiedLabel": "Đã sao chép vào bộ nhớ tạm",
+    "copyFailedLabel": "Sao chép thất bại",
+    "ctaTitle": "Cần số mảnh, đường bao hoặc kiểu khớp nối thiết kế riêng?",
+    "ctaDescription": "Mở bất kỳ đường bao SVG khép kín nào trong JigsawDesigner 1.6.0 trên Mac, iPad hoặc iPhone, vẽ biên dạng khớp nối Bezier đường mở của riêng bạn và tinh chỉnh từng điểm neo. Bao gồm 5 lượt tạo miễn phí; Premium mở khóa tạo không giới hạn và xuất SVG.",
+    "ctaLabel": "Tải JigsawDesigner trên App Store"
+  },
+  "faq": [
+    {
+      "question": "Có cần mở JigsawDesigner Desktop trong khi AI chạy công cụ MCP không?",
+      "answer": "Có. Máy chủ MCP chạy ngay trong giao diện desktop để cập nhật canvas trực tiếp, dùng chung Command-Z và tuân thủ sandbox macOS."
+    },
+    {
+      "question": "Nếu cổng 38460 đang bị ứng dụng khác sử dụng thì sao?",
+      "answer": "Nếu 127.0.0.1:38460 bị chiếm, JigsawDesigner tự động chọn cổng trống tiếp theo trong 38461–38469. Nhấn lại nút cài đặt 1 chạm để cập nhật cổng."
+    },
+    {
+      "question": "Vì sao yêu cầu từ trình duyệt hoặc thiếu token trả về HTTP 401 hoặc 403?",
+      "answer": "Để chống CSRF cục bộ và DNS rebinding, máy chủ chỉ nhận loopback, chặn header Origin bằng HTTP 403 và yêu cầu Bearer token 256-bit."
+    },
+    {
+      "question": "Lượt dùng thử miễn phí và xuất tệp Premium hoạt động thế nào qua MCP?",
+      "answer": "Công cụ MCP dùng chung quyền với giao diện: miễn phí 5 lần tạo mảnh ghép (chỉ trừ khi thành công) và cần gói Premium để xuất SVG, DXF, PDF, AI."
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "Bắt đầu",
+      "description": "Tạo dự án đầu tiên, vẽ hoặc nhập đường bao kín và tạo đường cắt mảnh ghép."
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "Tạo mảnh ghép",
+      "description": "Hiểu quy tắc đường bao, kích thước lưới, số mảnh mục tiêu và thông số khớp nối."
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "Mẫu SVG miễn phí",
+      "description": "Tải 8 mẫu tranh ghép hình puzzle SVG cắt đơn miễn phí (thẻ test kerf 2×2, lục giác 36 mảnh, lưới 12–100 mảnh, tròn, trái tim) cùng file xuất JigsawDesigner 1.6.0."
+    }
+  ]
+}

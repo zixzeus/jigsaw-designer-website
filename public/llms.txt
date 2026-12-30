@@ -18,6 +18,7 @@
 - [Laser-Cut Jigsaw Puzzle SVG Workflow](https://jigsawdesigner.com/en/laser-cut-jigsaw-puzzle-svg): Inside-first / perimeter-last cut order and downstream laser software preflight checklist.
 - [Custom Jigsaw Puzzle Template](https://jigsawdesigner.com/en/custom-jigsaw-puzzle-template): Built-in and custom open-path Bezier slot templates with SVG import/export.
 - [SVG Puzzle Editor](https://jigsawdesigner.com/en/svg-puzzle-editor): Vector drawing tools, 3200% zoom Point Edit, Layers, Boolean/offset tools, and `.jigsawproject` packages.
+- [AI Agent & Local MCP Setup Guide](https://jigsawdesigner.com/en/help/mcp-setup): Connect Google Antigravity, OpenAI Codex / ChatGPT developer tools, Anthropic Claude Code & Claude Desktop, Cursor, VS Code, or any Streamable HTTP / `stdio` MCP client directly to JigsawDesigner Desktop (`http://127.0.0.1:38460/mcp`, 38 tools, 9 resources, 3 prompts, multi-format `SVG`/`SVGZ`/`DXF`/`PDF`/`AI` vector I/O).
 - [How to Make a Laser-Cut Jigsaw Puzzle](https://jigsawdesigner.com/en/how-to-make-a-laser-cut-jigsaw-puzzle): Step-by-step material preparation, masking, single-cut SVG setup, and kerf testing guide.
 
 ## Technical Engineering Guides & Comparisons (English)

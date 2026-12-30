@@ -1,0 +1,258 @@
+{
+  "navLabel": "Tekoälyagentit ja MCP-asennus",
+  "helpCardTitle": "Tekoälyagentit ja MCP-asennus",
+  "helpCardDescription": "Yhdistä Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code tai mikä tahansa HTTP / stdio MCP -asiakas suoraan JigsawDesigner Desktopiin.",
+  "seoTitle": "Yhdistä tekoälyagentit JigsawDesigneriin paikallisen MCP:n kautta",
+  "seoDescription": "Yhdistä Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code tai mikä tahansa HTTP / stdio MCP -asiakas suoraan JigsawDesigner Desktopiin.",
+  "eyebrow": "JigsawDesignerin ohje · Local MCP",
+  "title": "Yhdistä tekoälyagentit JigsawDesigneriin paikallisen MCP:n kautta",
+  "intro": "JigsawDesigner Desktop (macOS ja Windows) sisältää oletuksena paikallisen Model Context Protocol (MCP) -palvelimen loopback-portissa 38460. Yhdistä Cursor, VS Code, Google Antigravity, Claude Desktop tai OpenAI Codex Desktop yhdellä napsautuksella Lisäasetuksista ilman tiedostojen muokkausta tai päätettä—ja anna tekoälyn luoda projekteja, mukauttaa Bézier-liitoksia, tuottaa C++20-palapelejä sekä viedä SVG-, AutoCAD R2018 DXF-, vektori-PDF- ja AI-tiedostoja.",
+  "highlights": [
+    "1 napsautuksen asennus Cursorille, VS Codelle, Antigravitylle, Claudelle & Codexille",
+    "Käytössä oletuksena osoitteessa 127.0.0.1:38460/mcp ilman pilvivälitystä",
+    "Valmis .mcpb-paketti & Deep Link -linkit ilman päätettä",
+    "JSON-, TOML- & CLI-komennot taitettuna kehittäjille"
+  ],
+  "quickstart": {
+    "navTitle": "Pika-aloitus (1 klikkaus)",
+    "eyebrow": "Graafinen 3 vaiheen käyttöönotto · Ei päätettä",
+    "title": "Yhdistä tekoälysovelluksesi 3 napsautuksella",
+    "intro": "JigsawDesigner Desktopissa on valmiit yhden napsautuksen asennusohjelmat Cursorille, VS Codelle, Google Antigravitylle, Claude Desktopille ja OpenAI Codex Desktopille ilman JSON- tai TOML-muokkausta.",
+    "steps": [
+      {
+        "step": "Vaihe 1",
+        "title": "Avaa Paikallinen MCP-palvelin",
+        "description": "Käynnistä JigsawDesigner Desktop ja avaa Lisäasetukset -> Paikallinen MCP-palvelin Omat projektit -rattaasta tai oikean tarkastajan alaosasta."
+      },
+      {
+        "step": "Vaihe 2",
+        "title": "Napsauta tekoälysovelluksesi painiketta",
+        "description": "Valitse Asenna Cursoriin, Asenna VS Codeen, Asenna Antigravityyn, Vie Claude .mcpb tai Asenna Codex Desktopiin."
+      },
+      {
+        "step": "Vaihe 3",
+        "title": "Vahvista ja aloita suunnittelu",
+        "description": "Hyväksy IDE:n Deep Link -ikkuna (Cursor / VS Code), kaksoisnapsauta JigsawDesigner.mcpb-tiedostoa (Claude Desktop) tai vahvista kansio ja käynnistä sovellus uudelleen (Antigravity / Codex)."
+      }
+    ],
+    "note": "Ensiyhteyden suojaus: uuden tekoälyasiakkaan ensimmäisellä pyynnöllä JigsawDesigner näyttää hyväksyntäikkunan. Valitse Salli aina luku ja piirtoalustan muokkaus."
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. Edellytykset & paritus",
+      "title": "1. Työpöytäedellytykset, 1 napsautuksen paneeli ja ensiparitus",
+      "intro": "JigsawDesigner isännöi paikallista MCP-palvelinta suoraan työpöytäsovelluksessa (kuten Figma Desktop). Pidä JigsawDesigner auki tekoälyn työskennellessä; julkisia portteja tai pilvi-OAuthia ei tarvita.",
+      "bullets": [
+        "Käynnistä JigsawDesigner macOS:ssä tai Windowsissa: palvelin kuuntelee automaattisesti osoitteessa http://127.0.0.1:38460/mcp (tai 38461–38469, jos 38460 on varattu).",
+        "Avaa Lisäasetukset -> Paikallinen MCP-palvelin nähdäksesi vihreän tilavalon, aktiivisen portin ja yhden napsautuksen painikkeet.",
+        "Uuden asiakkaan ensimmäisessä yhteydessä valitse Salli aina hyväksyntäikkunassa.",
+        "Selaimen Origin-otsikot estetään HTTP 403 -koodilla, ja olemassa olevien tiedostojen korvaaminen pyytää aina vahvistuksen."
+      ],
+      "note": "Turvavinkki: tallenna Bearer-tunnus JIGSAW_MCP_TOKEN-muuttujaan tai 0600-tiedostoon selkokielisten CLI-lippujen sijaan.",
+      "advancedSummary": "Manuaalinen asennus kehittäjille & CLI (Lisäasetukset)",
+      "advancedNote": "Valinnainen päätetarkistus ja manuaalinen tunnuksen vienti skripteille.",
+      "snippets": [
+        {
+          "label": "Pääte — Tarkista paikallinen tila & vie tunnus",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity & Gemini",
+      "title": "2. Google Antigravity & Gemini CLI",
+      "intro": "Yhden napsautuksen asennin asentaa valmiin liitännäispaketin (plugin.json, virallinen kuvake, työnkulku-skill ja 0600 mcp_config.json) kansioon ~/.gemini/config/plugins/jigsaw-designer/.",
+      "bullets": [
+        "Napsauta JigsawDesigner -> Lisäasetukset -> Paikallinen MCP-palvelin -> Asenna Antigravityyn.",
+        "Vahvista macOS:ssä ~/.gemini/config/plugins -kansioon kohdistettu valintaikkuna (paina Command-Shift-. näyttääksesi piilotetut kansiot; KMP Desktop kirjoittaa suoraan).",
+        "Avaa Antigravity Desktop -> Plugins -> Installed hallitaksesi JigsawDesigneria.",
+        "Päätteessä toimivaa Gemini CLI:tä varten laajenna alla oleva kehittäjälohko."
+      ],
+      "note": "Miksi oma liitännäiskansio? Se yhdistää MCP-palvelimen ja JigsawDesigner-taidon yhdeksi kortiksi kohtaan Plugins -> Installed.",
+      "advancedSummary": "Manuaalinen asennus kehittäjille & CLI (Lisäasetukset)",
+      "advancedNote": "Manuaaliset komentorivikomennot Antigravity-paketille ja Gemini CLI:lle.",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — Manuaalinen paketti (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT & OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop & CLI (ChatGPT-ekosysteemi)",
+      "intro": "Yhdistä OpenAI Codex Desktop yhdellä napsautuksella JigsawDesignerista tai lisää paikallinen palvelin suoraan Codex Desktopin graafisista asetuksista ilman TOML-muokkausta.",
+      "bullets": [
+        "1 napsautuksella JigsawDesignerista: napsauta Asenna Codex Desktopiin ja vahvista ~/.codex-kansio; JigsawDesigner yhdistää [mcp_servers.jigsaw-designer] -lohkon config.toml-tiedostoon.",
+        "Graafinen asennus Codex Desktop -sovelluksessa: avaa Settings -> MCP Servers -> Add Server, valitse Streamable HTTP, syötä http://127.0.0.1:38460/mcp ja lisää otsikko Authorization: Bearer <tunnus>.",
+        "Käynnistä Codex Desktop uudelleen yhteyden aktivoimiseksi."
+      ],
+      "note": "ChatGPT Web vs. paikallinen työpöytä: pilviliittimet vaativat julkisen HTTPS:n, kun taas JigsawDesigner kuuntelee vain 127.0.0.1-osoitetta. Käytä Codex Desktop Appia tai Codex CLI:tä.",
+      "advancedSummary": "Manuaalinen asennus kehittäjille & CLI (Lisäasetukset)",
+      "advancedNote": "Manuaalinen ~/.codex/config.toml ja codex mcp add -komento.",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App & CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — Yhden rivin rekisteröinti",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop & Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) & Claude Code",
+      "intro": "Claude Desktopia varten JigsawDesigner vie valmiiksi määritetyn JigsawDesigner.mcpb-paketin, jossa on portti, tunnus, virallinen kuvake ja kevyt silta—asenna kaksoisnapsauttamalla.",
+      "bullets": [
+        "Napsauta JigsawDesigner -> Lisäasetukset -> Paikallinen MCP-palvelin -> Vie Claude .mcpb ja tallenna tiedosto.",
+        "Kaksoisnapsauta JigsawDesigner.mcpb-tiedostoa (tai vedä se kohtaan Claude Desktop -> Settings -> Extensions) ja napsauta Install.",
+        "Varmista, että Node.js on asennettuna .mcpb-siltaa varten ja pidä JigsawDesigner Desktop auki.",
+        "Päätteessä toimivaa Claude Code CLI:tä varten laajenna alla oleva lohko."
+      ],
+      "note": "Ei manuaalista JSON-muokkausta Claude Desktopille: JigsawDesigner.mcpb sisältää aktiivisen portin ja tunnuksen automaattisesti.",
+      "advancedSummary": "Manuaalinen asennus kehittäjille & CLI (Lisäasetukset)",
+      "advancedNote": "Claude Code CLI -komento ja manuaalinen claude_desktop_config.json.",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Streamable HTTP -rekisteröinti",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (stdio-silta)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code & muut",
+      "title": "5. Cursor, VS Code & mukautetut MCP-asiakkaat",
+      "intro": "Cursor ja VS Code tukevat virallisia 1 napsautuksen Deep Link -linkkejä suoraan JigsawDesigner Desktopista ja avaavat IDE:n esitäytetyllä osoitteella ja tunnuksella.",
+      "bullets": [
+        "Cursor (1 napsautus): napsauta Asenna Cursoriin, salli Cursorin avaaminen ja napsauta Install.",
+        "VS Code (1 napsautus): napsauta Asenna VS Codeen, salli vscode:-linkki ja vahvista Add MCP Server.",
+        "Windsurf tai muut MCP-asiakkaat: laajenna alla oleva kehittäjälohko kopioidaksesi yleisen JSON- tai stdio-määrityksen."
+      ],
+      "note": "Muuttuiko portti? Jos 38460 oli varattu, napsauta 1 napsautuksen painiketta uudelleen päivittääksesi portin.",
+      "advancedSummary": "Manuaalinen asennus kehittäjille & CLI (Lisäasetukset)",
+      "advancedNote": "Manuaaliset mcp.json- ja jigsaw-mcp-bridge stdio -katkelmat.",
+      "snippets": [
+        {
+          "label": "Yleinen Streamable HTTP — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "Yleinen stdio-silta — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. Käytettävissä olevat MCP-työkalut & resurssit (38 työkalua · 9 resurssia)",
+  "capabilitiesIntro": "Kaikki MCP-muokkaukset kulkevat saman CommandHistory-kumouspinon kautta kuin manuaalinen piirtäminen, joten voit kumota komennolla Command-Z milloin tahansa.",
+  "capabilitiesHeaders": [
+    "Ominaisuusalue",
+    "Keskeiset MCP-työkalut & URI:t",
+    "Mitä tekoälyagentit voivat tehdä"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "Projektit & piirtoalustan asetukset",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "Projektien luonti ja vaihto, mitat, viewBox, ruudukko, palamäärä ja liitosetäisyydet."
+    },
+    {
+      "domain": "SVG-puu & vektoripiirto",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "Tasojen tarkastelu, ympyröiden, suorakulmioiden, monikulmioiden ja kuutiollisten Bézier-polkujen piirto sekä kumoa/tee uudelleen."
+    },
+    {
+      "domain": "Mukautetut Bézier-liitosmallit",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "Valmiiden liitosten valinta tai avointen kuutiollisten Bézier-profiilien luonti puulle, pahville tai akryylille."
+    },
+    {
+      "domain": "C++20-palapelimoottori",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "Minkä tahansa suljetun ääriviivan jakaminen yhteisiin yksileikkauslinjoihin valinnaisella Voronoi-säädöllä."
+    },
+    {
+      "domain": "Moniformaattinen vektori-I/O",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "SVG-, SVGZ-, CAD DXF- ja AI-tuonti; SVG-, AutoCAD R2018 DXF-, vektori-PDF- ja AI-vienti."
+    }
+  ],
+  "promptsHeading": "Aloituskehotteet yhdistämisen jälkeen",
+  "promptsIntro": "Pidä JigsawDesigner auki ja liitä jokin näistä kehotteista Cursoriin, Antigravityyn, Codexiin tai Claudeen:",
+  "starterPrompts": [
+    {
+      "label": "Kehote 1 — Luo pyöreä palapeli pyöristetyillä Bézier-ulokkeilla",
+      "code": "Luo uusi 600x600-projekti nimeltä 'Laser Circle 36' JigsawDesignerissa, piirrä keskitetty ulkoympyrä säteellä 260, luo ja valitse pehmeä kuutiollinen Bézier-liitosmalli ja luo 36-palainen palapeli."
+    },
+    {
+      "label": "Kehote 2 — Vie laserleikkaus-DXF & vektori-PDF",
+      "code": "Tarkista nykyinen JigsawDesigner-dokumentti, varmista että leikkauslinjat ovat valmiit ja vie dokumentti sekä AutoCAD R2018 DXF- että vektori-PDF-muodossa."
+    }
+  ],
+  "faqHeading": "Usein kysytyt kysymykset",
+  "relatedHeading": "Jatka JigsawDesignerin työnkuluilla",
+  "labels": {
+    "home": "Etusivu",
+    "help": "JigsawDesignerin ohje",
+    "pageName": "Tekoälyagentit ja MCP-asennus",
+    "breadcrumbs": "Murupolku",
+    "contents": "Tällä sivulla",
+    "highlights": "Keskeiset tiedot",
+    "copyButton": "Kopioi",
+    "copiedLabel": "Kopioitu leikepöydälle",
+    "copyFailedLabel": "Kopiointi epäonnistui",
+    "ctaTitle": "Tarvitsetko oman palamäärän, ääriviivan tai liitosmuodon?",
+    "ctaDescription": "Avaa mikä tahansa suljettu SVG-ääriviiva JigsawDesigner 1.6.0:ssa Macilla, iPadilla tai iPhonella, piirrä oma avoin Bezier-liitosprofiili ja hienosäädä jokainen piste. Sisältää 5 ilmaista generointia; Premium avaa rajattoman generoinnin ja SVG-viennin.",
+    "ctaLabel": "Lataa JigsawDesigner App Storesta"
+  },
+  "faq": [
+    {
+      "question": "Pitääkö JigsawDesignerin olla auki, kun tekoälyagentti käyttää MCP-työkaluja?",
+      "answer": "Kyllä. Paikallinen MCP-palvelin toimii työpöytäsovelluksen sisällä, joten muutokset näkyvät heti alustalla ja toimivat Command-Z:n sekä macOS-hiekkalaatikon kanssa."
+    },
+    {
+      "question": "Entä jos portti 38460 on jo käytössä koneellani?",
+      "answer": "Jos 127.0.0.1:38460 on varattu, JigsawDesigner valitsee automaattisesti seuraavan vapaan portin väliltä 38461–38469. Päivitä portti napsauttamalla 1 napsautuksen painiketta uudelleen."
+    },
+    {
+      "question": "Miksi selainpyynnöt tai tunnuksettomat pyynnöt palauttavat HTTP 401 tai 403?",
+      "answer": "Paikallisen CSRF:n ja DNS rebindingin estämiseksi palvelin kuuntelee vain loopbackia, estää Origin-otsikot koodilla 403 ja vaatii 256-bittisen Bearer-tunnuksen."
+    },
+    {
+      "question": "Miten ilmaiset kokeilukerrat ja Premium-vienti toimivat MCP:n kautta?",
+      "answer": "MCP-työkalut käyttävät samoja oikeuksia kuin käyttöliittymä: 5 ilmaista palapelin generointia (vähennetään vain onnistuessa) ja Premium SVG-, DXF-, PDF- ja AI-vientiin."
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "Aloitusopas",
+      "description": "Luo ensimmäinen projektisi, piirrä tai tuo suljettu ääriviiva ja luo leikkauslinjat."
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "Palapelin generointi",
+      "description": "Ymmärrä reunasäännöt, ruudukon koko, tavoitepalamäärä ja liitosetäisyydet."
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "Ilmaiset SVG-mallit",
+      "description": "Lataa 8 ilmaista yksileikkaus-palapelimallia SVG-muodossa (2×2 kerf-testikortti, 36 palan kuusikulmio, 12–100 palaa, ympyrä, sydän) ja JigsawDesigner 1.6.0 -viennit."
+    }
+  ]
+}

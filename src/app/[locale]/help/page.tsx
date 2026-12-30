@@ -12,6 +12,7 @@ import {PRODUCT_FACTS} from "@/config/product";
 import {isRouteAvailable, isSiteLocale, type SiteLocale} from "@/config/seo";
 import {getHelpPage, type HelpSlug} from "@/content/help-pages";
 import {getInterfaceGuideCopy} from "@/content/interface-guide";
+import {getMcpSetupPage} from "@/content/mcp-setup-page";
 import {
   getGeneratedSiteTranslation,
   hasGeneratedLocaleContent,
@@ -34,9 +35,10 @@ export default async function HelpPage({params}: {params: Promise<{locale: strin
   return <HelpContent locale={locale} />;
 }
 
-const directoryTopics: {slug: HelpSlug | "interface-guide"; legacyIds: string[]}[] = [
+const directoryTopics: {slug: HelpSlug | "interface-guide" | "mcp-setup"; legacyIds: string[]}[] = [
   {slug: "getting-started", legacyIds: ["getting-started"]},
   {slug: "interface-guide", legacyIds: ["interface"]},
+  {slug: "mcp-setup", legacyIds: ["mcp", "ai-agents"]},
   {slug: "vector-editing", legacyIds: ["tools", "operations"]},
   {slug: "templates", legacyIds: ["templates"]},
   {slug: "jigsaw-generation", legacyIds: ["jigsaw-cutline-generator"]},
@@ -66,6 +68,10 @@ function HelpContent({locale}: {locale: SiteLocale}) {
     if (!isRouteAvailable(href, locale)) return [];
     if (slug === "interface-guide") {
       return [{href, legacyIds, title: guide.title, description: guide.intro}];
+    }
+    if (slug === "mcp-setup") {
+      const mcp = getMcpSetupPage(locale);
+      return [{href, legacyIds, title: mcp.helpCardTitle, description: mcp.helpCardDescription}];
     }
     const content = isTierOneLocale(locale)
       ? getHelpPage(slug, locale)

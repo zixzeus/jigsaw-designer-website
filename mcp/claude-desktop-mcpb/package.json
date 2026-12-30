@@ -1,0 +1,18 @@
+{
+  "name": "jigsaw-designer-mcpb",
+  "version": "1.6.1",
+  "description": "Claude Desktop Extension (.mcpb) stdio-to-Streamable-HTTP bridge for JigsawDesigner Desktop",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "author": "Eric Zeus <https://jigsawdesigner.com>",
+  "homepage": "https://jigsawdesigner.com/en/help/mcp-setup",
+  "main": "server/bridge.mjs",
+  "scripts": {
+    "build": "bash ./build.sh",
+    "check": "node --check server/bridge.mjs && bash ./build.sh"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

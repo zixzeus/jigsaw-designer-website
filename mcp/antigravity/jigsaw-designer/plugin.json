@@ -1,0 +1,18 @@
+{
+  "name": "jigsaw-designer",
+  "displayName": "JigsawDesigner",
+  "version": "1.6.1",
+  "description": "Control JigsawDesigner Desktop live via local MCP: create projects, draw and edit vector shapes, customize slot templates, generate C++20 interlocking jigsaw puzzles, and export SVG, DXF, PDF, and AI files.",
+  "logo": "assets/logo.webp",
+  "author": {
+    "name": "Eric Zeus",
+    "url": "https://jigsawdesigner.com"
+  },
+  "homepage": "https://jigsawdesigner.com",
+  "repository": "https://github.com/zixzeus/jigsaw-designer-website",
+  "suggestedPrompts": [
+    "Create a 600x600 project in JigsawDesigner, draw a circular border, and generate a 36-piece puzzle with rounded interlocking tabs",
+    "Inspect the current JigsawDesigner canvas layers, adjust the puzzle piece count to 100, and regenerate",
+    "Export the current JigsawDesigner puzzle design as both AutoCAD R2018 DXF and vector PDF"
+  ]
+}

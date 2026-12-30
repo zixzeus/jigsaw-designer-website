@@ -1,0 +1,59 @@
+{
+  "manifest_version": "0.3",
+  "name": "jigsaw-designer",
+  "display_name": "JigsawDesigner",
+  "version": "1.6.1",
+  "description": "Control JigsawDesigner Desktop live via local MCP: create projects, draw and edit vector shapes, customize slot templates, generate C++20 interlocking jigsaw puzzles, and export SVG, DXF, PDF, and AI files.",
+  "author": {
+    "name": "Eric Zeus",
+    "url": "https://jigsawdesigner.com"
+  },
+  "license": "MIT",
+  "homepage": "https://jigsawdesigner.com",
+  "documentation": "https://jigsawdesigner.com/en/help/mcp-setup",
+  "support": "https://jigsawdesigner.com/en/support",
+  "privacy_policies": [
+    "https://jigsawdesigner.com/en/privacy"
+  ],
+  "icon": "icon.png",
+  "user_config": {
+    "mcp_token": {
+      "type": "string",
+      "title": "Local MCP Bearer Token",
+      "description": "Optional if JigsawDesigner's local mcp-token file is accessible; otherwise paste the token from JigsawDesigner -> Advanced Settings -> Local MCP Server.",
+      "sensitive": true,
+      "required": false
+    },
+    "mcp_port": {
+      "type": "number",
+      "title": "Local MCP Port",
+      "description": "Loopback port where JigsawDesigner Desktop listens (default: 38460).",
+      "default": 38460,
+      "min": 1024,
+      "max": 65535,
+      "required": false
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/bridge.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/bridge.mjs"
+      ],
+      "env": {
+        "JIGSAW_MCP_PORT": "${user_config.mcp_port}",
+        "JIGSAW_MCP_TOKEN": "${user_config.mcp_token}"
+      }
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ]
+  }
+}

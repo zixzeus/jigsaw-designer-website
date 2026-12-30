@@ -23,7 +23,7 @@ const deprecatedMessageKeys = [
 
 const forbiddenPatterns = [
   {label: "deprecated 1.5 version", pattern: /\bv?1\.5(?:\.\d+)?\b/gi},
-  {label: "unsupported PDF or PNG export wording", pattern: /\b(?:PDF|PNG)\b/gi},
+  {label: "unsupported PNG export wording", pattern: /\bPNG\b/gi},
   {
     label: "lifetime or perpetual licence wording",
     pattern: /\b(?:lifetime|perpetual)\b|终身(?:许可|许可证|授权)?|終身(?:許可|授權)?/gi,
@@ -249,7 +249,7 @@ for (const locale of locales) {
   if (!copy.finalBody.includes("5") || !copy.finalBody.includes("Premium") || !copy.finalBody.includes("SVG")) errors.push(`${locale}: homepage final CTA must state the free and Premium entitlements`);
 }
 
-for (const guide of ["tool-guide", "interface-guide", "iphone-guide", "commerce"]) {
+for (const guide of ["tool-guide", "interface-guide", "iphone-guide", "commerce", "mcp-setup"]) {
   const directory = path.join(root, `src/content/${guide}-locales`);
   const files = new Set((await readdir(directory)).filter((name) => name.endsWith(".json")));
   addSetDifference(errors, guide, "locale files", new Set(locales.map((locale) => `${locale}.json`)), files);

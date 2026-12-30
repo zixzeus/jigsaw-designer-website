@@ -1,0 +1,258 @@
+{
+  "navLabel": "AI-agenter & MCP-opsætning",
+  "helpCardTitle": "AI-agenter & MCP-opsætning",
+  "helpCardDescription": "Forbind Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code eller enhver HTTP / stdio MCP-klient direkte til JigsawDesigner Desktop.",
+  "seoTitle": "Forbind AI-agenter til JigsawDesigner via lokal MCP",
+  "seoDescription": "Forbind Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code eller enhver HTTP / stdio MCP-klient direkte til JigsawDesigner Desktop.",
+  "eyebrow": "Hjælp til JigsawDesigner · Local MCP",
+  "title": "Forbind AI-agenter til JigsawDesigner via lokal MCP",
+  "intro": "JigsawDesigner Desktop (macOS og Windows) inkluderer som standard en indbygget lokal Model Context Protocol (MCP)-server på loopback-port 38460. Brug 1-klik-installationsknapperne i Avancerede indstillinger til at forbinde Cursor, VS Code, Google Antigravity, Claude Desktop eller OpenAI Codex Desktop uden at redigere filer eller åbne en terminal—og lad AI oprette projekter, tilpasse Bézier-samlinger, generere C++20-puslespil og eksportere SVG, AutoCAD R2018 DXF, vektor-PDF eller AI.",
+  "highlights": [
+    "1-klik-opsætning til Cursor, VS Code, Antigravity, Claude & Codex",
+    "Aktiv som standard på 127.0.0.1:38460/mcp uden cloud-relay",
+    "Forkonfigureret .mcpb-pakke & Deep Links uden terminal",
+    "JSON-, TOML- & CLI-eksempler foldet sammen for udviklere"
+  ],
+  "quickstart": {
+    "navTitle": "Hurtig start (1 klik)",
+    "eyebrow": "Grafisk opsætning i 3 trin · Ingen terminal",
+    "title": "Forbind din AI-app med 3 klik",
+    "intro": "JigsawDesigner Desktop har indbyggede 1-klik-installationsfunktioner til Cursor, VS Code, Google Antigravity, Claude Desktop og OpenAI Codex Desktop uden manuel redigering af JSON eller TOML.",
+    "steps": [
+      {
+        "step": "Trin 1",
+        "title": "Åbn Lokal MCP-server",
+        "description": "Start JigsawDesigner Desktop, og åbn Avancerede indstillinger -> Lokal MCP-server fra tandhjulet i Mine projekter eller nederst i højre Inspektør."
+      },
+      {
+        "step": "Trin 2",
+        "title": "Klik på din AI-apps knap",
+        "description": "Klik på Installer i Cursor, Installer i VS Code, Installer i Antigravity, Eksporter Claude .mcpb eller Installer i Codex Desktop."
+      },
+      {
+        "step": "Trin 3",
+        "title": "Bekræft og begynd",
+        "description": "Bekræft Deep Link-dialogen i din IDE (Cursor / VS Code), dobbeltklik på JigsawDesigner.mcpb (Claude Desktop) eller godkend mappen og genstart appen (Antigravity / Codex)."
+      }
+    ],
+    "note": "Sikkerhed ved første forbindelse: ved den første anmodning fra en ny AI-app viser JigsawDesigner en godkendelsesdialog. Vælg Tillad altid læsning og redigering."
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. Forudsætninger & parring",
+      "title": "1. Desktop-forudsætninger, 1-klik-panel og første parring",
+      "intro": "JigsawDesigner kører den lokale MCP-server direkte i desktop-appen (ligesom Figma Desktop). Hold JigsawDesigner åben, mens AI-assistenten arbejder; ingen offentlige porte eller cloud-OAuth kræves.",
+      "bullets": [
+        "Start JigsawDesigner på macOS eller Windows: serveren lytter automatisk på http://127.0.0.1:38460/mcp (eller 38461–38469, hvis 38460 er optaget).",
+        "Åbn Avancerede indstillinger -> Lokal MCP-server for at se grøn status, aktiv port og 1-klik-knapper.",
+        "Ved første forbindelse fra en ny klient vælger du Tillad altid i godkendelsesvinduet.",
+        "Browser-Origin-headere blokeres med HTTP 403, og overskrivning af eksisterende filer beder stadig om bekræftelse."
+      ],
+      "note": "Sikkerhedstip: gem dit Bearer-token i JIGSAW_MCP_TOKEN eller en 0600-fil i stedet for CLI-argumenter i klartekst.",
+      "advancedSummary": "Manuel opsætning for udviklere & CLI (Avanceret)",
+      "advancedNote": "Valgfri terminalkontrol og manuel token-eksport.",
+      "snippets": [
+        {
+          "label": "Terminal — Tjek lokal status & eksporter token",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity & Gemini",
+      "title": "2. Google Antigravity & Gemini CLI",
+      "intro": "1-klik-installationsfunktionen udruller automatisk en samlet plugin-pakke (plugin.json, officielt ikon, workflow-skill og 0600 mcp_config.json) til ~/.gemini/config/plugins/jigsaw-designer/.",
+      "bullets": [
+        "Klik på Installer i Antigravity under JigsawDesigner -> Avancerede indstillinger -> Lokal MCP-server.",
+        "På macOS bekræfter du mappevælgeren for ~/.gemini/config/plugins (tryk Command-Shift-. for skjulte mapper; KMP Desktop skriver direkte).",
+        "Åbn Antigravity Desktop -> Plugins -> Installed for at aktivere JigsawDesigner.",
+        "Til Gemini CLI i terminalen udvider du den avancerede blok nedenfor."
+      ],
+      "note": "Hvorfor en dedikeret plugin-mappe? Den samler MCP-server og JigsawDesigner-skill på ét kort under Plugins -> Installed.",
+      "advancedSummary": "Manuel opsætning for udviklere & CLI (Avanceret)",
+      "advancedNote": "Manuelle shell-kommandoer til Antigravity-pakke og Gemini CLI.",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — Manuel pakke (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT & OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop & CLI (ChatGPT-økosystem)",
+      "intro": "Forbind OpenAI Codex Desktop med 1 klik fra JigsawDesigner, eller tilføj den lokale server direkte i Codex Desktops grafiske indstillinger uden at redigere TOML.",
+      "bullets": [
+        "1 klik fra JigsawDesigner: klik på Installer i Codex Desktop og bekræft ~/.codex; JigsawDesigner fletter sikkert [mcp_servers.jigsaw-designer] ind i config.toml.",
+        "GUI-opsætning i Codex Desktop App: åbn Settings -> MCP Servers -> Add Server, vælg Streamable HTTP, indtast http://127.0.0.1:38460/mcp og tilføj headeren Authorization: Bearer <dit token>.",
+        "Genstart Codex Desktop for at aktivere forbindelsen."
+      ],
+      "note": "ChatGPT Web vs. lokal desktop: cloud-connectors kræver offentlig HTTPS, mens JigsawDesigner kun lytter på 127.0.0.1. Brug Codex Desktop App eller Codex CLI.",
+      "advancedSummary": "Manuel opsætning for udviklere & CLI (Avanceret)",
+      "advancedNote": "Manuel ~/.codex/config.toml og codex mcp add-kommando.",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App & CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — Enlinjes registrering",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop & Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) & Claude Code",
+      "intro": "Til Claude Desktop eksporterer JigsawDesigner en forkonfigureret JigsawDesigner.mcpb-pakke med port, token, officielt ikon og en let lokal bro—dobbeltklik blot for at installere.",
+      "bullets": [
+        "Klik på Eksporter Claude .mcpb i JigsawDesigner -> Avancerede indstillinger -> Lokal MCP-server og gem filen.",
+        "Dobbeltklik på JigsawDesigner.mcpb (eller træk den til Claude Desktop -> Settings -> Extensions) og klik på Install.",
+        "Sørg for at Node.js er installeret til .mcpb-broen, og hold JigsawDesigner Desktop åben.",
+        "Til Claude Code CLI i terminalen udvider du den avancerede blok nedenfor."
+      ],
+      "note": "Ingen manuel JSON-redigering til Claude Desktop: JigsawDesigner.mcpb indeholder automatisk din aktive port og lokale token.",
+      "advancedSummary": "Manuel opsætning for udviklere & CLI (Avanceret)",
+      "advancedNote": "Claude Code CLI-kommando og manuel claude_desktop_config.json.",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Streamable HTTP-registrering",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (stdio-bro)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code & øvrige",
+      "title": "5. Cursor, VS Code & brugerdefinerede MCP-klienter",
+      "intro": "Cursor og VS Code understøtter officielle 1-klik Deep Links direkte fra JigsawDesigner Desktop og åbner din IDE med lokal URL og token udfyldt.",
+      "bullets": [
+        "Cursor (1 klik): klik på Installer i Cursor, tillad åbning af Cursor og klik på Install.",
+        "VS Code (1 klik): klik på Installer i VS Code, tillad vscode:-linket og bekræft Add MCP Server.",
+        "Windsurf eller andre MCP-klienter: udvid blokken nedenfor for at kopiere universel JSON eller stdio-konfiguration."
+      ],
+      "note": "Skiftet port? Hvis 38460 var optaget, klikker du blot på 1-klik-knappen igen for at opdatere porten.",
+      "advancedSummary": "Manuel opsætning for udviklere & CLI (Avanceret)",
+      "advancedNote": "Manuelle mcp.json- og jigsaw-mcp-bridge stdio-eksempler.",
+      "snippets": [
+        {
+          "label": "Universel Streamable HTTP — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "Universel stdio-bro — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. Tilgængelige MCP-værktøjer & ressourcer (38 værktøjer · 9 ressourcer)",
+  "capabilitiesIntro": "Alle MCP-ændringer kører gennem den samme CommandHistory-fortrydelsesstak som manuel redigering, så du altid kan bruge Command-Z.",
+  "capabilitiesHeaders": [
+    "Funktionsområde",
+    "Repræsentative MCP-værktøjer & URI'er",
+    "Hvad AI-agenter kan gøre"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "Projekter & lærredsindstillinger",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "Oprette eller skifte projekter, indstille mål, viewBox, gitter, antal brikker og samlingsafstande."
+    },
+    {
+      "domain": "SVG-træ & vektortegning",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "Inspicere lag live, tegne cirkler, rektangler, polygoner og kubiske Bézier-kurver, gruppere og fortryde/gentage."
+    },
+    {
+      "domain": "Tilpassede Bézier-samlingsskabeloner",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "Vælge indbyggede samlinger eller oprette åbne kubiske Bézier-profiler til træ, pap eller akryl."
+    },
+    {
+      "domain": "C++20-puslespilsmotor",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "Opdele enhver lukket kontur i fælles enkeltsnit-skærelinjer med valgfri Voronoi-tuning."
+    },
+    {
+      "domain": "Multiformat vektor-I/O",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "Importere SVG, SVGZ, CAD DXF og AI; eksportere SVG, AutoCAD R2018 DXF (med kubiske SPLINE), vektor-PDF og AI."
+    }
+  ],
+  "promptsHeading": "Eksempler på prompts efter forbindelse",
+  "promptsIntro": "Hold JigsawDesigner åben, og indsæt en af disse prompts i Cursor, Antigravity, Codex eller Claude:",
+  "starterPrompts": [
+    {
+      "label": "Prompt 1 — Opret rundt puslespil med afrundede Bézier-tapper",
+      "code": "Opret et nyt 600x600-projekt kaldet 'Laser Circle 36' i JigsawDesigner, tegn en centreret ydre cirkel med radius 260, opret og vælg en glat kubisk Bézier-samlingsskabelon, og generer et 36-brikkers puslespil."
+    },
+    {
+      "label": "Prompt 2 — Eksporter laserskærings-DXF & vektor-PDF",
+      "code": "Kontroller det aktuelle JigsawDesigner-dokument, bekræft at skærelinjerne findes, og eksporter det som både AutoCAD R2018 DXF og vektor-PDF."
+    }
+  ],
+  "faqHeading": "Ofte stillede spørgsmål",
+  "relatedHeading": "Fortsæt med JigsawDesigners workflows",
+  "labels": {
+    "home": "Forside",
+    "help": "Hjælp til JigsawDesigner",
+    "pageName": "AI-agenter & MCP-opsætning",
+    "breadcrumbs": "Brødkrummesti",
+    "contents": "På denne side",
+    "highlights": "Vigtige integrationsfakta",
+    "copyButton": "Kopiér",
+    "copiedLabel": "Kopieret til udklipsholder",
+    "copyFailedLabel": "Kopiering mislykkedes",
+    "ctaTitle": "Brug for eget briktal, kontur eller samlingsform?",
+    "ctaDescription": "Åbn enhver lukket SVG-kontur i JigsawDesigner 1.6.0 på Mac, iPad eller iPhone, tegn din egen åbne Bezier-samlingsprofil, og finpuds hvert punkt. Indeholder 5 gratis genereringer; Premium låser op for ubegrænset generering og SVG-eksport.",
+    "ctaLabel": "Hent JigsawDesigner i App Store"
+  },
+  "faq": [
+    {
+      "question": "Skal JigsawDesigner holdes åben, mens en AI-agent kører MCP-værktøjer?",
+      "answer": "Ja. Den lokale MCP-server er indbygget i desktop-appen, så ændringer ses øjeblikkeligt på lærredet, understøtter Command-Z og overholder macOS-sandkassen."
+    },
+    {
+      "question": "Hvad hvis port 38460 allerede er i brug på min computer?",
+      "answer": "Hvis 127.0.0.1:38460 er optaget, vælger JigsawDesigner automatisk næste ledige port mellem 38461 og 38469. Klik på 1-klik-knappen igen for at opdatere."
+    },
+    {
+      "question": "Hvorfor returnerer browserkald eller manglende token HTTP 401 eller 403?",
+      "answer": "For at beskytte mod lokal CSRF og DNS rebinding lytter serveren kun på loopback, afviser Origin-headere med 403 og kræver et 256-bit Bearer-token."
+    },
+    {
+      "question": "Hvordan fungerer gratis forsøg og Premium-eksport via MCP?",
+      "answer": "MCP-værktøjer deler de samme rettigheder som desktop-UI: 5 gratis puslespilsgenereringer (fratrækkes kun ved succes) og Premium for eksport af SVG, DXF, PDF og AI."
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "Kom godt i gang",
+      "description": "Opret dit første projekt, tegn eller importer en lukket kontur, og generer skærelinjer."
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "Puslespilsgenerering",
+      "description": "Forstå konturregler, gitterstørrelse, brikantal og samlingsafstande."
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "Gratis SVG-skabeloner",
+      "description": "Hent 8 gratis enkeltsnit puslespil SVG-skabeloner (2×2 kerf-testkort, 36-brikkers sekskant, 12–100 brikker, cirkel, hjerte) samt JigsawDesigner 1.6.0-eksporter."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import {attribute, tags} from "./html.mjs";
 
 const helpTopics = [
-  "getting-started", "interface-guide", "vector-editing", "templates",
+  "getting-started", "interface-guide", "mcp-setup", "vector-editing", "templates",
   "jigsaw-generation", "svg-import-export", "project-library",
   "keyboard-shortcuts", "troubleshooting",
 ];

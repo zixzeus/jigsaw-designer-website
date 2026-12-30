@@ -5,6 +5,7 @@ import {WEBSITE_COMMERCE} from "@/config/commerce";
 import {isRouteAvailable, isSiteLocale} from "@/config/seo";
 import {getHomeDesignCopy} from "@/content/home-design";
 import {getLocalizedMarketingTopics} from "@/content/localized-marketing";
+import {getMcpSetupPage} from "@/content/mcp-setup-page";
 import {getTemplatesPage} from "@/content/templates-page";
 import {Link} from "@/i18n/navigation";
 
@@ -18,6 +19,9 @@ export default function SiteFooter() {
   const topics = getLocalizedMarketingTopics(siteLocale);
   const templatesNavLabel = isRouteAvailable("/free-puzzle-svg-templates", siteLocale)
     ? getTemplatesPage(siteLocale).navLabel
+    : null;
+  const mcpSetupNavLabel = isRouteAvailable("/help/mcp-setup", siteLocale)
+    ? getMcpSetupPage(siteLocale).navLabel
     : null;
   return (
     <footer className="border-t border-border bg-background py-10">
@@ -36,6 +40,11 @@ export default function SiteFooter() {
                 {templatesNavLabel ? (
                   <Link href="/free-puzzle-svg-templates" className="font-medium text-foreground transition-colors hover:text-primary">
                     {templatesNavLabel}
+                  </Link>
+                ) : null}
+                {mcpSetupNavLabel ? (
+                  <Link href="/help/mcp-setup" className="font-medium text-foreground transition-colors hover:text-primary">
+                    {mcpSetupNavLabel}
                   </Link>
                 ) : null}
               </nav>

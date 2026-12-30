@@ -1,0 +1,258 @@
+{
+  "navLabel": "Nastavení AI agentů a MCP",
+  "helpCardTitle": "Nastavení AI agentů a MCP",
+  "helpCardDescription": "Připojte Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code nebo libovolného HTTP / stdio MCP klienta přímo k JigsawDesigner Desktop.",
+  "seoTitle": "Připojení AI agentů k JigsawDesigner přes lokální MCP",
+  "seoDescription": "Připojte Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code nebo libovolného HTTP / stdio MCP klienta přímo k JigsawDesigner Desktop.",
+  "eyebrow": "Nápověda k JigsawDesigneru · Local MCP",
+  "title": "Připojení AI agentů k JigsawDesigner přes lokální MCP",
+  "intro": "JigsawDesigner Desktop (macOS a Windows) ve výchozím nastavení spouští vestavěný lokální server Model Context Protocol (MCP) na portu 38460. Pomocí tlačítek instalace jedním kliknutím v Pokročilých nastaveních připojíte Cursor, VS Code, Google Antigravity, Claude Desktop nebo OpenAI Codex Desktop bez úpravy souborů a bez terminálu—a AI může vytvářet projekty, upravovat Bézierovy zámky, generovat puzzle v C++20 a exportovat SVG, AutoCAD R2018 DXF, vektorové PDF či AI.",
+  "highlights": [
+    "Instalace 1 kliknutím pro Cursor, VS Code, Antigravity, Claude a Codex",
+    "Ve výchozím stavu aktivní na 127.0.0.1:38460/mcp bez cloudu",
+    "Předkonfigurovaný balíček .mcpb a Deep Linky bez terminálu",
+    "JSON, TOML a CLI ukázky sbalené pro vývojáře"
+  ],
+  "quickstart": {
+    "navTitle": "Rychlý start (1 klik)",
+    "eyebrow": "Grafické nastavení ve 3 krocích · Bez terminálu",
+    "title": "Připojte svou AI aplikaci na 3 kliknutí",
+    "intro": "JigsawDesigner Desktop obsahuje vestavěné instalátory jedním kliknutím pro Cursor, VS Code, Google Antigravity, Claude Desktop a OpenAI Codex Desktop bez ručních úprav JSON nebo TOML.",
+    "steps": [
+      {
+        "step": "Krok 1",
+        "title": "Otevřete Lokální MCP server",
+        "description": "Spusťte JigsawDesigner Desktop a otevřete Pokročilá nastavení -> Lokální MCP server z ikony ozubeného kola nebo dole v pravém Inspektoru."
+      },
+      {
+        "step": "Krok 2",
+        "title": "Klikněte na tlačítko své AI aplikace",
+        "description": "Zvolte Instalovat do Cursoru, Instalovat do VS Code, Instalovat do Antigravity, Exportovat Claude .mcpb nebo Instalovat do Codex Desktop."
+      },
+      {
+        "step": "Krok 3",
+        "title": "Potvrďte a začněte tvořit",
+        "description": "Potvrďte dialog Deep Link v IDE (Cursor / VS Code), poklepejte na JigsawDesigner.mcpb (Claude Desktop) nebo potvrďte cílovou složku a restartujte aplikaci (Antigravity / Codex)."
+      }
+    ],
+    "note": "Zabezpečení prvního připojení: při prvním požadavku nového AI klienta zobrazí JigsawDesigner schvalovací dialog. Zvolte Vždy povolit čtení a úpravy plátna."
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. Předpoklady a párování",
+      "title": "1. Požadavky na počítač, panel 1-klik a první párování",
+      "intro": "JigsawDesigner hostuje lokální MCP server přímo v desktopové aplikaci (podobně jako Figma Desktop). Nechte JigsawDesigner otevřený, dokud AI pracuje; nejsou potřeba veřejné porty ani cloudové OAuth.",
+      "bullets": [
+        "Spusťte JigsawDesigner na macOS nebo Windows: server automaticky naslouchá na http://127.0.0.1:38460/mcp (nebo 38461–38469, pokud je 38460 obsazen).",
+        "Otevřete Pokročilá nastavení -> Lokální MCP server pro zobrazení zeleného stavu, aktivního portu a tlačítek instalace 1 kliknutím.",
+        "Při prvním spojení nového klienta vyberte Vždy povolit ve schvalovacím dialogu.",
+        "Požadavky z prohlížeče s hlavičkou Origin jsou odmítnuty kódem HTTP 403 a přepsání souborů si stále žádá potvrzení."
+      ],
+      "note": "Bezpečnostní tip: uložte Bearer token do proměnné JIGSAW_MCP_TOKEN nebo souboru s oprávněním 0600 místo argumentů v příkazovém řádku.",
+      "advancedSummary": "Ruční nastavení pro vývojáře a CLI (Pokročilé)",
+      "advancedNote": "Volitelná kontrola stavu v terminálu a ruční export tokenu.",
+      "snippets": [
+        {
+          "label": "Terminál — Kontrola lokálního stavu a export tokenu",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity a Gemini",
+      "title": "2. Google Antigravity a Gemini CLI",
+      "intro": "Instalátor jedním kliknutím automaticky nasadí samostatný balíček pluginu (plugin.json, oficiální ikonu, workflow skill a 0600 mcp_config.json) do ~/.gemini/config/plugins/jigsaw-designer/.",
+      "bullets": [
+        "V JigsawDesigner -> Pokročilá nastavení -> Lokální MCP server klikněte na Instalovat do Antigravity.",
+        "Na macOS potvrďte dialog výběru složky cílící na ~/.gemini/config/plugins (stiskněte Command-Shift-. pro zobrazení skrytých složek; KMP Desktop zapisuje přímo).",
+        "Otevřete Antigravity Desktop -> Plugins -> Installed a aktivujte kartu JigsawDesigner.",
+        "Pro Gemini CLI v terminálu rozbalte pokročilý blok níže."
+      ],
+      "note": "Proč samostatná složka pluginu? Spojuje MCP server a skill JigsawDesigner do jediné karty v Plugins -> Installed.",
+      "advancedSummary": "Ruční nastavení pro vývojáře a CLI (Pokročilé)",
+      "advancedNote": "Ruční příkazy shellu pro balíček Antigravity a nastavení Gemini CLI.",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — Ruční balíček (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT a OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop a CLI (ekosystém ChatGPT)",
+      "intro": "Připojte OpenAI Codex Desktop jedním kliknutím z JigsawDesigneru nebo přidejte lokální server přímo v grafickém nastavení Codex Desktop bez úpravy TOML.",
+      "bullets": [
+        "1 klik z JigsawDesigneru: klikněte na Instalovat do Codex Desktop a potvrďte složku ~/.codex; JigsawDesigner bezpečně sloučí [mcp_servers.jigsaw-designer] do config.toml.",
+        "GUI nastavení v Codex Desktop App: otevřete Settings -> MCP Servers -> Add Server, vyberte Streamable HTTP, zadejte http://127.0.0.1:38460/mcp a přidejte hlavičku Authorization: Bearer <váš token>.",
+        "Restartujte Codex Desktop pro aktivaci připojení."
+      ],
+      "note": "ChatGPT Web vs. lokální desktop: cloudové konektory vyžadují veřejné HTTPS, zatímco JigsawDesigner běží jen na 127.0.0.1. Použijte Codex Desktop App nebo Codex CLI.",
+      "advancedSummary": "Ruční nastavení pro vývojáře a CLI (Pokročilé)",
+      "advancedNote": "Ruční úprava ~/.codex/config.toml a příkaz codex mcp add.",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App a CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — Registrace jedním příkazem",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop a Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) a Claude Code",
+      "intro": "Pro Claude Desktop exportuje JigsawDesigner předkonfigurovaný balíček JigsawDesigner.mcpb s portem, tokenem, oficiální ikonou a lehkým lokálním mostem—stačí poklepat pro instalaci.",
+      "bullets": [
+        "V JigsawDesigner -> Pokročilá nastavení -> Lokální MCP server klikněte na Exportovat Claude .mcpb a uložte soubor.",
+        "Poklepejte na JigsawDesigner.mcpb (nebo přetáhněte do Claude Desktop -> Settings -> Extensions) a klikněte na Install.",
+        "Ujistěte se, že máte nainstalovaný Node.js pro most .mcpb, a nechte JigsawDesigner Desktop otevřený.",
+        "Pro Claude Code CLI v terminálu rozbalte pokročilý blok níže."
+      ],
+      "note": "Žádná ruční editace JSON pro Claude Desktop: JigsawDesigner.mcpb automaticky obsahuje aktivní port a lokální token.",
+      "advancedSummary": "Ruční nastavení pro vývojáře a CLI (Pokročilé)",
+      "advancedNote": "Příkaz Claude Code CLI a ruční nastavení claude_desktop_config.json.",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Registrace Streamable HTTP",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (stdio most)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code a další",
+      "title": "5. Cursor, VS Code a vlastní MCP klienti",
+      "intro": "Cursor a VS Code podporují oficiální Deep Linky jedním kliknutím přímo z JigsawDesigner Desktop a otevírají IDE s předvyplněnou adresou i tokenem.",
+      "bullets": [
+        "Cursor (1 klik): klikněte na Instalovat do Cursoru, povolte otevření Cursoru a potvrďte Install.",
+        "VS Code (1 klik): klikněte na Instalovat do VS Code, povolte odkaz vscode: a potvrďte Add MCP Server.",
+        "Windsurf nebo jiní MCP klienti: rozbalte pokročilý blok níže a zkopírujte univerzální JSON nebo stdio konfiguraci."
+      ],
+      "note": "Změnil se port? Pokud byl 38460 obsazen, klikněte znovu na tlačítko 1-klik pro aktualizaci portu v IDE.",
+      "advancedSummary": "Ruční nastavení pro vývojáře a CLI (Pokročilé)",
+      "advancedNote": "Ruční ukázky mcp.json a stdio mostu jigsaw-mcp-bridge.",
+      "snippets": [
+        {
+          "label": "Univerzální Streamable HTTP — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "Univerzální stdio most — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. Dostupné MCP nástroje a zdroje (38 nástrojů · 9 zdrojů)",
+  "capabilitiesIntro": "Všechny úpravy přes MCP procházejí stejným zásobníkem CommandHistory jako ruční práce, takže je můžete kdykoli vrátit zkratkou Command-Z.",
+  "capabilitiesHeaders": [
+    "Oblast funkcí",
+    "Hlavní MCP nástroje a URI",
+    "Co mohou AI agenti dělat"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "Projekty a nastavení plátna",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "Vytváření a přepínání projektů, rozměry, viewBox, mřížka, počet dílků a rozteče zámků."
+    },
+    {
+      "domain": "SVG strom a vektorové kreslení",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "Čtení vrstev v reálném čase, kreslení kruhů, obdélníků, mnohoúhelníků a kubických Bézierových křivek, seskupování a zpět/znovu."
+    },
+    {
+      "domain": "Vlastní šablony Bézierových zámků",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "Výběr vestavěných spojů nebo tvorba otevřených kubických Bézierových profilů pro dřevo, karton či akryl."
+    },
+    {
+      "domain": "Puzzle engine C++20",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "Rozdělení libovolného uzavřeného obrysu na sdílené jednořezové linie s volitelným laděním Voronoi."
+    },
+    {
+      "domain": "Víceformátové vektorové I/O",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "Import SVG, SVGZ, CAD DXF a AI; export SVG, AutoCAD R2018 DXF (s kubickými SPLINE), vektorového PDF a AI."
+    }
+  ],
+  "promptsHeading": "Ukázkové prompty po připojení",
+  "promptsIntro": "Nechte JigsawDesigner otevřený a vložte některý z těchto promptů do Cursoru, Antigravity, Codexu nebo Claude:",
+  "starterPrompts": [
+    {
+      "label": "Prompt 1 — Kulaté puzzle se zaoblenými Bézierovými zámky",
+      "code": "Vytvoř v JigsawDesigner nový projekt 600x600 s názvem 'Laser Circle 36', nakresli vystředěný vnější kruh o poloměru 260, vytvoř a vyber hladkou šablonu kubického Bézierova zámku a vygeneruj puzzle z 36 dílků."
+    },
+    {
+      "label": "Prompt 2 — Export laserového DXF a vektorového PDF",
+      "code": "Zkontroluj aktuální dokument JigsawDesigner, ověř přítomnost řezných čar puzzle a exportuj jej jako AutoCAD R2018 DXF i jako vektorové PDF."
+    }
+  ],
+  "faqHeading": "Často kladené otázky",
+  "relatedHeading": "Pokračujte v postupech s JigsawDesigner",
+  "labels": {
+    "home": "Domů",
+    "help": "Nápověda k JigsawDesigneru",
+    "pageName": "Nastavení AI agentů a MCP",
+    "breadcrumbs": "Drobečková navigace",
+    "contents": "Na této stránce",
+    "highlights": "Klíčové informace",
+    "copyButton": "Kopírovat",
+    "copiedLabel": "Zkopírováno do schránky",
+    "copyFailedLabel": "Kopírování se nezdařilo",
+    "ctaTitle": "Potřebujete vlastní počet dílků, obrys nebo tvar spoje?",
+    "ctaDescription": "Otevřete libovolný uzavřený obrys SVG v JigsawDesigner 1.6.0 na Macu, iPadu nebo iPhonu, nakreslete si vlastní otevřený profil spoje Bezier a dolaďte každý uzel. Zdarma máte 5 generování; Premium odemkne neomezené generování a export SVG.",
+    "ctaLabel": "Stáhnout JigsawDesigner z App Store"
+  },
+  "faq": [
+    {
+      "question": "Musí zůstat JigsawDesigner otevřený, když AI agent spouští MCP nástroje?",
+      "answer": "Ano. Lokální MCP server běží přímo v desktopové aplikaci, aby se změny ihned promítly na plátno, fungovalo Command-Z a platil sandbox macOS."
+    },
+    {
+      "question": "Co když je port 38460 na mém počítači už obsazený?",
+      "answer": "Pokud je 127.0.0.1:38460 obsazen, JigsawDesigner automaticky zvolí volný port v rozsahu 38461–38469. Klikněte znovu na tlačítko 1-klik pro aktualizaci."
+    },
+    {
+      "question": "Proč požadavky z prohlížeče nebo bez tokenu vracejí HTTP 401 nebo 403?",
+      "answer": "Na ochranu před lokálním CSRF a DNS rebindingem server přijímá jen loopback, odmítá hlavičky Origin kódem 403 a vyžaduje 256bitový Bearer token."
+    },
+    {
+      "question": "Jak fungují bezplatné pokusy a Premium export přes MCP?",
+      "answer": "MCP nástroje sdílejí stejná oprávnění jako rozhraní: 5 bezplatných generování (odečítáno jen při úspěchu) a předplatné Premium pro export SVG, DXF, PDF a AI."
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "Začínáme",
+      "description": "Vytvořte první projekt, nakreslete nebo importujte uzavřený obrys a vygenerujte řezné čáry."
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "Generování puzzle",
+      "description": "Pochopte pravidla obrysů, velikost mřížky, cílový počet dílků a parametry zámků."
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "Šablony SVG zdarma",
+      "description": "Stáhněte si 8 šablon puzzle SVG zdarma s jednoduchým řezem (test prořezu 2×2, šestiúhelník 36 dílků, mřížky 12–100 dílků, kruh, srdce) i exporty z JigsawDesigner 1.6.0."
+    }
+  ]
+}

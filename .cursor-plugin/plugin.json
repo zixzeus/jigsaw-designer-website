@@ -1,0 +1,31 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "jigsaw-designer",
+  "version": "1.6.1",
+  "description": "Control JigsawDesigner Desktop live via local MCP: create projects, draw and edit vector shapes, customize Bezier slot templates, generate C++20 interlocking jigsaw puzzles, and export SVG, DXF, PDF, and AI files.",
+  "author": {
+    "name": "Eric Zeus",
+    "url": "https://jigsawdesigner.com"
+  },
+  "homepage": "https://jigsawdesigner.com/en/help/mcp-setup",
+  "repository": "https://github.com/zixzeus/jigsaw-designer-website",
+  "license": "MIT",
+  "category": "Design",
+  "keywords": [
+    "jigsaw",
+    "puzzle",
+    "svg",
+    "dxf",
+    "laser-cutting",
+    "cad",
+    "vector",
+    "mcp"
+  ],
+  "tags": [
+    "design",
+    "vector",
+    "cad",
+    "laser-cutting"
+  ],
+  "skills": "./skills/"
+}

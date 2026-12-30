@@ -143,6 +143,7 @@ export const SEO_ROUTES = [
   {pathname: "/help/svg-import-export", kind: "guide", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.7, lastModified: "2026-09-11"},
   {pathname: "/help/vector-editing", kind: "guide", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.7, lastModified: "2026-09-11"},
   {pathname: "/help/interface-guide", kind: "guide", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.7, lastModified: "2026-09-11"},
+  {pathname: "/help/mcp-setup", kind: "guide", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-30"},
   {pathname: "/help/templates", kind: "guide", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.7, lastModified: "2026-09-11"},
   {pathname: "/help/project-library", kind: "guide", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.7, lastModified: "2026-09-11"},
   {pathname: "/help/keyboard-shortcuts", kind: "guide", locales: FULL_CONTENT_LOCALES, indexable: true, includeInSitemap: true, changeFrequency: "monthly", priority: 0.7, lastModified: "2026-09-11"},

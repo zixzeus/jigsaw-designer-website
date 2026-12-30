@@ -1,0 +1,258 @@
+{
+  "navLabel": "Налаштування ШІ-агентів і MCP",
+  "helpCardTitle": "Налаштування ШІ-агентів і MCP",
+  "helpCardDescription": "Підключіть Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code або будь-який HTTP / stdio MCP-клієнт безпосередньо до JigsawDesigner Desktop.",
+  "seoTitle": "Підключення ШІ-агентів до JigsawDesigner через локальний MCP",
+  "seoDescription": "Підключіть Google Antigravity, OpenAI Codex / ChatGPT, Claude Code, Cursor, VS Code або будь-який HTTP / stdio MCP-клієнт безпосередньо до JigsawDesigner Desktop.",
+  "eyebrow": "Довідка JigsawDesigner · Local MCP",
+  "title": "Підключення ШІ-агентів до JigsawDesigner через локальний MCP",
+  "intro": "JigsawDesigner Desktop (macOS і Windows) за замовчуванням запускає вбудований локальний сервер Model Context Protocol (MCP) на порту loopback 38460. Натискайте кнопки встановлення в 1 клік у Додаткових налаштуваннях, щоб підключити Cursor, VS Code, Google Antigravity, Claude Desktop або OpenAI Codex Desktop без редагування файлів і термінала—та дозвольте ШІ створювати проєкти, налаштовувати пази Безьє, генерувати пазли C++20 і експортувати SVG, AutoCAD R2018 DXF, векторний PDF або AI.",
+  "highlights": [
+    "Встановлення в 1 клік для Cursor, VS Code, Antigravity, Claude і Codex",
+    "Працює локально на 127.0.0.1:38460/mcp без хмарного проксі",
+    "Готовий пакет .mcpb і Deep Link посилання без термінала",
+    "Фрагменти JSON, TOML і CLI згорнуто для розробників"
+  ],
+  "quickstart": {
+    "navTitle": "Швидкий старт (1 клік)",
+    "eyebrow": "Графічне налаштування за 3 кроки · Без термінала",
+    "title": "Підключіть ШІ-додаток за 3 кліки",
+    "intro": "JigsawDesigner Desktop містить вбудовані інсталятори в 1 клік для Cursor, VS Code, Google Antigravity, Claude Desktop і OpenAI Codex Desktop без ручного редагування JSON чи TOML.",
+    "steps": [
+      {
+        "step": "Крок 1",
+        "title": "Відкрийте налаштування локального MCP",
+        "description": "Запустіть JigsawDesigner Desktop і відкрийте Додаткові налаштування -> Локальний MCP-сервер через шестерню в Моїх проєктах або внизу правого Інспектора."
+      },
+      {
+        "step": "Крок 2",
+        "title": "Натисніть кнопку вашого ШІ-додатка",
+        "description": "Оберіть Встановити в Cursor, Встановити в VS Code, Встановити в Antigravity, Експортувати Claude .mcpb або Встановити в Codex Desktop."
+      },
+      {
+        "step": "Крок 3",
+        "title": "Підтвердіть і починайте роботу",
+        "description": "Підтвердіть діалог Deep Link в IDE (Cursor / VS Code), двічі клацніть JigsawDesigner.mcpb (Claude Desktop) або підтвердіть теку і перезапустіть додаток (Antigravity / Codex)."
+      }
+    ],
+    "note": "Безпека першого підключення: під час першого запиту від нового ШІ-клієнта JigsawDesigner покаже вікно схвалення. Оберіть Завжди дозволяти читання та редагування полотна."
+  },
+  "sections": [
+    {
+      "id": "prerequisites",
+      "navTitle": "1. Вимоги та підключення",
+      "title": "1. Вимоги до комп’ютера, панель 1-клік і перше підключення",
+      "intro": "JigsawDesigner запускає локальний MCP-сервер безпосередньо в інтерфейсі програми (як Figma Desktop). Тримайте JigsawDesigner відкритим під час роботи ШІ; публічні порти чи хмарний OAuth не потрібні.",
+      "bullets": [
+        "Запустіть JigsawDesigner на macOS або Windows: сервер автоматично слухає http://127.0.0.1:38460/mcp (або 38461–38469, якщо 38460 зайнятий).",
+        "Відкрийте Додаткові налаштування -> Локальний MCP-сервер, щоб побачити зелений індикатор, активний порт і кнопки встановлення в 1 клік.",
+        "При першому з’єднанні нового клієнта оберіть Завжди дозволяти у вікні підтвердження.",
+        "Запити з браузерним заголовком Origin блокуються кодом HTTP 403, а перезапис файлів завжди запитує підтвердження."
+      ],
+      "note": "Порада з безпеки: зберігайте Bearer-токен у змінній JIGSAW_MCP_TOKEN або файлі з правами 0600, а не у прапорцях CLI.",
+      "advancedSummary": "Ручне налаштування для розробників і CLI (Додатково)",
+      "advancedNote": "Необов’язкова перевірка стану в терміналі та ручний експорт токена.",
+      "snippets": [
+        {
+          "label": "Термінал — Перевірка локального стану та експорт токена",
+          "code": "# 1. Check that JigsawDesigner Desktop's embedded local MCP server is online\ncurl -i http://127.0.0.1:38460/health\n\n# 2. Export your local Bearer token (copied from Advanced Settings -> Local MCP Server)\nexport JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\""
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "navTitle": "2. Antigravity та Gemini",
+      "title": "2. Google Antigravity та Gemini CLI",
+      "intro": "Інсталятор в 1 клік автоматично розгортає автономний пакет плагіна (plugin.json, офіційну іконку, робочий skill і 0600 mcp_config.json) у ~/.gemini/config/plugins/jigsaw-designer/.",
+      "bullets": [
+        "У JigsawDesigner -> Додаткові налаштування -> Локальний MCP-сервер натисніть Встановити в Antigravity.",
+        "На macOS підтвердіть вибір теки ~/.gemini/config/plugins (натисніть Command-Shift-., щоб показати приховані теки; KMP Desktop записує напряму).",
+        "Відкрийте Antigravity Desktop -> Plugins -> Installed, щоб увімкнути картку JigsawDesigner.",
+        "Для Gemini CLI у терміналі розгорніть додатковий блок нижче."
+      ],
+      "note": "Навіщо окрема тека плагіна? Вона об’єднує MCP-сервер і skill JigsawDesigner в одну картку в Plugins -> Installed.",
+      "advancedSummary": "Ручне налаштування для розробників і CLI (Додатково)",
+      "advancedNote": "Ручні команди оболонки для пакета Antigravity та налаштування Gemini CLI.",
+      "snippets": [
+        {
+          "label": "Antigravity Desktop — Ручний пакет (~/.gemini/config/plugins/jigsaw-designer/)",
+          "code": "mkdir -p ~/.gemini/config/plugins/jigsaw-designer/assets\ncurl -fsSL https://jigsawdesigner.com/app-icon-v1.webp \\\n  -o ~/.gemini/config/plugins/jigsaw-designer/assets/logo.webp\n\ncat > ~/.gemini/config/plugins/jigsaw-designer/plugin.json <<'EOF'\n{\n  \"name\": \"jigsaw-designer\",\n  \"displayName\": \"JigsawDesigner\",\n  \"version\": \"1.6.1\",\n  \"logo\": \"assets/logo.webp\",\n  \"description\": \"Control JigsawDesigner Desktop via local MCP: projects, vector shapes, slot templates, C++20 puzzle generation, and SVG/DXF/PDF/AI export.\"\n}\nEOF\n\n# Paste the JSON copied from JigsawDesigner -> Advanced Settings -> Copy Antigravity\ncat > ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json <<'EOF'\n{\n  \"mcpServers\": {\n    \"jigsaw\": {\n      \"serverUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}\nEOF\nchmod 600 ~/.gemini/config/plugins/jigsaw-designer/mcp_config.json"
+        },
+        {
+          "label": "Gemini CLI — ~/.gemini/settings.json",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"httpUrl\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JIGSAW_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-codex",
+      "navTitle": "3. ChatGPT та OpenAI Codex",
+      "title": "3. OpenAI Codex Desktop і CLI (екосистема ChatGPT)",
+      "intro": "Підключіть OpenAI Codex Desktop в один клік із JigsawDesigner або додайте локальний сервер через графічні налаштування Codex Desktop без редагування TOML.",
+      "bullets": [
+        "В 1 клік із JigsawDesigner: натисніть Встановити в Codex Desktop і підтвердіть теку ~/.codex; JigsawDesigner безпечно об’єднає [mcp_servers.jigsaw-designer] у config.toml.",
+        "Налаштування GUI в Codex Desktop App: відкрийте Settings -> MCP Servers -> Add Server, оберіть Streamable HTTP, введіть http://127.0.0.1:38460/mcp і додайте заголовок Authorization: Bearer <ваш токен>.",
+        "Перезапустіть Codex Desktop для активації з’єднання."
+      ],
+      "note": "ChatGPT Web проти локального ПК: хмарні конектори потребують публічного HTTPS, тоді як JigsawDesigner працює лише на 127.0.0.1. Використовуйте Codex Desktop App або Codex CLI.",
+      "advancedSummary": "Ручне налаштування для розробників і CLI (Додатково)",
+      "advancedNote": "Ручне редагування ~/.codex/config.toml і команда codex mcp add.",
+      "snippets": [
+        {
+          "label": "OpenAI Codex App і CLI — ~/.codex/config.toml",
+          "code": "# ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\\.codex\\config.toml (Windows)\n[mcp_servers.jigsaw-designer]\nurl = \"http://127.0.0.1:38460/mcp\"\nbearer_token_env_var = \"JIGSAW_MCP_TOKEN\""
+        },
+        {
+          "label": "OpenAI Codex CLI — Реєстрація одним рядком",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\ncodex mcp add jigsaw-designer --url http://127.0.0.1:38460/mcp --bearer-token-env-var JIGSAW_MCP_TOKEN"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "navTitle": "4. Claude Desktop і Code",
+      "title": "4. Anthropic Claude Desktop (.mcpb) і Claude Code",
+      "intro": "Для Claude Desktop JigsawDesigner експортує готовий пакет JigsawDesigner.mcpb із портом, токеном, офіційною іконкою та легким мостом—просто двічі клацніть для встановлення.",
+      "bullets": [
+        "У JigsawDesigner -> Додаткові налаштування -> Локальний MCP-сервер натисніть Експорт Claude .mcpb і збережіть файл.",
+        "Двічі клацніть JigsawDesigner.mcpb (або перетягніть у Claude Desktop -> Settings -> Extensions) і натисніть Install.",
+        "Переконайтеся, що Node.js встановлено для роботи мосту .mcpb, і тримайте JigsawDesigner Desktop відкритим.",
+        "Для Claude Code CLI у терміналі розгорніть додатковий блок нижче."
+      ],
+      "note": "Без ручного редагування JSON для Claude Desktop: JigsawDesigner.mcpb автоматично містить активний порт і локальний токен.",
+      "advancedSummary": "Ручне налаштування для розробників і CLI (Додатково)",
+      "advancedNote": "Команда Claude Code CLI та ручне налаштування claude_desktop_config.json.",
+      "snippets": [
+        {
+          "label": "Claude Code CLI — Реєстрація Streamable HTTP",
+          "code": "export JIGSAW_MCP_TOKEN=\"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\nclaude mcp add --transport http jigsaw-designer http://127.0.0.1:38460/mcp \\\n  --header 'Authorization: Bearer ${JIGSAW_MCP_TOKEN}'"
+        },
+        {
+          "label": "Claude Desktop — claude_desktop_config.json (міст stdio)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"/Applications/JigsawDesigner.app/Contents/Helpers/jigsaw-mcp-bridge\",\n      \"args\": [\"--client\", \"claude-desktop\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "direct-install",
+      "navTitle": "5. Cursor, VS Code та інші",
+      "title": "5. Cursor, VS Code та власні MCP-клієнти",
+      "intro": "Cursor і VS Code підтримують офіційні Deep Link посилання в 1 клік прямо з JigsawDesigner Desktop, відкриваючи IDE з уже заповненою адресою та токеном.",
+      "bullets": [
+        "Cursor (1 клік): натисніть Встановити в Cursor, дозвольте запуск Cursor і натисніть Install.",
+        "VS Code (1 клік): натисніть Встановити в VS Code, дозвольте посилання vscode: і підтвердіть Add MCP Server.",
+        "Windsurf або інші клієнти MCP: розгорніть додатковий блок нижче, щоб скопіювати універсальний JSON або конфігурацію stdio."
+      ],
+      "note": "Змінився порт? Якщо 38460 був зайнятий, натисніть кнопку 1-клік ще раз, щоб оновити порт в IDE.",
+      "advancedSummary": "Ручне налаштування для розробників і CLI (Додатково)",
+      "advancedNote": "Ручні фрагменти mcp.json і мосту stdio jigsaw-mcp-bridge.",
+      "snippets": [
+        {
+          "label": "Універсальний Streamable HTTP — Cursor / VS Code / Windsurf (mcp.json)",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:38460/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "label": "Універсальний міст stdio — jigsaw-mcp-bridge",
+          "code": "{\n  \"mcpServers\": {\n    \"jigsaw-designer\": {\n      \"command\": \"jigsaw-mcp-bridge\",\n      \"args\": [\"--port\", \"38460\"],\n      \"env\": {\n        \"JIGSAW_MCP_TOKEN\": \"<PASTE_YOUR_LOCAL_BEARER_TOKEN>\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "capabilitiesHeading": "6. Доступні інструменти та ресурси MCP (38 інструментів · 9 ресурсів)",
+  "capabilitiesIntro": "Усі зміни через MCP проходять через той самий стек CommandHistory, що й ручне редагування, тож ви завжди можете скасувати дії через Command-Z.",
+  "capabilitiesHeaders": [
+    "Галузь",
+    "Основні інструменти та URI MCP",
+    "Що можуть робити ШІ-агенти"
+  ],
+  "capabilitiesRows": [
+    {
+      "domain": "Проєкти та параметри полотна",
+      "tools": "list_projects, create_project, open_project, update_project_settings, set_viewport",
+      "summary": "Створення і перемикання проєктів, налаштування розмірів, viewBox, сітки, кількості деталей і відстаней пазів."
+    },
+    {
+      "domain": "Дерево SVG і векторне малювання",
+      "tools": "get_svg_tree, create_shape, update_node_style, update_node_transform, batch_canvas_commands, undo, redo",
+      "summary": "Читання шарів наживо, малювання кіл, прямокутників, багатокутників і кубічних кривих Безьє, групування та скасування/повтор."
+    },
+    {
+      "domain": "Власні шаблони пазів Безьє",
+      "tools": "list_slot_templates, select_slot_template, create_slot_template, update_slot_template",
+      "summary": "Вибір вбудованих замків або створення плавних відкритих профілів Безьє для дерева, картону чи акрилу."
+    },
+    {
+      "domain": "Рушій пазлів C++20",
+      "tools": "generate_jigsaw_puzzle, jigsaw://project/current",
+      "summary": "Розбиття будь-якого замкненого контуру на спільні лінії різу одним проходом із параметрами Вороного."
+    },
+    {
+      "domain": "Багатоформатний векторний ввід/вивід",
+      "tools": "import_vector_file, export_vector_file, export_slot_template",
+      "summary": "Імпорт SVG, SVGZ, CAD DXF та AI; експорт SVG, AutoCAD R2018 DXF (із кубічними SPLINE), векторного PDF та AI."
+    }
+  ],
+  "promptsHeading": "Приклади запитів після підключення",
+  "promptsIntro": "Тримаючи JigsawDesigner відкритим, вставте будь-який із цих запитів у Cursor, Antigravity, Codex або Claude:",
+  "starterPrompts": [
+    {
+      "label": "Запит 1 — Створити круглий пазл із закругленими вушками Безьє",
+      "code": "Створи новий проєкт 600x600 з назвою 'Laser Circle 36' у JigsawDesigner, намалюй центроване зовнішнє коло радіусом 260, створи й обери плавний шаблон паза Безьє та згенеруй пазл із 36 деталей."
+    },
+    {
+      "label": "Запит 2 — Експортувати DXF для лазерної різки та векторний PDF",
+      "code": "Перевір поточний документ JigsawDesigner, переконайся, що лінії різу пазла створено, та експортуй його у форматах AutoCAD R2018 DXF і векторного PDF."
+    }
+  ],
+  "faqHeading": "Поширені запитання",
+  "relatedHeading": "Продовжте роботу в JigsawDesigner",
+  "labels": {
+    "home": "Головна",
+    "help": "Довідка JigsawDesigner",
+    "pageName": "Налаштування ШІ-агентів і MCP",
+    "breadcrumbs": "Навігація",
+    "contents": "На цій сторінці",
+    "highlights": "Ключові факти",
+    "copyButton": "Копіювати",
+    "copiedLabel": "Скопійовано до буфера обміну",
+    "copyFailedLabel": "Не вдалося скопіювати",
+    "ctaTitle": "Потрібні власна кількість деталей, контур або форма з’єднання?",
+    "ctaDescription": "Відкрийте будь-який замкнутий контур SVG у JigsawDesigner 1.6.0 на Mac, iPad чи iPhone, намалюйте власний незамкнутий профіль з’єднання Bezier і відкоригуйте кожен вузол. Доступно 5 безкоштовних генерацій; Premium відкриває необмежену генерацію та експорт SVG.",
+    "ctaLabel": "Завантажити JigsawDesigner з App Store"
+  },
+  "faq": [
+    {
+      "question": "Чи має JigsawDesigner залишатися відкритим під час роботи ШІ через MCP?",
+      "answer": "Так. Локальний MCP-сервер вбудований у десктопну програму, щоб зміни одразу з’являлися на полотні, працював Command-Z і зберігалася пісочниця macOS."
+    },
+    {
+      "question": "Що робити, якщо порт 38460 уже зайнятий іншою програмою?",
+      "answer": "Якщо 127.0.0.1:38460 зайнятий, JigsawDesigner автоматично обере вільний порт у межах 38461–38469. Натисніть кнопку 1-клік ще раз, щоб оновити порт."
+    },
+    {
+      "question": "Чому запити з браузера або без токена повертають HTTP 401 або 403?",
+      "answer": "Для захисту від локального CSRF і DNS rebinding сервер приймає лише loopback, блокує заголовки Origin кодом 403 і вимагає 256-бітний Bearer-токен."
+    },
+    {
+      "question": "Як працюють безкоштовні генерації та експорт Premium через MCP?",
+      "answer": "Інструменти MCP мають ті самі права, що й інтерфейс: 5 безкоштовних генерацій пазлів (знімаються лише при успіху) та підписка Premium для експорту SVG, DXF, PDF і AI."
+    }
+  ],
+  "related": [
+    {
+      "href": "/help/getting-started",
+      "title": "Початок роботи",
+      "description": "Створіть перший проєкт, намалюйте або імпортуйте замкнений контур і згенеруйте лінії різу."
+    },
+    {
+      "href": "/help/jigsaw-generation",
+      "title": "Генерація пазлів",
+      "description": "Дізнайтеся про правила контурів, розмір сітки, цільову кількість деталей і параметри пазів."
+    },
+    {
+      "href": "/free-puzzle-svg-templates",
+      "title": "Безкоштовні шаблони SVG",
+      "description": "Завантажте 8 безкоштовних шаблонів пазлів SVG з одинарним різом (тест керфа 2×2, шестикутник 36 дет., сітки 12–100 дет., коло, серце) та експорти JigsawDesigner 1.6.0."
+    }
+  ]
+}
