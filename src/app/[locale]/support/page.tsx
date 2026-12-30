@@ -9,26 +9,34 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {getAppStoreUrl, PRODUCT_FACTS} from "@/config/product";
 import {getCommerceCopy} from "@/content/commerce";
+import {getHomeDesignCopy} from "@/content/home-design";
+import {getInterfaceGuideCopy} from "@/content/interface-guide";
 import {isRouteAvailable, isSiteLocale, type SiteLocale} from "@/config/seo";
 import {isTierOneLocale} from "@/content/types";
 import {getGeneratedSiteTranslation, hasGeneratedLocaleContent} from "@/content/localized-content";
 import {supportPageCopy} from "@/content/page-copy";
+import {getTemplatesPage} from "@/content/templates-page";
 import {Link} from "@/i18n/navigation";
 import {absoluteUrl, createBreadcrumbJsonLd, createPageMetadata, localizedAbsoluteUrl} from "@/lib/seo";
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   if (!isSiteLocale(locale) || !isRouteAvailable("/support", locale)) notFound();
-  const support = await getTranslations({locale, namespace: "Support"});
+  const [support, help] = await Promise.all([
+    getTranslations({locale, namespace: "Support"}),
+    getTranslations({locale, namespace: "Help"}),
+  ]);
   const copy = isTierOneLocale(locale)
     ? supportPageCopy[locale]
     : hasGeneratedLocaleContent(locale)
       ? getGeneratedSiteTranslation(locale).content.support
       : null;
+  const baseTitle = copy?.title ?? `${support("hero.titlePart1")} ${support("hero.titlePart2")}`;
+  const troubleshootingLabel = copy?.troubleshootingTitle ?? help("troubleshooting.title");
   return createPageMetadata({
     locale,
     pathname: "/support",
-    title: copy?.title ?? `${support("hero.titlePart1")} ${support("hero.titlePart2")}`,
+    title: `${baseTitle} · ${troubleshootingLabel}`,
     description: copy?.subtitle ?? support("hero.subtitle"),
   });
 }
@@ -59,6 +67,12 @@ function SupportContent({locale}: {locale: SiteLocale}) {
 
   const canonical = localizedAbsoluteUrl(locale, "/support");
   const organizationId = `${PRODUCT_FACTS.websiteOrigin}/#organization`;
+  const homeCopy = getHomeDesignCopy(locale);
+  const guideCopy = getInterfaceGuideCopy(locale);
+  const templatesCopy = isRouteAvailable("/free-puzzle-svg-templates", locale)
+    ? getTemplatesPage(locale)
+    : null;
+  const appStoreUrl = getAppStoreUrl(locale);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -80,6 +94,8 @@ function SupportContent({locale}: {locale: SiteLocale}) {
           },
           sameAs: [
             getAppStoreUrl("en"),
+            "https://www.youtube.com/channel/UCFWXW3xKH2yJvasmQvPeL-Q",
+            "https://x.com/zixzeus177520",
             "https://github.com/zixzeus/jigsawdesigner-free-puzzle-svg-templates",
             "https://www.saashub.com/jigsawdesigner-alternatives",
             "https://alternativeto.net/software/jigsawdesigner/about/",
@@ -114,10 +130,10 @@ function SupportContent({locale}: {locale: SiteLocale}) {
       <main>
         <header className="border-b border-border pt-28 pb-14 md:pt-36 md:pb-20">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
-            <Breadcrumbs
-              items={[{label: navigation("home"), href: "/"}, {label: pageTitle}]}
-              ariaLabel={pageTitle}
-            />
+          <Breadcrumbs
+            items={[{label: `${PRODUCT_FACTS.name} — ${navigation("home")}`, href: "/"}, {label: pageTitle}]}
+            ariaLabel={pageTitle}
+          />
             <div className="max-w-3xl">
               <h1 className="display-title text-4xl font-semibold tracking-[-0.035em] sm:text-5xl md:text-6xl">
                 {pageTitle}
@@ -153,11 +169,62 @@ function SupportContent({locale}: {locale: SiteLocale}) {
               <a href={`mailto:${PRODUCT_FACTS.supportEmail}`}>{PRODUCT_FACTS.supportEmail} <span aria-hidden="true">→</span></a>
             </SupportRoute>
           </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <article className="rounded-3xl border border-border bg-background p-6 md:p-8">
+              <h2 className="text-xl font-semibold tracking-tight">{guideCopy.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-300">
+                {guideCopy.intro}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-300">
+                {homeCopy.devicesBody} ({PRODUCT_FACTS.platforms.join(" · ")} · v{PRODUCT_FACTS.currentVersion}). {homeCopy.trial}.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-primary-dark dark:text-primary-light">
+                <Link href="/help/interface-guide" className="hover:underline">
+                  {guideCopy.title} <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/jigsaw-puzzle-generator" className="hover:underline">
+                  {homeCopy.editLink} <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </article>
+
+            {templatesCopy ? (
+              <article className="rounded-3xl border border-border bg-background p-6 md:p-8">
+                <h2 className="text-xl font-semibold tracking-tight">{templatesCopy.homeCardTitle}</h2>
+                <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-300">
+                  {templatesCopy.intro}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-primary-dark dark:text-primary-light">
+                  <Link href="/free-puzzle-svg-templates" className="hover:underline">
+                    {templatesCopy.navLabel} <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link href="/showcase" className="hover:underline">
+                    {homeCopy.showcaseLink} <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            ) : null}
+          </div>
+
           <aside className="mt-10 rounded-3xl border border-border bg-background-secondary p-6 md:p-8">
             <h2 className="text-2xl font-semibold">{commerce.heading}</h2>
             <p className="mt-4 leading-7 text-gray-600 dark:text-gray-300">{commerce.pending}</p>
             <p className="mt-3 leading-7 text-gray-600 dark:text-gray-300">{commerce.appleNote}</p>
-            <Link href="/refund-policy" className="mt-4 inline-flex font-semibold text-primary-dark hover:underline dark:text-primary-light">{footer("refund")}</Link>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-primary-dark dark:text-primary-light">
+              <Link href="/refund-policy" className="hover:underline">{footer("refund")}</Link>
+              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                App Store ({PRODUCT_FACTS.name}) <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://www.youtube.com/channel/UCFWXW3xKH2yJvasmQvPeL-Q" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                YouTube ({PRODUCT_FACTS.name}) <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://github.com/zixzeus/jigsawdesigner-free-puzzle-svg-templates" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                GitHub SVG Templates <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://x.com/zixzeus177520" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                X (@zixzeus177520) <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </aside>
         </section>
       </main>

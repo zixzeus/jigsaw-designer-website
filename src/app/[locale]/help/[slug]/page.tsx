@@ -52,10 +52,15 @@ export async function generateMetadata({
   const {locale, slug} = await params;
   const {content, pathname, locale: resolvedLocale} = resolveHelp(locale, slug);
 
+  const seoTitle =
+    content.seoTitle.trim() === content.title.trim()
+      ? `${content.seoTitle} · ${content.labels.help}`
+      : content.seoTitle;
+
   return createPageMetadata({
     locale: resolvedLocale,
     pathname,
-    title: content.seoTitle,
+    title: seoTitle,
     description: content.seoDescription,
   });
 }

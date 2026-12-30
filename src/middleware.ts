@@ -16,6 +16,10 @@ function permanentRedirect(
 
   const response = NextResponse.redirect(url, status);
   response.headers.set("Cache-Control", "public, max-age=86400");
+  response.headers.set(
+    "Strict-Transport-Security",
+    "max-age=31536000; includeSubDomains",
+  );
   return response;
 }
 
@@ -34,6 +38,10 @@ export default function middleware(request: NextRequest) {
     url.host = hostname.slice(4);
     const response = NextResponse.redirect(url, 301);
     response.headers.set("Cache-Control", "public, max-age=86400");
+    response.headers.set(
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains",
+    );
     return response;
   }
 

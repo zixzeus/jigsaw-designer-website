@@ -66,7 +66,7 @@ export default async function FreePuzzleSvgTemplatesPage({
 
   setRequestLocale(resolved.locale);
 
-  const allTemplates = [...content.starterTemplates, ...content.exportedTemplates];
+  const allTemplates = [...content.exportedTemplates, ...content.starterTemplates];
 
   const itemList = {
     "@type": "ItemList",
@@ -94,7 +94,7 @@ export default async function FreePuzzleSvgTemplatesPage({
     description: content.seoDescription,
     inLanguage: resolved.locale,
     datePublished: "2026-12-24",
-    dateModified: "2026-12-25",
+    dateModified: "2026-12-30",
     mainEntity: itemList,
   };
 
@@ -129,7 +129,7 @@ export default async function FreePuzzleSvgTemplatesPage({
         <Breadcrumbs
           ariaLabel={content.labels.breadcrumbs}
           items={[
-            {label: content.labels.home, href: "/"},
+            {label: `${"JigsawDesigner"} — ${content.labels.home}`, href: "/"},
             {label: content.labels.pageName},
           ]}
         />
@@ -144,7 +144,29 @@ export default async function FreePuzzleSvgTemplatesPage({
           </p>
         </header>
 
-        <section aria-labelledby="starter-templates-title" className="py-14">
+        <section aria-labelledby="exported-templates-title" className="py-14">
+          <div className="max-w-3xl">
+            <h2 id="exported-templates-title" className="display-title text-2xl font-semibold tracking-tight md:text-3xl">
+              {content.exportedHeading}
+            </h2>
+            <p className="mt-4 leading-7 text-gray-600 dark:text-gray-300">
+              {content.exportedIntro}
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {content.exportedTemplates.map((template, index) => (
+              <TemplateCard
+                key={template.id}
+                template={template}
+                labels={content.labels}
+                priority={index < 2}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="starter-templates-title" className="border-t border-border py-14">
           <div className="max-w-3xl">
             <h2 id="starter-templates-title" className="display-title text-2xl font-semibold tracking-tight md:text-3xl">
               {content.starterHeading}
@@ -160,28 +182,7 @@ export default async function FreePuzzleSvgTemplatesPage({
                 key={template.id}
                 template={template}
                 labels={content.labels}
-                priority={index < 3}
-              />
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="exported-templates-title" className="border-t border-border py-14">
-          <div className="max-w-3xl">
-            <h2 id="exported-templates-title" className="display-title text-2xl font-semibold tracking-tight md:text-3xl">
-              {content.exportedHeading}
-            </h2>
-            <p className="mt-4 leading-7 text-gray-600 dark:text-gray-300">
-              {content.exportedIntro}
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {content.exportedTemplates.map((template) => (
-              <TemplateCard
-                key={template.id}
-                template={template}
-                labels={content.labels}
+                priority={index < 1}
               />
             ))}
           </div>

@@ -11,12 +11,14 @@ import SiteHeader from "@/components/SiteHeader";
 import {PRODUCT_FACTS} from "@/config/product";
 import {isRouteAvailable, isSiteLocale, type SiteLocale} from "@/config/seo";
 import {getHelpPage, type HelpSlug} from "@/content/help-pages";
+import {getHomeDesignCopy} from "@/content/home-design";
 import {getInterfaceGuideCopy} from "@/content/interface-guide";
 import {getMcpSetupPage} from "@/content/mcp-setup-page";
 import {
   getGeneratedSiteTranslation,
   hasGeneratedLocaleContent,
 } from "@/content/localized-content";
+import {getTemplatesPage} from "@/content/templates-page";
 import {isTierOneLocale} from "@/content/types";
 import {Link} from "@/i18n/navigation";
 import {createBreadcrumbJsonLd, createPageMetadata, localizedAbsoluteUrl} from "@/lib/seo";
@@ -55,6 +57,10 @@ function HelpContent({locale}: {locale: SiteLocale}) {
     ? getGeneratedSiteTranslation(locale).content
     : null;
   const guide = getInterfaceGuideCopy(locale);
+  const homeCopy = getHomeDesignCopy(locale);
+  const templatesCopy = isRouteAvailable("/free-puzzle-svg-templates", locale)
+    ? getTemplatesPage(locale)
+    : null;
   const shortTitles: Partial<Record<HelpSlug, string>> = {
     "getting-started": help("sections.gettingStarted"),
     "vector-editing": help("sections.tools"),
@@ -122,7 +128,7 @@ function HelpContent({locale}: {locale: SiteLocale}) {
         <Breadcrumbs
           ariaLabel={`${navigation("home")} — ${help("title")}`}
           items={[
-            {label: navigation("home"), href: "/"},
+            {label: `${PRODUCT_FACTS.name} — ${navigation("home")}`, href: "/"},
             {label: help("title")},
           ]}
         />
@@ -148,7 +154,40 @@ function HelpContent({locale}: {locale: SiteLocale}) {
           </ul>
         </nav>
 
-        <section className="mt-16 border-t border-border pt-10 text-center">
+        <section className="mt-14 grid gap-5 border-t border-border pt-10 md:grid-cols-2">
+          <Link
+            href="/jigsaw-puzzle-generator"
+            className="group flex flex-col justify-between rounded-2xl border border-border bg-background-secondary/50 p-6 transition-colors hover:border-primary/50"
+          >
+            <div>
+              <h2 className="text-xl font-semibold tracking-tight">{homeCopy.editTitle}</h2>
+              <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                {homeCopy.outlineBody} {homeCopy.trial}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex font-semibold text-primary-dark dark:text-primary-light">
+              {homeCopy.editLink} <span className="ms-2" aria-hidden="true">→</span>
+            </span>
+          </Link>
+          {templatesCopy ? (
+            <Link
+              href="/free-puzzle-svg-templates"
+              className="group flex flex-col justify-between rounded-2xl border border-border bg-background-secondary/50 p-6 transition-colors hover:border-primary/50"
+            >
+              <div>
+                <h2 className="text-xl font-semibold tracking-tight">{templatesCopy.homeCardTitle}</h2>
+                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                  {templatesCopy.homeCardDescription}
+                </p>
+              </div>
+              <span className="mt-4 inline-flex font-semibold text-primary-dark dark:text-primary-light">
+                {templatesCopy.navLabel} <span className="ms-2" aria-hidden="true">→</span>
+              </span>
+            </Link>
+          ) : null}
+        </section>
+
+        <section className="mt-12 border-t border-border pt-10 text-center">
           <h2 className="text-2xl font-bold">{help("needHelp.title")}</h2>
           <p className="mt-3 text-gray-600 dark:text-gray-300">{help("needHelp.desc")}</p>
           <Link href="/support" className="mt-6 inline-flex rounded-full border border-border px-7 py-3 font-semibold transition-colors hover:border-primary hover:text-primary-dark dark:hover:text-primary-light">

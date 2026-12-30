@@ -58,6 +58,8 @@ export default async function Home({params}: {params: HomeParams}) {
       },
       sameAs: [
         getAppStoreUrl("en"),
+        "https://www.youtube.com/channel/UCFWXW3xKH2yJvasmQvPeL-Q",
+        "https://x.com/zixzeus177520",
         "https://github.com/zixzeus/jigsawdesigner-free-puzzle-svg-templates",
         "https://www.saashub.com/jigsawdesigner-alternatives",
         "https://alternativeto.net/software/jigsawdesigner/about/",
@@ -69,8 +71,22 @@ export default async function Home({params}: {params: HomeParams}) {
       },
     },
     {"@context": "https://schema.org", "@type": "WebSite", "@id": websiteId, name: PRODUCT_FACTS.name, url: PRODUCT_FACTS.websiteOrigin, inLanguage: SITE_LOCALES, publisher: {"@id": organizationId}},
-    {"@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`, name: c.seoTitle, description: c.seoDescription, url: canonical, inLanguage: locale, datePublished: "2026-09-11", dateModified: "2026-12-26", isPartOf: {"@id": websiteId}},
+    {"@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`, name: c.seoTitle, description: c.seoDescription, url: canonical, inLanguage: locale, datePublished: "2026-09-11", dateModified: "2026-12-30", isPartOf: {"@id": websiteId}},
     {"@context": "https://schema.org", "@type": "SoftwareApplication", name: PRODUCT_FACTS.name, applicationCategory: "DesignApplication", operatingSystem: PRODUCT_FACTS.operatingSystems.join(", "), description: c.seoDescription, url: canonical, downloadUrl: getAppStoreUrl(locale), softwareVersion: PRODUCT_FACTS.currentVersion, isAccessibleForFree: PRODUCT_FACTS.freeGenerationLimit > 0, publisher: {"@id": organizationId}},
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "@id": `${canonical}#demo-video`,
+      name: `${PRODUCT_FACTS.name} — ${c.speedTitle}`,
+      description: `${c.videoCaption}. ${c.speedBody}`,
+      thumbnailUrl: [absoluteUrl(media.generation.poster)],
+      uploadDate: "2026-09-11",
+      duration: "PT39S",
+      inLanguage: locale,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${media.generation.videoId}`,
+      contentUrl: `https://www.youtube.com/watch?v=${media.generation.videoId}`,
+      publisher: {"@id": organizationId},
+    },
   ];
   return (
     <div className="min-h-screen bg-background text-foreground">
