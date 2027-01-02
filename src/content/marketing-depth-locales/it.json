@@ -322,8 +322,8 @@
     ]
   },
   "custom-jigsaw-puzzle-template": {
-    "seoTitle": "Modello Puzzle Personalizzato e Profili Incastro SVG",
-    "seoDescription": "Crea, importa e riutilizza modelli di incastro Bezier aperti in JigsawDesigner oppure scarica sagome e modelli puzzle SVG gratis per Mac, iPad e iPhone.",
+    "seoTitle": "Sagoma Puzzle SVG, Modelli da Stampare e Incastri",
+    "seoDescription": "Crea sagome puzzle SVG, modelli di puzzle sagomati da stampare o tagliare al laser e profili di incastro Bezier aperti su Mac, iPad e iPhone.",
     "directAnswer": {
       "label": "Risposta rapida",
       "text": "In JigsawDesigner 1.6.0 un modello personalizzato di puzzle lavora su due livelli: (1) qualsiasi sagoma esterna SVG chiusa (rettangolo, cerchio, cuore, animale, logo) definisce il bordo del puzzle, e (2) una curva Bezier cubica a tracciato aperto nell’editor di modelli definisce il profilo linguetta/incavo riutilizzabile applicato ai lati interni — esportabile come file SVG autonomo tra Mac, iPad e iPhone."

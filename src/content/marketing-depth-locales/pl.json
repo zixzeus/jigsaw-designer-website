@@ -1,6 +1,6 @@
 {
   "jigsaw-puzzle-generator": {
-    "seoTitle": "Generator puzzli SVG — program do projektowania puzzli",
+    "seoTitle": "Generator puzzli SVG — program do tworzenia puzzli",
     "seoDescription": "Generuj edytowalne linie cięcia puzzli SVG z dowolnego zamkniętego obrysu na Macu, iPadzie i iPhonie. Ustaw liczbę elementów, profile łączeń i edytuj węzły.",
     "directAnswer": {
       "label": "Szybka odpowiedź",
@@ -322,7 +322,7 @@
     ]
   },
   "custom-jigsaw-puzzle-template": {
-    "seoTitle": "Własny szablon puzzli i otwarte profile łączeń SVG",
+    "seoTitle": "Szablon do wycinania puzzli SVG i własne łączenia",
     "seoDescription": "Rysuj, importuj i wykorzystuj własne otwarte szablony łączeń Bezier w JigsawDesigner lub pobierz darmowe startowe szablony puzzli SVG na Mac, iPad i iPhone.",
     "directAnswer": {
       "label": "Szybka odpowiedź",

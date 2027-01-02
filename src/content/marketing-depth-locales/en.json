@@ -1,7 +1,7 @@
 {
   "jigsaw-puzzle-generator": {
-    "seoTitle": "Jigsaw Puzzle Generator, Creator & SVG Cutline Maker",
-    "seoDescription": "Jigsaw puzzle generator and creator for Mac, iPad & iPhone. Build editable SVG puzzle cutlines from any closed outline, tune piece count & refine Bezier points.",
+    "seoTitle": "Jigsaw Puzzle Generator, Jigsaw SVG Generator & Maker",
+    "seoDescription": "Jigsaw puzzle generator, jigsaw SVG generator, and custom puzzle maker for Mac, iPad & iPhone. Build single-cut editable SVG cutlines from any closed outline.",
     "directAnswer": {
       "label": "Quick Answer",
       "text": "JigsawDesigner 1.6.0 is a native Mac, iPad, and iPhone jigsaw puzzle generator that builds single-cut editable SVG cutlines inside any closed vector outline—not only rectangles. Designers control Target Piece Count, Grid Size, Minimum/Maximum Slot Distance, and reusable open-path Bezier slot templates, then refine anchors up to 3200% zoom before SVG export (5 free generations included; Premium unlocks unlimited generation and SVG export)."
@@ -426,8 +426,8 @@
     ]
   },
   "svg-puzzle-editor": {
-    "seoTitle": "SVG Puzzle Editor & Vector Jigsaw Drawing Tool",
-    "seoDescription": "Native SVG puzzle editor and vector jigsaw drawing tool for Mac, iPad, and iPhone with Bezier handles, Point Edit, Layers, 1%–3200% zoom, and .jigsawproject.",
+    "seoTitle": "SVG Puzzle Editor & Native Jigsaw Application for Mac & iPad",
+    "seoDescription": "Native SVG puzzle editor and vector jigsaw application for Mac, iPad, and iPhone with Bezier handles, Point Edit, Layers, 1%–3200% zoom, and .jigsawproject.",
     "directAnswer": {
       "label": "Quick Answer",
       "text": "JigsawDesigner 1.6.0 combines a puzzle cutline generator with a native Apple SVG vector editor on Mac, iPad, and iPhone. Instead of exporting locked paths that require external desktop CAD software to fix, every generated puzzle lands directly in Layers where you can zoom from 1% to 3200%, edit Bezier anchors with Point Edit, apply numeric transforms, and save self-contained .jigsawproject packages."
